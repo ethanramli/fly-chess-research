@@ -1,10 +1,19 @@
 # Next checkpoint
 
-This is the handoff for continuing the research: read the current checkpoint first, then consult its linked evidence. The latest checkpoint below is dated 2026-11-17. Everything after the “Background and dated history” heading is retained chronology; old “Next” instructions there are historical and superseded. Artifacts outrank this file: if a newer `runs/*/manifest.json` disagrees, this file is stale (see `AGENTS.md`, "Continuing the research").
+This is the handoff for continuing the research: read the current checkpoint first, then consult its linked evidence. The latest checkpoint below is dated 2026-11-23. Everything after the “Background and dated history” heading is retained chronology; old “Next” instructions there are historical and superseded. Artifacts outrank this file: if a newer `runs/*/manifest.json` disagrees, this file is stale (see `AGENTS.md`, "Continuing the research").
 
-**Last updated:** 2026-11-17.
+**Last updated:** 2026-11-23.
 
-## Current checkpoint: 2026-11-17
+## Current checkpoint: 2026-11-23
+
+- **Volume 3, chapters 4 (Process) and 5 (Evidence): the replay diary.** On 2026-11-18 the researcher approved the design (revision 11) and its three decisions; see the 2026-11-18 notes at the end of this file. The 2026-11-17 checkpoint below still says approval is needed. That line is out of date.
+- **What exists:** the code built on 2026-11-18. That is the diary itself, the replay control arms, the simple-learner and case-recall probes, and the stage 1 runner, which has never run. Its checks pass: 29 of 29.
+- **Reverted today:** on 2026-11-23 a session set a stage 1 goal. It wrote the stage 1 protocol, a receipt auditor and runner fixes, and took them through four rounds of Codex code review. At the researcher's request, commit `54a6b8d` then undid all of that work. The commit does not record why. **Reason, confirmed by the researcher the same day:** that session built stage 1 before the researcher understood what stage 1 was. In their words, "what even is stage one". Nothing gets rebuilt until the researcher can explain stage 1 back in their own words and approves each step.
+- **Artifacts checked 2026-11-23:** the newest local run manifest is still the 2026-11-08 dry run. No experiment process is running; the only live node and python processes are tool servers. Nothing was launched.
+- **Next step, needs the researcher:** say why stage 1 was reverted and what to do instead. The other two items are still open: the three-board feedback test, which awaits approval, and the 2026-11-09 review-or-close decision.
+- **Direction set later on 2026-11-23:** the researcher's main concern is now that the fly's input has never been shown to work, and that the documents contradict each other. Work follows [the inputs and documentation goal](handoffs/fix-inputs-and-docs-goal-2026-11-23.md), Phase 0 first. It launches no learning experiment. Each phase needs the researcher's say-back and approval.
+
+## Previous checkpoint: 2026-11-17
 
 - **Volume 3, chapters 4 (Process) and 5 (Evidence).** A memory design is written: the [replay diary](design/neural-learning/replay-diary-memory-design-2026-11-17.md), revision 7. It stores only the input and pulse of lessons the fly received, re-plays one random old lesson after each new lesson into the fly's own learning rule, and is removed before every test. Seven designs are compared; tests and failure conditions are fixed before any data.
 - **Review:** three independent GPT-6.1 Sol reviewers approved revision 1 with 14 required changes; all were adopted. Their round 2 hit the Codex usage limit; the lead's recheck is recorded and disclosed as not independent, and the scientific skeptic's round 2 (school account) approved with required changes, all adopted in revision 7 (blob `8d1fc4f2`); the peer and foundational round 2 and the skeptic's round 3 were queued for 2026-11-17 23:17 local on the main account (the school account is limited until 2026-11-20 19:21). The researcher's instruction: keep going until every reviewer approves. Check `research/reports/replay-diary-design-review-2026-11-17/design-review-r2-*.md`; if absent, rerun the `design-review-r2-*.prompt.md` prompts by resuming the session ids in `round2-usage-limit/*.log`. [Review folder](../research/reports/replay-diary-design-review-2026-11-17/README.md).
