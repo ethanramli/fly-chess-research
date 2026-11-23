@@ -2,7 +2,7 @@
 
 FlyChess uses Python actions to run long experiments without filling an AI session with terminal receipts. An action takes the exact command, inputs and limits from a JSON registration. It saves the command and raw output under `runs/python-actions/` and prints short updates when a run reaches a milestone, hits a limit, or ends. The same registration tells the next session which run, logs and checkpoints to inspect.
 
-Use [`fly.cmd`](../fly.cmd) for the usual workflow. It calls the [shared Python runner](curriculum.py), which checks input hashes, identifies the process it owns, and handles registered launches, audits and recovery. [Pause and recovery controls](fly_controls.py) support that runner. A [separate audit monitor](audit_status.py) can observe an existing Windows audit by PID and log paths when it was launched outside the runner.
+Use [`fly.cmd`](../fly.cmd) for the usual workflow. It calls the [shared Python runner](curriculum.py), which checks input hashes, identifies the process it owns, and handles registered launches, audits and recovery. [Pause and recovery controls](fly_controls.py) support that runner. A [separate audit monitor](audit_status.py) can observe an existing Windows audit by PID and log paths when it was launched outside the runner. The [replay diary chain](replay_diary_chain.py) runs the replay diary stage 1 run and its audit one after the other from a detached folder, and stops a step at its 14-hour limit.
 
 ## Inspect a run
 

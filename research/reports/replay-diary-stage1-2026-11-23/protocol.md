@@ -95,6 +95,29 @@ Codex code review round 1 (DO NOT LAUNCH) led to these changes, all made before 
 
 Review: [code-review-r1.md](code-review-r1.md).
 
+Codex code review round 2 (DO NOT LAUNCH) led to these further changes, also before any data:
+
+- The auditor checks every frame's role, phase, trial and time step.
+- The control plans are rebuilt from the verified diary receipts.
+- A verdict is given only for the full frozen settings; reduced runs are labelled smoke.
+- Each seed commit must hold the exact expected file set, and a resume is checked against its parent run's commits.
+- The runner and the auditor share one pin list.
+- The launch requires exactly `--max-old-space-size=256`, and the manifest is written before any file is hashed.
+- The detached launcher stops the run at 14 hours and records the forced stop.
+
+Review: [code-review-r2.md](code-review-r2.md).
+
+Round 3 (DO NOT LAUNCH) led to these further changes:
+
+- The auditor checks frames and receipts as one ordered sequence, so a snapshot cannot be taken early.
+- Each lesson's block and each trial's phase must match the trial index.
+- "Dry run" means only seed 4101 at full settings; anything reduced is smoke.
+- A resume copies a seed only if its commit holds exactly that seed's 12 arms, and the auditor compares parent and child commits in full.
+- The heap option must appear exactly once, as 256 MiB, and not in NODE_OPTIONS.
+- The launcher's 14-hour stop is tested with a short limit before launch.
+
+Review: [code-review-r3.md](code-review-r3.md).
+
 ## Order of work
 
 1. Code review by Codex until LAUNCH OK.

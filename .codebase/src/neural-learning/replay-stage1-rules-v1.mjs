@@ -6,6 +6,32 @@ export const TASK_ARMS = ['informative', 'absent', 'shuffled', 'disabled'];
 export const CONTROLS = ['nooldreplays', 'filler', 'nopulse', 'eventshuffle', 'moved'];
 export const ARMS = [...TASK_ARMS, 'diary', 'nodiary', ...CONTROLS, 'feedbackcut'];
 
+// Every file whose hash a stage 1 run pins; the runner and the auditor share this one list.
+export const PIN_PATHS = ['.cache/full.npz', '.cache/flywire-annotations-v2.1.0.tsv',
+  '.codebase/src/chess-input/eyes-v1.mjs', '.codebase/src/chess-input/eyes-v1-pictures.json',
+  '.codebase/src/neural-learning/neuron-reader.mjs', '.codebase/src/neural-learning/neuron-reader-cells.json',
+  '.codebase/src/neural-learning/local-cubic-reservoir-memory.mjs', '.codebase/src/neural-learning/local-reservoir-memory.mjs',
+  '.codebase/src/neural-learning/local-gated-memory.mjs', '.codebase/src/neural-learning/local-supralinear-reservoir-memory.mjs',
+  '.codebase/src/neural-learning/memory-assay-rule-prediction-scaled.mjs', '.codebase/src/neural-learning/memory-assay-fixture.mjs',
+  '.codebase/src/neural-learning/mushroom-body.mjs', '.codebase/src/supervised-baselines/trainer.mjs',
+  '.codebase/src/runtime/sparse-accumulator.mjs', '.codebase/src/runtime/graph.mjs',
+  'research/reports/memory-retention-continuation-2026-11-01/cubic-exit-spec.md',
+  '.codebase/scripts/neural-learning/run-eye-graph-memory-cubic.mjs',
+  '.codebase/src/neural-learning/replay-diary-v1.mjs', '.codebase/src/neural-learning/replay-arms-v1.mjs', 'package-lock.json',
+  '.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs', '.codebase/src/neural-learning/replay-stage1-rules-v1.mjs',
+  '.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs', '.codebase/scripts/neural-learning/audit-eye-memory.mjs',
+  'runs/memory-retention-2026-11-01/eye-graph-memory-cubic-v1-recovery1/records.jsonl', 'research/reports/replay-diary-stage1-2026-11-23/protocol.md'];
+
+// The exact files one seed must leave: frames and test snapshots for every arm, plus the restore check in the first seed.
+// The heap option must be given exactly once, as 256 MiB, and not through NODE_OPTIONS.
+export const heapLaunchOk = (execArgv, nodeOptions = '') => JSON.stringify(execArgv.filter(x => x.includes('max-old-space-size'))) === JSON.stringify(['--max-old-space-size=256']) && !/max-old-space-size/.test(nodeOptions ?? '');
+
+export function seedArtifacts(seed, n, first) {
+  const tests = [...Array.from({ length: n }, (_, j) => `T${j}`), 'Delay', 'Rev'];
+  const runs = [...ARMS, ...(first ? ['informative-restored'] : [])];
+  return runs.flatMap(r => [`frames-${seed}-${r}.jsonl`, ...tests.map(t => `snapshot-${seed}-${r}-${t}.json`)]).sort();
+}
+
 const median = xs => { const s = [...xs].sort((p, q) => p - q), i = s.length >> 1; return s.length % 2 ? s[i] : (s[i - 1] + s[i]) / 2; };
 const ratio = (n, d) => (d > 0 ? n / d : 0);
 const m = (r, t, j) => {

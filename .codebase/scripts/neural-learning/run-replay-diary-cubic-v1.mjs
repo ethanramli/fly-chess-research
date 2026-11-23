@@ -21,18 +21,19 @@ import { neuronReaderCells, readNeurons } from '../../src/neural-learning/neuron
 import { ReplayDiary, Stream, hashStimulus } from '../../src/neural-learning/replay-diary-v1.mjs';
 import v8 from 'node:v8';
 import { planArm } from '../../src/neural-learning/replay-arms-v1.mjs';
+import { ARMS, PIN_PATHS, heapLaunchOk, seedArtifacts } from '../../src/neural-learning/replay-stage1-rules-v1.mjs';
 
 const { values: a } = parseArgs({ options: { out: { type: 'string' }, seeds: { type: 'string', default: '6' }, first: { type: 'string', default: '4101' }, items: { type: 'string', default: '4' }, 'delay-steps': { type: 'string', default: '400' }, 'cpu-duty': { type: 'string', default: '0.5' }, probe: { type: 'boolean' }, 'resume-from': { type: 'string' } } });
 if (a['cpu-duty'] !== '0.5') throw Error('This registration requires --cpu-duty 0.5');
 if (!a.out || existsSync(a.out)) throw Error('Require fresh --out DIR');
-if (v8.getHeapStatistics().heap_size_limit > 320 * 2 ** 20) throw Error('Launch with node --max-old-space-size=256');
+if (!heapLaunchOk(process.execArgv, process.env.NODE_OPTIONS) || v8.getHeapStatistics().heap_size_limit > 320 * 2 ** 20) throw Error('Launch with node --max-old-space-size=256');
 mkdirSync(a.out, { recursive: true });
 const WINNERS = 20, ITEMS = Number(a.items), TEMPERATURE = 0.1, TONIC = 0.75, ETA = 2, V0 = 1.2, TRIALS = 24, DELAY_STEPS = Number(a['delay-steps']);
 // Diary capacity: one quarter of the planned lessons, counting every trial (an upper bound), fixed before data.
 const DIARY_CAPACITY = Math.ceil((ITEMS + 1) * TRIALS / 4);
 const COMPARTMENTS = [['MBON05', 'PAM08'], ['MBON07', 'PAM11']];
 const WALL_SECONDS = 50400; // 14 h: planning estimate is 6-7 h; the original 3 h guard would stop this workload
-const ARMS_PER_SEED = 12;
+const ARMS_PER_SEED = ARMS.length;
 const started = performance.now();
 const guard = () => { if (process.memoryUsage().rss > 2048 * 2 ** 20 || os.freemem() < 256 * 2 ** 20 || performance.now() - started > WALL_SECONDS * 1000) throw Error('Resource guard'); };
 const sha = v => createHash('sha256').update(v).digest('hex');
@@ -43,26 +44,15 @@ const paceModel = model => {
   model.forward = (...args) => { guard(); const t = performance.now(), r = raw(...args); Atomics.wait(sleepWord, 0, 0, performance.now() - t); return r; };
 };
 const localHash = memory => { const h = createHash('sha256'); for (const x of [memory.gains, memory.traces, memory.states]) h.update(Buffer.from(x.buffer, x.byteOffset, x.byteLength)); return h.update(JSON.stringify([memory.time, memory.pulses])).digest('hex'); };
-const pins = Object.fromEntries(['.cache/full.npz', '.cache/flywire-annotations-v2.1.0.tsv',
-  '.codebase/src/chess-input/eyes-v1.mjs', '.codebase/src/chess-input/eyes-v1-pictures.json',
-  '.codebase/src/neural-learning/neuron-reader.mjs', '.codebase/src/neural-learning/neuron-reader-cells.json',
-  '.codebase/src/neural-learning/local-cubic-reservoir-memory.mjs', '.codebase/src/neural-learning/local-reservoir-memory.mjs',
-  '.codebase/src/neural-learning/local-gated-memory.mjs', '.codebase/src/neural-learning/local-supralinear-reservoir-memory.mjs',
-  '.codebase/src/neural-learning/memory-assay-rule-prediction-scaled.mjs', '.codebase/src/neural-learning/memory-assay-fixture.mjs',
-  '.codebase/src/neural-learning/mushroom-body.mjs', '.codebase/src/supervised-baselines/trainer.mjs',
-  '.codebase/src/runtime/sparse-accumulator.mjs', '.codebase/src/runtime/graph.mjs',
-  'research/reports/memory-retention-continuation-2026-11-01/cubic-exit-spec.md',
-  '.codebase/scripts/neural-learning/run-eye-graph-memory-cubic.mjs',
-  '.codebase/src/neural-learning/replay-diary-v1.mjs', '.codebase/src/neural-learning/replay-arms-v1.mjs', 'package-lock.json',
-  '.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs', '.codebase/src/neural-learning/replay-stage1-rules-v1.mjs',
-  '.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs', '.codebase/scripts/neural-learning/audit-eye-memory.mjs',
-  'runs/memory-retention-2026-11-01/eye-graph-memory-cubic-v1-recovery1/records.jsonl', 'research/reports/replay-diary-stage1-2026-11-23/protocol.md'].map(p => [p, sha(readFileSync(p))]));
-const settings = { seeds: a.seeds, first: a.first, items: a.items, delaySteps: a['delay-steps'] };
-const head = { schema: 'replay-diary-cubic-v1', volume: 3, chapter: '4 Process; 5 Evidence', pid: process.pid, argv: process.argv, node: process.version, started: new Date().toISOString(), settings, pins, limits: { heapMiB: 256, rssMiB: 2048, freeMiB: 256, cpuDuty: .5, wallSeconds: WALL_SECONDS } };
+let head = { schema: 'replay-diary-cubic-v1', volume: 3, chapter: '4 Process; 5 Evidence', pid: process.pid, argv: process.argv, execArgv: process.execArgv, nodeOptions: process.env.NODE_OPTIONS ?? '', node: process.version, started: new Date().toISOString() };
 atomic(`${a.out}/manifest.json`, { ...head, status: 'running' });
 const fail = (e, status = 'failed') => { atomic(`${a.out}/manifest.json`, { ...head, status, ended: new Date().toISOString(), error: String(e?.stack ?? e) }); console.error(e); process.exit(1); };
 process.on('uncaughtException', e => fail(e)); process.on('unhandledRejection', e => fail(e));
 for (const sig of ['SIGINT', 'SIGTERM', 'SIGBREAK', 'SIGHUP']) process.on(sig, () => fail(`signal ${sig}`, 'interrupted'));
+const pins = Object.fromEntries(PIN_PATHS.map(p => [p, sha(readFileSync(p))]));
+const settings = { seeds: a.seeds, first: a.first, items: a.items, delaySteps: a['delay-steps'] };
+head = { ...head, settings, pins, limits: { heapMiB: 256, rssMiB: 2048, freeMiB: 256, cpuDuty: .5, wallSeconds: WALL_SECONDS } };
+atomic(`${a.out}/manifest.json`, { ...head, status: 'running' });
 
 const graph = loadGraph('.cache/full.npz'), roots = readNpz('.cache/full.npz', ['root_ids']).root_ids;
 const indexOf = new Map(Array.from(roots, (r, i) => [r.toString(), i])), kcs = [], dans = new Map(), mbons = new Set();
@@ -179,6 +169,7 @@ function runArm(seed, items, arm, yoked, opts = {}) {
   // One replay teaching pass (design 4.2), logged after the pass with its connection change (4.2 item 4; dopamine is in the frame's ds).
   const replayStep = action => {
     if (action.kind === 'skip') { log({ kind: 'replay', context, action: 'skip' }); return; }
+    context = { ...context, step: 'replay' };
     const g0 = Float64Array.from(memory.gains), change = () => { let n = 0, sum = 0; for (let i = 0; i < g0.length; i++) if (memory.gains[i] !== g0[i]) { n++; sum += Math.abs(memory.gains[i] - g0[i]); } return { changed: n, absChange: sum }; };
     if (action.kind === 'filler') { const level = action.valence === 'reward' ? 1.5 : 0; look(FILLER, level, 1); log({ kind: 'replay', context, action: 'filler', valence: action.valence, level, frame: frame - 1, ...change() }); return; }
     // The readout keys its naive baseline by image object, so map the stored payload back to the identical image.
@@ -282,7 +273,8 @@ const seeds = Array.from({ length: Number(a.seeds) }, (_, i) => Number(a.first) 
 const publish = rec => { rows.push(rec); appendFileSync(`${a.out}/records.jsonl`, JSON.stringify(rec) + '\n'); atomic(`${a.out}/completed.json`, { seed: rec.seed, arm: rec.arm, records: rows.length, finalState: rec.finalLocalState }); };
 // Seed commit (research-loop run hygiene): written atomically after a seed's last check, binding its records and every artifact file.
 const artifactsOf = (dir, seed) => readdirSync(dir).filter(f => new RegExp(`^(frames|snapshot)-${seed}-`).test(f)).sort();
-const commitSeed = seed => atomic(`${a.out}/seed-${seed}.json`, { seed, records: rows.filter(r => r.seed === seed), files: Object.fromEntries(artifactsOf(a.out, seed).map(f => [f, sha(readFileSync(`${a.out}/${f}`))])) });
+const expectArtifacts = (dir, seed) => { const want = seedArtifacts(seed, ITEMS, seed === seeds[0]); if (JSON.stringify(artifactsOf(dir, seed)) !== JSON.stringify(want)) throw Error(`Seed ${seed} artifact set differs from the expected set`); };
+const commitSeed = seed => { expectArtifacts(a.out, seed); atomic(`${a.out}/seed-${seed}.json`, { seed, records: rows.filter(r => r.seed === seed), files: Object.fromEntries(artifactsOf(a.out, seed).map(f => [f, sha(readFileSync(`${a.out}/${f}`))])) }); };
 // Resume: same pins, settings and Node; the old run must be dead; copy only committed seeds, verified before and after copying.
 const done = new Set();
 if (a['resume-from']) {
@@ -294,8 +286,9 @@ if (a['resume-from']) {
     const file = `${old}/seed-${seed}.json`;
     if (!existsSync(file)) break; // seeds run in order; stop at the first uncommitted one
     const c = JSON.parse(readFileSync(file, 'utf8'));
-    if (c.records.length !== ARMS_PER_SEED || new Set(c.records.map(r => r.arm)).size !== ARMS_PER_SEED) throw Error(`Commit ${seed} is incomplete`);
-    if (JSON.stringify(artifactsOf(old, seed)) !== JSON.stringify(Object.keys(c.files).sort())) throw Error(`Commit ${seed} file set differs`);
+    if (c.seed !== seed || JSON.stringify(c.records.map(r => [r.seed, r.arm]).sort()) !== JSON.stringify(ARMS.map(arm => [seed, arm]).sort())) throw Error(`Commit ${seed} does not hold exactly this seed's ${ARMS_PER_SEED} arms`);
+    if (JSON.stringify(Object.keys(c.files).sort()) !== JSON.stringify(seedArtifacts(seed, ITEMS, seed === seeds[0]))) throw Error(`Commit ${seed} file set differs from the expected set`);
+    expectArtifacts(old, seed);
     for (const [f, h] of Object.entries(c.files)) {
       if (sha(readFileSync(`${old}/${f}`)) !== h) throw Error(`Old file differs from its commit: ${f}`);
       copyFileSync(`${old}/${f}`, `${a.out}/${f}`);
