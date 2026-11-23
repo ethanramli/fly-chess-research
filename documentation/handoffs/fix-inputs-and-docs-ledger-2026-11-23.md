@@ -125,3 +125,22 @@ Independent Sol high closing review. The first draft did not name a chapter and 
 
 Retirement inventory: compared the seventeen encoder module names against tracked references under the main source and script folders. Sixteen have at least one textual reference there. The third public attack-map draft has zero, with an existing focused test import and older draft documentation. This is the narrow candidate for the researcher to evaluate. The approved list remains empty and existing paths are preserved. No cards sent, accepted or rejected in this phase.
 
+
+## Compare the phases
+
+Command: python -B .github/scripts/measure-slop.py --revision REVISION --runs [original local runs directory] --json, from the overnight checkout. Selected values from the output:
+
+| Revision | Markdown words | Raw report words | Coded text matches | Stamp matches | Status words | Checkpoint words | Test files | Encoders | Version-named files |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| e88c167, copied work order | 1,026,249 | 1,398,528 | 1,512 | 54 | 654 | 4,890 | 213 | 17 | 315 |
+| f78ebce, gate ready | 1,028,103 | 1,398,528 | 1,512 | 54 | 654 | 4,890 | 213 | 17 | 315 |
+| e036a8f, current pages | 1,028,407 | 1,398,528 | 1,512 | 54 | 188 | 313 | 213 | 17 | 315 |
+| 3a39f01, push checks | 1,028,891 | 1,398,528 | 1,512 | 54 | 188 | 313 | 213 | 17 | 315 |
+| 87da97b, paused input check | 1,030,098 | 1,398,528 | 1,512 | 54 | 188 | 313 | 214 | 17 | 315 |
+| 9b1f9c2, bench proposal | 1,030,638 | 1,398,528 | 1,512 | 54 | 188 | 313 | 214 | 17 | 315 |
+
+The word total includes the new handoff and linked evidence. The code and stamp counts are steady after importing the original work order. No one changes archived text to lower those counts.
+
+### Frozen path check
+
+The conservative worker path check flagged the living current-status page because three older manifests mention that path. The three recorded hashes are different from the page on main and all three match exact historical Git blobs at df86eeb, 4592fcb and a1a1ad7. Each is still available at its original path in its recorded revision. The lead followed the goal's explicit instruction to update today's current page. No recorded snapshot or manifest was modified. A worker card still cannot edit that path.

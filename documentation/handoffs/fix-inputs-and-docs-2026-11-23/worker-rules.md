@@ -28,4 +28,3 @@ Use a JSON file with an id, job, purpose, instruction, exact allowed paths, line
 For a change, the worker returns one commit with a Worker-card trailer and the card id. For read-only work, the base commit is the result revision. Run the gate from the result checkout and give it the lead ledger's absolute path. Commit passing receipts on the overnight branch. The lead reviews the full diff and integrates the exact commit so the audit can find it by hash.
 
 Run the linter with one argument per card after the lint flag. Run the gate with the card, the reviewed base, and any result file. Run the audit on the overnight branch. The ledger records failed results as well as accepted ones.
-

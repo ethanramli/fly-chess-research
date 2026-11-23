@@ -103,4 +103,3 @@ def since_restart(revision):
         "--name-only", "-z", revision, "--", "*.md",
     )
     return set(paths(names))
-

@@ -11,6 +11,9 @@ Use the [latest research handoff](../next-checkpoint.md) to pick up FlyChess tod
 - [November 3 peer-review fixes](handoff-2026-11-03-peer-review-fixes.md) — Changes made after review and where to find their evidence.
 - [November 23 inputs and documentation goal](fix-inputs-and-docs-goal-2026-11-23.md) — The phased plan to measure whether the fly's input works and to make one page tell the truth, with a check and a researcher approval at each step.
 
+- [Morning decisions and blockers](fix-inputs-and-docs-2026-11-23/morning-review.md) gives the choices before any run or instruction change.
+- [Overnight check evidence](fix-inputs-and-docs-ledger-2026-11-23.md) records the commands, review findings and their fixes.
+- [What the checks count](fix-inputs-and-docs-2026-11-23/measurement-summary.md) explains the meter and worker gate.
 - [Shared experiment bench proposal](fix-inputs-and-docs-2026-11-23/shared-experiment-bench.md) describes a common runner, record, audit and set of comparisons.
 
 ## Earlier curriculum and performance work
