@@ -32,4 +32,3 @@ Researcher intent and evidence requirements. These notes do not claim reasoning 
 - [Memory goal, 2026-11-04](memory-goal-2026-11-04.md): strict memory-only goal for Volume 2 (chapters To Learn, Evidence for Learning) and its done criteria.
 - [Memory handoff, 2026-11-07](memory-handoff-2026-11-07.md): **read first.** The memory the claims need (Properties 1 through 4), what exists, the gap, mistakes and rules; supersedes the 2026-11-04 goal as the requirement.
 - [Memory /goal prompt, 2026-11-07](memory-goal-prompt-2026-11-07.md): paste-ready goal for a new chat to meet Properties 1 through 3.
-- [Replay diary /goal prompt, 2026-11-23](replay-diary-goal-prompt-2026-11-23.md): stage 1 of the replay diary to an audited result, then stage 2's launch gates.

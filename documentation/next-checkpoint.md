@@ -1,21 +1,10 @@
 # Next checkpoint
 
-This is the handoff for continuing the research: read the current checkpoint first, then consult its linked evidence. The latest checkpoint below is dated 2026-11-23. Everything after the “Background and dated history” heading is retained chronology; old “Next” instructions there are historical and superseded. Artifacts outrank this file: if a newer `runs/*/manifest.json` disagrees, this file is stale (see `AGENTS.md`, "Continuing the research").
+This is the handoff for continuing the research: read the current checkpoint first, then consult its linked evidence. The latest checkpoint below is dated 2026-11-17. Everything after the “Background and dated history” heading is retained chronology; old “Next” instructions there are historical and superseded. Artifacts outrank this file: if a newer `runs/*/manifest.json` disagrees, this file is stale (see `AGENTS.md`, "Continuing the research").
 
-**Last updated:** 2026-11-23.
+**Last updated:** 2026-11-17.
 
-## Current checkpoint: 2026-11-23 (addendum: the 2026-11-17 checkpoint below was stale)
-
-Reconstructed from artifacts, not from the earlier text:
-
-- **Volume 3, chapters 4 (Process) and 5 (Evidence).** The [replay diary design](design/neural-learning/replay-diary-memory-design-2026-11-17.md) is now **revision 11**, approved by all three reviewers (peer, foundational skeptic, scientific skeptic) in a confirming round 7 on 2026-11-18. The reviews queued for 2026-11-17 23:17 did not run as planned; later rounds ran on the school account at medium effort. [Review folder](../research/reports/replay-diary-design-review-2026-11-17/README.md).
-- **Built, not run.** After the researcher said "build it" (2026-11-18), stage 0 was built: `replay-diary-v1.mjs`, `replay-arms-v1.mjs`, `replay-probes-v1.mjs` and their tests. On 2026-11-23 all 29 replay tests pass (`node --test .codebase/tests/neural-learning/replay-*.test.mjs`). A stage 1 runner, `.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs`, was committed on 2026-11-21 marked "UNVERIFIED: built without a graph run". It has no `python actions` registration, no code review and no dry run. Known stage 0 gaps (journal): the worked example L1–L6 is not a test, the reservoir check is reduced, and the receipt audit and known-answer normal draws are not built.
-- **Newest run is unchanged** (the 2026-11-08 dry run by file time; the 2026-11-14 calibration replay was on the graph machine). No experiment process is live; the two Python processes are ARTEMIS servers.
-- **Approval already given (correction, same day):** the [decision log, 2026-11-18](../research/project/decision_log.md) records the researcher's approval of revision 11 and all three section 11 decisions ("yeah im approving it", "bro I APPROVE"). The first version of this addendum wrongly said approval was still needed. On 2026-11-23 the researcher said "run a long term goal for us to do thsi", taken as the go for stage 1's graph runs: [goal prompt](design/research-goals/replay-diary-goal-prompt-2026-11-23.md).
-- **Next step (authorized):** before any graph run, write the stage 1 protocol file (design 7.3 requires it), build the receipt auditor `audit-replay-diary-v1.mjs`, get a Codex code review to LAUNCH OK, register it paused, then a detached dry run and its audit, then the full stage 1 run (about 6–7 hours) and its audit. Stage 2 waits on launch gates G1–G3.
-- **Still open:** the three-board feedback test (2026-11-14) awaits approval; the 2026-11-09 decision is undecided. Properties 1–3 remain unmet.
-
-## Previous checkpoint: 2026-11-17
+## Current checkpoint: 2026-11-17
 
 - **Volume 3, chapters 4 (Process) and 5 (Evidence).** A memory design is written: the [replay diary](design/neural-learning/replay-diary-memory-design-2026-11-17.md), revision 7. It stores only the input and pulse of lessons the fly received, re-plays one random old lesson after each new lesson into the fly's own learning rule, and is removed before every test. Seven designs are compared; tests and failure conditions are fixed before any data.
 - **Review:** three independent GPT-6.1 Sol reviewers approved revision 1 with 14 required changes; all were adopted. Their round 2 hit the Codex usage limit; the lead's recheck is recorded and disclosed as not independent, and the scientific skeptic's round 2 (school account) approved with required changes, all adopted in revision 7 (blob `8d1fc4f2`); the peer and foundational round 2 and the skeptic's round 3 were queued for 2026-11-17 23:17 local on the main account (the school account is limited until 2026-11-20 19:21). The researcher's instruction: keep going until every reviewer approves. Check `research/reports/replay-diary-design-review-2026-11-17/design-review-r2-*.md`; if absent, rerun the `design-review-r2-*.prompt.md` prompts by resuming the session ids in `round2-usage-limit/*.log`. [Review folder](../research/reports/replay-diary-design-review-2026-11-17/README.md).
