@@ -144,3 +144,18 @@ The word total includes the new handoff and linked evidence. The code and stamp 
 ### Frozen path check
 
 The conservative worker path check flagged the living current-status page because three older manifests mention that path. The three recorded hashes are different from the page on main and all three match exact historical Git blobs at df86eeb, 4592fcb and a1a1ad7. Each is still available at its original path in its recorded revision. The lead followed the goal's explicit instruction to update today's current page. No recorded snapshot or manifest was modified. A worker card still cannot edit that path.
+
+## Verify the branch and handoff
+
+- The reviewed branch is fix-inputs-and-docs-2026-11-23. Main still resolves to 54a6b8d and its original three draft edits remain in the original checkout. There is no push.
+- git diff main --stat reports 32 allowed paths. The protected-path comparison produced no changes to AGENTS.md, archive, raw report paths, existing Python actions or runs. The live status exception is documented above. git diff main --check exited zero.
+- python .github/scripts/check-readme-navigation.py returned “Checked 1388 local links across 71 maintained README files.” Walking the six current reader pages verified another 52 tracked link and heading targets.
+- python -B .github/scripts/check-docs.py --base main returned “Documentation check passed (188 status words).” The retired-import audit returned “Retired encoder check passed (0 retired, 2 new source files).”
+- python -B .github/scripts/accept-worker.py --audit-ledger returned “Ledger audit passed: 0 worker commits have a matching passing receipt.” The independent negative audit fixture on a real test worker commit is recorded above.
+- The morning packet starts with decisions, followed by blockers, five phase notes, then worker counts. Its wrapped text fits within four pages. It passed the plain label check.
+- The input test registration has 22 matching pins, all cutoffs blank and no approval. The exact command refuses while paused and writes no run. A synthetic brightness reversal scores zero in the higher direction and one in the lower direction. The shortcut check correctly fails it.
+
+The intervening npm test run with eleven fixture copies reached 1,253 passing and five skipped tests. Its sole failure was the existing later-audit pin check, which could not open the local November 6 game selection under runs. Static inspection showed that it also checks that game's move file, position file and two earlier result partitions. The lead added five byte-identical copies to the separate checkout and kept the original files and recorded paths intact. This is why the hosted check needs an approved source for all sixteen inputs.
+
+
+Final npm test on the overnight branch, using the Windows npm launcher, exited zero. Output: 1,259 tests, 1,254 passed, zero failed, five skipped, zero cancelled. Duration: 1,170,127 ms. The local fixture inputs matched their originals after the test. The planted file was absent from the final run.
