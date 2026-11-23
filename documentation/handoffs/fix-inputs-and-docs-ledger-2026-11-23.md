@@ -82,3 +82,18 @@ Independent Sol high closing review. Replaced the remote-only revert URL and the
 
 Write-once check. The two live pages refer the reader to the source reports for scores and limits. The moved historical prose intentionally retains identical bytes. The required instruction wording is a draft pending the researcher.
 
+
+## Run the repository checks on every push
+
+Paths: the workflow, docs check, encoder import check, empty retirement list, check exercise and checker guide under .github.
+
+python -B .github/scripts/test-overnight-checks.py exited zero. In disposable repositories it reported each rejection: a new coded label and stamp, 401 status words, a status older than a registration and older than a deletion, a new report log, a newly added coded line in a history file and two forms of a retired import. It also passed unchanged old wording, a repaired status, an unchanged line moved to history, a commented-out import and the empty retirement list. The navigation check rejected README.md:6 with “untracked link target missing.md” in a disposable repository and passed on the branch.
+
+npm test with the disposable failing assertion selected it by name and exited one. That first run also found tests that read existing local files, yielding 81 failures including the plant. The plant was removed. The full branch check uses byte-identical copies of 11 recorded chess data and cache fixtures in the separate checkout. The original run files are untouched. A GitHub-hosted checkout has no access to those local inputs. Provisioning them there needs a researcher decision before GitHub can be expected to report the full suite green.
+
+Independent Sol high closing review. The workflow originally skipped later checks after an earlier failure. The independent steps now run when their own setup succeeds. Registration freshness now searches history, including deleted paths. The retired rule now covers literal import targets with comments or query and fragment suffixes. The fixtures exercise those changes. A computed module name is outside the import scanner's coverage and remains a code review check. The original work order contains deliberately banned examples, so its first publication is exempt only when the complete blob matches the original. Later edits stay subject to the check.
+
+November 24 implementation record. The first disposable navigation setup used the wrong PowerShell conversion. The corrected plant produced the expected missing-target error. The first full test attempt revealed the excluded local files. Their absence exercises no scientific gate. The lead verified them from the original checkout and used copies for local tests.
+
+Researcher say-back and exact instruction wording are due in the morning. No cards sent, accepted or rejected in this phase.
+
