@@ -10,6 +10,7 @@ This index covers every tracked immediate child directory and every immediate Ma
 
 ### Active direction and claimed outcomes
 
+- [Replay diary stage 1, 2026-11-23](replay-diary-stage1-2026-11-23/README.md): frozen protocol, code reviews and (when run) the audited result of the diary on the known forgetting failure, outside chess. No result yet.
 - [Replay diary design review, 2026-11-17](replay-diary-design-review-2026-11-17/README.md): three independent reviews of a Volume 3 memory design that re-plays the fly's own lessons and is removed before testing. Design only; no result.
 
 - [Fly connections memory, 2026-11-07](fly-connections-memory-v1-2026-11-07/README.md): stop report records the failed predeclared revision-4 capacity gate (one exact win of three); a later sequential search found settings on all three boards but remains unreviewed. Reward-only and valence probes still failed to rank the safe capture first. No full run occurred, Properties 1–3 remain unmet, and there is no transferable-reasoning result. A 2026-11-14 [scale check](fly-connections-memory-v1-2026-11-07/calibration-replay-2026-11-14/README.md) supports a proposed three-board feedback test, not yet approved.

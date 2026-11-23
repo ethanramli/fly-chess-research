@@ -80,3 +80,19 @@ Built the diary module and its checks after the user said "build it". Scope was 
 **Goal.** The researcher said "run a long term goal for us to do thsi". Taken as the go for stage 1's graph runs. Goal prompt: [replay-diary-goal-prompt-2026-11-23.md](../../../documentation/design/research-goals/replay-diary-goal-prompt-2026-11-23.md).
 
 **Found missing before any run:** the stage 1 protocol file (section 7.3 requires it), the receipt auditor `audit-replay-diary-v1.mjs`, and a `python actions` registration. The stage 1 runner `run-replay-diary-cubic-v1.mjs` exists, marked unverified.
+
+## 2026-11-23: stage 1 build checked against the design, code review round 1
+
+**Found on reading the unverified runner (before any run):**
+1. Its wall guard was 3 hours; the design estimates 6–7 hours. It would have stopped every full run. Now 14 hours.
+2. Two arms of design 7.3 were missing (the yoked no-diary arm and the feedback-cut arm), and six probe arms that 7.3 excludes from stage 1 were included. Fixed: 12 arms as the design lists.
+3. The stage 1 pass rules were not computed anywhere; the summary computed only the original marks. Now a pure rules module with tests.
+4. No stage 1 protocol file, no auditor and no registration existed. Written: [protocol](../../reports/replay-diary-stage1-2026-11-23/protocol.md).
+
+**Codex round 1: DO NOT LAUNCH**, five required fix groups ([review](../../reports/replay-diary-stage1-2026-11-23/code-review-r1.md)). All five were accepted. Two were mistakes of mine in the new code:
+- My auditor could pass a run with zero frames in the added arms.
+- My damage rule counted an item the control never learned as forgotten.
+
+The others: snapshots taken after replays (design 4.3 says before), diary state never saved, and a resume that could silently mix runs. All fixed before any data; the protocol lists the amendments.
+
+**Process mistake.** I edited the pinned protocol while a smoke run was going, so that run would have failed its end-of-run pin check. I stopped it and restarted the smoke run on the final files. Rule kept: no edits to pinned files while a run is live.
