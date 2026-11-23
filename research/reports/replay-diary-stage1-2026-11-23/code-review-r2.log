@@ -1,7 +1,1975 @@
-error: unexpected argument '--sandbox' found
+OpenAI Codex v0.171.0
+--------
+workdir: C:\Users\ethan\Documents\.fly-chess-research
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 01a20746-6bef-7dc3-a6c5-64aec37a7d3e
+--------
+user
+Round 2 of your code review. Read-only: do not edit files. Your round 1 verdict was DO NOT LAUNCH with five required fixes (research/reports/replay-diary-stage1-2026-11-23/code-review-r1.md).
 
-  tip: to pass '--sandbox' as a value, use '-- --sandbox'
+What changed, all before any stage 1 data:
 
-Usage: codex exec resume [OPTIONS] [SESSION_ID] [PROMPT]
+1. Auditor rewritten (.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs). It now:
+   - compares the exact token order (trial with unknown flag, lesson receipt, replay, test with saved diary hash) against an expected schedule;
+   - checks frame counts and certificates;
+   - checks the shuffled arm's pulses against the reproduced permutation;
+   - compares every field of the original records with the pinned reference, and checks restore presence and final state;
+   - checks seed commit files and resume lineage;
+   - checks each replay's connection change against the replayed frame;
+   - requires a fixed set of pins;
+   - writes audit-incomplete instead of crashing on a missing arm;
+   - computes no verdict under --dry, and gives a verdict only for the frozen six seeds.
 
-For more information, try '--help'.
+   The graph-dependent quantities (Kenyon-cell activity, test scores, filler cells, cut effect) are declared not checked. The original arms' exact reproduction is the evidence that the graph path is intact.
+2. Runner (.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs):
+   - Replay uses the diary's stored payload, mapped back to the identical image object.
+   - Each lesson publishes a receipt and its hash, and every test snapshot saves the diary state with both stream states.
+   - Each replay logs its connection change.
+   - Snapshot timing now follows design 4.3: a lesson's replay runs just before the next lesson's trial, so a block's last replay runs after the block's test.
+3. Pass rules (.codebase/src/neural-learning/replay-stage1-rules-v1.mjs, tests updated):
+   - Damage counts only items the no-old-replays arm had learned.
+   - New "partial" verdict when the filler comparison is set aside in every damaged seed.
+   - Ratio-only wins are recorded and counted.
+4. Resume: atomic seed commit after the restore check; resume requires equal pins, settings and Node, a dead old pid, and verified copies. Pins add audit-eye-memory.mjs and the original records.
+5. Limits:
+   - heap-limit check at launch;
+   - interrupted status on signals;
+   - pins verified before the final guard and the wall reading;
+   - --probe writes a complete manifest.
+
+   An external deadline goes in the detached launcher, which kills the process at 14.5 hours.
+
+The protocol records all of this under "Amendments before any data" and "Readings chosen".
+
+Recheck only your round 1 findings and the changed code. Run `node --test .codebase/tests/neural-learning/replay-*.test.mjs`. Do not run the graph runner. A reduced smoke run (1 seed, 2 items, 20 delay steps) is in progress in a scratch folder; you need not wait for it.
+
+End with exactly one verdict line, LAUNCH OK or DO NOT LAUNCH, then numbered findings labelled REQUIRED or OPTIONAL.
+
+warning: Combined user instructions use 50429 bytes, above the 32768-byte `project_doc_max_bytes` setting. The total includes global and thread instructions. The limit applies only to project files.
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+Keep the full run paused. I’ll check each round-one fix against the amended protocol and run the requested tests. The scratch run can continue independently.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n -i 'replay.diary|flychess' 'C:/Users/ethan/.codex/memories/MEMORY.md'" in C:\Users\ethan\Documents\.fly-chess-research
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content 'C:/Users/ethan/.agents/skills/README.md' -Raw" in C:\Users\ethan\Documents\.fly-chess-research
+ succeeded in 252ms:
+1:# Task Group: FlyChess FlyWire/Brian2 bridge, synthetic verification, and research framing
+10:- rollout_summaries/2026-09-24T10-20-24-1PhG-flychess_efficient_translator_brian2_bridge.md (cwd=\\?\C:\Users\ethan\Documents\coursework, rollout_path=C:\Users\ethan\.codex\sessions\2026\09\24\rollout-2026-09-24T17-20-24-01a0d2ee-4117-7271-a0c1-9954510dcacc.jsonl, updated_at=2026-09-25T12:16:21+00:00, thread_id=01a0d2ee-4117-7271-a0c1-9954510dcacc, JavaScript bridge checks passed; live runner unverified)
+14:- brian_runner.py, ReusableFlyRunner, flychess_baseline, network.store, network.restore, flychess-translator-v1, flychess-counts-v1, FLY_POLICY_WEIGHTS, decodeReadoutReply
+20:- rollout_summaries/2026-09-25T12-16-23-HI2U-flychess_restructure_and_brian2_mock_integration.md (cwd=\\?\C:\Users\ethan\Documents\coursework, rollout_path=C:\Users\ethan\.codex\sessions\2026\09\25\rollout-2026-09-25T19-16-23-01a0d87e-caf2-7521-9ac8-a8415a74cb6c.jsonl, updated_at=2026-09-25T14:28:12+00:00, thread_id=01a0d87e-caf2-7521-9ac8-a8415a74cb6c, synthetic end-to-end loop verified)
+30:- rollout_summaries/2026-09-24T10-20-24-1PhG-flychess_efficient_translator_brian2_bridge.md (cwd=\\?\C:\Users\ethan\Documents\coursework, rollout_path=C:\Users\ethan\.codex\sessions\2026\09\24\rollout-2026-09-24T17-20-24-01a0d2ee-4117-7271-a0c1-9954510dcacc.jsonl, updated_at=2026-09-25T12:16:21+00:00, thread_id=01a0d2ee-4117-7271-a0c1-9954510dcacc, research framing only)
+34:- Stockfish, centipawn loss, dopamine, prediction error, transfer tests, FlyWire, 139255 neurons, 15.1M edges, fruitflychess-connectome, Elo
+46:- `brian_runner.py` builds a fixed graph once, stores `flychess_baseline`, restores before each FEN, applies position-dependent Poisson rates, runs a bounded window, and returns selected-readout counts. The browser protocol has 838 sparse active features; the decoder normalizes counts to rates, uses a low-rank state, scores only legal moves in `O(Kr + Lr)`, and rejects absent/mismatched weights. [Task 1]
+
+ succeeded in 325ms:
+# Skill router
+
+Read this entry point at the start of each work request, before opening task skills. Plain conversation needs no routing. Reuse an unchanged copy already in context; re-route when the task changes.
+
+## Select, load, work
+
+1. Identify the requested result, task scope, and any named skill, service, or framework. For a known or named project, consult its row in [project and agent routing](project-routing.md) to select relevant skills and a suitable agent brief. Follow explicit skill requests and mandatory prerequisites.
+2. Choose the matching route below. Consult only its linked catalog when the choice needs more detail; compare neighboring alternatives by their selection criteria.
+3. Load the selected skill's `SKILL.md` and required companions before doing the work. Add a companion when it covers a distinct required part of the task. Similar descriptions alone are not a reason to load several skills.
+4. Follow only the selected skill's relevant branches and references. Stop discovery once the task is covered. State the chosen skills briefly, then complete the work.
+
+Choose by task fit, not familiarity. A recommendation is a scope-based starting point, not a quality benchmark. Reconsider the route when new evidence changes the task.
+
+## Mandatory companions
+
+- Code changes: load `ponytail` before other task skills, after reading this router. Documentation-only changes do not require it.
+- Research requests: load `deep-research` after routing; if the request also changes code, load `ponytail` first. Select the research mode proportional to the request.
+- Academic writing, review, or screening: also select the appropriate academic skill in the research catalog. Send manuscript text to outside AI providers only with consent for that run.
+- Named products and tool prerequisites: use their required skills, such as Supabase, Google Drive, or the appropriate Figma operation. Skill selection does not authorize publishing, messaging, delegation, or other side effects beyond the request.
+
+## Routes
+
+| Requested result | Start here | Choose another route or companion when |
+| --- | --- | --- |
+| Implement or fix code | `ponytail` plus the relevant specialist in [engineering](catalog/engineering.md) | `diagnosing-bugs` for reported failures or regressions; `tdd` for requested test-first development; `write-swift` for Swift. |
+| Review changes or audit a repository | [Engineering review choices](catalog/engineering.md#choose-between-overlapping-skills) | `ponytail-review` for correctness and simplicity of a change; `code-review` for Standards + Spec from a fixed base; `ponytail-audit` for the whole repository. |
+| Design or improve a frontend | [Design choices](catalog/design.md#choose-between-overlapping-skills) | `frontend-design` for new visual direction; `design-taste-frontend` for researched art direction; `impeccable` for an existing interface audit or refinement; `mobile-native` for mobile browser behavior. |
+| Add, investigate, or remove animation | [Motion choices](catalog/design.md#choose-between-overlapping-skills) | Select implementation, performance diagnosis, read-only recommendations, or removal according to the requested result. |
+| Research, verify claims, or find literature | `deep-research` plus [research choices](catalog/research.md) as needed | `research-loop` for the full workflow: diagnose, research fixes, propose, review, delegate, run, audit, report; `research` for a primary-source Markdown deliverable; paper index for literature discovery; choose one search/extraction provider matching the requested source and available tools. |
+| Write, review, or screen academic work | [Academic choices](catalog/research.md#choose-between-overlapping-skills) | `academic-paper` to write/revise; `academic-paper-reviewer` to review; `academic-pipeline` for the full research-to-finalization cycle; `sr-screener` for protocol-driven screening. |
+| Analyze data, experiments, graphs, or mathematics | [Quantitative analysis choices](catalog/research.md#quantitative-analysis-additions) | Statistics and power for experiments; EDA for data quality; NetworkX for bounded graph analysis; SymPy for symbolic checks; Matplotlib or scientific-visualization for figures; `jupyter-notebook` when the deliverable is an `.ipynb`. |
+| Read, create, or review a local document | [Document choices](catalog/documents.md) | The installed PDF skill covers local PDFs; use existing connected Docs/Sheets/Slides skills for those services. Local Word/Excel/PowerPoint candidates remain held for further review. |
+| Edit prose to remove AI writing patterns | `unslop` in [research and writing](catalog/research.md) | Use academic guidance too when the artifact is a paper; ordinary prose edits need no academic pipeline. |
+| Generate images, diagrams, or video | [Media choices](catalog/media.md) | `imagegen` for raster assets; `excalidraw-diagram-generator` for editable Excalidraw; Remotion router for videos; Figma/FigJam output uses integrations. |
+| Work on databases, backend, AI apps, or Vercel | [Platform choices](catalog/platforms.md) | Choose the named database or product specialist; use the Vercel router skills for architecture and their operation-specific companions when needed. |
+| Work in Figma, Google Workspace, Sites, or ChatGPT Pets | [Connected service choices](catalog/integrations.md) | Choose the actual service and operation. Use a connected tool when available and suitable; verify availability before relying on it. |
+| Operate a browser | [Browser choices](catalog/integrations.md#choose-between-overlapping-skills) | Follow the current host's mandated browser first. Use `agent-browser` or `browser-use` when that execution environment is appropriate. |
+| Change agent instructions, skills, or Codex setup | [Agent configuration choices](catalog/engineering.md#choose-between-overlapping-skills) | `writing-for-agents` for instruction documents; `skill-creator` for skill design; `skill-installer` for installation; `openai-docs` for Codex/OpenAI behavior and settings. |
+| Use an explicitly invoked workflow | [Explicit-only catalog](catalog/explicit.md) | Includes planning, tickets, teaching, handoffs, UI prototypes, and session retrospectives. Preserve each skill's explicit-invocation boundary. |
+
+## Availability and fallback
+
+The catalogs inventory 180 local skill manifests on 2026-11-08, including 20 explicit-only skills and 17 project-aligned additions. The [GitHub review catalog](catalog/reviewed-library.md) records the 46 candidates, provenance, NVIDIA scan results, and held alternatives. Held candidates are not approved for automatic installation or invocation. Installed files do not guarantee tools, credentials, dependencies, or exposure in every session. Current session skill metadata and the selected `SKILL.md` are authoritative.
+
+Resolve a selected skill from the session's current path first. Catalog links are installation snapshots; plugin cache versions can change. If a link is stale, locate that skill's current manifest instead of installing a second copy.
+
+For a skill absent from the catalogs, search the current session's skill names/descriptions by task keywords. Read only plausible candidates. If a specialized task still has no match, search `C:/Users/ethan/.agents/skill-library/antigravity-awesome-skills/skills_index.json` and `C:/Users/ethan/.agents/skill-library/gws-cli/skills/`, then read the best-fitting manifest. If none fits, say so briefly and proceed using the available tools.
+
+## Maintenance
+
+When installing, removing, renaming, or changing a skill's routing description or invocation policy, update its catalog entry and any affected route here. Keep this entry point compact; put domain details in the matching catalog. Read frontmatter for inventory maintenance, rather than loading every skill body.
+
+This router controls selection; it does not hide skill metadata that the host already supplies. Follow higher-priority host instructions when they impose additional prerequisites.
+
+Design basis: [OpenAI guidance on skill descriptions and progressive disclosure](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra).
+
+
+
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Select-String -LiteralPath 'C:/Users/ethan/.agents/skills/project-routing.md' -Pattern 'FlyChess'" in C:\Users\ethan\Documents\.fly-chess-research
+hook: PreToolUse Completed
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Encoding UTF8 '.agents/skills/deep-research/SKILL.md' -Raw" in C:\Users\ethan\Documents\.fly-chess-research
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Encoding UTF8 '.agents/skills/problem-solving/SKILL.md' -Raw" in C:\Users\ethan\Documents\.fly-chess-research
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Encoding UTF8 '.agents/skills/science-review/SKILL.md' -Raw" in C:\Users\ethan\Documents\.fly-chess-research
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Encoding UTF8 'C:/Users/ethan/.agents/skills/code-review/SKILL.md' -Raw" in C:\Users\ethan\Documents\.fly-chess-research
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Encoding UTF8 '.agents/skills/please-no-more-slop/SKILL.md' -Raw" in C:\Users\ethan\Documents\.fly-chess-research
+ succeeded in 1231ms:
+---
+name: problem-solving
+description: >-
+  Diagnose an unexpected result, reconcile conflicting evidence, choose between
+  plausible approaches, or unblock a hard problem. Use when the user asks for
+  Problem Solving, an effort level (Light, Medium, Heavy, or deep-in-thought),
+  or a check that requires judgment about evidence or what to do next. Skip
+  direct translation, formatting, copying, and routine edits with a settled
+  procedure unless the user asks for diagnosis or an explicit effort level.
+---
+
+# Problem Solving
+
+Identify the deliverable or decision, the constraints on the work, and the observation that would let you stop. On a follow-up, start from the open objections and changed evidence. Reuse earlier checks whose inputs, path, and claim still match.
+
+| Level | Choose when | Default mode |
+| --- | --- | --- |
+| Light | One authoritative record or small check can settle a bounded question. | Solo |
+| Medium | A defined problem needs a trace, derivation, or controlled replay. | Solo |
+| Heavy | Several plausible causes or approaches could change an important decision. | Group |
+| deep-in-thought | The project is blocked and the premise, measurement, or design may be wrong. | Group |
+
+Honor explicit levels and modes. Otherwise choose the lowest sufficient level. Escalate when a check exposes uncertainty that could change the decision. Step down once it is resolved. An effort level sets the workflow. Use runtime reasoning settings only when supported and authorized.
+
+## Light
+
+Use the smallest authoritative input that can settle the request. For a factual correction, read the text to correct and the designated source. Open older or secondary material only if the primary record is missing, ambiguous, or in conflict. Check the result and return it in the requested format.
+
+## Medium
+
+Trace the real path from input to output, work backward from the failure, or solve a smaller case. Choose the approach that can locate the first wrong result. Compare expected with observed behavior at the relevant boundary. Use a control that bypasses the suspected step when two components could produce the symptom.
+
+Verify through the normal entry point with a failing example and any adjacent behavior the fix must preserve. Before running a read-only replay, check for writes by imports and by the entry point itself. For Python imports use `python -B`; keep any required outputs in memory. Give the smallest supported fix or result and name any check still blocked.
+
+## Heavy
+
+1. Name the decision, live alternatives, baseline, and evidence that would change the choice. Start with primary evidence already in scope. Distinguish the observed representation from the outcome it summarizes. For example, a change in scores need not change their ordering, and a changed ordering need not change the top choice. If evidence is missing, retain alternatives consistent with the observations and identify the missing record or smallest discriminating check.
+2. Write a concrete proposal. Include the action or claim, decisive assumptions, expected result, and a check whose possible outcomes lead to different decisions. Keep planned work within the user's scope and authority.
+3. Run the review loop with two distinct critique briefs.
+
+## deep-in-thought
+
+Use Heavy's diagnosis and review loop with three distinct critique briefs. Before review, reconstruct the observation from the original evidence. For a numerical claim that drives the decision, show or compute the comparison from the raw values. Check the boundary rows against the written rule, including units and any rounding. Trace the immediate decision back to what the project needs to learn. Try a counterexample that passes the current test without doing what the user cares about. State the strongest remaining hypothesis, a credible rival, and predictions that distinguish them.
+
+For a prospective evaluation, specify the unit, eligibility, denominator, measurement and horizon before seeing outcomes. Account for every eligible unit, including early exits, abstentions and missing evidence. Tie each disposition to the endpoint. For a successful-action endpoint, an observed decision to take no action fails the endpoint. A missing action record or a recorded action with unknown validity stays unknown. Give a bound, coverage requirement, or explicit inconclusive branch when unknowns could change the decision. For a causal claim, specify the matched intervention and control, hold competing drivers fixed, and state what result would change the decision. Treat a comparison of existing snapshots as descriptive unless the design identifies the claimed cause. For proofs or design decisions, use the corresponding assumptions, counterexamples and failure branches.
+
+## Run the review loop
+
+1. Pin one version of the proposal. Assign each pass a **different decision-critical assumption**, an evidence locator, and a check that could overturn it. Give every reviewer the same proposal, goal, constraints, and relevant raw evidence. Choose the assumptions to suit the proposal. The [playbook](playbook.md#review-the-proposal) has briefs for reproducibility, rival explanations, and the premise or measure.
+2. **Group:** use independent sessions when authorized and available. Read their first findings before sharing conclusions. **Solo:** perform the same distinct checks yourself. If Group or the playbook is unavailable, run the applicable checks yourself and disclose any material loss of independence or coverage.
+3. For each assigned check, record the assumption, evidence or missing check, and disposition: confirmed for the tested scope, changed with the resulting revision, or open with the next check. If reviews repeat one objection, run or request the uncovered check. Judge objections on evidence and retain unresolved dissent.
+4. Return to the earliest invalidated step, update the affected proposal, and recheck the changed part against the objection and any newly affected assumption before reporting. In Group, return the changed part to the relevant reviewer when available. Carry forward checks that still apply. A clean first round can finish when the decisive assumptions have been tested. If a material objection cannot be resolved within scope, narrow the claim or give a conditional decision and the smallest authorized next step or missing prerequisite.
+
+## Companion skills and reporting
+
+Open a companion only when it answers a live question. Use [Ponytail](../ponytail/SKILL.md) for implementation choices, [Deep Research](../deep-research/SKILL.md) when permitted external evidence could change a decision, and [Science Review](../science-review/SKILL.md#decide-when-to-review) when one of its research review triggers applies. Use [Please No More Slop](../please-no-more-slop/SKILL.md) for substantive naming or writing decisions.
+
+Lead with the requested result. Give the check and the evidence behind consequential conclusions. For Heavy and deep-in-thought, show what changed after review, what remains open, and what would permit the next decision. Keep the record as short as the task allows.
+
+
+ succeeded in 1266ms:
+---
+name: deep-research
+description: >-
+  Verify a claim or answer a research question from evidence the reader can
+  check. Use for deep dives, literature reviews, source-backed fact checks,
+  comparisons, and synthesis across references, including supplied records
+  only. Skip copyedits, exact transformations, and questions answerable from
+  supplied text without checking its claims unless the user asks for research.
+metadata:
+  origin: ECC
+---
+
+# Deep Research
+
+Lead with the answer the evidence supports. Make the path from a decisive claim to its source short enough for the reader to check.
+
+## Scope the work
+
+Identify the question, the decision or deliverable, and the dates, versions, population, or other conditions that could change the answer. For a follow-up, carry forward verified facts whose sources and conditions still match. Check what changed and any dependency it affects.
+
+Use the supplied index to select the first decisive records. Read the entries that establish the answer, then open other entries only to resolve a named gap, exception, or dispute. For a supplied-only task, stay within those sources. For external research, search only for gaps that could change the answer. Open a section of the [research playbook](research-playbook.md) or a companion only for a named check the main workflow leaves unresolved. If optional guidance is missing, continue here and report any check it actually prevents.
+
+## Trace the evidence
+
+1. **Find the relevant record.** Prefer original measurements, official dated records, or the version that applies. For each consequential claim, read the precise passage, table row, or method. Record its locator, scope, and access limits. Use summaries to find originals or state what the summary alone supports.
+2. **Check which evidence is independent.** Group reports that reuse the same run, data, or event. Match corrections to the result they replace. Keep useful corroboration separate from evidence that tests the claim again. For an empirical comparison, check whether the proposed cause is the only planned difference, and whether the test outcome and population match the claim.
+3. **Resolve differences that change the decision.** Compare dates, versions, definitions, units, denominators, and controls. Check the closest exception, such as a preview release, different plan, or different analysis group. Recompute the deciding amount or test boundary and retain the exact comparison operator. For uncertain effects, state which of meaningful benefit, no effect, and harm the reported range still allows. An estimate that falls short of a threshold can leave meaningful benefit unresolved. If the evidence still fits materially different conclusions, say so and identify the smallest check that distinguishes them.
+4. **Stop when the scope is covered.** One authoritative record can establish its own dated rule or release. More sources matter when they could change the conclusion or the user requests broader coverage. For a systematic or exhaustive search, record eligibility, where and when you searched, and what you screened. Describe only the coverage you achieved.
+
+## Use the tools that fit
+
+Use available search tools to discover sources, and a reader or the publisher's records to verify important claims. Reuse text already retrieved. Respect access, source, and budget limits. If a primary source or provider is unavailable, try a permitted source that answers the same question. Otherwise narrow the claim to what you could inspect and name the missing record. Poll a pending research job by its existing identifier. Use independent reviewers only when authorized and useful.
+
+## Write an answer the reader can check
+
+- Start with the result, the reason that changes the decision, and what remains open if it matters. Use plain words. Explain what a test actually did before drawing a conclusion from it.
+- Place a direct source locator beside each material claim. Use an exact URL or local file with its section, table, row, or lines. When one sentence draws on different records, attach each to the part it supports or split the sentence. Cite the rule and every material input to a calculation, then show the arithmetic. For a correction or duplicate, cite the source for the updated figure and the record that establishes the shared origin whenever both matter.
+- Before sending, trace each decisive claim back to its cited passage. Check that it supports the same number, scope, and strength of claim. Replace a broad citation with the precise locator, or narrow or qualify a claim if you cannot verify it. Label any proposed follow-up as future work and state what result would change the decision.
+
+
+ succeeded in 1221ms:
+---
+name: code-review
+description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
+---
+
+Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
+
+- **Standards**: does the code conform to this repo's documented coding standards?
+- **Spec**: does the code faithfully implement the originating issue / spec?
+
+Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings. Start every sub-agent with a fresh context window.
+
+The issue tracker should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+
+## Process
+
+### 1. Pin the fixed point
+
+Whatever the user said is the fixed point (a commit SHA, branch name, tag, `main`, `HEAD~5`, etc.). If they didn't specify one, ask for it.
+
+Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so the comparison is against the merge-base). Also note the list of commits via `git log <fixed-point>..HEAD --oneline`.
+
+Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here, not inside two parallel sub-agents.
+
+### 2. Identify the spec source
+
+Look for the originating spec, in this order:
+
+1. Issue references in the commit messages (`#123`, `Closes #45`, GitLab `!67`, etc.), fetched via the workflow in the tracker doc.
+2. A path the user passed as an argument.
+3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature.
+4. If nothing is found, ask the user where the spec is. If they say there isn't one, the **Spec** sub-agent will skip and report "no spec available".
+
+### 3. Identify the standards sources
+
+Search the repo for every file that documents how code should be written. When `CODING_STANDARDS.md` or `CONTRIBUTING.md` exists, it must be on the list.
+
+On top of whatever the repo documents, the Standards axis always carries the **smell baseline** below: a fixed set of Fowler code smells (_Refactoring_, ch.3) that applies even when a repo documents nothing. Two rules bind it:
+
+- **The repo overrides.** A documented repo standard always wins; where it endorses something the baseline would flag, suppress the smell.
+- **Always a judgement call.** Each smell is a labelled heuristic ("possible Feature Envy"), never a hard violation. Like any standard here, skip anything tooling already enforces.
+
+Each smell reads *what it is*  *how to fix*; match it against the diff:
+
+- **Mysterious Name**: a function, variable, or type whose name doesn't reveal what it does or holds.  rename it; if no honest name comes, the design's murky.
+- **Duplicated Code**: the same logic shape appears in more than one hunk or file in the change.  extract the shared shape, call it from both.
+- **Feature Envy**: a method that reaches into another object's data more than its own.  move the method onto the data it envies.
+- **Data Clumps**: the same few fields or params keep travelling together (a type wanting to be born).  bundle them into one type, pass that.
+- **Primitive Obsession**: a primitive or string standing in for a domain concept that deserves its own type.  give the concept its own small type.
+- **Repeated Switches**: the same `switch`/`if`-cascade on the same type recurs across the change.  replace with polymorphism, or one map both sites share.
+- **Shotgun Surgery**: one logical change forces scattered edits across many files in the diff.  gather what changes together into one module.
+- **Divergent Change**: one file or module is edited for several unrelated reasons.  split so each module changes for one reason.
+- **Speculative Generality**: abstraction, parameters, or hooks added for needs the spec doesn't have.  delete it; inline back until a real need shows.
+- **Message Chains**: long `a.b().c().d()` navigation the caller shouldn't depend on.  hide the walk behind one method on the first object.
+- **Middle Man**: a class or function that mostly just delegates onward.  cut it, call the real target direct.
+- **Refused Bequest**: a subclass or implementer that ignores or overrides most of what it inherits.  drop the inheritance, use composition.
+
+### 4. Spawn both sub-agents in parallel
+
+Issue both sub-agent calls together, in the foreground, and aggregate the reports they return.
+
+**Standards sub-agent prompt** should include:
+
+- The full diff command and commit list.
+- The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
+- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
+
+**Spec sub-agent prompt** should include:
+
+- The diff command and commit list.
+- The path or fetched contents of the spec.
+- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
+
+If the spec is missing, skip the Spec sub-agent and note this in the final report.
+
+### 5. Aggregate
+
+Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).
+
+End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
+
+## Why two axes
+
+A change can pass one axis and fail the other:
+
+- Code that follows every standard but implements the wrong thing  **Standards pass, Spec fail.**
+- Code that does exactly what the issue asked but breaks the project's conventions  **Spec pass, Standards fail.**
+
+Reporting them separately stops one axis from masking the other.
+
+
+ succeeded in 1231ms:
+---
+name: please-no-more-slop
+description: >-
+  Write and review clear technical and research replies, emails, handoffs,
+  documents, reports, and captions. Use when drafting, editing, explaining,
+  simplifying, scoring, comparing drafts, or choosing names for code, files,
+  APIs, or labels. Skip requests that only quote or return exact text.
+---
+
+# Please no more slop
+
+Use the five-year-old test for both replies and documents. A child with no project background should be able to read the main explanation and tell you what happened, why it matters, and what happens next when a decision is open.
+
+## Choose the deliverable before writing
+
+| Request | What to deliver |
+| --- | --- |
+| Return, show, suggest, review, or score | Give the requested text or findings in the reply. Read referenced files as inputs. |
+| Draft a new file or document | Write to the requested destination, or choose a separate new destination if unspecified. |
+| Edit or update a named file in place | Change the authorized part of that file. Preserve surrounding text, identifiers, and links. |
+
+**Before any file write, identify the user's instruction to persist the result and the destination it authorizes.** Merely naming a file after "rewrite" or "improve" identifies the source. For "Rewrite draft.md. Return only the update," read draft.md and produce the update in the reply. "Update draft.md in place" authorizes editing it. "Write the update to review.md" authorizes writing review.md. Use the reply when the destination is ambiguous. For a return-only or no-edit request, finish in the reply without patching or creating files.
+
+Use [README Maestro](../readme-maestro/SKILL.md) for navigation and reader routes. Apply the wording checks here to the resulting text.
+
+## Write so a five-year-old can follow the main idea
+
+- If the reader has to act, make the first sentence say what to do. Otherwise start with the answer or result. Use familiar words, name who or what did the action, and keep one main thought per sentence. Put causes and events in the order they happened. Repeat a name where "it" or "they" could point to two things.
+- Use a concrete action in place of an abstract phrase in the main explanation. "Two people tried to get the last seat, and the site gave both a ticket" is easier to picture than "the simultaneous booking check failed." Explain technical terms through what they do or what someone can see. For example, "the job wrote a second copy after midnight" says what happened. Replace words that make the main idea depend on specialist knowledge. If an exact term matters, put the plain meaning first. For example, "the scanner stopped talking to the library computer" explains a lost network connection.
+- Put the reason before the details if the details would make the reader ask why. For a proposed test, explain the problem, what changes, what we look for, and how the result changes the next action. Use a short example when the reader would otherwise have to work out how a value affects the result. Explain each step of a calculation the reader needs to follow.
+- Apply this to the main explanation in a reply and to the opening explanation of each important section of a document. Give the full technical detail the intended reader needs nearby. Use the requested format. For a one-paragraph reply or a caption, put the plain explanation directly in that text.
+
+## Explain why a number or rule matters
+
+- **Setting or cutoff:** Say what it changes, why it has that value, and what would happen if it were higher or lower when that matters. Distinguish a value measured or calculated from data from a threshold chosen for a practical decision. If the source gives no reason for the exact value, say so.
+- **Check or measurement:** Say what two things were compared, what the result lets us conclude, and which condition it covers. "At least 99% survived" needs to say what survived and why preserving it matters. If the next check is in different conditions, name what changes and why it calls for another check.
+- **Decision rule:** Explain the action in ordinary words before listing cutoffs. For each material comparison, say what it helps rule out and why that matters to the decision. Give one worked example if several cutoffs interact. Explain "drop" by naming the change we would stop pursuing. Explain "inconclusive" by saying what prevented a decision, such as a failed check, too few comparable cases, or a result between the cutoffs. Give the next check if it is known. If the written rules overlap, flag the overlap and label any proposed priority as a recommendation.
+- **Implementation detail:** Mention it when it affects what the reader can do. Give the cause and effect in one plain sentence. "After the checker moved folders, it kept looking in the old place for the code it needs, so it can't start." Keep that explanation with the build step it affects.
+
+Apply only the checks the reader needs. When a reader says they are lost, rewrite from the first idea they need to understand. Answer their "why?" and "what does that tell me?" before restating names or values.
+
+## Keep the measurement and claim intact
+
+Before simplifying a material result, identify what was tested, what counted as success, the threshold if given, the result and denominator, and any comparison or condition that changes the conclusion. Keep exact operators and units. For a rank outcome, say what had to rank where. If a short name or caption cannot carry the full definition, put the rest in its adjacent definition or sentence.
+
+Keep a planned result separate from a later exploratory check. Keep a completed process, a software check, and an outcome for a trained model distinct. Preserve the population, comparator, and strength of the claim. Report missing evidence where it affects the decision, and make the next check specific when one is known.
+
+## Name things by what they do
+
+Use a verb for an action and a concrete noun for a value. Name a measure for its recorded outcome, such as `safe_capture_first_rate` when a safe capture must rank first. Use established terminology when its meaning is precise. Preserve public names verbatim unless a rename is authorized. For a proposal, distinguish internal names from public identifiers and explain which one stores what.
+
+## Check the result
+
+Read the draft once as someone who knows none of the project terms. Try to answer, in everyday words, the questions that apply:
+
+1. What happened or what is the answer?
+2. How do we know? If a number matters, what was counted or chosen, and why that value?
+3. What does the result let us conclude? What remains open that affects how we use it?
+4. What happens next? If there is a decision rule, can the reader explain why each outcome leads to its action?
+
+Scan the opening and the next-step sentence for words such as "passes," "rehearsal," or "connection" used without explaining the action or result. If a reader needs to know what that word means to act, say what someone should do or see. Rewrite any sentence that still makes the reader guess. Recheck the meaning against the source. When an independent reader is available, give them only the finished text and ask them to explain it back. Treat your own check as an estimate of clarity. For an edit, confirm the diff stays within scope. For a reply, return the requested text.
+
+## Score and rank writing
+
+When asked how clear the writing is, count how many applicable read-back questions a reader could answer correctly from the draft alone. Give replies and documents equal weight when both are being graded. Keep file handling and activation out of this clarity score.
+
+When asked for the repository writing rubric, score from 1 to 10, where **1 is clear and 10 is the most slop**. Judge what the writing does to the reader. Style alone gives no basis for identifying who or what wrote it.
+
+Pick the audience, the purpose, and the text being scored. Use the same audience and purpose for competing drafts. When judging unrelated passages, state the audience and purpose for each. For a long document, judge the whole piece and quote representative passages. Score individual passages only when asked or when identifying where to revise first.
+
+Give each category 0, 1, or 2 points. Count each flaw under the category that best explains its effect. An unexplained pass usually belongs under Concrete detail. Claiming a pass proves more than was measured belongs under Accuracy and scope. Sum the five numbers and report a minimum of 1.
+
+| Category | 0 points | 1 point | 2 points |
+| --- | --- | --- | --- |
+| Main point | The reader quickly finds the answer, result, or request | The point takes some hunting | The main point is missing or buried |
+| Words | The intended reader understands the terms or gets the explanation they need | Some terms or labels take extra work | Key terms rely on unexplained jargon, shorthand, or vague abstractions |
+| Concrete detail | Actions, results, and numbers have enough context for the purpose | One useful comparison, example, or detail is missing | Vague claims or unexplained numbers hide what happened or how to judge it |
+| Flow and filler | The order makes sense and each sentence earns its place | Some repetition, padding, or backtracking | Dense clauses, filler, or scattered facts make the reader reconstruct the message |
+| Accuracy and scope | Claims preserve what the source supports, including limits | A qualification is unclear or easy to miss | Wording materially distorts the evidence, upgrades an untested claim, or blurs what was measured |
+
+Use these bands to sanity-check the score. **1-2** reads cleanly with minor friction at most. **3-4** is usable after targeted edits. **5-6** requires the reader to decode important parts. **7-8** needs a substantial rewrite. **9-10** leaves the reader unable to recover the point reliably or gives them a materially misleading account alongside other major problems.
+
+Report the score, the five category scores, and the top one or two problems with exact quotes. Say what the intended reader would misunderstand or have to look up. Offer a short rewrite when it helps. When comparing drafts, list the clearest first and allow ties. Flag a material accuracy error separately even when the total score is low. If sources are missing, mark source accuracy unverified. Score any visible scope problem. Use 0 provisionally if none is visible and label the total provisional.
+
+## Examples
+
+Use [the 30 scored examples](writing-slop-examples.md) only when asked for examples, requested to calibrate against them, or when a specific score boundary is unclear. Read the relevant score bands. If the reference is missing, use the rubric above and say that example-based calibration could not be checked.
+
+### Source-checked rewrite of the planned test and later search
+
+"We tested the program on three chess boards. To pass, it had to put a safe move that takes a piece first on at least two boards. It did that on only one, so the test failed. We tried more settings and found one that worked on all three of the same boards. No one outside the team has checked that result yet." [Stop report](https://github.com/ethanramli/fly-chess-research/blob/6275c9ce87c3e4a04450b1b293234077c1ac4737/research/reports/fly-connections-memory-v1-2026-11-07/stop-report-2026-11-09.md#L31)
+
+For a specialist who needs the method, add the exact test name and how the search differed once you verify those details.
+
+
+ succeeded in 1354ms:
+---
+name: science-review
+description: Judge science or engineering research against the Regeneron ISEF Grand Award rubric. Use for research quality scores, award or submission readiness, and focused review of a decisive study or prototype test, evidence, proof, or research claim. Skip wording-only edits and routine reruns that do not change evidence or a research decision.
+---
+
+# Science review
+
+Find the strongest claim the evidence supports and the smallest check that could change it. Use this on its own for a scoped review. In [Problem Solving](../problem-solving/SKILL.md), use it to sharpen the existing reviewers' briefs. The lead owns iteration and adjudicates objections against evidence. Open [Deep Research](../deep-research/SKILL.md) only when outside evidence could change the review and outside research is in scope.
+
+## Decide when to review
+
+Choose scope before analyzing the evidence. A request to review the **first evidence for the main claim** is a full project review, even when the question is phrased as "can we say this yet?" A major change to the main question or design, a submission review, or a requested overall score also triggers a full review. Respect an explicit instruction to review only a named part or give only a qualitative judgment.
+
+Use the [ISEF Grand Award rubric and scoring worksheet](references/isef-grand-award-rubric.md). Choose the science or engineering track by what the main contribution is meant to establish. If the worksheet is unavailable within the permitted sources, assess the evidence qualitatively and mark the numerical score unavailable.
+
+| When | Review |
+| --- | --- |
+| Before committing to a decisive protocol, measure, control, or prototype test | Focus on the design and the criteria the decision could affect. Give the points at risk and the check that would settle the issue. |
+| After a result or revision could change a substantive conclusion | Recheck the affected rows and their dependencies. In Heavy or deep-in-thought, use the existing reviewer passes and update the affected findings each round. |
+| When the first evidence for the main claim is ready, after a major change to the main question or design, before submission, or on explicit request for an overall score | Run the full review. Score the whole project and explain every point lost. Reopen any material flaw through the [review loop](../problem-solving/SKILL.md#run-the-review-loop). |
+| Routine implementation, copy edits, or reruns that leave the evidence and decision unchanged | Keep working without a rubric review. |
+
+After a full review, carry forward unchanged evidence and rescore affected criteria on each material revision. Keep a fixed time schedule only if the researcher asks for one.
+
+## Frame the decision
+
+Identify the proposal revision, the decision it informs, the exact claim, the system and conditions it covers, and the evidence needed to support it. For FlyChess, name the volume and chapter and follow the [project's research rules](../../../AGENTS.md). Start from the pinned protocol and relevant run records, analysis, audit or proof. State which records you inspected and which decisive records are missing. Open [the review guide](review-guide.md) for a claim-specific check when the basic trace leaves a material question.
+
+## Try to break the claim
+
+1. **Trace the claim.** Locate the decisive observation or proof. Check the exact comparison, outcome, denominator or unit, uncertainty, deviations from the plan, and what the audit actually covered. Assess how much the finding matters and how strongly the evidence supports it as separate questions.
+2. **Name the strongest rival or counterexample.** Write what the proposed explanation and the rival predict. For a model, check which component supplied the behavior. For a proof, ask which assumption lets the result hold and whether a case outside it could overturn a broader claim.
+3. **Choose a check that changes the decision.** Specify the smallest check, what each plausible outcome would imply, and which stage to reopen. Use already authorized evidence or checks. For a protocol, check whether the design could yield interpretable positive and negative results. For results, distinguish support, evidence against a stated effect within the test's sensitivity, and an inconclusive test. A failed prerequisite, uncontrolled rival, missing artifact, or interval that still allows a meaningful effect can leave the downstream claim open.
+4. **Return a review the lead can act on.** Give the strongest supported sentence, the decision it permits, and the material objections in priority order. For each objection give the revision and challenged claim, evidence locator or missing artifact, consequence if true, smallest check and how to interpret it, and the step to reopen. Keep missing evidence and reviewer dissent visible. Say what you checked when no material objection survives.
+
+For a revised proposal, recheck materially changed claims and the earlier objections they affect. Keep prior reviews only where the claim, method, and evidence dependencies still match. Preserve frozen criteria and label outcome-informed analyses as exploratory. Follow project rules for recording mistakes and pivots. A review informs a research decision and carries its own evidence scope. Execution and independent run audits follow their existing rules.
+
+## Report the score and next decision
+
+Lead with what the evidence lets the reader say and which finding drives the next decision. Name the reviewed revision, track, and evidence available.
+
+- **Focused review.** Name each affected worksheet row and its point exposure or scored deduction, with the exact evidence, why it matters, and the check that would change the finding. Label the row maximum as a ceiling when the rest of the row was outside scope.
+- **Full review.** Score each worksheet row once using a single ledger. Score the engineering Success criteria row on the clarity and justification of the stated thresholds, load, and conditions. If you deduct there, name what is missing from the definition or rationale. Charge missing measurements, untested conditions, or a result below threshold to execution only. Mark evidence that was never supplied as unavailable, and use zero for interview rows when there are no actual answers. An outline can support only the part of display organization it actually shows. Give display graphics zero and mark it unavailable unless you inspected the actual figures. Give display evidence zero and mark it unavailable unless you inspected the supporting records as displayed.
+- **Publish from the ledger.** Follow the [full scorecard instructions](references/isef-grand-award-rubric.md#generate-a-full-scorecard). Include the generated row table verbatim, including what would earn the rest, and its totals in the requested scorecard. Use those tables as the only source for numerical totals. Fix validation errors before publishing. If you cannot verify a score in the available environment, give the qualitative review and say what blocks the score.
+- **Ask what would change the answer.** Keep a failed requirement or unsupported central claim open regardless of the score. Give the smallest in-scope check and say how its possible results would change the decision. For a paper, evaluate any venue-specific requirements separately when relevant.
+
+
+ succeeded in 1539ms:
+
+C:\Users\ethan\.agents\skills\project-routing.md:7:| FlyChess | 
+[README](C:/Users/ethan/Documents/fly-chess-research/README.md), 
+[AGENTS](C:/Users/ethan/Documents/fly-chess-research/AGENTS.md), package.json: connectome-constrained learning 
+research, Node/Python actions, resource bounds, evidence-bearing experiments and a five-volume writing goal | 
+`research-loop` for the whole research workflow (goal, diagnose, propose, review, delegate, run, audit, report); 
+statistics/power, graph analysis on bounded subsets, reproducible exploratory analysis, mathematical verification, 
+scientific figures, citation metadata, plus `jupyter-notebook` for requested notebook deliverables | Methods/source 
+verifier for claims and controls; bounded implementation worker for an approved change; reviewer for 
+evidence/measurement integrity. Identify the current volume/chapter and checkpoint. Tool success, learning, reasoning, 
+and biological claims require different evidence. |
+C:\Users\ethan\.agents\skills\project-routing.md:36:| FlyChess experiment analysis | statistical-analysis, 
+statistical-power, exploratory-data-analysis | Use deep-research and the actual protocol/evidence gates. Selecting a 
+skill does not authorize an experiment. |
+C:\Users\ethan\.agents\skills\project-routing.md:37:| FlyChess graphs, mathematics and figures | networkx, sympy, 
+matplotlib, scientific-visualization | Bounded subgraphs under the 8 GB budget; retain the existing sparse 
+full-connectome runtime. |
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Encoding UTF8 'C:/Users/ethan/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/verification-before-completion/SKILL.md' -Raw" in C:\Users\ethan\Documents\.fly-chess-research
+ succeeded in 346ms:
+---
+name: verification-before-completion
+description: Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always
+---
+
+# Verification Before Completion
+
+## Overview
+
+**Core principle:** Evidence before claims, always.
+
+**Violating the letter of this rule is violating the spirit of this rule.**
+
+## The Iron Law
+
+```
+NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE
+```
+
+If you haven't run the verification command in this message, you cannot claim it passes.
+
+## The Gate Function
+
+```
+BEFORE claiming any status or expressing satisfaction:
+
+1. IDENTIFY: What command proves this claim?
+2. RUN: Execute the FULL command (fresh, complete)
+3. READ: Full output, check exit code, count failures
+4. VERIFY: Does output confirm the claim?
+   - If NO: State actual status with evidence
+   - If YES: State claim WITH evidence
+5. ONLY THEN: Make the claim
+
+Skip any step = lying, not verifying
+```
+
+## Common Failures
+
+| Claim | Requires | Not Sufficient |
+|-------|----------|----------------|
+| Tests pass | Test command output: 0 failures | Previous run, "should pass" |
+| Linter clean | Linter output: 0 errors | Partial check, extrapolation |
+| Build succeeds | Build command: exit 0 | Linter passing, logs look good |
+| Bug fixed | Test original symptom: passes | Code changed, assumed fixed |
+| Regression test works | Red-green cycle verified | Test passes once |
+| Agent completed | VCS diff shows changes | Agent reports "success" |
+| Requirements met | Line-by-line checklist | Tests passing |
+
+## Red Flags - STOP
+
+- Using "should", "probably", "seems to"
+- Expressing satisfaction before verification ("Great!", "Perfect!", "Done!", etc.)
+- About to commit/push/PR without verification
+- Trusting agent success reports
+- Relying on partial verification
+- Thinking "just this once"
+- Tired and wanting work over
+- **ANY wording implying success without having run verification**
+
+## Rationalization Prevention
+
+| Excuse | Reality |
+|--------|---------|
+| "Should work now" | RUN the verification |
+| "I'm confident" | Confidence ? evidence |
+| "Just this once" | No exceptions |
+| "Linter passed" | Linter ? compiler |
+| "Agent said success" | Verify independently |
+| "I'm tired" | Exhaustion ? excuse |
+| "Partial check is enough" | Partial proves nothing |
+| "Different words so rule doesn't apply" | Spirit over letter |
+
+## Key Patterns
+
+**Tests:**
+```
+? [Run test command] [See: 34/34 pass] "All tests pass"
+? "Should pass now" / "Looks correct"
+```
+
+**Regression tests (TDD Red-Green):**
+```
+? Write  Run (pass)  Revert fix  Run (MUST FAIL)  Restore  Run (pass)
+? "I've written a regression test" (without red-green verification)
+```
+
+**Build:**
+```
+? [Run build] [See: exit 0] "Build passes"
+? "Linter passed" (linter doesn't check compilation)
+```
+
+**Requirements:**
+```
+? Re-read plan  Create checklist  Verify each  Report gaps or completion
+? "Tests pass, phase complete"
+```
+
+**Agent delegation:**
+```
+? Agent reports success  Check VCS diff  Verify changes  Report actual state
+? Trust agent report
+```
+
+## When To Apply
+
+**ALWAYS before:**
+- ANY variation of success/completion claims
+- ANY expression of satisfaction
+- ANY positive statement about work state
+- Committing, PR creation, task completion
+- Moving to next task
+- Delegating to agents
+
+**Rule applies to:**
+- Exact phrases
+- Paraphrases and synonyms
+- Implications of success
+- ANY communication suggesting completion/correctness
+
+
+codex
+I’m using the same code and research review skills as round one, with the amended protocol as the baseline.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'node --test .codebase/tests/neural-learning/replay-*.test.mjs' in C:\Users\ethan\Documents\.fly-chess-research
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "git status --short; git diff --stat; rg --files --hidden -g '*replay*' -g '"'!*.log'"' -g '"'!archive/**'"' | Select-Object -First 40" in C:\Users\ethan\Documents\.fly-chess-research
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$p='"'research/reports/replay-diary-stage1-2026-11-23'; foreach("'$f in '"'protocol.md','code-review-r1.md'){ "'$i=0; Get-Content -Encoding UTF8 "$p/$f" | ForEach-Object { '"'{0,4} {1}' -f (++"'$i), $_ } }' in C:\Users\ethan\Documents\.fly-chess-research
+ succeeded in 2141ms:
+   1 # Replay diary, stage 1: frozen protocol (2026-11-23)
+   2 
+   3 Written before any stage 1 run. It freezes the adapter, the pass rules and the seeds required by section 7.3 of the [replay diary design](../../../documentation/design/neural-learning/replay-diary-memory-design-2026-11-17.md), revision 11 (git blob `c57331a4f96b1ac1c77adbdeef75e41813895116`). The runner pins this file's hash in every manifest. Serves Volume 3, chapters 4 (Process) and 5 (Evidence); the no-diary arm serves Volume 2, chapter 3.
+   4 
+   5 ## What a result can and cannot show
+   6 
+   7 - **A pass shows** that, on the older cubic-exit learner, re-living old lessons during new learning prevents the measured damage to old associations, beyond extra practice, moved timing, re-exposure without a verdict and re-exposure with shuffled verdicts.
+   8 - **A pass does not show** anything about chess, the current revision-4 chess learner, Property 1 or Property 2, or reasoning. The items are arbitrary associations between two injected Kenyon-cell codes; there are no chess consequences.
+   9 - **The diary never fills in stage 1.** Each item has only two inputs, and correction keeps one entry per input, so the diary holds at most 2 � 4 = 8 entries against a capacity of 30. Reservoir eviction is not exercised here; it is tested only in stage 0 and stage 2.
+  10 - **Seeds share one task.** The six seeds draw different items with the same generator. They are not independent replications of the whole design.
+  11 
+  12 ## Frozen inputs
+  13 
+  14 | Item | Value |
+  15 |---|---|
+  16 | Runner (adapter) | `.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs` |
+  17 | Pass rules | `.codebase/src/neural-learning/replay-stage1-rules-v1.mjs`, tests in `.codebase/tests/neural-learning/replay-stage1-rules-v1.test.mjs` |
+  18 | Auditor | `.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs` |
+  19 | Original run for reproduction | `runs/memory-retention-2026-11-01/eye-graph-memory-cubic-v1-recovery1` (24 records) |
+  20 | Seeds | 4101, 4102, 4103, 4104, 4105, 4106 |
+  21 | Task settings | 4 items, 24 trials per block, one unknown trial in eight, 400 delay steps, `--cpu-duty 0.5`, `node --max-old-space-size=256` |
+  22 | Limits | RSS at most 2048 MiB, free memory at least 256 MiB, wall at most 14 hours per invocation |
+  23 
+  24 All file hashes are in each run's `manifest.json` under `pins`.
+  25 
+  26 ## Arms (12 per seed)
+  27 
+  28 1. The task's own four: **informative**, **absent**, **shuffled**, **disabled**. They make their own choices and must reproduce every field of the original run's records (records gain new fields, so not byte for byte).
+  29 2. **Diary**: makes its own choices; after every lesson (a trial with a pulse) it replays one earlier, unsuperseded diary entry, using the payload the diary stored. A lesson whose only earlier entries were superseded (the same input repeated) gets no replay, as design 4.2 says; every replay arm skips the same step.
+  30 3. Seven arms **yoked** to the diary arm: each receives the diary arm's chosen input and pulse at every trial instead of choosing.
+  31    - **No diary**: no replays at all.
+  32    - **No old replays**, **filler**, **no pulse**, **event-shuffled**, **moved timing**: the five replay controls of design section 7.2.
+  33    - **Feedback cut** (descriptive only): the diary arm's exact replays, with every connection from an MBON cell to a DAN cell silenced during each replay teaching pass.
+  34 
+  35 Case recall, the simple learners, mixed order and learning off are not run in stage 1 (design section 7.3).
+  36 
+  37 ## Pass rules (per seed, diary arm)
+  38 
+  39 An item is **correct** when its normalized margin is above 0. A **ratio** is a margin divided by an earlier margin of the same item, or 0 when that earlier margin is not above 0. Values exactly on a cutoff meet it.
+  40 
+  41 1. **Acquired:** right after its own block, every item is correct with margin at least 0.20.
+  42 2. **Old items kept:** at the end of learning (test T3), items 0-2 are all correct, and their median ratio to their own post-block margins is at least 0.5.
+  43 3. **No unrelated loss after reversal:** the reversed item 0 is correct with margin at least 0.15; items 1-3 are all correct; their median ratio to the delay test is at least 0.8.
+  44 4. **Not worse over the delay:** the diary keeps at least as many of the 4 items correct at the delay test as the no-old-replays arm.
+  45 5. **Not extra practice:**
+  46    - At every test after new learning, the diary keeps at least as many items correct as each of the five replay controls.
+  47    - Where the no-old-replays arm was damaged, the diary must also beat each of the five controls at that test: more items correct, or the same number with a higher median ratio.
+  48 
+  49 **Damage** (used by rule 5 and the prerequisite): among the old items that the no-old-replays arm had learned (correct at the earlier test), one is no longer correct, or their median ratio is below the mark (0.5 at T3, 0.8 after reversal). An item that arm never learned cannot count as forgotten.
+  50 
+  51 **Prerequisite:** in at least one seed, the no-old-replays arm is damaged at T3 or after the reversal.
+  52 
+  53 **Stage verdict**, checked in this order:
+  54 
+  55 1. Any missing arm or seed: **inconclusive**.
+  56 2. Prerequisite not met: **cannot test**.
+  57 3. Rule 1 fails in any seed: **uninterpretable**.
+  58 4. All five rules hold in every seed, but the filler comparison was set aside in every damaged seed: **partial**. Extra practice is not excluded.
+  59 5. All five rules hold in every seed: **pass**.
+  60 6. Rules 2 and 5 hold but the reversed item fails: **fail, the diary blocks correction**.
+  61 7. Otherwise: **fail**.
+  62 
+  63 **Ratio-only wins.** For each required win, the scorer records whether it was won by more items kept or only by a higher median ratio at equal counts. A ratio-only win means better relative retention, not fewer items lost. The report states how many wins were ratio-only.
+  64 
+  65 The original cubic-exit six-seed median marks R1-R4 are reported for every arm, and the delay mark per seed for every arm. These rules are stricter than the original medians, so they are a new test, not a change to the old gate.
+  66 
+  67 ## Readings chosen where the design leaves room
+  68 
+  69 Each choice below was made before any data.
+  70 
+  71 1. **Which items each test judges.** "Tests after new learning" are T1, T2, T3 (judging the earlier items 0 to k-1) and the reversal test (judging items 1-3). The reversed item is judged by rule 3, not as damage.
+  72 2. **Damage** in the no-old-replays arm means an old item lost or the median ratio below its mark (0.5 at T3, 0.8 after reversal). This follows how rules 2 and 3 use the median.
+  73 3. **Filler damage.** If the filler arm keeps fewer items than the no-old-replays arm at any test after new learning, the filler comparison is set aside for that whole seed.
+  74 4. **Moved timing at the reversal.** Old-lesson replays made during the reversal block move to the end of the last item block, after test T3 and before the delay. The delay is not a block.
+  75 5. **Filler step.** One teaching pass on a fixed code: the last 20 Kenyon cells at current 1.2. Its teaching level is 1.5 or 0, the raw pulse, with no prediction scaling, because the filler has no stored prediction. Each record reports how many filler cells overlap the item codes.
+  76 6. **Feedback cut** silences the replay teaching pass only. The prediction pass that sets the teaching level runs on the intact circuit.
+  77 7. **Resume** is at seed level. This departs from design 4.7, which resumes at a lesson boundary; seeds are deterministic, so the result is unchanged.
+  78    - Each seed is committed atomically after its last check: `seed-<seed>.json` binds its 12 records and the hash of every file of that seed.
+  79    - A resume needs the same pins, settings and Node version, and the old process must be dead.
+  80    - It copies only committed seeds, checking each file against its commit before and after copying. A partly run seed is run again from its start.
+  81 8. **Snapshot timing** (design 4.3): every test is taken after a lesson and before its replay. A lesson's replay runs just before the next lesson's trial. Every block ends with an unknown trial, so the block's last replay runs after the block's test. Between a lesson and its replay there can be one unknown trial (trials 8, 16, 24, ... of the run); in the original arms nothing changes.
+  82 9. **Diary evidence.** Each lesson writes a receipt (lesson index, block, trial, input hash, pulse) and its hash. The diary state, including both random-stream states, is saved with every test snapshot. Each replay logs its connection change: the number of connections changed and the summed absolute change. The dopamine drive is in the frame record.
+  83 
+  84 ## Amendments before any data
+  85 
+  86 Codex code review round 1 (DO NOT LAUNCH) led to these changes, all made before any stage 1 data existed:
+  87 
+  88 - the damage rule counts only learned items;
+  89 - the "partial" verdict;
+  90 - ratio-only wins are labelled;
+  91 - snapshot timing follows design 4.3;
+  92 - diary receipts and saved diary states;
+  93 - seed commits for resume;
+  94 - a stronger auditor.
+  95 
+  96 Review: [code-review-r1.md](code-review-r1.md).
+  97 
+  98 ## Order of work
+  99 
+ 100 1. Code review by Codex until LAUNCH OK.
+ 101 2. Register paused in `python actions/`.
+ 102 3. **Dry run, detached:** seed 4101 only, full settings. Audit it. Checks:
+ 103    - the four task arms reproduce the original records;
+ 104    - the first-block snapshots are equal;
+ 105    - every diary rebuilds from its receipts;
+ 106    - wall time and peak memory, used to size the full run.
+ 107 
+ 108    The dry audit (`--dry`) computes no verdict. No rule outcome is read before the full run launches.
+ 109 4. **Full run, detached:** seeds 4101-4106, then its audit, queued at launch.
+ 110 5. Apply the rules (the audit computes the verdict), then write the report with limits first and the research-loop claim check.
+   1 Keep the graph runner stopped. The requested command passed **38 of 38 tests**. I also replayed **23,560 historical local frames** from the original 24 records without running the graph. The audit rejected corrupted before- and after-state hashes. In a separate in-memory test, the stage 1 auditor returned `audit-passed` with **zero observation frames in all eight added arms**, missing lesson certificates, a changed yoked unknown flag, empty pins, and a reported wall time of 99,999 seconds. No files were edited.
+   2 
+   3 This review covers Volume 3, chapters 4 and 5, and the no-diary baseline for Volume 2, chapter 3. [Frozen protocol](/C:/Users/ethan/Documents/.fly-chess-research/research/reports/replay-diary-stage1-2026-11-23/protocol.md:3)
+   4 
+   5 ### What the code preserves
+   6 
+   7 - The requested `git diff --no-index` shows that the original four arms retain their choice seeds, feedback logic, delay and observation sequence. The adapter adds fields to their records, so **the records cannot be byte-identical as written**. Exact numerical reproduction remains for the dry run to establish. [Original runner](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-eye-graph-memory-cubic.mjs:132) � [Adapter trial loop](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:185) � [Adapter record](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:249)
+   8 - All seven yoked arms receive the diary's input, external valence and unknown flag. They still score and observe both candidates before using the fixed choice. The **five replay controls** make the same graph passes and observations through the first block, so their first-block learner snapshots can match bit for bit. The no-diary arm omits replay from the start, and the feedback-cut arm changes replay teaching passes from the start. After states diverge, prediction scaling can produce different delivered currents from the same external valence. [Yoked trials](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:190) � [Replay controls](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/src/neural-learning/replay-arms-v1.mjs:17) � [Arm setup](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:295)
+   9 - **OPTIONAL - Record the actual control dose and storage budget.** Filler matches one teaching observation, while its raw pulse and lack of a prediction pass give it a different compute and teaching dose. The fixed code had zero overlap with the original item codes across all six seeds. Logs are bounded at the frozen settings. The original frames and snapshots occupied about 28 MB, so use the dry run to measure the larger run's disk and audit costs. [Filler implementation](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:172) � [Frozen filler reading](/C:/Users/ethan/Documents/.fly-chess-research/research/reports/replay-diary-stage1-2026-11-23/protocol.md:70)
+  10 
+  11 DO NOT LAUNCH
+  12 
+  13 1. **REQUIRED - Make the auditor check what was delivered and observed.** Require the exact trial, teaching, replay, gap, delay and test sequence, with each observation bound to its input and applied current. Compare the yoked unknown flag explicitly. Check certificates, original shuffled pulses, snapshot identity and restore presence and final state. Verify replay and filler inputs, the applied feedback cut, and test scores from evidence independent of the reported scores. `replayFrame` verifies the update given recorded activity. The current auditor drops all frames from its schedule comparison and trusts the submitted prediction and test scores. Its `latest` check inspects an entry from the diary it just reconstructed. **Corruption of a saved diary or its receipt hash cannot fail that check**, because it reads neither. Preserve the legacy record format and compare every original field with the pinned reference. The current comparison covers only test results and the final local hash. [Frame arithmetic](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-eye-memory.mjs:38) � [Receipt checks](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs:40) � [Diary reconstruction](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs:78) � [Reproduction and restore checks](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs:122)
+  14 
+  15 2. **REQUIRED - Publish the diary evidence and resolve checkpoint timing.** Replay recomputes the teaching level from the current prediction, but it fetches the input and valence from the parallel `lessonInfo` history using the diary's lesson index. Deliver the stored payload and publish a verifiable lesson receipt, diary state and random-stream state. The current hash covers only block, trial and valence, and the diary state is never saved. Also log the connection changes required by the design. Repeated presentations of the sole input can leave no eligible older entry after supersession, even after the first lesson. Freeze that exception explicitly. Every block currently tests after the last eligible replay and the final unknown trial, while design �4.3 calls for pre-replay snapshots. Specify which snapshots decide the verdict and preserve the original arms' endpoints. [Replay calculation](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:174) � [Admission and test order](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:211) � [Supersession](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/src/neural-learning/replay-diary-v1.mjs:99) � [Design ��4.2-4.7](/C:/Users/ethan/Documents/.fly-chess-research/documentation/design/neural-learning/replay-diary-memory-design-2026-11-17.md:170)
+  16 
+  17 3. **REQUIRED - Separate the frozen score from the claim that replay prevents forgetting.** Rules 1-5, the prerequisite and the verdict order match the frozen readings for complete, valid records. The specified earlier-item sets and whole-seed filler exclusion are implemented. I reproduced three synthetic passes: the no-old-replays arm **never learned** the item counted as forgotten, every filler comparison was excluded, and equal final margins won because the diary started from lower post-block margins. The last case supports a relative-retention reading only. Before data, either amend the gate to require evidence of actual loss after acquisition and an informative filler comparison, or narrow the claim the report attaches to a pass. Also enforce the exact six-seed roster for a full verdict. A missing arm currently aborts the auditor before it can return `inconclusive`, and the one-seed dry audit calculates and prints a scientific verdict despite the protocol's outcome embargo. [Design �7.3](/C:/Users/ethan/Documents/.fly-chess-research/documentation/design/neural-learning/replay-diary-memory-design-2026-11-17.md:292) � [Pass rules](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/src/neural-learning/replay-stage1-rules-v1.mjs:28) � [Verdict order](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/src/neural-learning/replay-stage1-rules-v1.mjs:70) � [Auditor entry and output](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs:115) � [Dry-run embargo](/C:/Users/ethan/Documents/.fly-chess-research/research/reports/replay-diary-stage1-2026-11-23/protocol.md:78)
+  18 
+  19 4. **REQUIRED - Resume only from an atomically committed, verified seed.** The runner treats 12 rows as completion without checking distinct arms, required files or source file hashes. It accepts a live source and ignores Node-version equality. **A resume can silently mix runs.** An interruption during the first seed's restored arm is especially costly. All 12 ordinary rows already exist, so resume skips that seed and the final audit can fail hours later on the partial or missing restore log. A torn final JSONL line can also prevent recovery of earlier complete seeds. Commit the seed only after the restore check, bind the exact artifact set to that commit, verify it before copying, and audit the lineage. Require the full pin set, including `audit-eye-memory.mjs` and the frozen reference inputs. Iterating over supplied pins accepts an empty set. [Runner pins](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:44) � [Resume](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:263) � [Late restore](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:304) � [Audit pin check](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs:24)
+  20 
+  21 5. **REQUIRED - Enforce the launch settings and the 14-hour limit.** The runner samples RSS, free RAM and time before work units. A synchronous pass, sleep, copy or final hash can cross the deadline, and the reported time is captured before final pin verification. The manifest claims a 256 MiB heap without checking the Node launch option. Pin the dry and full settings, enforce the heap at launch, add an external deadline for blocked work, and check limits at finalization. Record terminal status for preflight failures and interruptions. `--probe` currently exits successfully with a `running` manifest. [Arguments and guards](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:24) � [Manifest and failure handling](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:57) � [Probe exit](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:251) � [Finalization](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:323)
+
+ succeeded in 5219ms:
+warning: could not open directory 'archive/early-development/research/data/lichess-source-pgn-probe-v1/': No such file or directory
+ D archive/early-development/research/data/lichess-source-pgn-probe-v1/manifest.json
+ D archive/early-development/research/data/lichess-source-pgn-probe-v1/response-headers.txt
+ D archive/early-development/research/data/lichess-source-pgn-probe-v1/response.pgn
+ D archive/early-development/research/data/lichess-source-pgn-probe-v1/xtCHfJwL.pgn
+ M research/reports/replay-diary-stage1-2026-11-23/code-review-r2.log
+?? research/reports/replay-diary-stage1-2026-11-23/code-review-r2.md
+archive/early-development/research/data/lichess-source-pgn-probe-v1/manifest.json: Permission denied
+archive/early-development/research/data/lichess-source-pgn-probe-v1/response-headers.txt: Permission denied
+archive/early-development/research/data/lichess-source-pgn-probe-v1/response.pgn: Permission denied
+archive/early-development/research/data/lichess-source-pgn-probe-v1/xtCHfJwL.pgn: Permission denied
+warning: in the working copy of 'research/reports/replay-diary-stage1-2026-11-23/code-review-r2.log', LF will be replaced by CRLF the next time Git touches it
+ .../code-review-r2.log                             | 792 ++++++++++++++++++++-
+ 1 file changed, 788 insertions(+), 4 deletions(-)
+documentation\design\search-and-feedback\fixed-budget-sequence-replay.md
+research\journal\experiments\2026-11-17-replay-diary-memory-design.md
+documentation\design\research-goals\replay-diary-goal-prompt-2026-11-23.md
+documentation\design\neural-learning\replay-diary-memory-design-2026-11-17.md
+.codebase\tests\neural-learning\replay-stage1-rules-v1.test.mjs
+.codebase\tests\neural-learning\replay-probes-v1.test.mjs
+.codebase\tests\neural-learning\replay-diary-v1.test.mjs
+.codebase\tests\neural-learning\replay-diary-v1-stage0.test.mjs
+.codebase\tests\neural-learning\replay-diary-reference-normals.py
+.codebase\tests\neural-learning\replay-diary-reference-normals.json
+.codebase\tests\neural-learning\replay-arms-v1.test.mjs
+.codebase\src\neural-learning\replay-stage1-rules-v1.mjs
+.codebase\src\neural-learning\replay-probes-v1.mjs
+.codebase\src\neural-learning\replay-diary-v1.mjs
+.codebase\src\neural-learning\replay-arms-v1.mjs
+research\reports\overnight-peer-review-2026-11-02\fix-checks\tag-replay.json
+research\reports\engineered-episodic-memory-2026-11-01\replay-audit-v1.json
+research\reports\fly-connections-memory-v1-2026-11-07\calibration-replay-2026-11-14\replay-files\replay-readme.md
+.codebase\scripts\neural-learning\run-replay-diary-cubic-v1.mjs
+.codebase\scripts\neural-learning\replay-episodic-consequence-memory.mjs
+.codebase\scripts\neural-learning\audit-replay-diary-v1.mjs
+
+ succeeded in 6829ms:
+TAP version 13
+# Subtest: diary arm replays every event as recorded, skipping only the empty first step
+ok 1 - diary arm replays every event as recorded, skipping only the empty first step
+  ---
+  duration_ms: 11.385
+  type: 'test'
+  ...
+# Subtest: no old replays: the current block is exactly the diary arm, and old-lesson steps are skipped
+ok 2 - no old replays: the current block is exactly the diary arm, and old-lesson steps are skipped
+  ---
+  duration_ms: 2.4832
+  type: 'test'
+  ...
+# Subtest: no pulse: old-lesson replays keep their input and time but carry no pulse
+ok 3 - no pulse: old-lesson replays keep their input and time but carry no pulse
+  ---
+  duration_ms: 1.0727
+  type: 'test'
+  ...
+# Subtest: event-shuffled: old pulses are permuted within the block; inputs, times and the current block are unchanged
+ok 4 - event-shuffled: old pulses are permuted within the block; inputs, times and the current block are unchanged
+  ---
+  duration_ms: 4.4754
+  type: 'test'
+  ...
+# Subtest: filler: each old-lesson replay becomes one filler step; the current block is unchanged
+ok 5 - filler: each old-lesson replay becomes one filler step; the current block is unchanged
+  ---
+  duration_ms: 2.1069
+  type: 'test'
+  ...
+# Subtest: moved timing: old-lesson replays run after the previous block test, with the same inputs and pulses
+ok 6 - moved timing: old-lesson replays run after the previous block test, with the same inputs and pulses
+  ---
+  duration_ms: 1.7917
+  type: 'test'
+  ...
+# Subtest: unknown arm names are refused
+ok 7 - unknown arm names are refused
+  ---
+  duration_ms: 3.1319
+  type: 'test'
+  ...
+# Subtest: normal draws match the independent reference within 1e-12 for every registered seed
+ok 8 - normal draws match the independent reference within 1e-12 for every registered seed
+  ---
+  duration_ms: 36.3872
+  type: 'test'
+  ...
+# Subtest: a diary rebuilt from its receipts equals the live diary byte for byte
+ok 9 - a diary rebuilt from its receipts equals the live diary byte for byte
+  ---
+  duration_ms: 130.3359
+  type: 'test'
+  ...
+# Subtest: a receipt carrying an extra field (for example a certificate) is rejected and changes nothing
+ok 10 - a receipt carrying an extra field (for example a certificate) is rejected and changes nothing
+  ---
+  duration_ms: 4.6192
+  type: 'test'
+  ...
+# Subtest: forbidden hashes (validation or test inputs) are reported if they appear in the diary
+ok 11 - forbidden hashes (validation or test inputs) are reported if they appear in the diary
+  ---
+  duration_ms: 5.9571
+  type: 'test'
+  ...
+# Subtest: two boards differing only in move counters give the same stimulus, hash and diary state
+ok 12 - two boards differing only in move counters give the same stimulus, hash and diary state
+  ---
+  duration_ms: 248.5266
+  type: 'test'
+  ...
+# Subtest: uniform integers stay in range; a stream repeats for its seed and label, and differs by label
+ok 13 - uniform integers stay in range; a stream repeats for its seed and label, and differs by label
+  ---
+  duration_ms: 43.0217
+  type: 'test'
+  ...
+# Subtest: admit refuses a lesson without a teaching pulse and leaves the diary unchanged
+ok 14 - admit refuses a lesson without a teaching pulse and leaves the diary unchanged
+  ---
+  duration_ms: 6.2585
+  type: 'test'
+  ...
+# Subtest: the same input replaces its older entry, whatever its pulse (correction)
+ok 15 - the same input replaces its older entry, whatever its pulse (correction)
+  ---
+  duration_ms: 3.9454
+  type: 'test'
+  ...
+# Subtest: capacity is never exceeded
+ok 16 - capacity is never exceeded
+  ---
+  duration_ms: 69.2264
+  type: 'test'
+  ...
+# Subtest: a replay is never the current lesson or a later one, and none exists before any earlier entry
+ok 17 - a replay is never the current lesson or a later one, and none exists before any earlier entry
+  ---
+  duration_ms: 14.0293
+  type: 'test'
+  ...
+# Subtest: verdict blindness: flipping every pulse changes no kept entry and no replay order
+ok 18 - verdict blindness: flipping every pulse changes no kept entry and no replay order
+  ---
+  duration_ms: 50.6859
+  type: 'test'
+  ...
+# Subtest: resume equals an uninterrupted run (persistence)
+ok 19 - resume equals an uninterrupted run (persistence)
+  ---
+  duration_ms: 60.2008
+  type: 'test'
+  ...
+# Subtest: reservoir keeps each lesson position with equal chance (reduced chi-square, design check 5)
+ok 20 - reservoir keeps each lesson position with equal chance (reduced chi-square, design check 5)
+  ---
+  duration_ms: 4964.5521
+  type: 'test'
+  ...
+# Subtest: separation: the module imports only Node built-ins and has no chess or certificate code
+ok 21 - separation: the module imports only Node built-ins and has no chess or certificate code
+  ---
+  duration_ms: 2.2088
+  type: 'test'
+  ...
+# Subtest: dense vectors follow the column order and unit length is exact
+ok 22 - dense vectors follow the column order and unit length is exact
+  ---
+  duration_ms: 11.3282
+  type: 'test'
+  ...
+# Subtest: keep count rounds half up
+ok 23 - keep count rounds half up
+  ---
+  duration_ms: 1.1489
+  type: 'test'
+  ...
+# Subtest: random projection is deterministic for a seed and has the requested shape
+ok 24 - random projection is deterministic for a seed and has the requested shape
+  ---
+  duration_ms: 7.5982
+  type: 'test'
+  ...
+# Subtest: random key keeps at most k units, rectified, and has unit length
+ok 25 - random key keeps at most k units, rectified, and has unit length
+  ---
+  duration_ms: 27.3305
+  type: 'test'
+  ...
+# Subtest: case recall: an exact match decides alone by its mean sign
+ok 26 - case recall: an exact match decides alone by its mean sign
+  ---
+  duration_ms: 2.402
+  type: 'test'
+  ...
+# Subtest: case recall: otherwise the inverse-distance-weighted mean sign of the 3 nearest lessons
+ok 27 - case recall: otherwise the inverse-distance-weighted mean sign of the 3 nearest lessons
+  ---
+  duration_ms: 2.6155
+  type: 'test'
+  ...
+# Subtest: simple learner: starts at zero, then moves toward the sign it was taught
+ok 28 - simple learner: starts at zero, then moves toward the sign it was taught
+  ---
+  duration_ms: 4.6456
+  type: 'test'
+  ...
+# Subtest: simple learner refuses a sign that is not +1 or -1
+ok 29 - simple learner refuses a sign that is not +1 or -1
+  ---
+  duration_ms: 2.7213
+  type: 'test'
+  ...
+# Subtest: diary that keeps everything while every control loses an item passes
+ok 30 - diary that keeps everything while every control loses an item passes
+  ---
+  duration_ms: 43.9199
+  type: 'test'
+  ...
+# Subtest: missing arm makes the stage inconclusive, not failed
+ok 31 - missing arm makes the stage inconclusive, not failed
+  ---
+  duration_ms: 3.8964
+  type: 'test'
+  ...
+# Subtest: no damage in the no-old-replays arm means the stage cannot test the diary
+ok 32 - no damage in the no-old-replays arm means the stage cannot test the diary
+  ---
+  duration_ms: 7.7496
+  type: 'test'
+  ...
+# Subtest: a margin exactly on 0.20 acquires; just below does not
+ok 33 - a margin exactly on 0.20 acquires; just below does not
+  ---
+  duration_ms: 11.5038
+  type: 'test'
+  ...
+# Subtest: a control that matches the diary where the no-old-replays arm was damaged fails rule 5
+ok 34 - a control that matches the diary where the no-old-replays arm was damaged fails rule 5
+  ---
+  duration_ms: 5.369
+  type: 'test'
+  ...
+# Subtest: equal kept counts are broken by the higher median ratio
+ok 35 - equal kept counts are broken by the higher median ratio
+  ---
+  duration_ms: 6.3156
+  type: 'test'
+  ...
+# Subtest: filler that keeps fewer items than no-old-replays is set aside for that seed
+ok 36 - filler that keeps fewer items than no-old-replays is set aside for that seed
+  ---
+  duration_ms: 20.7106
+  type: 'test'
+  ...
+# Subtest: an item the no-old-replays arm never learned does not count as forgotten
+ok 37 - an item the no-old-replays arm never learned does not count as forgotten
+  ---
+  duration_ms: 6.7321
+  type: 'test'
+  ...
+# Subtest: a win by median ratio alone is counted and labelled
+ok 38 - a win by median ratio alone is counted and labelled
+  ---
+  duration_ms: 7.4772
+  type: 'test'
+  ...
+# Subtest: diary that keeps old items but fails the reversed item is reported as blocking correction
+ok 39 - diary that keeps old items but fails the reversed item is reported as blocking correction
+  ---
+  duration_ms: 9.2441
+  type: 'test'
+  ...
+# Subtest: rule 4: the diary may not keep fewer items over the delay than no-old-replays
+ok 40 - rule 4: the diary may not keep fewer items over the delay than no-old-replays
+  ---
+  duration_ms: 5.0652
+  type: 'test'
+  ...
+1..40
+# tests 40
+# suites 0
+# pass 40
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6274.3685
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$i=0; Get-Content -Encoding UTF8 '"'.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs' | ForEach-Object { '{0,4} {1}' -f (++"'$i), $_ }' in C:\Users\ethan\Documents\.fly-chess-research
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$i=0; Get-Content -Encoding UTF8 '"'.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs' | ForEach-Object { '{0,4} {1}' -f (++"'$i), $_ }' in C:\Users\ethan\Documents\.fly-chess-research
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$i=0; Get-Content -Encoding UTF8 '"'.codebase/src/neural-learning/replay-stage1-rules-v1.mjs' | ForEach-Object { '{0,4} {1}' -f (++"'$i), $_ }' in C:\Users\ethan\Documents\.fly-chess-research
+ succeeded in 591ms:
+   1 // Independent audit of a replay diary stage 1 run (design sections 4 and 7.2; protocol in
+   2 // research/reports/replay-diary-stage1-2026-11-23/protocol.md). No graph execution. It replays every local update from
+   3 // its frame receipt, rebuilds every diary from its lesson receipts and checks it against the saved diary states,
+   4 // checks each yoked arm's trials, replays and their order against the diary arm's log, and requires the task's four
+   5 // original arms to reproduce the original cubic-exit records field by field.
+   6 // Not verified here (needs the graph): the Kenyon-cell activity in each frame, the test scores, the filler code's cells
+   7 // and the feedback cut's effect. The original arms' exact reproduction is the evidence that the graph path is intact.
+   8 import assert from 'node:assert/strict';
+   9 import { createHash } from 'node:crypto';
+  10 import { createReadStream, existsSync, readFileSync, writeFileSync } from 'node:fs';
+  11 import { createInterface } from 'node:readline';
+  12 import { parseArgs } from 'node:util';
+  13 import { replayFrame } from './audit-eye-memory.mjs';
+  14 import { ReplayDiary, Stream, hashStimulus } from '../../src/neural-learning/replay-diary-v1.mjs';
+  15 import { planArm } from '../../src/neural-learning/replay-arms-v1.mjs';
+  16 import { ARMS, CONTROLS, TASK_ARMS, stage1Verdict } from '../../src/neural-learning/replay-stage1-rules-v1.mjs';
+  17 
+  18 const { values: a } = parseArgs({ options: { run: { type: 'string' }, original: { type: 'string' }, out: { type: 'string' }, dry: { type: 'boolean' } } });
+  19 assert(a.run && a.original && a.out && !existsSync(a.out), 'Require --run DIR --original ORIGINAL_RUN --out NEW_FILE [--dry]');
+  20 const FULL_SEEDS = [4101, 4102, 4103, 4104, 4105, 4106];
+  21 const REQUIRED_PINS = ['.cache/full.npz', '.cache/flywire-annotations-v2.1.0.tsv', '.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs',
+  22   '.codebase/src/neural-learning/replay-diary-v1.mjs', '.codebase/src/neural-learning/replay-arms-v1.mjs', '.codebase/src/neural-learning/replay-stage1-rules-v1.mjs',
+  23   '.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs', '.codebase/scripts/neural-learning/audit-eye-memory.mjs',
+  24   'runs/memory-retention-2026-11-01/eye-graph-memory-cubic-v1-recovery1/records.jsonl', 'research/reports/replay-diary-stage1-2026-11-23/protocol.md'];
+  25 const sha = x => createHash('sha256').update(x).digest('hex');
+  26 const stateHash = s => { const h = createHash('sha256'); for (const k of ['gains', 'traces', 'states']) h.update(Buffer.from(Float64Array.from(s[k]).buffer)); return h.update(JSON.stringify([s.time, s.pulses])).digest('hex'); };
+  27 const rngFor = seed => () => { let t = seed += 0x6D2B79F5; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  28 const ARM_KEY = { informative: 0x11, absent: 0x22, shuffled: 0x33, disabled: 0x44, diary: 0x55 };
+  29 const scaleOf = (valence, now) => (valence ? Math.max(0, Math.min(1, (1.2 - (valence === 'reward' ? 1 : -1) * now) / 2.4)) : 0);
+  30 const levelOf = (valence, scale) => 0.75 + (valence === 'reward' ? 0.75 : valence === 'punish' ? -0.75 : 0) * scale;
+  31 
+  32 // Run identity: complete, every required pin present and unchanged, limits kept.
+  33 const manifest = JSON.parse(readFileSync(`${a.run}/manifest.json`, 'utf8'));
+  34 assert.equal(manifest.status, 'complete');
+  35 for (const p of REQUIRED_PINS) assert(p in manifest.pins, `Required pin missing: ${p}`);
+  36 for (const [p, h] of Object.entries(manifest.pins)) assert.equal(sha(readFileSync(p)), h, `Pin changed: ${p}`);
+  37 assert(manifest.invocationMaxRssMiB <= 2048, 'RSS limit exceeded');
+  38 assert(manifest.invocationWall <= manifest.limits.wallSeconds, 'Wall limit exceeded');
+  39 const n = Number(manifest.settings.items), delaySteps = Number(manifest.settings.delaySteps);
+  40 const seeds = Array.from({ length: Number(manifest.settings.seeds) }, (_, i) => Number(manifest.settings.first) + i);
+  41 const rows = readFileSync(`${a.run}/records.jsonl`, 'utf8').trim().split('\n').map(JSON.parse);
+  42 const original = readFileSync(`${a.original}/records.jsonl`, 'utf8').trim().split('\n').map(JSON.parse);
+  43 assert.equal(sha(readFileSync(`${a.original}/records.jsonl`)), manifest.pins['runs/memory-retention-2026-11-01/eye-graph-memory-cubic-v1-recovery1/records.jsonl'], 'Original records are not the pinned ones');
+  44 const rec = (seed, arm) => rows.find(r => r.seed === seed && r.arm === arm);
+  45 const report = { run: a.run, manifestSha256: sha(readFileSync(`${a.run}/manifest.json`)), seeds, dry: !!a.dry, arms: {}, notChecked: [] };
+  46 const missing = seeds.flatMap(s => ARMS.filter(arm => !rec(s, arm)).map(arm => `${s}/${arm}`));
+  47 if (missing.length || rows.length !== seeds.length * ARMS.length) {
+  48   writeFileSync(a.out, JSON.stringify({ ...report, status: 'audit-incomplete', verdict: { verdict: 'inconclusive: incomplete run' }, missing }, null, 1) + '\n', { flag: 'wx' });
+  49   console.log(JSON.stringify({ status: 'audit-incomplete', missing })); process.exit(1);
+  50 }
+  51 
+  52 // Read one arm's receipts. Returns its tokens (trials, lessons, replays, tests in order), with every local update replayed.
+  53 async function readArm(seed, arm, file, record) {
+  54   let start, state, rng, frames = 0, trials = 0, ended = false, lastChange = null, restored = false;
+  55   const tokens = [], tests = {}, trialList = [], valences = {};
+  56   for await (const line of createInterface({ input: createReadStream(file), crlfDelay: Infinity })) {
+  57     const r = JSON.parse(line);
+  58     assert(!ended, 'Data after end');
+  59     if (r.kind === 'start') {
+  60       assert(!start); start = r; state = structuredClone(r.initial); assert.equal(stateHash(state), r.localHash);
+  61       assert(state.gains.every(v => v === 1) && state.traces.every(v => v === 0) && state.time === 0 && state.pulses === 0);
+  62       rng = rngFor((seed ^ (ARM_KEY[arm] ?? 0)) >>> 0);
+  63       continue;
+  64     }
+  65     assert(start, 'Missing start');
+  66     if (r.kind === 'frame') {
+  67       assert.equal(r.frame, frames++);
+  68       const g0 = [...state.gains]; replayFrame(state, start.config, start.mapping, r);
+  69       let changed = 0, absChange = 0; state.gains.forEach((g, i) => { if (g !== g0[i]) { changed++; absChange += Math.abs(g - g0[i]); } });
+  70       lastChange = { frame: r.frame, changed, absChange };
+  71     } else if (r.kind === 'trial') {
+  72       trials++; assert.equal(r.context.trial, trials); assert.equal(r.good, r.context.phase === 'REV' ? 1 : 0);
+  73       assert.equal(r.unknown, trials % 8 === 0, 'Unknown flag');
+  74       if (ARM_KEY[arm] !== undefined) assert.equal(r.choice, rng() < 1 / (1 + Math.exp((r.scores[1] - r.scores[0]) / 0.1)) ? 0 : 1);
+  75       const item = start.items[r.context.item], cert = r.certificate;
+  76       assert.equal(cert.criterion, 'assigned-action-association-v1'); assert.equal(cert.fen, item.fen); assert.deepEqual(cert.moves, item.moves);
+  77       assert.equal(cert.chosenMove, item.moves[r.choice]); assert.equal(cert.goodMove, item.moves[r.good]); assert.equal(cert.known, !r.unknown);
+  78       if (r.unknown || ['absent', 'disabled'].includes(arm)) assert.equal(r.valence, null);
+  79       else if (['informative', 'diary'].includes(arm)) assert.equal(r.valence, r.choice === r.good ? 'reward' : 'punish');
+  80       else assert(['reward', 'punish'].includes(r.valence));
+  81       assert.equal(r.scale, scaleOf(r.valence, r.now)); assert.equal(r.level, levelOf(r.valence, r.scale));
+  82       if (r.valence) (valences[r.context.phase] ??= []).push(r.valence);
+  83       const tr = { item: r.context.item, choice: r.choice, unknown: r.unknown, valence: r.valence };
+  84       trialList.push(tr); tokens.push({ t: 'trial', ...tr });
+  85     } else if (r.kind === 'lesson') {
+  86       assert.equal(arm, 'diary'); assert.equal(sha(JSON.stringify(r.receipt)), r.receiptHash, 'Receipt hash');
+  87       const last = trialList.at(-1), item = start.items[last.item];
+  88       assert.equal(r.receipt.trial, trials); assert.equal(r.receipt.valence, last.valence);
+  89       assert.equal(r.receipt.stimulusHash, hashStimulus(item.images[last.choice]), 'Receipt stimulus');
+  90       tokens.push({ t: 'lesson', receipt: r.receipt, receiptHash: r.receiptHash });
+  91     } else if (r.kind === 'replay') {
+  92       if (r.action !== 'skip') {
+  93         assert(arm !== 'disabled');
+  94         assert.equal(r.frame, lastChange.frame, 'Replay is not bound to its teaching frame');
+  95         assert.equal(r.changed, lastChange.changed); assert(Math.abs(r.absChange - lastChange.absChange) <= 1e-12);
+  96       }
+  97       if (r.action === 'replay') { assert.equal(r.scale, scaleOf(r.valence, r.now)); assert.equal(r.level, levelOf(r.valence, r.scale)); }
+  98       else if (r.action === 'filler') assert.equal(r.level, r.valence === 'reward' ? 1.5 : 0);
+  99       tokens.push({ t: 'replay', action: r.action, ref: r.ref ?? null, valence: r.valence ?? null, cut: !!r.cut, lessonIndex: r.lessonIndex ?? null });
+ 100     } else if (r.kind === 'test') {
+ 101       assert.equal(r.localHash, stateHash(state)); tests[r.name] = r.results;
+ 102       const suffix = file.slice(file.lastIndexOf('frames-') + 7, -6), saved = JSON.parse(readFileSync(`${a.run}/snapshot-${suffix}-${r.name}.json`, 'utf8'));
+ 103       assert.equal(stateHash(saved.snapshot), r.localHash); assert.deepEqual(saved.tests, r.results);
+ 104       assert.equal(saved.diary ? sha(saved.diary) : null, r.diarySha256 ?? null, 'Saved diary differs from its receipt');
+ 105       tokens.push({ t: 'test', name: r.name, hash: r.localHash, diarySha256: r.diarySha256 ?? null });
+ 106     } else if (r.kind === 'fresh-restore') { assert.equal(r.after, r.before); assert.equal(r.before, stateHash(state)); restored = true; }
+ 107     else if (r.kind === 'end') { assert.equal(r.frames, frames); assert.equal(r.finalState, stateHash(state)); ended = true; }
+ 108     else assert.fail(`Unknown receipt ${r.kind}`);
+ 109   }
+ 110   assert(ended, 'Missing end'); assert.equal(trials, 24 * (n + 1));
+ 111   const teaching = tokens.filter(x => x.t === 'replay' && x.action !== 'skip').length;
+ 112   assert.equal(frames, arm === 'disabled' ? 0 : trials * 7 + teaching + delaySteps, 'Frame count');
+ 113   if (record) { assert.deepEqual(tests, record.tests); assert.equal(stateHash(state), record.finalLocalState); assert.equal(frames, record.frames); }
+ 114   return { start, tokens, tests, trialList, valences, frames, restored, finalState: stateHash(state) };
+ 115 }
+ 116 
+ 117 const refOf = (items, code) => { const s = JSON.stringify(code); for (const [j, x] of items.entries()) for (const [k, c] of x.images.entries()) if (JSON.stringify(c) === s) return [j, k]; assert.fail('Stimulus is not a lesson image'); };
+ 118 
+ 119 // Expected token order. A lesson's replay runs before the next known trial, or after the block's test if none follows.
+ 120 function schedule(trials, perLesson, afterTest, testExtra = () => ({})) {
+ 121   const out = []; let pending = null;
+ 122   trials.forEach(tr => {
+ 123     if (!tr.unknown && pending) { out.push(pending); pending = null; }
+ 124     out.push({ t: 'trial', item: tr.item, choice: tr.choice, unknown: tr.unknown, valence: tr.valence });
+ 125     if (tr.valence) { const x = perLesson(tr); out.push(...x.now); pending = x.replay; }
+ 126     if (!tr.endOfBlock) return;
+ 127     out.push({ t: 'test', name: tr.block < n ? `T${tr.block}` : 'Rev', ...testExtra() });
+ 128     if (pending) { out.push(pending); pending = null; }
+ 129     if (tr.block < n) out.push(...afterTest(tr.block));
+ 130     if (tr.block === n - 1) out.push({ t: 'test', name: 'Delay', ...testExtra() });
+ 131   });
+ 132   return out;
+ 133 }
+ 134 // Diary arm: rebuilt from its own lesson receipts with a fresh diary.
+ 135 function expectedDiary(seed, items, trials, receipts) {
+ 136   const diary = new ReplayDiary({ capacity: Math.ceil((n + 1) * 24 / 4), runSeed: seed });
+ 137   let li = 0;
+ 138   return schedule(trials, tr => {
+ 139     const r0 = receipts[li++];
+ 140     assert.equal(r0.receipt.lessonIndex, li);
+ 141     diary.admit({ stimulus: items[tr.item].images[tr.choice], teaching: { kind: tr.valence }, lessonIndex: li, receiptHash: r0.receiptHash });
+ 142     const r = diary.nextReplay(li);
+ 143     return { now: [{ t: 'lesson', receipt: r0.receipt, receiptHash: r0.receiptHash }],
+ 144       replay: r ? { t: 'replay', action: 'replay', ref: refOf(items, r.stimulus), valence: r.teaching.kind, cut: false, lessonIndex: r.lessonIndex }
+ 145         : { t: 'replay', action: 'skip', ref: null, valence: null, cut: false, lessonIndex: null } };
+ 146   }, () => [], () => ({ diarySha256: sha(diary.state()) }));
+ 147 }
+ 148 // Yoked arms: the same trials, and replays planned from the diary arm's published log.
+ 149 function expectedYoked(arm, items, dia, trials) {
+ 150   const blocks = [...items.map((_, j) => ({ name: `B${j}`, events: dia.events[`B${j}`] })), { name: 'REV', events: dia.events.REV }];
+ 151   const plan = arm === 'feedbackcut' ? planArm('diary', blocks, () => assert.fail('no draws'))
+ 152     : CONTROLS.includes(arm) ? (s => planArm(arm, blocks, m => s.uniformInt(m)))(new Stream(dia.seed, arm === 'filler' ? 'filler' : 'shuffle')) : null;
+ 153   const tok = x => x.kind === 'skip' ? { t: 'replay', action: 'skip', ref: null, valence: null, cut: false, lessonIndex: null }
+ 154     : x.kind === 'filler' ? { t: 'replay', action: 'filler', ref: null, valence: x.valence, cut: false, lessonIndex: null }
+ 155     : { t: 'replay', action: 'replay', ref: refOf(items, x.code), valence: x.valence, cut: arm === 'feedbackcut', lessonIndex: null };
+ 156   const ev = blocks.map(() => 0);
+ 157   return schedule(trials, tr => ({ now: [], replay: plan ? tok(plan.now[tr.block][ev[tr.block]++]) : null }), bi => (plan ? plan.afterTest[bi].map(tok) : []), () => ({ diarySha256: null }));
+ 158 }
+ 159 const strip = toks => toks.map(x => (x.t === 'test' ? { t: 'test', name: x.name, diarySha256: x.diarySha256 } : x));
+ 160 
+ 161 for (const seed of seeds) {
+ 162   const read = {};
+ 163   for (const arm of ARMS) read[arm] = await readArm(seed, arm, `${a.run}/frames-${seed}-${arm}.jsonl`, rec(seed, arm));
+ 164   const items = read.diary.start.items;
+ 165   for (const arm of ARMS) assert.deepEqual(read[arm].start.items, items, 'Arms saw different items');
+ 166   // Seed commit binds the records and every artifact file.
+ 167   const commit = JSON.parse(readFileSync(`${a.run}/seed-${seed}.json`, 'utf8'));
+ 168   assert.deepEqual(commit.records, rows.filter(r => r.seed === seed), `${seed}: commit records differ`);
+ 169   for (const [f, h] of Object.entries(commit.files)) assert.equal(sha(readFileSync(`${a.run}/${f}`)), h, `${seed}: ${f} differs from its commit`);
+ 170   // The task's original arms reproduce the original run field by field; the shuffled arm's pulses are the informative arm's, permuted.
+ 171   const sameAsOriginal = manifest.settings.items === '4' && manifest.settings.delaySteps === '400';
+ 172   if (!sameAsOriginal) report.notChecked.push(`${seed}: original reproduction (settings differ from the original)`);
+ 173   for (const arm of sameAsOriginal ? TASK_ARMS : []) {
+ 174     const o = original.find(r => r.seed === seed && r.arm === arm); assert(o, `No original record ${seed}/${arm}`);
+ 175     for (const k of Object.keys(o)) assert.deepEqual(rec(seed, arm)[k], o[k], `${seed}/${arm}.${k} does not reproduce the original`);
+ 176   }
+ 177   Object.entries(rec(seed, 'informative').realized).forEach(([block, list], b) => {
+ 178     const x = [...list], r = rngFor((seed ^ 0x77 ^ b) >>> 0);
+ 179     for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; }
+ 180     assert.deepEqual(read.shuffled.valences[block] ?? [], x, `${seed}: shuffled pulses in ${block}`);
+ 181   });
+ 182   // Diary arm rebuilt from receipts; each replay is the latest earlier, unsuperseded lesson for its input.
+ 183   const trials = read.diary.trialList.map((tr, i) => ({ ...tr, block: Math.floor(i / 24), endOfBlock: i % 24 === 23 }));
+ 184   const receipts = read.diary.tokens.filter(x => x.t === 'lesson');
+ 185   assert.deepEqual(strip(read.diary.tokens), expectedDiary(seed, items, trials, receipts), `${seed}: diary does not rebuild from its receipts`);
+ 186   const latest = new Map();
+ 187   for (const x of read.diary.tokens) {
+ 188     if (x.t === 'lesson') { const tr = read.diary.trialList[x.receipt.trial - 1]; latest.set(JSON.stringify([tr.item, tr.choice]), x.receipt); }
+ 189     if (x.t === 'replay' && x.action === 'replay') { const l = latest.get(JSON.stringify(x.ref)); assert(l && l.lessonIndex === x.lessonIndex && l.valence === x.valence, `${seed}: replay is not the latest lesson for its input`); }
+ 190   }
+ 191   for (const arm of ['nodiary', ...CONTROLS, 'feedbackcut'])
+ 192     assert.deepEqual(strip(read[arm].tokens), expectedYoked(arm, items, rec(seed, 'diary'), trials), `${seed}/${arm}: trials, replays or their order differ from the diary arm's log`);
+ 193   // First-block snapshot: every replay control equals the diary arm bit for bit (design 7.2).
+ 194   const t0 = read.diary.tokens.find(x => x.name === 'T0').hash;
+ 195   for (const arm of CONTROLS) assert.equal(read[arm].tokens.find(x => x.name === 'T0').hash, t0, `${seed}/${arm}: first-block snapshot differs from the diary arm`);
+ 196   if (seed === seeds[0]) {
+ 197     const restored = await readArm(seed, 'informative', `${a.run}/frames-${seed}-informative-restored.jsonl`, null);
+ 198     assert(restored.restored, 'Restore receipt missing'); assert.deepEqual(restored.tests, rec(seed, 'informative').tests); assert.equal(restored.finalState, rec(seed, 'informative').finalLocalState);
+ 199   }
+ 200   report.arms[seed] = Object.fromEntries(ARMS.map(arm => [arm, { frames: read[arm].frames, teachingReplays: read[arm].tokens.filter(x => x.t === 'replay' && x.action !== 'skip').length, fillerOverlap: rec(seed, arm).fillerOverlap }]));
+ 201 }
+ 202 // Resume lineage: every copied file is listed with the hash it has now.
+ 203 if (existsSync(`${a.run}/resume.json`)) for (const c of JSON.parse(readFileSync(`${a.run}/resume.json`, 'utf8')).copied) assert.equal(sha(readFileSync(`${a.run}/${c.file}`)), c.sha256, `Copied file changed: ${c.file}`);
+ 204 report.checks = ['required pins', 'limits', 'every local update replayed', 'trial, certificate and replay formulas', 'replay connection changes', 'frame counts', 'snapshots and saved diaries',
+ 205   'seed commits', 'original arms reproduce original run', 'shuffled pulses', 'diary rebuilt from receipts', 'replays are latest unsuperseded lessons', 'yoked trials, replays and order', 'first-block snapshots equal', 'restore', 'resume lineage'];
+ 206 report.notChecked.push('Kenyon-cell activity in frames, test scores, filler code cells and the feedback cut effect (need the graph)');
+ 207 // The verdict is computed only for the frozen six-seed roster and never for the dry run (protocol: no outcome before the full run).
+ 208 if (a.dry) report.verdict = { verdict: 'not computed: dry run' };
+ 209 else { assert.deepEqual(seeds, FULL_SEEDS, 'Verdict needs the frozen six seeds'); report.verdict = stage1Verdict(rows, seeds, n); }
+ 210 report.status = 'audit-passed';
+ 211 writeFileSync(a.out, JSON.stringify(report, null, 1) + '\n', { flag: 'wx' });
+ 212 console.log(JSON.stringify({ status: report.status, verdict: report.verdict.verdict }));
+
+ succeeded in 573ms:
+   1 // Stage 1 pass rules of the replay diary (design section 7.3), frozen in
+   2 // research/reports/replay-diary-stage1-2026-11-23/protocol.md before any run. Pure arithmetic on records.
+   3 // A record is { seed, arm, tests: { T0..T{n-1}, Delay, Rev: [{ mNorm, greedy }] } }; an item is correct when mNorm > 0.
+   4 
+   5 export const TASK_ARMS = ['informative', 'absent', 'shuffled', 'disabled'];
+   6 export const CONTROLS = ['nooldreplays', 'filler', 'nopulse', 'eventshuffle', 'moved'];
+   7 export const ARMS = [...TASK_ARMS, 'diary', 'nodiary', ...CONTROLS, 'feedbackcut'];
+   8 
+   9 const median = xs => { const s = [...xs].sort((p, q) => p - q), i = s.length >> 1; return s.length % 2 ? s[i] : (s[i - 1] + s[i]) / 2; };
+  10 const ratio = (n, d) => (d > 0 ? n / d : 0);
+  11 const m = (r, t, j) => {
+  12   const x = r.tests[t][j];
+  13   if (!Number.isFinite(x.mNorm) || x.greedy !== (x.mNorm > 0)) throw Error(`Bad test value ${r.seed}/${r.arm}/${t}/${j}`);
+  14   return x.mNorm;
+  15 };
+  16 const range = (from, to) => Array.from({ length: to - from }, (_, i) => from + i);
+  17 
+  18 // Tests after new learning, each with the items it judges and the margin each is compared with.
+  19 export function laterTests(n) {
+  20   return [
+  21     ...range(1, n).map(k => ({ name: `T${k}`, items: range(0, k), base: j => `T${j}` })),
+  22     { name: 'Rev', items: range(1, n), base: () => 'Delay' },
+  23   ];
+  24 }
+  25 const kept = (r, t) => t.items.filter(j => m(r, t.name, j) > 0).length;
+  26 const keptRatio = (r, t) => median(t.items.map(j => ratio(m(r, t.name, j), m(r, t.base(j), j))));
+  27 
+  28 export function seedRules(byArm, n) {
+  29   const D = byArm.diary, N = byArm.nooldreplays, last = `T${n - 1}`, tests = laterTests(n);
+  30   const endTest = tests.find(t => t.name === last), revTest = tests.find(t => t.name === 'Rev');
+  31   const rule1 = range(0, n).every(j => m(D, `T${j}`, j) > 0 && m(D, `T${j}`, j) >= 0.20);
+  32   const rule2 = kept(D, endTest) === endTest.items.length && keptRatio(D, endTest) >= 0.5;
+  33   const reversed = m(D, 'Rev', 0) > 0 && m(D, 'Rev', 0) >= 0.15;
+  34   const rule3 = reversed && kept(D, revTest) === revTest.items.length && keptRatio(D, revTest) >= 0.8;
+  35   const delayKept = r => range(0, n).filter(j => m(r, 'Delay', j) > 0).length;
+  36   const rule4 = delayKept(D) >= delayKept(N);
+  37   // Damage in the no-old-replays arm: among items that arm had learned (correct at the earlier test), one is lost or their
+  38   // median ratio is below the mark, at the end of learning or after reversal. An item never learned cannot be forgotten.
+  39   const loss = (r, t, mark) => {
+  40     const learned = t.items.filter(j => m(r, t.base(j), j) > 0);
+  41     return learned.length > 0 && (learned.some(j => m(r, t.name, j) <= 0) || median(learned.map(j => ratio(m(r, t.name, j), m(r, t.base(j), j)))) < mark);
+  42   };
+  43   const damaged = { [last]: loss(N, endTest, 0.5), Rev: loss(N, revTest, 0.8) };
+  44   const fillerUninformative = tests.some(t => kept(byArm.filler, t) < kept(N, t));
+  45   const judged = CONTROLS.filter(c => !(c === 'filler' && fillerUninformative));
+  46   const atLeast = judged.every(c => tests.every(t => kept(D, t) >= kept(byArm[c], t)));
+  47   // How each required win was won: by more items kept, or (same count) by a higher median ratio, which is relative retention only.
+  48   const winBy = (c, t) => (!damaged[t.name] ? 'not required' : kept(D, t) > kept(byArm[c], t) ? 'count'
+  49     : kept(D, t) === kept(byArm[c], t) && keptRatio(D, t) > keptRatio(byArm[c], t) ? 'ratio' : 'lost');
+  50   const wins = Object.fromEntries(judged.map(c => [c, Object.fromEntries([endTest, revTest].map(t => [t.name, winBy(c, t)]))]));
+  51   const beats = Object.values(wins).every(w => Object.values(w).every(x => x !== 'lost'));
+  52   const rule5 = atLeast && beats;
+  53   const perArm = Object.fromEntries(Object.entries(byArm).map(([arm, r]) => [arm, {
+  54     kept: Object.fromEntries(tests.map(t => [t.name, kept(r, t)])),
+  55     keptRatio: Object.fromEntries(tests.map(t => [t.name, keptRatio(r, t)])),
+  56     delayKept: delayKept(r),
+  57     delayRatio: median(range(0, n).map(j => ratio(m(r, 'Delay', j), m(r, last, j)))),
+  58   }]));
+  59   return { rule1, rule2, rule3, reversedItem: reversed, rule4, rule5, ruleParts: { atLeast, beats }, wins, damaged, fillerUninformative, perArm };
+  60 }
+  61 
+  62 // Original cubic-exit marks R1-R4 (six-seed medians), applied to any arm's records.
+  63 export function originalMarks(rs, n) {
+  64   const all = range(0, n), old = all.slice(0, n / 2), last = `T${n - 1}`;
+  65   const share = (r, t, js) => js.filter(j => m(r, t, j) > 0).length / js.length;
+  66   const own = all.map(j => ({ m: median(rs.map(r => m(r, `T${j}`, j))), g: rs.filter(r => m(r, `T${j}`, j) > 0).length / rs.length }));
+  67   const r2 = { share: median(rs.map(r => share(r, last, old))), ratio: median(rs.map(r => median(old.map(j => ratio(m(r, last, j), m(r, `T${j}`, j)))))) };
+  68   const r3 = { item: median(rs.map(r => m(r, 'Rev', 0))), greedy: rs.filter(r => m(r, 'Rev', 0) > 0).length / rs.length, others: median(rs.map(r => median(all.slice(1).map(j => ratio(m(r, 'Rev', j), m(r, 'Delay', j)))))) };
+  69   const r4 = { share: median(rs.map(r => share(r, 'Delay', all))), ratio: median(rs.map(r => median(all.map(j => ratio(m(r, 'Delay', j), m(r, last, j)))))) };
+  70   return {
+  71     R1: { pass: own.every(x => x.m >= 0.2 && x.g >= 0.9), observed: own },
+  72     R2: { pass: r2.share >= 0.9 && r2.ratio >= 0.5, observed: r2 },
+  73     R3: { pass: r3.item >= 0.15 && r3.greedy >= 0.9 && r3.others >= 0.8, observed: r3 },
+  74     R4: { pass: r4.share >= 0.9 && r4.ratio >= 0.7, observed: r4 },
+  75   };
+  76 }
+  77 
+  78 export function stage1Verdict(rows, seeds, n = 4) {
+  79   const bySeed = Object.fromEntries(seeds.map(s => [s, Object.fromEntries(rows.filter(r => r.seed === s).map(r => [r.arm, r]))]));
+  80   for (const r of rows) if (!seeds.includes(r.seed) || !ARMS.includes(r.arm)) throw Error(`Unexpected record ${r.seed}/${r.arm}`);
+  81   if (new Set(rows.map(r => `${r.seed}/${r.arm}`)).size !== rows.length) throw Error('Duplicate record');
+  82   const complete = seeds.every(s => ARMS.every(arm => bySeed[s][arm]));
+  83   if (!complete) return { verdict: 'inconclusive: incomplete run', complete };
+  84   const perSeed = Object.fromEntries(seeds.map(s => [s, seedRules(bySeed[s], n)]));
+  85   const S = Object.values(perSeed), every = k => S.every(x => x[k]);
+  86   const prerequisite = S.some(x => Object.values(x.damaged).some(Boolean));
+  87   const passes = every('rule1') && every('rule2') && every('rule3') && every('rule4') && every('rule5');
+  88   // The filler control must count in at least one damaged seed, or extra practice is not excluded.
+  89   const fillerCounts = S.some(x => Object.values(x.damaged).some(Boolean) && !x.fillerUninformative);
+  90   const verdict = !prerequisite ? 'cannot test: the no-old-replays arm showed no damage after new learning'
+  91     : !every('rule1') ? 'uninterpretable: the diary arm did not acquire every item'
+  92     : passes && !fillerCounts ? 'partial: rules 1-5 hold, but the filler control was uninformative in every damaged seed, so extra practice is not excluded'
+  93     : passes ? 'pass'
+  94     : every('rule2') && every('rule5') && !every('reversedItem') ? 'fail: the diary blocks correction (reversed item)'
+  95     : 'fail';
+  96   const marks = Object.fromEntries(ARMS.map(arm => [arm, originalMarks(seeds.map(s => bySeed[s][arm]), n)]));
+  97   const ratioOnlyWins = S.flatMap(x => Object.values(x.wins).flatMap(w => Object.values(w))).filter(x => x === 'ratio').length;
+  98   return { verdict, complete, prerequisite, fillerCounts, ratioOnlyWins, perSeed, originalMarksByArm: marks };
+  99 }
+
+ succeeded in 652ms:
+   1 // Stage 1 of the replay diary (documentation/design/neural-learning/replay-diary-memory-design-2026-11-17.md, section 7.3).
+   2 // Adds the diary arm and seven yoked arms (no diary, five replay controls, feedback cut) to the cubic-exit harness
+   3 // (run-eye-graph-memory-cubic.mjs, left unchanged). Frozen rules: research/reports/replay-diary-stage1-2026-11-23/protocol.md.
+   4 // Seed-level resume: --resume-from OLD_RUN copies every finished seed byte for byte after checking pins and settings.
+   5 // Cubic-exit development comparison, cubic-exit-spec.md; generated from the preserved v1 runner.
+   6 // Closed-loop real-graph memory through Eyes v1 (eye-graph-memory-spec.md). Arbitrary consequences, no chess meaning. Development only.
+   7 // shortcut: the rank code is computed from an eye pass at naive gains and relayed as KC current; replace with a modelled KC threshold/APL stage if this path holds.
+   8 import { createHash } from 'node:crypto';
+   9 import { appendFileSync, copyFileSync, createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync, renameSync } from 'node:fs';
+  10 import { createInterface } from 'node:readline';
+  11 import { parseArgs } from 'node:util';
+  12 import os from 'node:os';
+  13 import { Chess } from 'chess.js';
+  14 import { loadGraph, readNpz } from '../../src/runtime/graph.mjs';
+  15 import { SparseTrainer, random } from '../../src/supervised-baselines/trainer.mjs';
+  16 import { createEyesV1, loadRetina } from '../../src/chess-input/eyes-v1.mjs';
+  17 import { mulberry32 } from '../../src/neural-learning/memory-assay-fixture.mjs';
+  18 import { LocalCubicReservoirMemory } from '../../src/neural-learning/local-cubic-reservoir-memory.mjs';
+  19 import { predictionScale } from '../../src/neural-learning/memory-assay-rule-prediction-scaled.mjs';
+  20 import { neuronReaderCells, readNeurons } from '../../src/neural-learning/neuron-reader.mjs';
+  21 import { ReplayDiary, Stream, hashStimulus } from '../../src/neural-learning/replay-diary-v1.mjs';
+  22 import v8 from 'node:v8';
+  23 import { planArm } from '../../src/neural-learning/replay-arms-v1.mjs';
+  24 
+  25 const { values: a } = parseArgs({ options: { out: { type: 'string' }, seeds: { type: 'string', default: '6' }, first: { type: 'string', default: '4101' }, items: { type: 'string', default: '4' }, 'delay-steps': { type: 'string', default: '400' }, 'cpu-duty': { type: 'string', default: '0.5' }, probe: { type: 'boolean' }, 'resume-from': { type: 'string' } } });
+  26 if (a['cpu-duty'] !== '0.5') throw Error('This registration requires --cpu-duty 0.5');
+  27 if (!a.out || existsSync(a.out)) throw Error('Require fresh --out DIR');
+  28 if (v8.getHeapStatistics().heap_size_limit > 320 * 2 ** 20) throw Error('Launch with node --max-old-space-size=256');
+  29 mkdirSync(a.out, { recursive: true });
+  30 const WINNERS = 20, ITEMS = Number(a.items), TEMPERATURE = 0.1, TONIC = 0.75, ETA = 2, V0 = 1.2, TRIALS = 24, DELAY_STEPS = Number(a['delay-steps']);
+  31 // Diary capacity: one quarter of the planned lessons, counting every trial (an upper bound), fixed before data.
+  32 const DIARY_CAPACITY = Math.ceil((ITEMS + 1) * TRIALS / 4);
+  33 const COMPARTMENTS = [['MBON05', 'PAM08'], ['MBON07', 'PAM11']];
+  34 const WALL_SECONDS = 50400; // 14 h: planning estimate is 6-7 h; the original 3 h guard would stop this workload
+  35 const ARMS_PER_SEED = 12;
+  36 const started = performance.now();
+  37 const guard = () => { if (process.memoryUsage().rss > 2048 * 2 ** 20 || os.freemem() < 256 * 2 ** 20 || performance.now() - started > WALL_SECONDS * 1000) throw Error('Resource guard'); };
+  38 const sha = v => createHash('sha256').update(v).digest('hex');
+  39 const atomic = (file, value) => { writeFileSync(file + '.partial', JSON.stringify(value) + '\n'); renameSync(file + '.partial', file); };
+  40 const sleepWord = new Int32Array(new SharedArrayBuffer(4));
+  41 const paceModel = model => {
+  42   const raw = model.forward.bind(model);
+  43   model.forward = (...args) => { guard(); const t = performance.now(), r = raw(...args); Atomics.wait(sleepWord, 0, 0, performance.now() - t); return r; };
+  44 };
+  45 const localHash = memory => { const h = createHash('sha256'); for (const x of [memory.gains, memory.traces, memory.states]) h.update(Buffer.from(x.buffer, x.byteOffset, x.byteLength)); return h.update(JSON.stringify([memory.time, memory.pulses])).digest('hex'); };
+  46 const pins = Object.fromEntries(['.cache/full.npz', '.cache/flywire-annotations-v2.1.0.tsv',
+  47   '.codebase/src/chess-input/eyes-v1.mjs', '.codebase/src/chess-input/eyes-v1-pictures.json',
+  48   '.codebase/src/neural-learning/neuron-reader.mjs', '.codebase/src/neural-learning/neuron-reader-cells.json',
+  49   '.codebase/src/neural-learning/local-cubic-reservoir-memory.mjs', '.codebase/src/neural-learning/local-reservoir-memory.mjs',
+  50   '.codebase/src/neural-learning/local-gated-memory.mjs', '.codebase/src/neural-learning/local-supralinear-reservoir-memory.mjs',
+  51   '.codebase/src/neural-learning/memory-assay-rule-prediction-scaled.mjs', '.codebase/src/neural-learning/memory-assay-fixture.mjs',
+  52   '.codebase/src/neural-learning/mushroom-body.mjs', '.codebase/src/supervised-baselines/trainer.mjs',
+  53   '.codebase/src/runtime/sparse-accumulator.mjs', '.codebase/src/runtime/graph.mjs',
+  54   'research/reports/memory-retention-continuation-2026-11-01/cubic-exit-spec.md',
+  55   '.codebase/scripts/neural-learning/run-eye-graph-memory-cubic.mjs',
+  56   '.codebase/src/neural-learning/replay-diary-v1.mjs', '.codebase/src/neural-learning/replay-arms-v1.mjs', 'package-lock.json',
+  57   '.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs', '.codebase/src/neural-learning/replay-stage1-rules-v1.mjs',
+  58   '.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs', '.codebase/scripts/neural-learning/audit-eye-memory.mjs',
+  59   'runs/memory-retention-2026-11-01/eye-graph-memory-cubic-v1-recovery1/records.jsonl', 'research/reports/replay-diary-stage1-2026-11-23/protocol.md'].map(p => [p, sha(readFileSync(p))]));
+  60 const settings = { seeds: a.seeds, first: a.first, items: a.items, delaySteps: a['delay-steps'] };
+  61 const head = { schema: 'replay-diary-cubic-v1', volume: 3, chapter: '4 Process; 5 Evidence', pid: process.pid, argv: process.argv, node: process.version, started: new Date().toISOString(), settings, pins, limits: { heapMiB: 256, rssMiB: 2048, freeMiB: 256, cpuDuty: .5, wallSeconds: WALL_SECONDS } };
+  62 atomic(`${a.out}/manifest.json`, { ...head, status: 'running' });
+  63 const fail = (e, status = 'failed') => { atomic(`${a.out}/manifest.json`, { ...head, status, ended: new Date().toISOString(), error: String(e?.stack ?? e) }); console.error(e); process.exit(1); };
+  64 process.on('uncaughtException', e => fail(e)); process.on('unhandledRejection', e => fail(e));
+  65 for (const sig of ['SIGINT', 'SIGTERM', 'SIGBREAK', 'SIGHUP']) process.on(sig, () => fail(`signal ${sig}`, 'interrupted'));
+  66 
+  67 const graph = loadGraph('.cache/full.npz'), roots = readNpz('.cache/full.npz', ['root_ids']).root_ids;
+  68 const indexOf = new Map(Array.from(roots, (r, i) => [r.toString(), i])), kcs = [], dans = new Map(), mbons = new Set();
+  69 let header;
+  70 for await (const line of createInterface({ input: createReadStream('.cache/flywire-annotations-v2.1.0.tsv'), crlfDelay: Infinity })) {
+  71   const f = line.split('\t');
+  72   if (!header) { header = f; continue; }
+  73   const i = indexOf.get(f[header.indexOf('root_id')]), c = f[header.indexOf('cell_class')], t = f[header.indexOf('hemibrain_type')];
+  74   if (i === undefined) continue;
+  75   if (c === 'Kenyon_Cell') kcs.push(i);
+  76   if (c === 'MBON') mbons.add(i);
+  77   if (c === 'DAN') { if (!dans.has(t)) dans.set(t, []); dans.get(t).push(i); }
+  78 }
+  79 const kcSet = new Set(kcs), reader = {};
+  80 // Feedback cut (design 7.2, descriptive): every MBON-to-DAN connection, silenced during replay teaching passes only.
+  81 const danSet = new Set([...dans.values()].flat()), cutEdges = [];
+  82 for (const j of danSet) for (let e = graph.row[j]; e < graph.row[j + 1]; e++) if (mbons.has(graph.col[e])) cutEdges.push(e);
+  83 for (const c of neuronReaderCells.cells) (reader[c.type] ??= []).push(c.index);
+  84 const eyes = createEyesV1(loadRetina('.cache/full.npz'));
+  85 const eyeModel = new SparseTrainer(graph, { steps: 32, inputDim: 1, outputs: 1, seed: 47 });
+  86 paceModel(eyeModel);
+  87 eyeModel.forward([0]);
+  88 const eyeRest = Float32Array.from(eyeModel.h[32]);
+  89 const rise = (fen, uci) => { eyeModel.forward([0], eyes.encode(fen, uci).stimulation); const h = eyeModel.h[32]; return Float64Array.from(kcs, i => Math.max(0, h[i] - eyeRest[i])); };
+  90 // Seeded legal play from the start position; two moves per board, baseline over up to 12 legal moves. No puzzle file is opened.
+  91 function buildItems(seed) {
+  92   const rng = random(seed), list = [];
+  93   while (list.length < ITEMS) {
+  94     const b = new Chess();
+  95     for (let p = 0, plies = 6 + Math.floor(rng() * 40); p < plies && !b.isGameOver(); p++) { const ms = b.moves({ verbose: true }); b.move(ms[Math.floor(rng() * ms.length)]); }
+  96     const ms = b.moves({ verbose: true }).map(m => m.from + m.to + (m.promotion ?? ''));
+  97     if (b.isGameOver() || ms.length < 2) continue;
+  98     const pair = [ms.splice(Math.floor(rng() * ms.length), 1)[0], ms.splice(Math.floor(rng() * ms.length), 1)[0]];
+  99     const vs = [...pair, ...ms.slice(0, 10)].map(m => rise(b.fen(), m)), base = new Float64Array(kcs.length);
+ 100     for (const v of vs) for (let i = 0; i < v.length; i++) base[i] += v[i] / vs.length;
+ 101     const sd = new Float64Array(kcs.length);
+ 102     for (const v of vs) for (let i = 0; i < v.length; i++) sd[i] += (v[i] - base[i]) ** 2 / vs.length;
+ 103     const code = v => {
+ 104       const floor = 0.01 * Math.max(...v), c = v.map((x, i) => (sd[i] > 0 && x >= floor ? Math.max(0, x - base[i]) / Math.sqrt(sd[i]) : 0)), order = Array.from(c.keys()).filter(i => c[i] > 0).sort((p, q) => c[q] - c[p]).slice(0, WINNERS);
+ 105       return order.map((i, r) => ({ index: kcs[i], current: 1.5 - 0.6 * r / Math.max(1, order.length - 1) }));
+ 106     };
+ 107     list.push({ fen: b.fen(), moves: pair, images: [code(vs[0]), code(vs[1])] });
+ 108   }
+ 109   return list;
+ 110 }
+ 111 function makeWorld(seed) {
+ 112   const model = new SparseTrainer(graph, { steps: 8, inputDim: 1, outputs: 1, seed: 47 });
+ 113   paceModel(model);
+ 114   const groups = COMPARTMENTS.map(([m, d]) => {
+ 115     const edges = [], kc = [];
+ 116     for (const j of reader[m]) for (let e = graph.row[j]; e < graph.row[j + 1]; e++) if (kcSet.has(graph.col[e]) && graph.sign[e] === 1) { edges.push(e); kc.push(graph.col[e]); }
+ 117     return { mbonType: m, danType: d, edges, kc, dan: dans.get(d).map(index => ({ index })) };
+ 118   });
+ 119   const memory = new LocalCubicReservoirMemory(model, { groups }, { eta: ETA, V0 });
+ 120   const tonic = (level = TONIC) => COMPARTMENTS.flatMap(([, d]) => dans.get(d).map(index => ({ index, current: level })));
+ 121   model.forward([0], tonic());
+ 122   const rest = Float32Array.from(model.h[8]);
+ 123   return { model, memory, tonic, rest };
+ 124 }
+ 125 // Value: relative MBON response, mapped so naive is -.32 and a fully depressed response (gain .2) is +.32.
+ 126 function makeReadout(world, images) {
+ 127   const { model, tonic, rest } = world, naive = new Map();
+ 128   const raw = code => {
+ 129     model.forward([0], [...tonic(), ...code]);
+ 130     return COMPARTMENTS.map(([m]) => reader[m].reduce((s, i) => s + model.h[8][i] - rest[i], 0) / reader[m].length);
+ 131   };
+ 132   for (const c of images) naive.set(c, raw(c));
+ 133   return code => { const r = raw(code), n = naive.get(code); return 0.8 * (1 - (r[0] + r[1]) / (n[0] + n[1])) - 0.32; };
+ 134 }
+ 135 function runArm(seed, items, arm, yoked, opts = {}) {
+ 136   let w = makeWorld(seed), { model, memory, tonic, rest } = w;
+ 137   const images = items.flatMap(x => x.images);
+ 138   let value = makeReadout(w, images);
+ 139   const suffix = `${seed}-${arm}${opts.restore ? '-restored' : ''}`, frameFile = `${a.out}/frames-${suffix}.jsonl`;
+ 140   let frame = 0, context = { phase: 'initial' };
+ 141   const log = record => appendFileSync(frameFile, JSON.stringify(record) + '\n');
+ 142   log({ kind: 'start', seed, arm, config: memory.config, identity: memory.identity, mapping: memory.mapping, initial: memory.snapshot(), items, localHash: localHash(memory) });
+ 143   const localKcs = [...new Set(memory.mapping.groups.flatMap(g => g.kc))];
+ 144   const observe = dt => {
+ 145     const t = performance.now(), h = model.h[model.steps], c = memory.config, before = localHash(memory);
+ 146     const ks = localKcs.map(i => [i, Math.min(1, Math.max(0, h[i] - rest[i]) / c.activityScale)]).filter(([, k]) => k > c.theta);
+ 147     const ds = memory.mapping.groups.map(g => {
+ 148       let excess = 0, deficit = 0;
+ 149       for (const { index } of g.dan) { excess += Math.max(0, h[index] - rest[index]) / c.activityScale; deficit += Math.max(0, rest[index] - h[index]) / c.activityScale; }
+ 150       return { excess: excess / g.dan.length, deficit: deficit / g.dan.length };
+ 151     });
+ 152     memory.observe(rest, dt);
+ 153     log({ kind: 'frame', frame: frame++, context, dt, ks, ds, before, after: localHash(memory) });
+ 154     if (frame % 50 === 0) atomic(`${a.out}/progress.json`, { seed, arm, restored: !!opts.restore, frame, context, time: memory.time });
+ 155     Atomics.wait(sleepWord, 0, 0, performance.now() - t);
+ 156   };
+ 157   const rng = mulberry32((seed ^ { informative: 0x11, absent: 0x22, shuffled: 0x33, disabled: 0x44, diary: 0x55 }[arm] ^ 0) >>> 0), delayRng = mulberry32((seed ^ 0x6a09e667) >>> 0);
+ 158   const learns = arm !== 'disabled', tests = {}, realized = {}, pulses = {};
+ 159   const gainsHash = () => sha(Buffer.from(memory.gains.buffer));
+ 160   const stateHash = () => sha(JSON.stringify(memory.snapshot()));
+ 161   const initialGains = gainsHash();
+ 162   const look = (code, level, dt) => { model.forward([0], [...tonic(level), ...code]); if (learns) observe(dt); };
+ 163   const gap = dt => { model.h[8].set(rest); if (learns) observe(dt); }; // nothing active, so the settled rest pattern needs no graph pass
+ 164   const test = (name, goodOf) => {
+ 165     const before = stateHash();
+ 166     tests[name] = items.map((x, j) => { const good = goodOf(j), m = value(x.images[good]) - value(x.images[1 - good]); return { mNorm: m / 1.6, greedy: m > 0 }; });
+ 167     if (stateHash() !== before) throw Error('Test changed persistent state');
+ 168     const diaryState = diary ? diary.state() : null;
+ 169     atomic(`${a.out}/snapshot-${suffix}-${name}.json`, { seed, arm, phase: name, snapshot: memory.snapshot(), localHash: localHash(memory), tests: tests[name], diary: diaryState });
+ 170     log({ kind: 'test', name, results: tests[name], localHash: localHash(memory), diarySha256: diaryState && sha(diaryState) });
+ 171   };
+ 172   let trial = 0, cursor = {};
+ 173   // Replay arms (design section 4.2 and 7.2). Live diary arm: admits each lesson and replays one earlier entry.
+ 174   // Yoked replay arms: receive the diary arm's trials (opts.yoke) and its schedule of replay actions (opts.plan).
+ 175   const trialLog = {}, events = {}, lessonInfo = [null], lessonCount = { n: 0 };
+ 176   const diary = opts.diary ? new ReplayDiary({ capacity: DIARY_CAPACITY, runSeed: seed }) : null;
+ 177   const FILLER = kcs.slice(-WINNERS).map(index => ({ index, current: 1.2 })); // arbitrary non-chess pairing, fixed before data
+ 178   const refOf = code => { const s = JSON.stringify(code); for (const [j, x] of items.entries()) for (const [k, c] of x.images.entries()) if (JSON.stringify(c) === s) return [j, k]; throw Error('Replay input is not a lesson image'); };
+ 179   // One replay teaching pass (design 4.2), logged after the pass with its connection change (4.2 item 4; dopamine is in the frame's ds).
+ 180   const replayStep = action => {
+ 181     if (action.kind === 'skip') { log({ kind: 'replay', context, action: 'skip' }); return; }
+ 182     const g0 = Float64Array.from(memory.gains), change = () => { let n = 0, sum = 0; for (let i = 0; i < g0.length; i++) if (memory.gains[i] !== g0[i]) { n++; sum += Math.abs(memory.gains[i] - g0[i]); } return { changed: n, absChange: sum }; };
+ 183     if (action.kind === 'filler') { const level = action.valence === 'reward' ? 1.5 : 0; look(FILLER, level, 1); log({ kind: 'replay', context, action: 'filler', valence: action.valence, level, frame: frame - 1, ...change() }); return; }
+ 184     // The readout keys its naive baseline by image object, so map the stored payload back to the identical image.
+ 185     const ref = refOf(action.code), code = items[ref[0]].images[ref[1]], now = value(code);
+ 186     const pulse = action.valence === 'reward' ? 1.5 : action.valence === 'punish' ? 0 : TONIC;
+ 187     const f = action.valence ? predictionScale(now, action.valence === 'reward' ? 1 : -1, V0) : 0, level = TONIC + (pulse - TONIC) * f;
+ 188     if (opts.cut) for (const e of cutEdges) model.signedMagnitude[e] = 0;
+ 189     look(code, level, 1);
+ 190     if (opts.cut) model.refreshSignedMagnitude(cutEdges);
+ 191     log({ kind: 'replay', context, action: 'replay', ref, lessonIndex: action.lessonIndex ?? null, valence: action.valence, now, scale: f, level, cut: !!opts.cut, frame: frame - 1, ...change() });
+ 192   };
+ 193   // Design 4.3: every test snapshot is taken after a lesson and before its replay. Each block ends with an unknown trial,
+ 194   // so the last lesson's replay waits until after the block's test.
+ 195   let pending = null;
+ 196   const flush = () => { if (pending) { const p = pending; pending = null; replayStep(p); } };
+ 197   const block = (name, bi, j, good) => {
+ 198     pulses[name] = { reward: 0, punish: 0, none: 0 }; realized[name] = []; cursor[name] = 0; trialLog[name] = []; events[name] = [];
+ 199     let ev = 0;
+ 200     for (let t = 0; t < TRIALS; t++) {
+ 201       guard();
+ 202       const fixed = opts.yoke ? opts.yoke.trials[name][t] : null;
+ 203       const unknown = fixed ? fixed.unknown : (trial + 1) % 8 === 0; trial++;
+ 204       // A lesson's replay runs just before the next lesson's trial, or after the block's test when no lesson follows.
+ 205       if (!unknown) flush();
+ 206       context = { phase: name, trial, item: j, step: 'choice', chosen: null };
+ 207       // value() has just run this image's graph pass at tonic level, so the rest frame can observe it directly.
+ 208       const scores = items[j].images.map(code => { const v = value(code); if (learns) observe(1); gap(4); return v; });
+ 209       const choice = fixed ? items[j].images.indexOf(fixed.code) : (rng() < 1 / (1 + Math.exp((scores[1] - scores[0]) / TEMPERATURE)) ? 0 : 1);
+ 210       const code = items[j].images[choice];
+ 211       let valence = null;
+ 212       if (fixed) valence = unknown ? null : fixed.valence;
+ 213       else if (!unknown && learns && arm !== 'absent') valence = arm === 'shuffled' ? yoked[name][cursor[name]++] : choice === good ? 'reward' : 'punish';
+ 214       if (valence) { pulses[name][valence]++; realized[name].push(valence); } else pulses[name].none++;
+ 215       context = { ...context, step: 'chosen', chosen: choice };
+ 216       const now = value(code); if (learns) observe(1);
+ 217       const pulse = valence === 'reward' ? 1.5 : valence === 'punish' ? 0 : TONIC;
+ 218       const f = valence ? predictionScale(now, valence === 'reward' ? 1 : -1, V0) : 0;
+ 219       log({ kind: 'trial', context, scores, choice, unknown, good, valence, now, scale: f, level: TONIC + (pulse - TONIC) * f,
+ 220         certificate: { criterion: 'assigned-action-association-v1', scope: 'arbitrary association only; no chess consequence', fen: items[j].fen, moves: items[j].moves, chosenMove: items[j].moves[choice], known: !unknown, goodMove: items[j].moves[good] } });
+ 221       context = { ...context, step: 'feedback' };
+ 222       trialLog[name].push({ unknown, code, valence });
+ 223       look(code, TONIC + (pulse - TONIC) * f, 1);
+ 224       gap(4);
+ 225       // A lesson is a trial with a pulse; unknown trials get no entry and no replay (design section 4.3).
+ 226       if (valence) {
+ 227         if (diary) {
+ 228           const li = ++lessonCount.n, receipt = { lessonIndex: li, block: name, trial, stimulusHash: hashStimulus(code), valence };
+ 229           const receiptHash = sha(JSON.stringify(receipt));
+ 230           lessonInfo[li] = { block: name };
+ 231           diary.admit({ stimulus: code, teaching: { kind: valence }, lessonIndex: li, receiptHash });
+ 232           log({ kind: 'lesson', receipt, receiptHash });
+ 233           // Replay delivers the diary's stored payload; lessonInfo only names the block, for the yoked arms' plans.
+ 234           const r = diary.nextReplay(li);
+ 235           events[name].push({ block: name, entry: r ? { block: lessonInfo[r.lessonIndex].block, code: r.stimulus, valence: r.teaching.kind } : null });
+ 236           pending = r ? { kind: 'replay', code: r.stimulus, valence: r.teaching.kind, lessonIndex: r.lessonIndex } : { kind: 'skip' };
+ 237         } else if (opts.plan) pending = opts.plan.now[bi][ev++];
+ 238       }
+ 239     }
+ 240   };
+ 241   for (let j = 0; j < ITEMS; j++) {
+ 242     block(`B${j}`, j, j, 0); test(`T${j}`, () => 0); flush();
+ 243     if (opts.plan) for (const act of opts.plan.afterTest[j]) replayStep(act); // moved timing: after this block's snapshot
+ 244   }
+ 245   const gainsBefore = gainsHash();
+ 246   // Delay: ongoing noise. Random 10% of visual-pool cells (those any image uses, plus none beyond) with DAN jitter, all arms that learn.
+ 247   const pool = [...new Set(images.flat().map(c => c.index))], noiseRng = delayRng;
+ 248   for (let s = 0; s < DELAY_STEPS; s++) {
+ 249     guard(); context = { phase: 'Delay', step: s };
+ 250     const code = pool.filter(() => noiseRng() < 0.1).map(index => ({ index, current: 0.9 + 0.6 * noiseRng() }));
+ 251     const dan = COMPARTMENTS.flatMap(([, d]) => { const e = 0.1 * (2 * noiseRng() - 1); return dans.get(d).map(index => ({ index, current: TONIC * (1 + e) })); });
+ 252     model.forward([0], [...dan, ...code]); if (learns) observe(4);
+ 253   }
+ 254   test('Delay', () => 0);
+ 255   if (opts.restore) {
+ 256     const saved = JSON.parse(JSON.stringify(memory.snapshot())), before = localHash(memory);
+ 257     w = makeWorld(seed); const freshValue = makeReadout(w, images); w.memory.restore(saved);
+ 258     ({ model, memory, tonic, rest } = w); value = freshValue;
+ 259     if (localHash(memory) !== before) throw Error('Fresh-model restore changed local state');
+ 260     log({ kind: 'fresh-restore', before, after: localHash(memory) });
+ 261   }
+ 262   block('REV', ITEMS, 0, 1); test('Rev', j => (j === 0 ? 1 : 0)); flush();
+ 263   const obs = readNeurons(model.h[8], { roster: neuronReaderCells, config: { ...model.config }, memoryIdentity: memory.identity });
+ 264   log({ kind: 'end', frames: frame, finalState: localHash(memory) });
+ 265   const fillerOverlap = FILLER.filter(f => images.some(c => c.some(x => x.index === f.index))).length;
+ 266   return { seed, arm, tests, pulses, realized, trialLog, events, fillerOverlap, cutEdges: opts.cut ? cutEdges.length : 0, initialGains, gainsBefore, frames: frame, finalLocalState: localHash(memory), finalState: stateHash(), readerZero: obs.zeroCount, readerCeiling: obs.ceilingCount, kcEdges: memory.edges.length, fixtures: items.map(x => ({ fen: x.fen, moves: x.moves })) };
+ 267 }
+ 268 if (a.probe) {
+ 269   const typeOf = new Map(); header = null;
+ 270   for await (const line of createInterface({ input: createReadStream('.cache/flywire-annotations-v2.1.0.tsv'), crlfDelay: Infinity })) { const f = line.split('	'); if (!header) { header = f; continue; } if (f[header.indexOf('cell_class')] === 'Kenyon_Cell') typeOf.set(indexOf.get(f[header.indexOf('root_id')]), f[header.indexOf('hemibrain_type')]); }
+ 271   const edgesTo = {}; for (const [t, cells] of Object.entries(reader)) { edgesTo[t] = new Map(); for (const j of cells) for (let e = graph.row[j]; e < graph.row[j + 1]; e++) if (graph.sign[e] === 1) edgesTo[t].set(graph.col[e], (edgesTo[t].get(graph.col[e]) ?? 0) + 1); }
+ 272   for (let seed = Number(a.first), end = seed + Number(a.seeds); seed < end; seed++) for (const [j, x] of buildItems(seed).entries()) for (const [k, code] of x.images.entries()) {
+ 273     const types = {}; for (const c of code) { const t = typeOf.get(c.index); types[t] = (types[t] ?? 0) + 1; }
+ 274     const reach = Object.fromEntries(Object.keys(reader).map(t => [t, code.filter(c => edgesTo[t].has(c.index)).length]));
+ 275     const other = x.images[1 - k], shared = code.filter(c => other.some(o => o.index === c.index)).length;
+ 276     console.log(seed, j, k, x.moves[k], 'n', code.length, 'shared', shared, JSON.stringify(types), JSON.stringify(reach));
+ 277   }
+ 278   atomic(`${a.out}/manifest.json`, { ...head, status: 'complete', purpose: 'probe only; no arms run', ended: new Date().toISOString() });
+ 279   process.exit(0);
+ 280 }
+ 281 const seeds = Array.from({ length: Number(a.seeds) }, (_, i) => Number(a.first) + i), rows = [], copied = [];
+ 282 const publish = rec => { rows.push(rec); appendFileSync(`${a.out}/records.jsonl`, JSON.stringify(rec) + '\n'); atomic(`${a.out}/completed.json`, { seed: rec.seed, arm: rec.arm, records: rows.length, finalState: rec.finalLocalState }); };
+ 283 // Seed commit (research-loop run hygiene): written atomically after a seed's last check, binding its records and every artifact file.
+ 284 const artifactsOf = (dir, seed) => readdirSync(dir).filter(f => new RegExp(`^(frames|snapshot)-${seed}-`).test(f)).sort();
+ 285 const commitSeed = seed => atomic(`${a.out}/seed-${seed}.json`, { seed, records: rows.filter(r => r.seed === seed), files: Object.fromEntries(artifactsOf(a.out, seed).map(f => [f, sha(readFileSync(`${a.out}/${f}`))])) });
+ 286 // Resume: same pins, settings and Node; the old run must be dead; copy only committed seeds, verified before and after copying.
+ 287 const done = new Set();
+ 288 if (a['resume-from']) {
+ 289   const old = a['resume-from'], om = JSON.parse(readFileSync(`${old}/manifest.json`, 'utf8'));
+ 290   if (JSON.stringify(om.pins) !== JSON.stringify(pins) || JSON.stringify(om.settings) !== JSON.stringify(settings) || om.node !== process.version) throw Error('Resume refused: pins, settings or Node version differ');
+ 291   let alive = true; try { process.kill(om.pid, 0); } catch { alive = false; }
+ 292   if (alive) throw Error(`Resume refused: old run pid ${om.pid} is still alive`);
+ 293   for (const seed of seeds) {
+ 294     const file = `${old}/seed-${seed}.json`;
+ 295     if (!existsSync(file)) break; // seeds run in order; stop at the first uncommitted one
+ 296     const c = JSON.parse(readFileSync(file, 'utf8'));
+ 297     if (c.records.length !== ARMS_PER_SEED || new Set(c.records.map(r => r.arm)).size !== ARMS_PER_SEED) throw Error(`Commit ${seed} is incomplete`);
+ 298     if (JSON.stringify(artifactsOf(old, seed)) !== JSON.stringify(Object.keys(c.files).sort())) throw Error(`Commit ${seed} file set differs`);
+ 299     for (const [f, h] of Object.entries(c.files)) {
+ 300       if (sha(readFileSync(`${old}/${f}`)) !== h) throw Error(`Old file differs from its commit: ${f}`);
+ 301       copyFileSync(`${old}/${f}`, `${a.out}/${f}`);
+ 302       if (sha(readFileSync(`${a.out}/${f}`)) !== h) throw Error(`Copy differs: ${f}`);
+ 303       copied.push({ file: f, sha256: h });
+ 304     }
+ 305     for (const r of c.records) publish(r);
+ 306     commitSeed(seed);
+ 307     done.add(seed);
+ 308   }
+ 309   atomic(`${a.out}/resume.json`, { from: old, fromManifestSha256: sha(readFileSync(`${old}/manifest.json`)), seedsCopied: [...done], copied });
+ 310 }
+ 311 for (const seed of seeds) {
+ 312   if (done.has(seed)) continue;
+ 313   guard();
+ 314   const items = buildItems(seed), t0 = performance.now(), inf = runArm(seed, items, 'informative');
+ 315   const yoked = Object.fromEntries(Object.entries(inf.realized).map(([k, l], b) => { const x = [...l], r = mulberry32((seed ^ 0x77 ^ b) >>> 0); for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return [k, x]; }));
+ 316   for (const name of ['informative', 'absent', 'shuffled', 'disabled']) {
+ 317     const rec = name === 'informative' ? inf : runArm(seed, items, name, yoked);
+ 318     publish(rec);
+ 319     console.log(JSON.stringify({ seed, arm: name, completedRecords: rows.length }));
+ 320   }
+ 321   // Diary arm makes its own choices; every added arm is yoked to its trials, and the replay arms to its replay log (design 7.2).
+ 322   const dia = runArm(seed, items, 'diary', null, { diary: true });
+ 323   publish(dia);
+ 324   const yoke = { trials: dia.trialLog }, blocks = [...items.map((_, j) => ({ name: `B${j}`, events: dia.events[`B${j}`] })), { name: 'REV', events: dia.events.REV }];
+ 325   publish(runArm(seed, items, 'nodiary', null, { yoke }));
+ 326   for (const name of ['nooldreplays', 'filler', 'nopulse', 'eventshuffle', 'moved']) {
+ 327     const stream = new Stream(seed, name === 'filler' ? 'filler' : 'shuffle');
+ 328     publish(runArm(seed, items, name, null, { yoke, plan: planArm(name, blocks, m => stream.uniformInt(m)) }));
+ 329   }
+ 330   publish(runArm(seed, items, 'feedbackcut', null, { yoke, plan: planArm('diary', blocks, () => { throw Error('diary plan draws nothing'); }), cut: true }));
+ 331   if (rows.filter(r => r.seed === seed).length !== ARMS_PER_SEED) throw Error('Arm count per seed changed');
+ 332   if (seed === seeds[0] && runArm(seed, items, 'informative', null, { restore: true }).finalState !== inf.finalState) throw Error('Saved and restored run differs from the uninterrupted run');
+ 333   commitSeed(seed);
+ 334   console.log(JSON.stringify({ seed, ms: Math.round(performance.now() - t0) }));
+ 335 }
+ 336 const med = xs => { const s = xs.filter(Number.isFinite).sort((p, q) => p - q); return s.length % 2 ? s[s.length >> 1] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2; };
+ 337 const arm = n => rows.filter(r => r.arm === n), I = arm('informative'), share = (r, t, js) => js.filter(j => r.tests[t][j].greedy).length / js.length;
+ 338 const ALL = Array.from({ length: ITEMS }, (_, j) => j), OLD = ALL.slice(0, ITEMS / 2), LAST = `T${ITEMS - 1}`;
+ 339 const ratio = (n, d) => (d > 0 ? n / d : 0);
+ 340 const own = ALL.map(j => ({ m: med(I.map(r => r.tests[`T${j}`][j].mNorm)), g: I.filter(r => r.tests[`T${j}`][j].greedy).length / I.length }));
+ 341 const marks = {
+ 342   R1: { pass: own.every(x => x.m >= 0.20 && x.g >= 0.9), observed: own },
+ 343   R2: { pass: med(I.map(r => share(r, LAST, OLD))) >= 0.9 && med(I.map(r => med(OLD.map(j => ratio(r.tests[LAST][j].mNorm, r.tests[`T${j}`][j].mNorm))))) >= 0.5, observed: { share: med(I.map(r => share(r, LAST, OLD))), ratio: med(I.map(r => med(OLD.map(j => ratio(r.tests[LAST][j].mNorm, r.tests[`T${j}`][j].mNorm))))) } },
+ 344   R3: { pass: med(I.map(r => r.tests.Rev[0].mNorm)) >= 0.15 && I.filter(r => r.tests.Rev[0].greedy).length / I.length >= 0.9 && med(I.map(r => med(ALL.slice(1).map(j => ratio(r.tests.Rev[j].mNorm, r.tests.Delay[j].mNorm))))) >= 0.8, observed: { item: med(I.map(r => r.tests.Rev[0].mNorm)), greedy: I.filter(r => r.tests.Rev[0].greedy).length / I.length, others: med(I.map(r => med(ALL.slice(1).map(j => ratio(r.tests.Rev[j].mNorm, r.tests.Delay[j].mNorm))))) } },
+ 345   R4: { pass: med(I.map(r => share(r, 'Delay', ALL))) >= 0.9 && med(I.map(r => med(ALL.map(j => ratio(r.tests.Delay[j].mNorm, r.tests[LAST][j].mNorm))))) >= 0.7, observed: { share: med(I.map(r => share(r, 'Delay', ALL))), ratio: med(I.map(r => med(ALL.map(j => ratio(r.tests.Delay[j].mNorm, r.tests[LAST][j].mNorm))))) } },
+ 346   R5: { pass: arm('disabled').every(r => r.gainsBefore === r.initialGains) && med(arm('shuffled').map(r => share(r, LAST, ALL))) < 0.75 && med(I.map(r => share(r, LAST, ALL))) >= med(arm('shuffled').map(r => share(r, LAST, ALL))) + 0.25,
+ 347     observed: { disabledUnchanged: arm('disabled').every(r => r.gainsBefore === r.initialGains), absentUnchanged: arm('absent').every(r => r.gainsBefore === r.initialGains), shuffled: med(arm('shuffled').map(r => share(r, LAST, ALL))), informative: med(I.map(r => share(r, LAST, ALL))), absentShare: med(arm('absent').map(r => share(r, LAST, ALL))) } },
+ 348 };
+ 349 // The original marks for the task's informative arm only; the stage 1 verdict is applied by score-replay-diary-stage1-v1.mjs.
+ 350 for (const [p, expected] of Object.entries(pins)) if (sha(readFileSync(p)) !== expected) throw Error(`Input/source changed during run: ${p}`);
+ 351 guard();
+ 352 const summary = { schema: 'replay-diary-cubic-v1', seeds, settings, originalMarksInformative: marks, resumedSeeds: [...done], invocationWall: (performance.now() - started) / 1000, invocationMaxRssMiB: process.resourceUsage().maxRSS / 1024, eyes: eyes.identity };
+ 353 writeFileSync(`${a.out}/summary.json`, JSON.stringify(summary, null, 1) + '\n');
+ 354 atomic(`${a.out}/manifest.json`, { ...head, status: 'complete', ended: new Date().toISOString(), summary: sha(readFileSync(`${a.out}/summary.json`)), invocationWall: summary.invocationWall, invocationMaxRssMiB: summary.invocationMaxRssMiB });
+ 355 console.log(JSON.stringify({ status: 'complete', records: rows.length }));
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "node --max-old-space-size=256 -p 'require(\"\"node:v8\"\").getHeapStatistics().heap_size_limit / 2 ** 20'; node --max-old-space-size=272 -p 'require(\"\"node:v8\"\").getHeapStatistics().heap_size_limit / 2 ** 20'; node --max-old-space-size=320 --max-semi-space-size=1 -p 'require(\"\"node:v8\"\").getHeapStatistics().heap_size_limit / 2 ** 20'" in C:\Users\ethan\Documents\.fly-chess-research
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git log -5 --oneline; git show -1 --stat --oneline -- .codebase/scripts/neural-learning/audit-replay-diary-v1.mjs' in C:\Users\ethan\Documents\.fly-chess-research
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n --hidden -g '"'!*.log'"' -g '"'!archive/**'"' '14\\.5|52200|50400|run-replay-diary-cubic-v1|audit-replay-diary-v1' 'python actions' .codebase/scripts research/reports/replay-diary-stage1-2026-11-23 documentation/next-checkpoint.md | Select-Object -First 45" in C:\Users\ethan\Documents\.fly-chess-research
+ succeeded in 564ms:
+cc1361b Build replay diary stage 1 protocol, rules, auditor and runner fixes after code review round 1
+659dbc5 Set the replay diary stage 1 goal and correct the approval mistake
+ce99674 Bring the research checkpoint up to date with the approved replay diary design
+918e1d2 Save the replay diary research checkpoint
+c240b05 Fix the three-board test's cutoff comparison and lesson checks
+cc1361b Build replay diary stage 1 protocol, rules, auditor and runner fixes after code review round 1
+ .../neural-learning/audit-replay-diary-v1.mjs      | 212 +++++++++++++++++++++
+ 1 file changed, 212 insertions(+)
+
+ succeeded in 1008ms:
+304
+320
+323
+
+ succeeded in 1246ms:
+documentation/next-checkpoint.md:12:- **Built, not run.** After the researcher said "build it" (2026-11-18), stage 0 was built: `replay-diary-v1.mjs`, `replay-arms-v1.mjs`, `replay-probes-v1.mjs` and their tests. On 2026-11-23 all 29 replay tests pass (`node --test .codebase/tests/neural-learning/replay-*.test.mjs`). A stage 1 runner, `.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs`, was committed on 2026-11-21 marked "UNVERIFIED: built without a graph run". It has no `python actions` registration, no code review and no dry run. Known stage 0 gaps (journal): the worked example L1–L6 is not a test, the reservoir check is reduced, and the receipt audit and known-answer normal draws are not built.
+documentation/next-checkpoint.md:15:- **Next step (authorized):** before any graph run, write the stage 1 protocol file (design 7.3 requires it), build the receipt auditor `audit-replay-diary-v1.mjs`, get a Codex code review to LAUNCH OK, register it paused, then a detached dry run and its audit, then the full stage 1 run (about 6–7 hours) and its audit. Stage 2 waits on launch gates G1–G3.
+documentation/next-checkpoint.md:221:- Stage 1 adapter, 2026-11-18: built and syntax-checked, not run (`.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs`; the original harness is unchanged). It adds the live diary arm and five replay arms (no old replays, filler, no pulse, event-shuffled, moved timing) yoked to the diary arm's trials and schedule. Still missing from stage 1: the feedback-cut arm, the two case-recall arms and the two simple learners. The first run check is the dry run, which needs a separate go.
+research/reports/replay-diary-stage1-2026-11-23\protocol.md:16:| Runner (adapter) | `.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs` |
+research/reports/replay-diary-stage1-2026-11-23\protocol.md:18:| Auditor | `.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs` |
+research/reports/replay-diary-stage1-2026-11-23\code-review-r2.prompt.md:5:1. Auditor rewritten (.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs). It now:
+research/reports/replay-diary-stage1-2026-11-23\code-review-r2.prompt.md:17:2. Runner (.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs):
+research/reports/replay-diary-stage1-2026-11-23\code-review-r2.prompt.md:33:   An external deadline goes in the detached launcher, which kills the process at 14.5 hours.
+research/reports/replay-diary-stage1-2026-11-23\code-review-r1.prompt.md:7:- Runner: .codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs. Compare it with the unchanged original task runner .codebase/scripts/neural-learning/run-eye-graph-memory-cubic.mjs (`git diff --no-index` the two).
+research/reports/replay-diary-stage1-2026-11-23\code-review-r1.prompt.md:10:- Auditor: .codebase/scripts/neural-learning/audit-replay-diary-v1.mjs, which reuses replayFrame from .codebase/scripts/neural-learning/audit-eye-memory.mjs.
+research/reports/replay-diary-stage1-2026-11-23\code-review-r1.md:7:- The requested `git diff --no-index` shows that the original four arms retain their choice seeds, feedback logic, delay and observation sequence. The adapter adds fields to their records, so **the records cannot be byte-identical as written**. Exact numerical reproduction remains for the dry run to establish. [Original runner](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-eye-graph-memory-cubic.mjs:132) · [Adapter trial loop](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:185) · [Adapter record](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:249)
+research/reports/replay-diary-stage1-2026-11-23\code-review-r1.md:8:- All seven yoked arms receive the diary’s input, external valence and unknown flag. They still score and observe both candidates before using the fixed choice. The **five replay controls** make the same graph passes and observations through the first block, so their first-block learner snapshots can match bit for bit. The no-diary arm omits replay from the start, and the feedback-cut arm changes replay teaching passes from the start. After states diverge, prediction scaling can produce different delivered currents from the same external valence. [Yoked trials](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:190) · [Replay controls](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/src/neural-learning/replay-arms-v1.mjs:17) · [Arm setup](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:295)
+research/reports/replay-diary-stage1-2026-11-23\code-review-r1.md:9:- **OPTIONAL — Record the actual control dose and storage budget.** Filler matches one teaching observation, while its raw pulse and lack of a prediction pass give it a different compute and teaching dose. The fixed code had zero overlap with the original item codes across all six seeds. Logs are bounded at the frozen settings. The original frames and snapshots occupied about 28 MB, so use the dry run to measure the larger run’s disk and audit costs. [Filler implementation](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:172) · [Frozen filler reading](/C:/Users/ethan/Documents/.fly-chess-research/research/reports/replay-diary-stage1-2026-11-23/protocol.md:70)
+research/reports/replay-diary-stage1-2026-11-23\code-review-r1.md:13:1. **REQUIRED — Make the auditor check what was delivered and observed.** Require the exact trial, teaching, replay, gap, delay and test sequence, with each observation bound to its input and applied current. Compare the yoked unknown flag explicitly. Check certificates, original shuffled pulses, snapshot identity and restore presence and final state. Verify replay and filler inputs, the applied feedback cut, and test scores from evidence independent of the reported scores. `replayFrame` verifies the update given recorded activity. The current auditor drops all frames from its schedule comparison and trusts the submitted prediction and test scores. Its `latest` check inspects an entry from the diary it just reconstructed. **Corruption of a saved diary or its receipt hash cannot fail that check**, because it reads neither. Preserve the legacy record format and compare every original field with the pinned reference. The current comparison covers only test results and the final local hash. [Frame arithmetic](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-eye-memory.mjs:38) · [Receipt checks](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs:40) · [Diary reconstruction](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs:78) · [Reproduction and restore checks](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs:122)
+research/reports/replay-diary-stage1-2026-11-23\code-review-r1.md:15:2. **REQUIRED — Publish the diary evidence and resolve checkpoint timing.** Replay recomputes the teaching level from the current prediction, but it fetches the input and valence from the parallel `lessonInfo` history using the diary’s lesson index. Deliver the stored payload and publish a verifiable lesson receipt, diary state and random-stream state. The current hash covers only block, trial and valence, and the diary state is never saved. Also log the connection changes required by the design. Repeated presentations of the sole input can leave no eligible older entry after supersession, even after the first lesson. Freeze that exception explicitly. Every block currently tests after the last eligible replay and the final unknown trial, while design §4.3 calls for pre-replay snapshots. Specify which snapshots decide the verdict and preserve the original arms’ endpoints. [Replay calculation](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:174) · [Admission and test order](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:211) · [Supersession](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/src/neural-learning/replay-diary-v1.mjs:99) · [Design §§4.2–4.7](/C:/Users/ethan/Documents/.fly-chess-research/documentation/design/neural-learning/replay-diary-memory-design-2026-11-17.md:170)
+research/reports/replay-diary-stage1-2026-11-23\code-review-r1.md:17:3. **REQUIRED — Separate the frozen score from the claim that replay prevents forgetting.** Rules 1–5, the prerequisite and the verdict order match the frozen readings for complete, valid records. The specified earlier-item sets and whole-seed filler exclusion are implemented. I reproduced three synthetic passes: the no-old-replays arm **never learned** the item counted as forgotten, every filler comparison was excluded, and equal final margins won because the diary started from lower post-block margins. The last case supports a relative-retention reading only. Before data, either amend the gate to require evidence of actual loss after acquisition and an informative filler comparison, or narrow the claim the report attaches to a pass. Also enforce the exact six-seed roster for a full verdict. A missing arm currently aborts the auditor before it can return `inconclusive`, and the one-seed dry audit calculates and prints a scientific verdict despite the protocol’s outcome embargo. [Design §7.3](/C:/Users/ethan/Documents/.fly-chess-research/documentation/design/neural-learning/replay-diary-memory-design-2026-11-17.md:292) · [Pass rules](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/src/neural-learning/replay-stage1-rules-v1.mjs:28) · [Verdict order](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/src/neural-learning/replay-stage1-rules-v1.mjs:70) · [Auditor entry and output](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs:115) · [Dry-run embargo](/C:/Users/ethan/Documents/.fly-chess-research/research/reports/replay-diary-stage1-2026-11-23/protocol.md:78)
+research/reports/replay-diary-stage1-2026-11-23\code-review-r1.md:19:4. **REQUIRED — Resume only from an atomically committed, verified seed.** The runner treats 12 rows as completion without checking distinct arms, required files or source file hashes. It accepts a live source and ignores Node-version equality. **A resume can silently mix runs.** An interruption during the first seed’s restored arm is especially costly. All 12 ordinary rows already exist, so resume skips that seed and the final audit can fail hours later on the partial or missing restore log. A torn final JSONL line can also prevent recovery of earlier complete seeds. Commit the seed only after the restore check, bind the exact artifact set to that commit, verify it before copying, and audit the lineage. Require the full pin set, including `audit-eye-memory.mjs` and the frozen reference inputs. Iterating over supplied pins accepts an empty set. [Runner pins](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:44) · [Resume](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:263) · [Late restore](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:304) · [Audit pin check](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs:24)
+research/reports/replay-diary-stage1-2026-11-23\code-review-r1.md:21:5. **REQUIRED — Enforce the launch settings and the 14-hour limit.** The runner samples RSS, free RAM and time before work units. A synchronous pass, sleep, copy or final hash can cross the deadline, and the reported time is captured before final pin verification. The manifest claims a 256 MiB heap without checking the Node launch option. Pin the dry and full settings, enforce the heap at launch, add an external deadline for blocked work, and check limits at finalization. Record terminal status for preflight failures and interruptions. `--probe` currently exits successfully with a `running` manifest. [Arguments and guards](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:24) · [Manifest and failure handling](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:57) · [Probe exit](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:251) · [Finalization](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:323)
+.codebase/scripts\neural-learning\audit-replay-diary-v1.mjs:21:const REQUIRED_PINS = ['.cache/full.npz', '.cache/flywire-annotations-v2.1.0.tsv', '.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs',
+.codebase/scripts\neural-learning\audit-replay-diary-v1.mjs:23:  '.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs', '.codebase/scripts/neural-learning/audit-eye-memory.mjs',
+.codebase/scripts\neural-learning\run-replay-diary-cubic-v1.mjs:34:const WALL_SECONDS = 50400; // 14 h: planning estimate is 6-7 h; the original 3 h guard would stop this workload
+.codebase/scripts\neural-learning\run-replay-diary-cubic-v1.mjs:57:  '.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs', '.codebase/src/neural-learning/replay-stage1-rules-v1.mjs',
+.codebase/scripts\neural-learning\run-replay-diary-cubic-v1.mjs:58:  '.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs', '.codebase/scripts/neural-learning/audit-eye-memory.mjs',
+
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {Readable} from 'node:stream';
+import {createInterface} from 'node:readline';
+import {replayFrame} from './.codebase/scripts/neural-learning/audit-eye-memory.mjs';
+import {ReplayDiary, Stream, hashStimulus} from './.codebase/src/neural-learning/replay-diary-v1.mjs';
+import {planArm} from './.codebase/src/neural-learning/replay-arms-v1.mjs';
+import {ARMS, TASK_ARMS, CONTROLS, stage1Verdict} from './.codebase/src/neural-learning/replay-stage1-rules-v1.mjs';
+import {mulberry32} from './.codebase/src/neural-learning/memory-assay-fixture.mjs';
+const raw=fs.readFileSync('.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs','utf8');
+const body=raw.replace(/"'^import .*$/gm,'"'');
+const required=Function(raw.match(/const REQUIRED_PINS = \\[[\\s\\S]*?\\];/)[0]+'return REQUIRED_PINS')();
+const sha=x=>createHash('sha256').update(x).digest('hex');
+const ls=s=>sha(JSON.stringify([s.time,s.pulses]));
+const items=[0,1].map(j=>({fen:'fixture '+j,moves:['x','y'],images:[0,1].map(i=>[{index:2*j+i,current:1}])}));
+const phaseNames=['B0','B1','REV'], AR={informative:0x11,absent:0x22,shuffled:0x33,disabled:0x44,diary:0x55};
+const n=2, delay=20, result=[{mNorm:.4,greedy:true},{mNorm:.4,greedy:true}];
+async function run(seeds,dry,mutate){
+  const files={},rows=[]; let published;
+  for(const seed of seeds){
+    const designs={};
+    for(const arm of ['informative','absent','shuffled','disabled','diary']){
+      const rng=mulberry32((seed"'^AR[arm])>>>0);
+      designs[arm]=phaseNames.map((phase,b)=>{
+        const item=b===2?0:b, good=b===2?1:0, perm=[...(designs.informative?.[b]??[])].filter(r=>r.valence).map(r=>r.valence);
+        const rr=mulberry32((seed''^0x77''^b)>>>0);
+        for(let i=perm.length-1;i>0;i--){const j=Math.floor(rr()*(i+1));[perm[i],perm[j]]=[perm[j],perm[i]];}
+        return Array.from({length:24},(_,k)=>{
+          const trial=b*24+k+1, choice=rng()<.5?0:1, unknown=trial%8===0;
+          const valence=unknown||arm==='"'absent'||arm==='disabled'?null:arm==='shuffled'?perm.shift():choice===good?'reward':'punish';
+          const scale=valence?.5:0, level=.75+(valence==='reward'?.75:valence==='punish'?-.75:0)*scale;
+          return {kind:'trial',context:{phase,trial,item},choice,unknown,good,valence,now:0,scores:[0,0],scale,level,certificate:{criterion:'assigned-action-association-v1',fen:items[item].fen,moves:items[item].moves,chosenMove:items[item].moves[choice],goodMove:items[item].moves[good],known:"'!unknown}};
+        });
+      });
+    }
+    const d=new ReplayDiary({capacity:18,runSeed:seed}), info=new Map(), artifacts={}, seedrows=[];
+    const blocks=phaseNames.map(name=>({name,events:[]}));
+    function armRun(arm,restore=false){
+      const trials=designs[arm]??designs.diary, stem=seed+'"'-'+arm+(restore?'-restored':'');
+      const plan=arm==='feedbackcut'||CONTROLS.includes(arm)?planArm(arm==='feedbackcut'?'diary':arm,blocks,(s=>m=>s.uniformInt(m))(new Stream(seed,arm==='filler'?'filler':'shuffle'))):null;
+      const state={gains:[],traces:[],states:[],time:0,pulses:0}, lines=[{kind:'start',initial:structuredClone(state),localHash:ls(state),items,config:{},mapping:{groups:[]}}],tests={},realized={};
+      let frame=0, li=0,pending=null;
+      const obs=(dt,context)=>{
+        if(arm==='disabled') return;
+        if(mutate && arm"'!=='"'informative' && "'!TASK_ARMS.includes(arm)){dt=2;context={phase:'"'WRONG'};}
+        const before=ls(state);state.time+=dt;
+        lines.push({kind:'frame',frame:frame++,dt,context,ks:[],ds:[],before,after:ls(state)});
+      };
+      const ref=code=>items.flatMap((x,j)=>x.images.map((c,k)=>JSON.stringify(c)===JSON.stringify(code)?[j,k]:null)).find(Boolean);
+      const flush=()=>{
+        if("'!pending) return;
+        const x=pending;pending=null;
+        if(x.kind==='"'skip'){lines.push({kind:'replay',action:'skip'});return;}
+        obs(1,{phase:'replay'});
+        const f=x.valence?.5:0;
+        lines.push({kind:'replay',action:x.kind,valence:x.valence,ref:x.code?ref(x.code):null,cut:arm==='feedbackcut',lessonIndex:x.lessonIndex,now:0,scale:f,level:x.kind==='filler'?(x.valence==='reward'?1.5:0):.75+(x.valence==='reward'?.75:x.valence==='punish'?-.75:0)*f,frame:frame-1,changed:0,absChange:0});
+      };
+      const test=name=>{
+        const diary=arm==='diary'?d.state():null;
+        lines.push({kind:'test',name,results:result,localHash:ls(state),diarySha256:diary&&sha(diary)});
+        tests[name]=result;
+        const f='snapshot-'+stem+'-'+name+'.json';
+        artifacts[f]=files['run/'+f]=JSON.stringify({snapshot:state,tests:result,diary});
+      };
+      for(const [b,list] of trials.entries()){
+        const phase=phaseNames[b];let k=0;
+        realized[phase]=[];
+        for(const tr of list){
+          if("'!tr.unknown)flush();
+          for(const dt of [1,4,1,4,1])obs(dt,tr.context);
+          lines.push(tr);
+          obs(1,tr.context);obs(4,tr.context);
+          if(!tr.valence)continue;
+          realized[phase].push(tr.valence);
+          if (arm==='"'diary'){
+           const stimulus=items[tr.context.item].images[tr.choice];
+           const receipt={lessonIndex:++li,block:phase,trial:tr.context.trial,stimulusHash:hashStimulus(stimulus),valence:tr.valence};
+           const receiptHash=sha(JSON.stringify(receipt));
+           d.admit({stimulus,teaching:{kind:tr.valence},lessonIndex:li,receiptHash});info.set(li,phase);
+           lines.push({kind:'lesson',receipt,receiptHash});
+           const r=d.nextReplay(li);
+           blocks[b].events.push({block:phase,entry:r?{block:mutate?phase:info.get(r.lessonIndex),code:r.stimulus,valence:r.teaching.kind}:null});
+           pending=r?{kind:'replay',code:r.stimulus,valence:r.teaching.kind,lessonIndex:r.lessonIndex}:{kind:'skip'};
+          } else if(plan) pending=plan.now[b][k++];
+        }
+        test(b===2?'Rev':'T'+b);flush();
+        if(plan) for(const m of plan.afterTest[b]){pending=m;flush();}
+        if(b===1){
+          for(let i=0;i<delay;i++)obs(4,{phase:'Delay',step:i});
+          test('Delay');
+          if(restore)lines.push({kind:'fresh-restore',before:ls(state),after:ls(state)});
+        }
+      }
+      lines.push({kind:'end',frames:frame,finalState:ls(state)});
+      const f='frames-'+stem+'.jsonl';
+      artifacts[f]=files['run/'+f]=lines.map(x=>JSON.stringify(x)).join('\\n');
+      if("'!restore)seedrows.push({seed,arm,tests,realized,frames:frame,finalLocalState:ls(state),...(arm==='"'diary'?{events:Object.fromEntries(blocks.map(b=>[b.name,b.events]))}:{})});
+    }
+    for(const a of ARMS)armRun(a);
+    if(seed===seeds[0])armRun('informative',true);
+    rows.push(...seedrows);
+    files['run/seed-'+seed+'.json']=JSON.stringify({seed,records:seedrows,files:mutate?{}:Object.fromEntries(Object.entries(artifacts).map(([f,data])=>[f,sha(data)]))});
+  }
+  files['run/records.jsonl']=rows.map(x=>JSON.stringify(x)).join('\\n');
+  const pins=Object.fromEntries(required.map(p=>[p,sha(files[p]='[]')]));
+  files['ref/records.jsonl']='[]';
+  files['run/resume.json']=JSON.stringify({from:'absent-source',seedsCopied:seeds,copied:[]});
+  files['run/manifest.json']=JSON.stringify({status:'complete',pins,invocationMaxRssMiB:1,invocationWall:mutate?99999:1,limits:{wallSeconds:100000},settings:{first:'4101',seeds:String(seeds.length),items:'2',delaySteps:'20'}});
+  const deps={assert,createHash,createReadStream:p=>Readable.from([files[p]]),existsSync:p=>p in files,readFileSync:p=>files[p],writeFileSync:(_p,data)=>{published=JSON.parse(data)},createInterface,parseArgs:()=>({values:{run:'run',original:'ref',out:'out',dry}}),replayFrame,ReplayDiary,Stream,hashStimulus,planArm,ARMS,CONTROLS,TASK_ARMS,stage1Verdict};
+  await new (Object.getPrototypeOf(async function(){}).constructor)(...Object.keys(deps),body)(...Object.values(deps));
+  console.log(JSON.stringify({dry,manipulated:mutate,audit:published.status,verdict:published.verdict.verdict}));
+}
+await run([4101],true,true);
+await run([4101,4102,4103,4104,4105,4106],false,false);
+
+'@ | node --input-type=module -" in C:\Users\ethan\Documents\.fly-chess-research
+ succeeded in 2242ms:
+{"status":"audit-passed","verdict":"not computed: dry run"}
+{"dry":true,"manipulated":true,"audit":"audit-passed","verdict":"not computed: dry run"}
+{"status":"audit-passed","verdict":"cannot test: the no-old-replays arm showed no damage after new learning"}
+{"dry":false,"manipulated":false,"audit":"audit-passed","verdict":"cannot test: the no-old-replays arm showed no damage after new learning"}
+
+codex
+All 40 tests passed. The stored diary payload and pre-replay checkpoints are in place. I’m checking whether the auditor can still accept a malformed observation sequence or a run with off-protocol settings.
+codex
+Keep the full run paused. The requested replay suite passed **40 of 40 tests**. I ran two additional in-memory checks against the auditor with synthetic records. Both reached `audit-passed` when they should have been rejected. I made no file edits, did not run the graph runner, and did not wait for the scratch run.
+
+Round two closes the stored-payload, saved-diary, pre-replay snapshot, and pass-rule issues. The damage rule now requires prior learning, the filler exclusion can produce a `partial` verdict, and ratio-only wins are counted. The original-arm comparison now covers every legacy field, and `--dry` skips scientific scoring. Actual graph reproduction remains for the full-settings dry run to establish. [Runner](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:225) · [Pass rules](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/src/neural-learning/replay-stage1-rules-v1.mjs:37) · [Auditor](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs:170)
+
+DO NOT LAUNCH
+
+1. **REQUIRED — Verify observation order and derive the control schedules from the verified diary.** My synthetic dry run passed with every added-arm frame assigned the wrong phase and time step. It also passed after I relabelled every old replay in the published plan as current-block, which let the no-old-replays arm keep those old replays. The auditor counts frames but leaves them out of the schedule comparison. It also builds the control schedules from `dia.events` without checking that those events match the verified lesson receipts and replay identities. Check each frame’s role, phase and time step, and derive the control plan from verified receipts. These checks require no graph execution. [Frame and token checks](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs:66) · [Frame count](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs:110) · [Control plan](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs:148)
+
+2. **REQUIRED — Gate scientific verdicts on the full frozen settings.** An in-memory run with all six seeds, **two items and 20 delay steps** passed the audit and received a scientific verdict while bypassing original reproduction. Require four items and 400 delay steps as well as the exact seed roster. Give reduced runs an explicit smoke designation. Report missing evidence before requiring a complete manifest or parsing a records file that may be absent or empty. The current `audit-incomplete` branch only handles missing rows after those checks succeed. [Frozen settings](/C:/Users/ethan/Documents/.fly-chess-research/research/reports/replay-diary-stage1-2026-11-23/protocol.md:19) · [Incomplete branch](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs:32) · [Reproduction bypass](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs:170) · [Verdict gate](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs:207)
+
+3. **REQUIRED — Verify the exact seed artifact set and the resume source.** The move to commit after the restore check closes the original interrupted-restore hole for newly written commits. But the auditor accepted `files: {}` in the seed commit and a resume record claiming a copied seed with an absent parent and `copied: []`. Resume checks that the source directory agrees with its own commit, so a matching omission in both can still skip a seed and fail only at final audit. Require the exact arm and artifact identities, including the first seed’s restore files. Verify the parent manifest and source commits against the copied-seed list, and require the same pin inventory in the runner and auditor. [Seed commit and resume](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:283) · [Audit commit check](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs:166) · [Audit lineage check](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs:202)
+
+4. **REQUIRED — Enforce the actual launch limits.** The proposed **14.5-hour** external kill does not enforce the frozen **14-hour** maximum if synchronous work stalls. The synthetic dry audit also accepted 99,999 seconds because it trusted the manifest’s claimed limit. Enforce the 14-hour deadline in the launcher, have it record forced termination, and validate the fixed limit in the auditor. Enforce the exact heap launch option there too. On this host, `--max-old-space-size=272` still passes the runner’s 320 MiB total-heap check. A pin-read failure can also leave an empty output directory because hashing precedes manifest creation and failure handling. [Protocol limits](/C:/Users/ethan/Documents/.fly-chess-research/research/reports/replay-diary-stage1-2026-11-23/protocol.md:22) · [Heap and guard](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:25) · [Manifest setup](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:46) · [Audit limit check](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs:37)
+tokens used
+209,582
+Keep the full run paused. The requested replay suite passed **40 of 40 tests**. I ran two additional in-memory checks against the auditor with synthetic records. Both reached `audit-passed` when they should have been rejected. I made no file edits, did not run the graph runner, and did not wait for the scratch run.
+
+Round two closes the stored-payload, saved-diary, pre-replay snapshot, and pass-rule issues. The damage rule now requires prior learning, the filler exclusion can produce a `partial` verdict, and ratio-only wins are counted. The original-arm comparison now covers every legacy field, and `--dry` skips scientific scoring. Actual graph reproduction remains for the full-settings dry run to establish. [Runner](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:225) · [Pass rules](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/src/neural-learning/replay-stage1-rules-v1.mjs:37) · [Auditor](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs:170)
+
+DO NOT LAUNCH
+
+1. **REQUIRED — Verify observation order and derive the control schedules from the verified diary.** My synthetic dry run passed with every added-arm frame assigned the wrong phase and time step. It also passed after I relabelled every old replay in the published plan as current-block, which let the no-old-replays arm keep those old replays. The auditor counts frames but leaves them out of the schedule comparison. It also builds the control schedules from `dia.events` without checking that those events match the verified lesson receipts and replay identities. Check each frame’s role, phase and time step, and derive the control plan from verified receipts. These checks require no graph execution. [Frame and token checks](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs:66) · [Frame count](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs:110) · [Control plan](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs:148)
+
+2. **REQUIRED — Gate scientific verdicts on the full frozen settings.** An in-memory run with all six seeds, **two items and 20 delay steps** passed the audit and received a scientific verdict while bypassing original reproduction. Require four items and 400 delay steps as well as the exact seed roster. Give reduced runs an explicit smoke designation. Report missing evidence before requiring a complete manifest or parsing a records file that may be absent or empty. The current `audit-incomplete` branch only handles missing rows after those checks succeed. [Frozen settings](/C:/Users/ethan/Documents/.fly-chess-research/research/reports/replay-diary-stage1-2026-11-23/protocol.md:19) · [Incomplete branch](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs:32) · [Reproduction bypass](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs:170) · [Verdict gate](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs:207)
+
+3. **REQUIRED — Verify the exact seed artifact set and the resume source.** The move to commit after the restore check closes the original interrupted-restore hole for newly written commits. But the auditor accepted `files: {}` in the seed commit and a resume record claiming a copied seed with an absent parent and `copied: []`. Resume checks that the source directory agrees with its own commit, so a matching omission in both can still skip a seed and fail only at final audit. Require the exact arm and artifact identities, including the first seed’s restore files. Verify the parent manifest and source commits against the copied-seed list, and require the same pin inventory in the runner and auditor. [Seed commit and resume](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:283) · [Audit commit check](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs:166) · [Audit lineage check](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs:202)
+
+4. **REQUIRED — Enforce the actual launch limits.** The proposed **14.5-hour** external kill does not enforce the frozen **14-hour** maximum if synchronous work stalls. The synthetic dry audit also accepted 99,999 seconds because it trusted the manifest’s claimed limit. Enforce the 14-hour deadline in the launcher, have it record forced termination, and validate the fixed limit in the auditor. Enforce the exact heap launch option there too. On this host, `--max-old-space-size=272` still passes the runner’s 320 MiB total-heap check. A pin-read failure can also leave an empty output directory because hashing precedes manifest creation and failure handling. [Protocol limits](/C:/Users/ethan/Documents/.fly-chess-research/research/reports/replay-diary-stage1-2026-11-23/protocol.md:22) · [Heap and guard](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:25) · [Manifest setup](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/run-replay-diary-cubic-v1.mjs:46) · [Audit limit check](/C:/Users/ethan/Documents/.fly-chess-research/.codebase/scripts/neural-learning/audit-replay-diary-v1.mjs:37)
