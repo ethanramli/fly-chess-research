@@ -1,0 +1,18 @@
+# Can the fly model tell moves apart?
+
+**Volume 2, The Classroom, chapter 3, To Learn.** Can Eyes v2 give the model distinguishable activity for two moves on the same board? Earlier probes found that lessons could lift moves together. This check is the entry test for a proposed same-circuit feedback comparison on verified captures. If the input passes, the follow-up would compare correct lessons with swapped lessons and learning switched off on matched boards.
+
+**One input.** Start with Eyes v2, the existing board display. Each position supplies two legal captures with independently verified opposite outcomes. Use sixteen boards from the earlier development packet. The first eight games set the probe's direction. Eight different games score it. Select the first certified safe and first certified unsafe non-king capture in the packet's move order. The model has seen some of these development boards in earlier work. Leave the sealed research tests alone. Use the existing runtime with fresh activity each move and fixed weights. Read every annotated Kenyon cell, which is a kind of memory cell, using the trainer's default background drive. The separate [three-board test](../neural-learning/three-board-feedback-test-2026-11-14.md) uses local inhibition, a specific group of cells and a quiet circuit as well. This screen leaves that test's outcome open.
+
+| What we look for | What gets compared | Researcher cutoff |
+| --- | --- | --- |
+| Two moves give different patterns | The smallest relative distance between a board's two cell patterns, beside the smallest distance at the eyes | Minimum ___ |
+| Few cells fire for a move | The highest share of cells above a set rate, beside the highest share of lit eye inputs | Active rate ___, maximum share ___ |
+| A simple shortcut does poorly | The strongest result from higher or lower brightness and higher or lower piece count, beside chance | Maximum score ___ |
+| The safe capture can be read on new boards | The same simple probe trained separately on cell rates and the raw Eyes v2 currents. A tie is half a win. An identical raw input for the two moves stops a pass. | Minimum cell score ___, minimum lead over raw input ___ |
+
+The probe learns which change in each input tends to accompany a safe capture. It learns that direction on the first set of boards and uses it unchanged on the second set. No answer is given to the fly. The shortcut check tries both fixed directions on the same scored boards. Piece count is held equal by choosing two captures from the same board. An independent reviewer will need to check the board families, the capture certificates and any features the two simple shortcuts miss before a stronger claim.
+
+**What changes next.** If all checks pass, ask whether to keep Eyes v2 for the proposed same-circuit feedback comparison. The researcher may instead ask for an input screen that matches the quiet circuit before judging the separate three-board test. If moves look alike or too many cells fire, record that outcome for the default circuit and decide what has to change before testing feedback in that circuit. If a shortcut or raw input does as well, fix the comparison or the board packet before claiming a benefit from the circuit. If the packet or run checks fail, record the problem and leave the research question open.
+
+The [paused registration](../../handoffs/fix-inputs-and-docs-2026-11-23/input-pattern-registration.json) gives the command. The researcher must set the cutoffs, agree to the board packet and approve that exact run. The [result layout](../../handoffs/fix-inputs-and-docs-2026-11-23/input-pattern-result-template.md) shows what the run would report.

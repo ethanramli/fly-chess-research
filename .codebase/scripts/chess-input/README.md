@@ -20,3 +20,5 @@
 - [check-eyes-v1.mjs](check-eyes-v1.mjs): static Eyes v1 check; no graph simulation.
 
 Run from the repository root. Use the documented resource guards for experiments. Frozen protocols pin old source identities; use their archived sources for historical reproduction.
+
+- [run-input-pattern-check.mjs](run-input-pattern-check.mjs) measures move separation and simple comparisons after exact-run approval. See the [paused input check](../../../documentation/design/chess-input/input-pattern-check-2026-11-23.md).

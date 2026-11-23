@@ -97,3 +97,22 @@ November 24 implementation record. The first disposable navigation setup used th
 
 Researcher say-back and exact instruction wording are due in the morning. No cards sent, accepted or rejected in this phase.
 
+
+## Build the input check and leave the run paused
+
+Paths: the input proposal and its index under documentation/design/chess-input, the reader and metrics under .codebase/scripts/chess-input, the synthetic test, the paused input-pattern-registration.json, result layout, and current status.
+
+Read the earlier fly-connections, engineered-memory, seeing and Eyes test reports and the three-board protocol. The references document dense activity in the earlier default circuit, a brightness shortcut, one narrow piece comparison, and an inconclusive safe-capture test whose prerequisite failed. The three-board test changes the circuit and how it reads cell activity. The new check is a screen of the default circuit. It uses the existing Eyes v2 encoder and needs no scientific assumption from an outside paper.
+
+Command: node --test .codebase/tests/chess-input/input-pattern-metrics.test.mjs. Output: three passed, zero failed. It covers a useful pattern, an input that fails all four checks, a mixed game family, a duplicate position and missing cutoff.
+
+Command: node --check .codebase/scripts/chess-input/run-input-pattern-check.mjs. Exit zero.
+
+Command: review the packet with the existing verifyPacketBoard function and no graph imports. Output: sixteen boards, sixteen positions and sixteen games, with eight fit and eight held-out. The independent reviewer also found 32 distinct stored Eyes v2 input hashes for the selected captures and no cross-split or opposite-label input collision. Neither check made a model observation.
+
+Command: invoke the exact node command in the registration while paused. Output: “Registration is paused or missing exact run approval.” Exit one. The runner refused before importing the graph runtime and created no run output. The registration contains the exact detached invocation, the wait, graph process and fresh-output checks, and the expected time. The estimate uses a prior pathway pass time as a rough planning number.
+
+Independent Sol high closing review. The original draft implied that a screen of the default circuit settles the pending three-board test. The proposal now names the same-circuit feedback comparison it would inform, explains the quiet-circuit difference and keeps that configuration decision open. The shortcut check now reports higher and lower fixed directions. The proposal says piece count is held equal by design. The runner checks model settings and refuses vacuous maximums or an activity threshold at saturation. The registration specifies the serial preflight and exact detached command, and the runner can create a missing parent while refusing any preexisting run directory.
+
+Deferred by the overnight instructions. The researcher must agree to the circuit, set the blank cutoffs, and approve an exact run. There are no measurements or result card yet. The status page links the empty result layout. No cards sent, accepted or rejected in this phase.
+
