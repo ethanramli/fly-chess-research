@@ -1,0 +1,10 @@
+{
+  "purpose": "Find exact current sources for the morning decisions.",
+  "allowed_paths": [],
+  "max_changed_lines": 0,
+  "checks": [],
+  "preserve": "none",
+  "id": "measure-run-registration-changes",
+  "job": "measure",
+  "instruction": "Run git log -5 --oneline -- 'python actions' at the pinned overnight revision. Return the full command and exact output as a JSON string. Read only."
+}
