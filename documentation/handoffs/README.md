@@ -11,6 +11,8 @@ Use the [latest research handoff](../next-checkpoint.md) to pick up FlyChess tod
 - [November 3 peer-review fixes](handoff-2026-11-03-peer-review-fixes.md) — Changes made after review and where to find their evidence.
 - [November 23 inputs and documentation goal](fix-inputs-and-docs-goal-2026-11-23.md) — The phased plan to measure whether the fly's input works and to make one page tell the truth, with a check and a researcher approval at each step.
 
+- [Shared experiment bench proposal](fix-inputs-and-docs-2026-11-23/shared-experiment-bench.md) describes a common runner, record, audit and set of comparisons.
+
 ## Earlier curriculum and performance work
 
 - [Curriculum goal](curriculum-reasoning-goal.md) and [working state](curriculum-reasoning-state.md) — The October curriculum's requirements and handoff. The [earlier state snapshot](curriculum-reasoning-state-history-2026-10-23-before-state-cue-v2.md) preserves what the handoff said before the input change.

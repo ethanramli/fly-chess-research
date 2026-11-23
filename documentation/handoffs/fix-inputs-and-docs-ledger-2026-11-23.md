@@ -116,3 +116,12 @@ Independent Sol high closing review. The original draft implied that a screen of
 
 Deferred by the overnight instructions. The researcher must agree to the circuit, set the blank cutoffs, and approve an exact run. There are no measurements or result card yet. The status page links the empty result layout. No cards sent, accepted or rejected in this phase.
 
+
+## Propose a shared bench
+
+Path: [shared bench proposal](fix-inputs-and-docs-2026-11-23/shared-experiment-bench.md), linked from the handoff index. The lead's word count is 345. It describes the settings, one learner function, runner, manifest, independent audit, standard controls, retirement check and current-result box. It serves Volume 1, chapter 4. No bench implementation was added.
+
+Independent Sol high closing review. The first draft did not name a chapter and allowed matching only when convenient. The new text names Experimental Process, calls for independently verified informative feedback, matched exposure and timing for controls, and no event for unknown verification. The handoff index links the proposal. The researcher decides whether to proceed with a design pass.
+
+Retirement inventory: compared the seventeen encoder module names against tracked references under the main source and script folders. Sixteen have at least one textual reference there. The third public attack-map draft has zero, with an existing focused test import and older draft documentation. This is the narrow candidate for the researcher to evaluate. The approved list remains empty and existing paths are preserved. No cards sent, accepted or rejected in this phase.
+
