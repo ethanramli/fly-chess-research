@@ -54,3 +54,31 @@ November 23 implementation record. The requested scratch folder had no repositor
 
 Researcher say-back: due in the morning. Cards sent, accepted and rejected in this phase: zero.
 
+
+## Make one current page
+
+Paths: the current status, checkpoint and two dated histories.
+
+### Local revert evidence
+
+Command: git show --format="%h %s" --stat 54a6b8d. Output starts with “54a6b8d Revert today's replay diary stage 1 work at the researcher's request.” The stat shows the stage-one runner changed back and the new audit, rule and focused-test files removed. The full local SHA is 54a6b8df56b0ab497797b7d107fcb5860c57c5cb. The November 18 approval is in the [unchanged notes](../next-checkpoint-history-through-2026-11-18.md#update-2026-11-18-design-review-outcome).
+
+### Newest local manifest evidence
+
+Command: list runs/**/manifest.json by LastWriteTime on the original machine checkout, then read the first JSON. First result: November 8, 2026, 23:41:22 local, runs/fly-connections-memory-2026-11-08/fly-connections-memory-v1-dryrun/manifest.json. Its schema is fly-connections-memory-v1-run and its status is complete. The replay cited on November 14 was recorded on another machine.
+
+### Checks and review
+
+The Git byte comparison against 735e678 returned “Both history bodies match the original bytes in Git.” The starting checkpoint in that revision is 4,890 whitespace words, compared with 4,578 on main and the draft's approximate 4,838. The check's first pass measured 171 status words and 354 checkpoint words before the link and evidence map polish below.
+
+python .github/scripts/check-readme-navigation.py returned “Checked 1381 local links across 71 maintained README files.”
+
+The write-once draft and the Volume 2 input choice are reserved for the [morning decisions](fix-inputs-and-docs-2026-11-23/morning-review.md). The corrected evidence row links to the [November 4 mistake review](../../research/reports/mistake-diagnosis-2026-11-04/README.md), which says the statistic compares distances across separate neural populations. It cannot establish a loss of information.
+
+First wave: the linter passed three cards. The first isolated Luna dispatch on the primary account returned “Unable to resolve the parent checkout commit.” The session belongs to the T3 scratch project, whose workspace has no Git checkout. No worker started. The second find and measure launches were held, and the wave could not expand. Cards created and linted: three. Sent: zero. Accepted: zero. Rejected by gate: zero. The lead checked the two wording sources and local registration history directly.
+
+
+Independent Sol high closing review. Replaced the remote-only revert URL and the unlinked manifest path with direct links to the local evidence above. Used the dated report anchors, restored the inbound history anchor on the live checkpoint, and replaced duplicated resource and example counts with links. The next decision links to the input work and gives cutoffs and exact-run approval explicitly. The morning packet keeps the November 9 choice ahead of run approval. The researcher has yet to say the page back or approve the write-once wording.
+
+Write-once check. The two live pages refer the reader to the source reports for scores and limits. The moved historical prose intentionally retains identical bytes. The required instruction wording is a draft pending the researcher.
+
