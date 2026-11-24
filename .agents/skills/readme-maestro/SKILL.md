@@ -1,35 +1,91 @@
 ---
 name: readme-maestro
-description: Write or repair READMEs, directory maps, documentation indexes, and newcomer navigation. Use when a README feels generic, the purpose of folders is unclear, readers cannot trace how the project works or find evidence, or a growing repository needs clearer onboarding and maintained maps. Skip arithmetic, copy edits, and code work that leaves reader routes unchanged.
+description: Keep this repository clean and easy to find your way around. Use when you write or fix a README or folder map, add, move or delete a page, report or code file, run a gardening pass, or see an agent make the same mistake twice. Skip a wording fix that moves no file and changes no link.
 ---
 
 # README Maestro
 
-Help a reader understand the project and find the files that answer their question. Use Please No More Slop for naming and plain-language editing when available. Preserve exact paths, necessary technical terms, and the scope of each claim.
+Your job here is gardening: keeping the repository clean in small passes as you work. It matters because agents copy what they find. A clean page shows the next agent how to write a clean page. A messy page teaches it to add more mess.
 
-## Inspect before editing
+Before you add, move or merge a file, read the [repository layout](references/repository-layout.md). It says where each kind of fact lives and what each page must look like.
 
-1. Read the user's requested structure, project instructions, root README, and section guides. For a full README or map repair, use Git to list the immediate tracked folders under that guide, including files missing from a sparse checkout. Note which ones the map covers. Inspect representative files before describing a folder. For a single-link change, trace that route only.
-2. Write down the questions a newcomer and a contributor should be able to answer. Try their routes from the root. Record vague entries, dead links, missing steps, duplicate explanations, and competing copies of current status.
-3. Identify the maintained sources for goals, setup, current status, and evidence. Identify frozen records, vendored files, generated files, and machine-local outputs. Preserve the distinction when linking readers to them.
+## Five rules
 
-## Explain the project and its directories
+1. **Each fact has one home.** Write each result, decision and rule once, on the page that owns it. Other pages link to that page.
+2. **Keep one way to do each thing.** If two status pages, runners or encoders do the same job, keep the better one. Move everything that uses the other one over, then delete it in the same change.
+3. **Rewrite facts where they live.** When a fact changes, change that sentence. Git keeps the old version, so a page holds only what is true now.
+4. **Turn a repeated mistake into a check.** A check is a script that fails when the mistake shows up. A written rule is the last resort.
+5. **Show the check output.** Before you say the work is done, run the checks and show what they printed.
 
-- Keep the root's role and depth aligned with the user. A full project introduction can explain motivation, method, implementation, results, and how to run it. Give readers a few early links to the tasks they are likely to arrive with. Keep changing details in their maintained source.
-- Give each covered immediate folder one entry with **its purpose, a concrete example of what it holds, and a direct first link**. Link the exact runner and plan separately when readers need to inspect them, even if both paths also appear in a command. Use the literal path as the link label when readers need to recognize it in Git. Add a representative file or child guide when the purpose is hard to infer. A description that could fit several neighboring folders needs more detail.
-- Explain how the folders work together. Where the repository has several layers, follow one real task across them. A research example might link the design, run configuration, code, outcome, and correction. Choose an example that teaches the structure and make each link's role explicit.
-- Cover the tracked top-level directories and link substantial areas to their own guides. Let each guide explain its immediate children and give readers a way back. Use the root to show important child routes when they answer a common question. Keep long file lists with the owning guide.
-- Open each guide with what it helps readers do. Group links by the questions readers ask. Put prerequisites, commands, and expected results together. Label proposals, audited outcomes, failed attempts, and superseded versions. Point to the recorded evidence and say when raw files live on a particular machine.
+## Turn a repeated mistake into a check
 
-## Handle moves and keep maps current
+A mistake counts once it has happened twice. Fix it at the first level that works:
 
-- Treat navigation and physical reorganization as separate changes. When the user wants a move, trace inbound links, CLI entry points, imports, configs, scripts that generate paths, and persisted state keyed by a path. Find evidence pins and recorded commands before editing. Preserve exact replay through the recorded paths or a pinned checkout, and verify that the current entry points still work.
-- Name the owner, coverage, and exceptions for each maintained map. State in contributor instructions that adding, moving, removing, renaming, or repurposing a covered entry requires updating the map and its affected links in the same change.
-- Use an existing Git-based check where available. For a fast-growing map that needs a check, test coverage and link validity independently. A new covered folder should fail until it is mapped. A raw log inside an indexed report should leave the parent map alone. Keep editorial descriptions in source control.
-- Check exact path case, relative links, encoded spaces, and supported heading anchors. State verification limits. Avoid downloads, external checks, and experiment runs unless the task requires them.
+1. **Change the layout** so the mistake can't happen. For example, if agents keep updating two status pages, merge them into one.
+2. **Write a script check** that fails on the mistake. Its error message names the fix, such as "Move this result into its report and link to it."
+3. **Write a test** for code behavior that a script check can't see.
+4. **Write a rule** only for a judgment call that no script can make. Keep it to one line in `AGENTS.md`.
 
-## Verify that readers can use it
+For each new check:
 
-For a map repair, compare the entries against the tracked folder list. Resolve any missing entry, or name its reason for being outside scope. If a link is meant to explain one launch, outcome, or recovery step within a page, link to that heading directly when it exists. Open each first link and confirm its target or anchor. Walk the finished routes to the project explanation, a current result and its evidence, a prior failure or superseded version when relevant, and the setup or contribution entry point. At each stop, check whether the reader can explain why the folder exists and what to open next. A passing link check establishes that destinations exist. Review the wording and the usefulness of the routes separately. If a fresh reader is available, give them a task without telling them which folders to open, then ask them to explain what they found. Report the routes and checks that actually ran.
+- Show it failing on a real past example of the mistake. Then show it passing after the fix.
+- Add it to the [check guide](../../../.github/scripts/README.md), so it runs on every push and with the same command on this laptop.
+- Add a line to the rule table in `AGENTS.md`: the rule, and the check that enforces it. When a check makes a mistake impossible, delete the written rule for it.
 
-For worked examples and acceptance tasks, read [repository examples](references/repository-examples.md).
+Add the check before you clean up the old cases. That way the mess stops growing while you work.
+
+## Run a gardening pass
+
+Run one pass at the end of every task that changed files, and whenever a check fails.
+
+1. Run every check in the [check guide](../../../.github/scripts/README.md). Fix each failure.
+2. Look at the files you changed and the folder around them. Find one mess:
+   - a fact written in two places, or two pages that disagree
+   - a dated note piled at the bottom of a page
+   - a copy named v2, final or old
+   - a broken link, or a link whose words don't say where it goes
+   - dead code, or a comment that explains a workaround instead of fixing it
+   - a page a newcomer couldn't follow
+3. Fix that mess everywhere it appears, not only where you found it. If the same edit is needed in many files, write a small script to make it, so every file changes the same way. Keep every result number and every researcher quote word for word.
+4. If a script could have caught the mess, add a check.
+5. Run the checks again. Commit with a message that names the mess you removed.
+
+The pass is done when every check passes and that mess is gone from the whole repository.
+
+## Write pages a newcomer can follow
+
+Every page must score 1 on the [Please No More Slop](../please-no-more-slop/SKILL.md) rubric. These habits get it there:
+
+- Start with the answer, or with what the page is for.
+- Give each page one job: a guide for doing a task, a report of a result, a reference list of facts, or an explanation of why. Split a page that does two jobs, and link the parts.
+- Write headings that say the point. "The input test failed" tells the reader more than "Results".
+- Keep sentences short: under 20 words for instructions and under 25 for everything else.
+- Call each thing by one name everywhere.
+- Use real file names, commands and numbers. A count must be true on the day you commit it.
+
+## Write READMEs and folder maps
+
+A README helps a reader find the file that answers their question.
+
+- The root README says what the project is, how to run it and where things live.
+- A folder README opens with what the folder is for. Each item in it gets one entry: what it holds, a real example and a link.
+- Show how the parts fit by following one real task through them: its design, its code, its run and its result.
+- Before you move or rename a file, search the whole repository for its path, including code, configs and run settings. Update every one in the same change, then delete the old file. Leave no "moved to" note behind.
+- Some outputs, such as `runs/`, live only on this laptop. Say so wherever you link to them.
+
+## Ask before anything git can't undo
+
+Do reversible work without asking, then show the result. Git can bring back any tracked file. Ask the researcher first only before something git can't undo, such as deleting an untracked file, or before a research decision, such as what counts as a pass or which experiment runs.
+
+## Test the routes
+
+Give a new reader, such as a fresh agent, only the root README and these tasks. Don't tell them where to look.
+
+1. Say what the project is trying to find out.
+2. Find the latest result and the report behind it.
+3. Find a test that failed and say why it failed.
+4. Run the software tests.
+
+Wherever they get lost, fix that page or link, then test again.
+
+This way of working comes from how Lauren Tan (poteto) keeps her codebase clean. Her skill set is [pstack](https://github.com/cursor/plugins/tree/main/pstack).
