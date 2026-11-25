@@ -1,8 +1,6 @@
 # Verified temporal consequence interface
 
-## Purpose and pass rule
-
-This plan tests whether a verified consequence can be scheduled as bounded neural frames without supplying a parameter update. It changes timing and receipt handling while keeping verification before teaching. A pass requires balanced conditions, resumable frames, and executor evidence; only then may a graph pilot be interpreted.
+Turn a verified consequence into a short sequence of cue and feedback frames. Keep the number of frames and cue timing the same across controls. The executor must resume at the next unfinished frame and account for all stimulation. [Completed pilot](../../../archive/early-development/research/reports/gamma2-temporal-hypothesis-v2-2026-10-09/README.md)
 
 2026-10-09. [Planner](../../../.codebase/src/puzzle-learning/temporal-feedback-plan.mjs), [inert tests](../../../.codebase/tests/puzzle-learning/temporal-feedback-plan.test.mjs). A prepared experience-to-stimulus interface; it executes no neural model and supplies no parameter delta.
 
@@ -14,12 +12,12 @@ Informative, absent, disabled, swapped and externally scheduled shuffled conditi
 
 The returned plan binds context, verified status, certificate digest, condition, teaching status, cue and complete stimuli through a digest. It contains no gain, desired score, synaptic error or learning coefficient. It does not take measured rankings, so the eventual executor must bind an unaided all-legal ranking **before** delivering any frame using the existing feedback-quality helper. Plan construction alone is not sufficient to pass the feedback quality gate.
 
-Remaining executor work: preserve neural continuity during the sequence, advance the rate-timing memory on each declared frame, record all actual exposure, preserve pending-frame state across resource interruptions, and bind complete memory/trace snapshots to the existing resumable coordinator. Do not route this plan through the old endpoint-only replay method. No experiment command currently connects this planner to the graph; no training was run.
+Remaining executor work: preserve neural continuity during the sequence, advance the rate-timing memory on each declared frame, record all actual exposure, preserve pending-frame state across resource interruptions, and bind complete memory/trace snapshots to the existing resumable coordinator. Do not route this plan through the old endpoint-only replay method. This paragraph describes the planner-only stage. The executor and pilot are linked below.
 
-## 2026-10-09: Session executor implemented; hypothesis pilot active
+## Session executor and recorded pilot
 
 [TemporalFeedbackSession](../../../.codebase/src/puzzle-learning/temporal-feedback-session.mjs) now binds all-legal unaided assessment, executes full recurrent frames through NeuralEpisode, advances RateTimingMemory and retains pending cursor, receipt-chain digest, neural state and local memory snapshot. It rolls back only failed frame transactions. Disabled processing holds all persistent memory fixed. Three mechanical fixture groups and the full 214-test suite pass; these are software checks, not biology.
 
 [Protocol v2](../../../archive/early-development/research/data/gamma2-temporal-hypothesis-v2/protocol.json) connects this path to a serial sparse graph pilot solely under the researcher's explicit hypothesis-testing authorization. V1 failed before feedback because its readout call used means instead of arrays; the correction preserves scientific settings and gates. The new runner publishes receipts and numbered checkpoints, and can resume from a completed publication into a new directory. Session-prefix continuation is tested with inert fixtures; live interruption recovery has not been exercised in this pilot.
 
-The pilot has four arms and two lessons per arm; it does not replace the frozen v4 reversal assay or demonstrate retention or transfer. Fixed biological reference is reproduced by the independent auditor because v2 omitted explicit reference arrays from raw receipts. The auditor checks archived source hashes, consequence certificates and numeric replay; it shares the declared integrator and is not independent biological validation. Results will be appended only after the process completes and auditing finishes.
+The pilot has four arms and two lessons per arm; it does not replace the frozen v4 reversal assay or demonstrate retention or transfer. Fixed biological reference is reproduced by the independent auditor because v2 omitted explicit reference arrays from raw receipts. The auditor checks archived source hashes, consequence certificates and numeric replay; it shares the declared integrator and is not independent biological validation. The linked report gives the final result and audit.

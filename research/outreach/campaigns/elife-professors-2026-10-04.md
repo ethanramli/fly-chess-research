@@ -1,6 +1,6 @@
 # Additional professors with eLife research publications — 2026-10-04
 
-All eight professors were emailed under Ethan’s standing instruction. Gmail Sent matched each recipient, subject and body. Delivery and replies were unverified. The eight additions brought the 70-person catalog to **78 dossiers total**. Each dossier records an institutional role, public professional contact and eLife research article.
+Use the ranked list to find work on learning from feedback, changing an old answer and routing sensory signals.
 
 ## Ranked fit to current needs
 
@@ -16,6 +16,12 @@ The ranking is an inference from verified work and the current FlyChess design. 
 | 6 | Rachel I. Wilson / Joseph B. Martin Professor of Basic Research in Neurobiology, Harvard Medical School; HHMI Investigator | Physiological assumptions beyond fixed wiring and sensory coding | [Wiring variations that enable and constrain neural computation in a sensory microcircuit (2017)](https://elifesciences.org/articles/24838) | [Research and reasoning](../dossiers/additional/rachel-wilson.md) | [Verified Gmail message](https://mail.google.com/mail/u/?authuser=ethan.christopher%40stella-maris.sch.id#all/1a1078ea41e217bd) |
 | 7 | John C. Tuthill / Professor, Department of Neurobiology and Biophysics, University of Washington | Action readout, feedback and task/circuit separation | [Central processing of leg proprioception in Drosophila (2020)](https://elifesciences.org/articles/60299) | [Research and reasoning](../dossiers/additional/john-tuthill.md) | [Verified Gmail message](https://mail.google.com/mail/u/?authuser=ethan.christopher%40stella-maris.sch.id#all/1a1078ea922628f5) |
 | 8 | Christopher J. Potter / Professor of Neuroscience, Johns Hopkins University School of Medicine | Verified sensory neuron identities and functional annotation | [Chemoreceptor co-expression in Drosophila melanogaster olfactory neurons (2022)](https://elifesciences.org/articles/72599) | [Research and reasoning](../dossiers/additional/christopher-potter.md) | [Verified Gmail message](https://mail.google.com/mail/u/?authuser=ethan.christopher%40stella-maris.sch.id#all/1a1078eae59fe8bc) |
+
+
+## Sent record
+
+All eight professors were emailed under Ethan’s standing instruction. Gmail Sent matched each recipient, subject and body. Delivery and replies were unverified. The eight additions brought the 70-person catalog to **78 dossiers total**. Each dossier records an institutional role, public professional contact and eLife research article.
+
 
 ## Where the advice would matter
 
@@ -41,4 +47,3 @@ Across all **78 dossiers**, **68 people have direct initial emails** and forward
 - [Previous 14-recipient send log](sent-2026-10-04-expansion.md).
 
 Possible follow-up review: 2026-10-18; no follow-up scheduled. These private correspondence files remain local under the pending public-repository scope choice. No code, graph, experiment protocol, gate or measured scientific result changed.
-

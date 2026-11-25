@@ -1,8 +1,6 @@
 # Lichess capture comparisons and data readiness
 
-## Purpose and pass rule
-
-This plan tests whether Lichess-derived capture tasks provide clean, auditable comparisons. It changes source selection and proof checks while keeping the task boundary fixed. A pass requires provenance, legal all-action certificates, and disjoint splits; only then may rows enter a learner registration.
+Use a Lichess puzzle as a candidate board. Recover its game history and prove the consequences of all legal moves. Keep related boards in the same data split. Only certified rows with complete source and history records can enter a learner registration.
 
 22 October 2026. Training-data work, not a qualified receiver, trained chess model or reasoning result.
 

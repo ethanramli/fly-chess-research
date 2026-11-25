@@ -1,6 +1,6 @@
 # Volume 5, Chess: can a measured pool place a frozen player?
 
-Play 50 new games with one fixed Fly model against a ladder of Stockfish opponents. Use those games to estimate the model’s strength on this local scale. A cheaper test is useful if it predicts the same ordering on games set aside before fitting. The October 11 plan replaces the early 100-game budget and needs a separate reference study and a new runner. A launch requires approval. [Existing runner](flybench.md) · [Earlier results](../../../research/reports/performance-checks/README.md)
+Use fresh games between fixed Stockfish settings to build a local reference ladder. Then play 50 new Fly games against the ladder. A cheaper predictor is useful only if it predicts those results on games kept out of its fit. The October 11 design replaces the earlier 100-game plan. It needs a separate reference study, a runner and researcher approval. [Existing runner](flybench.md) · [Earlier results](../../../research/reports/performance-checks/README.md)
 
 ## Meaning and exclusions
 

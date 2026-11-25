@@ -4,6 +4,19 @@ Compare a quiet move with other legal moves after checking for an immediate tact
 
 The researcher proposes learning elementary principles, then combining them in unfamiliar situations. Their desired chess behavior is to investigate forcing moves and use positional improvements when a sound tactical opportunity is not found. Puzzle exposure alone does not establish learned recognition or compositional transfer.
 
+## First test: free a trapped piece to allow mate
+
+Proposed next step: prepare a small new **quiet activation prerequisite** family, not a whole positional evaluator.
+
+1. Construct development positions where a quiet root move frees a blocked rook or bishop and permits an independently provable bounded mating continuation against every required defense. Require that the root action is neither check nor capture; document whether it creates an immediate threat. Another family can later require a genuinely quiet multi-move manoeuvre.
+2. Construct changed-support or changed-blocker counterfactuals where that same-looking quiet action fails the identical bounded criterion. Vary irrelevant locations within training; reserve disjoint relational compositions and new families for frozen testing. Do not invent certificates for schematic examples.
+3. Generate/recheck all-legal criterion coverage offline under proof-node/time bounds. Unknown proof suppresses teaching. A certificate establishes this bounded consequence only; it does not prove the move is globally best or the position otherwise contains no tactic.
+4. Reuse an encoder that accepts legal quiet actions and existing verified lesson/sequence machinery. Before graph use, verify whether the neural receiver can bind the root action to the certified later payoff with persistent credit; frame delivery alone is insufficient.
+5. Freeze a fresh protocol with informative, absent, matched-shuffled and disabled-plasticity arms, matched exposures/timing, source identities, original-memory reset/restoration, retention and pending-receipt recovery. Compare a principles-first schedule with a matched mixed schedule only after this prerequisite passes. No numeric gate or dose is selected from old final results.
+6. Measure retained all-legal choices and adverse interference, then unfamiliar and counterfactual consequences with frozen learning. Report unaided versus fixed-budget searched choices separately. Preserve an untrained/geometric baseline to check whether the input interface already solves the task.
+
+This bridges a positional action to a narrow delayed tactical payoff. Passing would not establish broad quiet-position judgment, master-level play, biological validity or compositional reasoning by itself. Later positional feedback needs a declared verifiable outcome/task horizon; Stockfish evaluations remain a separately registered estimate-teaching condition, never consequence certificates. No graph run is launched by this note.
+
 ## Chess principles and their limits
 
 These are conditional guides to investigation, not an exhaustive account of grandmaster cognition or universal axioms. The implementation details below are engineering proposals.
@@ -60,19 +73,6 @@ exact experience -> independently checked consequence certificate
 ```
 
 Teacher explanations can name the principle for the research record. Existing neural receivers do not learn the meaning of that prose automatically. Keep teacher knowledge unavailable during unaided evaluation, and measure engineered search separately with matched computation.
-
-## First implementable experiment
-
-Proposed next step: prepare a small new **quiet activation prerequisite** family, not a whole positional evaluator.
-
-1. Construct development positions where a quiet root move frees a blocked rook or bishop and permits an independently provable bounded mating continuation against every required defense. Require that the root action is neither check nor capture; document whether it creates an immediate threat. Another family can later require a genuinely quiet multi-move manoeuvre.
-2. Construct changed-support or changed-blocker counterfactuals where that same-looking quiet action fails the identical bounded criterion. Vary irrelevant locations within training; reserve disjoint relational compositions and new families for frozen testing. Do not invent certificates for schematic examples.
-3. Generate/recheck all-legal criterion coverage offline under proof-node/time bounds. Unknown proof suppresses teaching. A certificate establishes this bounded consequence only; it does not prove the move is globally best or the position otherwise contains no tactic.
-4. Reuse an encoder that accepts legal quiet actions and existing verified lesson/sequence machinery. Before graph use, verify whether the neural receiver can bind the root action to the certified later payoff with persistent credit; frame delivery alone is insufficient.
-5. Freeze a fresh protocol with informative, absent, matched-shuffled and disabled-plasticity arms, matched exposures/timing, source identities, original-memory reset/restoration, retention and pending-receipt recovery. Compare a principles-first schedule with a matched mixed schedule only after this prerequisite passes. No numeric gate or dose is selected from old final results.
-6. Measure retained all-legal choices and adverse interference, then unfamiliar and counterfactual consequences with frozen learning. Report unaided versus fixed-budget searched choices separately. Preserve an untrained/geometric baseline to check whether the input interface already solves the task.
-
-This bridges a positional action to a narrow delayed tactical payoff. Passing would not establish broad quiet-position judgment, master-level play, biological validity or compositional reasoning by itself. Later positional feedback needs a declared verifiable outcome/task horizon; Stockfish evaluations remain a separately registered estimate-teaching condition, never consequence certificates. No graph run is launched by this note.
 
 ## Source evidence
 

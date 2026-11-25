@@ -1,6 +1,6 @@
 # Compartment memory: preservation, recovery and timing diagnostics
 
-This plan separates three possible causes of forgetting: recovery that overwrites a correction, overlapping input, and a readout that chooses another bad action. It matters because each cause needs a different repair. The first diagnostic that separates them controls the next implementation; a mixed or failed result keeps the mechanism unresolved.
+First check why the lesson for c4g8 reached none of the eligible cells in the positive-feedback path. Compare the original input with the balanced input at the same dose. If the balanced input activates the intended cells, test whether the change improves the choice. If it does not, inspect coverage before trying a different memory rule.
 
 2026-10-07. Proposed diagnostic and mechanism-development sequence based on [Fushiki reading notes](../../../research/literature/fushiki-reading-notes-2026-10-07.md). Not a frozen experimental protocol or installed learning rule. Preserve active smothered acquisition and completed gates. The objective remains useful persistent puzzle learning followed by unfamiliar/counterfactual reasoning, then latency optimization and scaling.
 
@@ -18,11 +18,11 @@ Prepare a fresh original-versus-balanced development comparison using the existi
 
 An existing [four-state recovery intervention protocol](../../../archive/early-development/research/data/smothered-recovery-intervention-v1/protocol.json) was prepared concurrently in the workspace. Inspect and reuse that separately pinned diagnostic rather than inventing an overlapping replacement; it still requires terminal/audit review before inference.
 
+Use per-event activity to measure the immediate effect of alternative gains. Replaying those gains on the saved activity leaves the later learning sequence unknown. Separate effect on output scores from effect on actual verified choices. Do not pool this with the older one-event intervention result or claim a cure from correlation.
+
 Prepare a separately pinned, read-only development-memory intervention protocol. Verify terminal process state and final publications/audits first; waiting expiry is not termination. Restore matching archived code in an isolated checkout if historical source identities require it. Keep graph runs serial and preserve the original snapshot, protocol, receipt and report hashes.
 
 Predeclare a fixed development prefix and whole legal-action panel before inference. Reproduce recorded all-legal scores, then contrast recovered-state contributions with cue-associated changes using saved local activity. Report rank and score of both reviewed failures and the certified successful action. A change to one losing action is insufficient if another loses instead. Interventions are numerical diagnostics, never candidate biological rules. Preserve exact actor perspective, context-bound certificate checks and unknown handling.
-
-A trajectory-wide intervention would require recorded per-event neural activity, and its causal scope is limited: replaying alternative gains under original recorded activity does not rerun the altered learning trajectory. State that limitation explicitly. Separate effect on output scores from effect on actual verified choices. Do not pool this with the older one-event intervention result or claim a cure from correlation.
 
 ## Fushiki's shared-signal comparison
 
@@ -32,7 +32,7 @@ One possible engineering ablation is an edge-count-weighted mean factor. This ma
 
 Freeze seed count, equivalence tolerances, acquisition/retention/reversal gates and absent, balanced nondegenerate shuffled and disabled-plasticity controls before launch. Use identical exposed experiences. Separate-channel superiority in one task would show a dependence of this implementation under these bounds, not universal necessity in flies. Current successful association results have not performed this comparison.
 
-## Source-supported mechanism requirements before a replacement
+## Evidence a replacement would need
 
 If diagnostics motivate a new timing/compartment learner:
 

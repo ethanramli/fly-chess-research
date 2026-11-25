@@ -1,8 +1,6 @@
 # Adaptive all-legal review: useful-choice gate failed
 
-## Purpose and pass rule
-
-This plan tests whether reviewing the learner's current all-legal mistake repairs the full choice. It changes which verified lessons are selected, while controls receive the same sequence. A pass requires full-root repair, persistence, reset, and nondegenerate matched controls; only then may unfamiliar-position evaluation begin.
+Teach the verified mistake the model currently ranks first. Give the control conditions the same lessons. Advance to unfamiliar boards only if the model picks a correct move across all legal choices, keeps the improvement, loses it when reset and recovers it when restored.
 
 ## Relationship to the research objective
 

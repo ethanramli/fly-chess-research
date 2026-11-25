@@ -1,6 +1,6 @@
 # Idea brief: Strategic evaluation in a connectome-constrained model
 
-Historical proposal, started 2026-09-28. It asked whether a model wired like a fly could use a score sheet to judge unfamiliar chess positions. The primary question changed on 2026-10-10. Use the [current research goal](../design/research-goals/scientific-contribution.md) for the question and constraints that guide today’s work.
+For the current question, read [the approved research goal](../design/research-goals/scientific-contribution.md). It asks whether the model can learn from consequences and use that learning on unfamiliar boards. This brief preserves the older score-sheet proposal from 2026-09-28. The direction changed on 2026-10-10.
 
 ## Historical central question
 

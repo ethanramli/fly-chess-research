@@ -1,8 +1,6 @@
 # Counterfactual teaching record
 
-## Purpose and pass rule
-
-This plan tests whether a checked consequence and a refuted alternative can be recorded without giving the learner the answer. It changes the lesson record and keeps prediction before teaching. A pass requires the recorded proof, learner boundary, persistence, and counterfactual checks; only then may it support a learning experiment.
+Save what the model chose before teaching. Independently check the outcome of that move and one legal alternative. Pass the record to the learner only if the two checks survive replay and the teacher’s answer remains outside the model’s choice.
 
 2026-10-08. This is a checked lesson-record interface, not a new neural mechanism or a completed learning experiment. It responds to the completed correction-preservation v2 screen, where verified scalar consequence delivery changed many eligible edges but did not repair the target and a shuffled control changed validation more.
 

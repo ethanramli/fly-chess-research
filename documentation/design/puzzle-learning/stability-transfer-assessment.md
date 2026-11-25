@@ -1,8 +1,6 @@
 # Transfer assessment after stability
 
-## Purpose and pass rule
-
-This plan tests whether a stable learned choice survives a disjoint position and changed relation. It changes the evaluation context after memory is frozen. A pass requires the frozen transfer and audit conditions; only then may feedback dose or curriculum progression be considered.
+Freeze the learned state and test boards from unused groups. Also change one relation that should change the best move. Continue only if the preselected state meets the transfer and audit conditions. Measure candidate choices before choosing any new dose.
 
 2026-10-07 preparation only. The active [stability trial](../../../archive/early-development/research/reports/multi-context-stability-v1-2026-10-07/README.md) must finish controls and independent full/search/recovery audits before serial transfer graph work. No intermediate successful checkpoint may be selected.
 
@@ -18,4 +16,3 @@ These siblings are development-only because earlier results have already been in
 
 
 2026-10-07 TERMINAL transfer: session 1463 exited 0, audit passes 16 panels/500 certificates, legal coverage, memory immutability and scores. All conditions 0/4; informative ranks 26,28,15,20 vs disabled 24,27,16,17. Joint familiar stability did not yield useful sibling transfer. Resources 140.3356 s wall/70.28 s CPU/120.6523 MiB peak/500 presentations. Preserve failure; no reasoning milestone reached. Next diagnostic should distinguish representation overlap/learned response transmission and insufficient concept coverage using development evidence, without tuning frozen tests or substituting teacher search for neural evaluation.
-

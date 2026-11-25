@@ -1,6 +1,6 @@
 # Neuron reader repair plan
 
-This repair makes each legal move produce a comparable readout without changing persistent memory. It matters because unequal or state-changing measurement can fake learning. The fingerprint and score-contract checks decide whether the reader is safe for a choice test; any mismatch stops the set.
+First match the exact cells and graph used by the saved check. Then build the reader so it measures each legal move from the same state and returns the state unchanged. A passing software check shows that the observations are comparable. Use separate evidence before treating their scores as learned choices.
 
 **Chapter/question:** Volume 2, *The Classroom*: can a passive, identity-pinned reader measure the same endpoint activity for every legal move without changing memory? **Status:** software checks completed; biological sign and memory compatibility remain open. The build report owns results.
 

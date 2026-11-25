@@ -4,11 +4,12 @@ All 14 new individual emails were sent on 2026-10-04 after Ethan renewed his ins
 
 The team first prepared 14 dossiers and local drafts, bringing the 56-person collection to **70 dossiers total**. Gmail work followed that preparation. The earlier 56 contacts keep their original direct or forwarding status.
 
-## Where to start
+## Which work to read first
 
-For the current reversal problem, start with **Michael Nitabach and Johannes Felsenberg**. Their work helps distinguish circuit-generated omission signals, competing traces and changed expression. They are not interchangeable: punishment omission, extinction, reward devaluation and reward-contingency reversal use different protocols.
-
-For the physiological mechanism and input assumptions, read **David Owald, Andrew Lin, Toshiharu Ichinose and André Fiala**. They address postsynaptic storage, local inhibition, recurrent consolidation and compartment-local measurements. **Emmanuel Périsse** is especially relevant to defining relative versus absolute feedback value.
+- **Michael Nitabach and Johannes Felsenberg** for how two memories can compete when the reward changes.
+- **David Owald and Andrew Lin** for storing an association and suppressing unrelated signals.
+- **Toshiharu Ichinose and André Fiala** for longer memory and measurements in one compartment.
+- **Emmanuel Périsse** for how the same reward can have different value in different contexts.
 
 These are project-fit priorities, not claims that anyone is available to mentor a high-school student. Li Yan McCurdy's historical fly work fits closely, but her current addiction-recovery program makes a brief question/referral request more appropriate. Preat and Plaçais jointly lead one laboratory; contacting both would not add two independent groups.
 

@@ -1,6 +1,6 @@
 # Volume 1, Experimental Process: Can a score sheet teach chess evaluation?
 
-This September 2026 proposal tested whether a score sheet could teach a chess evaluator from scratch. The project changed direction on 2026-10-10. See the [current research goals](../research-goals/README.md) for the approved question and this page for the historical comparison.
+Historical draft from September 2026. Its question was whether a score sheet could teach a chess evaluator from scratch. The research question changed on 2026-10-10. Use the [current research goals](../research-goals/README.md) for the approved direction.
 
 ## What to compare
 

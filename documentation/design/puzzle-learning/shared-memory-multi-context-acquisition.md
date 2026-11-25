@@ -1,8 +1,6 @@
 # Shared-memory multi-context acquisition
 
-## Purpose and pass rule
-
-This plan tests whether one memory can learn across several contexts without losing earlier choices. It changes context coverage and serial orchestration while keeping controls and receipts fixed. A pass requires retention, restoration, and changed-context gates; only then may stability-dose work proceed.
+Teach several examples with one shared memory. Check each earlier choice after the later lessons. Advance to a dose comparison only if the earlier choices survive, restoring memory restores the choices and the changed boards meet the declared rule.
 
 2026-10-07. Separate orchestration extension; no biological rule changes or graph outcome yet.
 

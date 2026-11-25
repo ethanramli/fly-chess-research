@@ -1,8 +1,8 @@
 # Volume 2, chapters 3 and 5: engineered memory and unfamiliar chess choices
 
-This plan gives the circuit a disclosed external memory and tests whether stored associations help on new legal positions. It matters because assisted recall must be separated from reasoning by the fly. The report's fixed gates decide whether this line continues; a pass does not establish brain-only learning or reasoning.
+Train a separate store on checked move outcomes. On unfamiliar legal positions, compare stores keyed by the model’s activity, the raw eye input or random features. Compare against no store and shuffled answers as well. A confirmatory comparison needs untouched games, a new registration and the researcher’s approval. [Measured results](../../../research/reports/engineered-memory-test/README.md)
 
-This is the single plan for the disclosed external-memory line. Results belong in the [engineered-memory report](../../../research/reports/engineered-memory-test/README.md). No run is authorized without the researcher's approval. The current design is exploratory, not evidence of reasoning or a brain-only result.
+Version 8 asks whether the full store beats smaller or shuffled stores on independently checked captures.
 
 ## Versions
 
@@ -12,7 +12,7 @@ This is the single plan for the disclosed external-memory line. Results belong i
 | v3 | Real positions and every legal move; 388 practice and 184 new positions; capacity 512; seeds 6101–6103; gate 96/184 and a 9-position comparator margin. |
 | v4 | Audited cache, certificates, schedules and numeric `pairGate`; 21,054 rows and 2,048 capacity. Exploratory because the 9-position margin exceeds the power calculation's 26.9–52.7-position MDE. |
 | v5–v7 | Practice/test partitions, frozen key selection, retention probes and capture-choice variants. The [report](../../../research/reports/engineered-memory-test/README.md) owns their results and exact versions. |
-| v8 (latest) | Every known-certificate capture from 750 practice positions, 2,509 slots (991 safe, 1,518 unsafe; 21 unknown king captures excluded), K3 centred over legal moves, k=3, capacity 4,096, seeds 6101–6103. The candidate set is externally filtered captures; piece-value, all-legal, raw-pc and random-pc results are descriptive. |
+| v8 (latest) | Every known-certificate capture from 750 practice positions, 2,509 slots (991 safe, 1,518 unsafe; 21 unknown king captures excluded), K3 centred over legal moves, k=3, capacity 4,096, seeds 6101–6103. The candidate set is externally filtered captures; Separate checks compare a rule based on captured piece value, choice across all legal moves, and keys made from raw or random input. Those checks describe behavior outside the v8 pass rule. |
 
 ## Current conditions and cutoff
 

@@ -1,12 +1,12 @@
 # Gamma4 association and reversal test
 
-This benchmark changes a fixed gamma4 choice with verified feedback, then reverses which cue is rewarded. It matters because acquisition and reversal are the smallest association test before broader claims. Every seed, control, reset, and wiring gate must pass; the alpha 0.05 sign test supports the comparison but cannot replace those gates.
+Teach the model one correct choice and then teach the opposite choice. Before interpreting the test, trace whether each proposed feedback cell can send an increasing or decreasing signal along existing edges to the learning circuit. A missing path blocks that interpretation. [Report](../../../research/reports/puzzle-memory-diagnostics/README.md)
 
 **Chapter/question:** Volume 2, *The Classroom*: can verified feedback change a fixed gamma4 choice and reverse it when the rewarded cue changes? **Status:** completed computational plan; both V1 and V2 failed the frozen acceptance gate. This page keeps the plan; reports own results.
 
 ## Conditions
 
-Each seed uses two disjoint synthetic 52-KC cues. A fixed decoder prefers the lower MBON response. Training explores uniformly 50% and follows that preference 50%; evaluation is greedy. Four trials reward the initial target, then 12 reward the other target. Cue-to-PAM delay is 0.5 model units; the pre-trial interval is 10 units. Six V1 seeds are `1,17,47,89,131,211`; V2 uses new seeds `503,947,1601,2357,3511,5003` and samples A and B once before each phase without consulting the target.
+Each seed uses two disjoint synthetic 52-KC cues. The fixed decoder chooses the cue with the lower response from the mushroom-body output neuron (MBON). The difference in the two responses tells us which cue the decoder would choose. Training explores uniformly 50% and follows that preference 50%; evaluation is greedy. Four trials reward the initial target, then 12 reward the other target. Delay from cue to the PAM dopamine neurons is 0.5 model units; the pre-trial interval is 10 units. Six V1 seeds are `1,17,47,89,131,211`; V2 uses new seeds `503,947,1601,2357,3511,5003` and samples A and B once before each phase without consulting the target.
 
 Compare contingent feedback, no feedback, phase-wise pulse-count-matched shuffled feedback, and plasticity disabled. Only the selected cue can update. Record baseline, acquisition, retention after 60 model units, reversal, memory erasure and restoration. Probes do not update. Preserve graph and nonplastic hashes and exact pulse counts.
 

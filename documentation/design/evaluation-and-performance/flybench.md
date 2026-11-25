@@ -4,6 +4,8 @@ Ran on 2026-10-10. Result: [performance and evaluation report](../../../research
 
 FlyBench pairs fixed versions of chess players across the same openings and records each completed game. Use it to compare those versions under the same clock and rules. The [calibration plan](elo-calibration.md) defines what those games can say about strength.
 
+Start with the untrained benchmark below. Use the paired openings and fixed opponents. Accept the record only if the audit reproduces legal moves and outcomes under the pinned game rules. The calibration plan supplies the separate strength comparison.
+
 ## Run and frozen defaults
 
 From the repository root, check authoritative active processes, then use a new output directory:

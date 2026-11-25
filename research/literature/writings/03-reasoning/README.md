@@ -1,6 +1,9 @@
 # Volume 3: Reasoning
 
-Volume 3 asks whether the model can combine learned ideas to solve an unfamiliar problem. In a one-seed pilot on 2026-11-01, memory reduced wrong choices after the outcome changed. Adding the live neural score gave no improvement over looking up the stored answer. The neural score still preferred the formerly correct choice. [Controlled pilot](../../../reports/long-term-memory/README.md)
+Volume 3 asks whether the model can combine learned ideas to solve an unfamiliar problem. Test unfamiliar combinations with the same stored lookup and with or without the circuit. That comparison still needs evidence.
+
+## Earlier comparison on familiar choices
+ In a one-seed pilot on 2026-11-01, memory reduced wrong choices after the outcome changed. Adding the live neural score gave no improvement over looking up the stored answer. The neural score still preferred the formerly correct choice. [Controlled pilot](../../../reports/long-term-memory/README.md)
 
 A separate engineering check showed that the memory outside the circuit could bring back a stored outcome from its exact cue, change one stored answer and reconstruct a stored value. The next comparison needs the same memory lookup with and without the circuit. Unfamiliar combinations remain untested here. [Memory engineering](../../../reports/engineered-episodic-memory-2026-11-01/README.md)
 

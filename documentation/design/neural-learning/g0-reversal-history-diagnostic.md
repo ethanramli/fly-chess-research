@@ -1,14 +1,14 @@
 # Initial association assay reversal history diagnostic
 
-This diagnostic compares reversal after keeping the learned state with reversal after resetting it at the same boundary. It matters because a failed reversal could reflect persistent memory or another defect. If the branches differ under identical later lessons, investigate retained state; if not, keep the competing causes open.
-
-2026-10-13. Draft specification; not a frozen executable protocol or launched experiment. Follows the replay-verified the initial association assay failure (on this laptop at `runs/curriculum-g0-assay-v1-resumed5/audit.json`). The original protocol, gates and failed result remain preserved.
+Give two otherwise identical learners the same lessons after the correct answer changes. Keep earlier memory in one and reset it in the other. If reset helps when the retained branch fails, examine what the earlier lessons left behind. The schedule builder is finished and the [archived diagnostic report](../../../archive/early-development/research/data/g0-reversal-history-audit-wait-v1/README.md) owns the later run. A new run needs its own approval.
 
 ## Question and intervention
 
 Does persistent memory from acquisition and interference impair subsequent learning of reversed contingencies? The original informative arm reached 7/8 reversed choices but did not outperform the shuffled control. Endpoint gain clipping and a feedback-routing defect have not been demonstrated. Shuffle-label alignment and margin concentration are descriptive observations, not established causes.
 
 Use the failed computational projection seed 20261011 for a bounded diagnostic. Run the original 32 acquisition and 16 interference experiences from scratch. At the pre-reversal boundary, copy each condition's complete physiological state into two branches. The retained branch restores that state; the reset branch restores the original from-scratch gains, KC traces, short/long response states and event counter. Both branches then receive the same 32 independently certified reversed experiences in the original order and timing. Explicit reset is a causal intervention, not a biological forgetting mechanism or a proposed mainline repair. Shared prior exposure is recorded once; both branches have identical prior experience counts.
+
+Read the two branches as follows. reset passing while retained fails supports a history-dependent limitation in this configuration; failure in both leaves reversed acquisition/control separation unresolved; success in both calls for examination of reproducibility and the original single-shuffle condition. Improvements shared by controls do not establish informative teaching causality. Eight contexts and one projection do not support broad population or biological claims. Do not infer which memory component is responsible from a whole-memory reset.
 
 Keep graph, annotations, mapping, local equations/constants, input projection, fixed readout and unconditioned reference unchanged. No parameter fitting, gain-limit change, added reward channel or increased reversal dose. Reset transient neural episodes consistently at the same boundaries in both branches.
 
@@ -18,9 +18,7 @@ Each branch includes informative, absent, disabled and three separately matched 
 
 Report all eight context choices and oriented margins before and after reversal, plus the reset-versus-retained paired differences for each condition. Apply the original descriptive branch thresholds: at least 6/8 correct, at least two additional correct contexts over every control, and positive mean margin exceeding every control by epsilon 1e-8. All three shuffled controls count individually; no averaging away a stronger control.
 
-Predeclare interpretation: reset passing while retained fails supports a history-dependent limitation in this configuration; failure in both leaves reversed acquisition/control separation unresolved; success in both calls for examination of reproducibility and the original single-shuffle condition. Improvements shared by controls do not establish informative teaching causality. Eight contexts and one projection do not support broad population or biological claims. Do not infer which memory component is responsible from a whole-memory reset.
-
-Complete all matched diagnostic exposures even if an intermediate threshold fails, because the registered question concerns the branch comparison. This is a new diagnostic stopping contract, not a change to the original study. A resource/certificate/integrity failure stops execution and leaves outcomes incomplete. This diagnostic cannot pass the initial association assay or authorize C01; curriculum advancement still needs an independently audited complete accepted prerequisite assay across all three effective replicas.
+Complete all matched diagnostic exposures even if an intermediate threshold fails, because the registered question concerns the branch comparison. This is a new diagnostic stopping contract, not a change to the original study. A resource/certificate/integrity failure stops execution and leaves outcomes incomplete. This diagnostic cannot pass the initial association assay or authorize the first curriculum lesson; curriculum advancement still needs an independently audited complete accepted prerequisite assay across all three effective replicas.
 
 ## Implementation and release requirements
 

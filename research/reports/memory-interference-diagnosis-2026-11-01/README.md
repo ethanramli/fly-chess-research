@@ -21,13 +21,11 @@ Ranked falsifiable explanations, fixed before the decoder diagnostic:
 3. **Unstable storage:** resting/noisy intervals alter persistent state and useful contrasts independently of new teaching. Separate no-teacher changes from reversal-phase changes.
 4. **Representation/readout limit:** relevant actual responses cannot support both associations under the declared readout. The earlier direct-input surrogate gives no full-graph incapacity certificate; no oracle gains may enter a learner.
 
-Follow the registered diagnostic's branches. Ranking recovery calls for an informative, matched-control readout comparison before selecting a storage change. No recovery calls for a targeted state/eligibility intervention, supported by sources and registered separately. Alternative scoring is a diagnostic measurement, not biological validation.
-
 ## What went wrong
 
 - The first setup call attempted to create a goal already created by the harness. It failed without changing the active goal. The existing goal was recovered with `get_goal`; no second research objective was started.
 - Initial batched terminal reads exceeded the output budget and were truncated. No claim of full read coverage relies on those extracts; relevant files/sections are being reread in bounded chunks.
-- The status page and owner report still describe the recovery as live/pending. Current processes plus completed artifacts establish a newer terminal state. The experiment is not being restarted because an observation timed out.
+- The status page and report described the recovery as active after it finished. The completed artifacts and terminal process record resolved the disagreement. The observation timed out without restarting the experiment.
 
 ## Evidence and interpretation
 

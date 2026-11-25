@@ -1,10 +1,6 @@
-Volume 2, *The Classroom*, chapters 3 and 5. Does lowering background activity help verified feedback move a safe capture closer to first place on three development boards?
+# Volume 2, The Classroom, chapters 3 and 5: Does quieter activity help feedback rank a safe capture first?
 
-# Three-board feedback test
-
-This test compares the current background drive with a lower-background, rescaled activity condition on three open development boards. It matters because feedback may be hidden by baseline activity. The predeclared cutoffs decide whether the condition is worth a sealed follow-up; approval is required before each graph run.
-
-The test is built and needs the researcher's approval for each graph run. The sealed games stay closed. The [scale check](../../../research/reports/fly-connections-memory-v1-2026-11-07/calibration-replay-2026-11-14/README.md) gives the calibration results. [Original protocol and worked decisions](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/design/neural-learning/three-board-feedback-test-2026-11-14.md)
+The software is built. Get the researcher’s approval before each graph run. Compare the current circuit with lower background activity and rescaled input on three development boards. Continue to 12 open boards only if the three-board test meets the declared rule below. The sealed games remain closed. [Scale check](../../../research/reports/fly-connections-memory-v1-2026-11-07/calibration-replay-2026-11-14/README.md) · [Original protocol and decisions](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/design/neural-learning/three-board-feedback-test-2026-11-14.md)
 
 ## What changes
 
@@ -40,7 +36,9 @@ Save every legal move score before feedback and after each pass. Recompute the b
 4. Require the current circuit's starting scores on `Q04sIPQ5:13` to match the [saved baseline](../../../research/reports/fly-connections-memory-v1-2026-11-07/calibration-replay-2026-11-14/replay-files/valence-baseline/probe.json), including f6e4 0.0038446924882009625 and b8d7 0.003851270070299506.
 5. The six manifests must complete. Check board order, all 24 moves and labels, seven checkpoints and every legal score against the pinned packet. Require identical starting scores within each circuit. Recompute each gap from the scores and verified safe captures.
 
-## Cutoffs
+## Cutoffs for changing both settings together
+
+This comparison can decide whether the quieter, rescaled condition should advance. To tell which of the two changes helped would require a different comparison.
 
 The gap is the strongest rival's score minus the best safe capture's score. Closure after 24 lessons is `(starting gap − final gap) / starting gap`. A 100% closure ties the rival. The true-feedback advantage subtracts swapped closure from true closure. A board is eligible in a circuit when its initial gap is at least 100 times the tie tolerance, `1e-9 + 1e-7 × largest |score|`. Report raw scores, gap as a share of score range, rank and closure.
 

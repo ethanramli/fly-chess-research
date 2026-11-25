@@ -1,6 +1,6 @@
 # Future performance: thinking during the opponent turn
 
-Proposed 2026-10-06 at the researcher’s request. Compare a player that calculates during the opponent’s turn with the same player that waits. Give both the same clock and resource rules. Keep the existing learning experiments first. This feature still needs implementation and a test.
+Proposed 2026-10-06 at the researcher’s request. Compare a player that searches during the opponent’s turn with the same player that waits. Measure time to respond and choice quality under the same total compute and again under a fixed game clock. The design gives no numeric cutoff. Freeze the comparison before using it to choose a controller.
 
 ## Behavior
 

@@ -4,6 +4,10 @@ Ran on 2026-09-29. Result: [supervised baseline report](../../../research/report
 
 Start with fresh weights and teach an evaluator what makes one chess position better. Store and process only the connections the graph contains. Add one small batch of training signals at a time so the work can fit in laptop memory. Compare performance on familiar and unfamiliar positions at the same number of board passes and elapsed time.
 
+## Commands
+
+For the historical engineering benchmark, the commands were `npm run fetch:graph`, `npm test` and `npm run benchmark`. A paired run takes the form `npm run train -- --dataset DATASET --out NEW_RUN` with the dataset and settings in the [dataset contract](dataset-format.md). Keep the final test sets separate.
+
 ## Decision
 
 Train a position evaluator from scratch through the released connectome, with explicit criterion targets and related-position comparisons. Use serial gradient accumulation and a fused sparse backward pass. Budget *position passes and elapsed time*, not just epochs. Do not import a trained chess checkpoint.
@@ -96,10 +100,6 @@ Proposed first study schedule:
 Precompute labels and legal transitions on disk. Do not regenerate them every epoch. Cache raw encodings and immutable labels; do **not** reuse hidden states or predictions across weight updates as if they were still valid. If an engine supplies a subset of targets, pin its version and bound its threads/hash/node count, generate labels in a separate phase, and count that CPU budget. Model weights still start from scratch, but the supervision is then engine-derived and must be identified as such.
 
 Avoid large self-play/MCTS generation until the evaluator passes the pilot. Search multipliers can dominate training cost: 100 neural evaluations per move are 100 forward passes, not one sample. No playing-strength promise follows from the RAM benchmark.
-
-## Commands
-
-For the historical engineering benchmark, the commands were `npm run fetch:graph`, `npm test` and `npm run benchmark`. A paired run takes the form `npm run train -- --dataset DATASET --out NEW_RUN` with the dataset and settings in the [dataset contract](dataset-format.md). Keep the final test sets separate.
 
 ## Sources and novelty boundary
 

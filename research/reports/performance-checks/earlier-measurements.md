@@ -3,9 +3,11 @@
 Caching repeated work cut one 32-candidate fixture from 46.93 s to 22.90 s. The saved comparisons below give the exact workload and conditions for each timing or memory measurement.
 [Main report](README.md) · [Operational timeline](../../../documentation/history.md)
 
+Go to [cache reuse](#2026-10-07-assessment-cache), [iteration latency](#2026-10-07-learning-iteration-latency), [audit memory](#2026-10-19-g0-audit-memory-guard) or [WebAssembly](#webassembly-and-runtime-measurements).
+
 ## Measurements recovered from the old status record
 
-- Actual matched24-lesson totals are913.8016641s baseline versus282.1271928s candidate (69.12599% reduction). Complete benchmark invocation sums including setup/warmup are987.2199233s versus327.6996793s (66.80581%). [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/current-status-history-through-2026-10-30.md#L1036)
+- For the same 24 lessons, the baseline took 913.8016641 s and the candidate took 282.1271928 s, a 69.12599% reduction. With setup and warmup the same benchmark took 987.2199233 s and 327.6996793 s, a 66.80581% reduction. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/current-status-history-through-2026-10-30.md#L1036)
 
 ## 2026-10-07 assessment cache
 
@@ -29,7 +31,7 @@ Caching repeated work cut one 32-candidate fixture from 46.93 s to 22.90 s. The 
 ## 2026-10-19 training latency
 
 - Candidate peak RSS 119.19 MiB. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-19-training-latency.md#L26)
-- The latter reduces publication 74.38% on this component, but decode is slower 76.98 ms. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-19-training-latency.md#L30)
+- Binary output with Brotli cut the time to publish the saved state by 74.38% in this component. Reading it back took 76.98 ms. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-19-training-latency.md#L30)
 - Current JSON/default gzip publication 267.695 ms, binary/gzip 86.595 ms, binary/Brotli quality0 with checksum 68.586 ms. Peak 119.21 MiB. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-19-training-latency.md#L30)
 - Native comparison completed 240 exact roundtrips: matched median publication 257.730 ms baseline versus 28.764 ms native typed-state/V8/zstd1, with decode 57.613 ms versus 35.176 ms and file size 1,197,926 versus 510,930 bytes. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-19-training-latency.md#L34)
 - Peak 111.27 MiB. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-19-training-latency.md#L34)

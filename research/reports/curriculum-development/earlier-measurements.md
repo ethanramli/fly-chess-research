@@ -3,8 +3,13 @@
 The earlier curriculum audit independently replayed all 1,653 records it checked. These receipts show how the lesson set was built and checked. The main report explains why the final curriculum still failed to separate safe from unsafe moves.
 [Main report](README.md) · [Operational timeline](../../../documentation/history.md)
 
-## Measurements recovered from the old status record
+Choose [the first curriculum](#building-and-checking-the-first-curriculum), [the next lesson set](#preparing-the-next-lesson-set), [board proof checks](#checking-boards-and-certified-consequences) or [retention](#keeping-learned-choices-through-later-lessons).
 
+## Building and checking the first curriculum
+
+These receipts measure setup, lesson preparation, recovery and independent audit. [Main curriculum result](README.md)
+
+### Measurements recovered from the old status record
 - Five new inert test groups pass. Approved unfiltered npm test passes 229/229 after a preserved sandbox spawn-EPERM attempt. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/current-status-history-through-2026-10-30.md#L838)
 - Progress receipt: 500/14,161,451 frames,23 lessons. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/current-status-history-through-2026-10-30.md#L943)
 - Resource record: 766.6 seconds, 96.2 MiB peak RSS. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/current-status-history-through-2026-10-30.md#L1310)
@@ -15,27 +20,13 @@ The earlier curriculum audit independently replayed all 1,653 records it checked
 - The current roots lack an actor-side non-focal sliding pinner. 43/44 roots already use the six-piece ceiling. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/current-status-history-through-2026-10-30.md#L1353)
 - 2026-10-23 - Targeted two-piece absolute-pin probe v3 ran on the existing 43 training roots: 34 open-defender captures, zero candidate mutations/configurations and zero pinned pairs (0.61s, 48.3 MiB peak). [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/current-status-history-through-2026-10-30.md#L1353)
 
-## Memory v8 proposal 2026 11 07
-
-- This changes several things at once: capture coverage (about 8 times more), no quiet neighbours in the store, the safe/unsafe balance (39% safe), and every full store holding the same 2,509 examples. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/design/neural-learning/memory-v8-proposal-2026-11-07.md#L15)
-
-## Principles curriculum
-
+### Principles curriculum
 - Stage 12 also requires 32 colour-balanced opening pairs/64 completed games per mode/replica/control in a pinned mini-position/reference-policy pool: at least 20/32 pairs favor informative over each control and game-point rate advantage is at least 0.15. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/design/puzzle-learning/principles-curriculum.md#L70)
 - The inherited numerical reference is eight recurrent steps/frame, stepDuration 0.075, tauKC 0.4, tauShort 0.6, tauLong 1, eta 0.5, gain bounds 0.2-1.8 and activityScale 1.5. Pin or separately version these before experiment use. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/design/puzzle-learning/principles-curriculum.md#L242)
 - Pin Stockfish binary/hash/version, one thread, 16 MiB hash and node budgets 2000/10000. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/design/puzzle-learning/principles-curriculum.md#L258)
 - Existing dispatch supports 1/3/5/7 plies. Nine needs a new reviewed task version. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/design/puzzle-learning/principles-curriculum.md#L275)
 
-## Stage2 avoid mate domain
-
-- It freezes the earliest qualifying block8/16/24/32. Controls inherit that block. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/design/puzzle-learning/stage2-avoid-mate-domain.md#L107)
-
-## Stage2 Prep 2026 10 29, README
-
-- Learner/evaluator gap map &#124; learner-evaluator-gap-map.md &#124; Citations spot-checked and correct (runtime factory:98, brain factory:13/70-71, retention observations:62-63, Stage 1 builder:68). [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/design/puzzle-learning/stage2-prep-2026-10-29/README.md#L9)
-
-## Curriculum reasoning state history 2026 10 23 before state cue v2
-
+### Curriculum reasoning state history 2026-10 23 before state cue v2
 - passed 45/45, exit 0, in 241003.6521 ms. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/handoffs/curriculum-reasoning-state-history-2026-10-23-before-state-cue-v2.md#L68)
 - The default sandbox's first attempt failed with WinError 10061 and is preserved. The same pinned action then succeeded with network access approved, publishing 1,024/1,024 train histories in four batches (861,751 response bytes), final unopened. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/handoffs/curriculum-reasoning-state-history-2026-10-23-before-state-cue-v2.md#L146)
 - Together they checked 8,642 mutations and 5,665 same-capture comparisons (92.6s, 75.7 MiB). [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/handoffs/curriculum-reasoning-state-history-2026-10-23-before-state-cue-v2.md#L152)
@@ -46,16 +37,14 @@ The earlier curriculum audit independently replayed all 1,653 records it checked
 - Independent source audit `research/reports/lichess-foundations-pilot-2026-10-21/validation-candidate-source-audit-v1.json` passed source membership/split verification (76.5 s, 101.4 MiB peak). [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/handoffs/curriculum-reasoning-state-history-2026-10-23-before-state-cue-v2.md#L616)
 - Independent v2 replay passed 1,653/1,653. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/handoffs/curriculum-reasoning-state-history-2026-10-23-before-state-cue-v2.md#L690)
 
-## Curriculum reasoning state
-
+### Curriculum reasoning state
 - Focused v2 checks: 8/8, 6478.7503 ms. fixture [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/handoffs/curriculum-reasoning-state.md#L38)
 - v6 passed13/13 (53324.4846 ms), archived before correcting status mapping. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/handoffs/curriculum-reasoning-state.md#L75)
 - The lesson takes effect at eta >= 0.1, then the punished scratch favourite returns within 1-3 other lessons (not later at smaller eta). Below 0.1 one lesson no longer changes the choice. 21-27 of A's ~29 cue cells are also driven by the other boards' lessons (generic capture/mover/vector tokens 40/41 cells, relative-piece tokens 53/75). [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/handoffs/curriculum-reasoning-state.md#L152)
 - Stockfish teaching and D9: with an absolute value target on decisive synthetic positions Stockfish cannot separate moves on half the boards, so D9 (+10/64 over outcome-only and shuffled) looks unreachable. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/handoffs/curriculum-reasoning-state.md#L158)
 - Smoke r14 validation-only audit: informative 15/16, controls 0/2/0 (ledger L061). [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/handoffs/curriculum-reasoning-state.md#L208)
 
-## Fix goal ledger 2026 10 24
-
+### Fix goal ledger 2026-10 24
 - Babysit (`runs/stage1-smoke-r6-babysit-1.log`, last line) recorded checkpoint gate-failed, failedGates [audit.stageAccepted], then exited (python PIDs 14944/2760 gone at 13:15). [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/handoffs/fix-goal-ledger-2026-10-24.md#L32)
 - Run on the 12 completed v1 probes (eta 0.5/0.2/0.1): 21-27 of A's ~29 action-cue cells are also driven by moves taught on the 10 interfering boards. by token kind, A cells hit: act:captures 16/16, act:mover 10/10, act:vector 14/15, act:at 53/75 (eta-0.5 set). Pearson(signed overlap, A rank change) = 0.269 over 120 lessons. Mean signed overlap +1.08 when A's rank worsened, -1.89 when it improved. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/handoffs/fix-goal-ledger-2026-10-24.md#L48)
 - Open issues: v1 running (13/20 at 14:40). [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/handoffs/fix-goal-ledger-2026-10-24.md#L51)
@@ -119,16 +108,10 @@ The earlier curriculum audit independently replayed all 1,653 records it checked
 - Tests: test_curriculum 42/42, test_detached 6/6, test_fly_controls 12/12. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/handoffs/fix-goal-ledger-2026-10-24.md#L801)
 - Tests: test_curriculum 46/46 (two-thread race: exactly one enters), test_detached 6/6, test_fly_controls 12/12. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/handoffs/fix-goal-ledger-2026-10-24.md#L806)
 
-## Stage1 outcome only plan 2026 10 27
-
+### Stage1 outcome only plan 2026-10 27
 - [x] Property 3 Stockfish-free path with tests (L044. 285/285 suite. The graph mechanics check is still pending) [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/handoffs/stage1-outcome-only-plan-2026-10-27.md#L74)
 
-## 2026-10-08 lichess puzzle candidate corpus
-
-- It verifies each listed line is legal from the supplied FEN, samples deterministically with a bounded reservoir, groups by source game for stable 80/10/10 train/validation/final assignment, drops duplicate sampled puzzle IDs/positions, and records source/tool/output hashes. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-08-lichess-puzzle-candidate-corpus.md#L5)
-
-## 2026-10-11 curriculum g0 receiver
-
+### 2026-10-11 curriculum g0 receiver
 - All four frozen acquisition gates pass in the runner, with positive mean signed preference0.0004217424 versus absent-3.4109689e-8, shuffled-0.0001022367 and disabled0. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-11-curriculum-g0-receiver.md#L67)
 - 2026-10-12 informative interference endpoint: after all 16 actual intervening teaching experiences, the original eight contexts remain 8/8 correct. Mean signed margin decreases from 0.0004217424 to 0.0003331930. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-11-curriculum-g0-receiver.md#L73)
 - It has 8/4/8 panels and was already consumed by the historical assay, so it cannot meet the current 24/16/64-board, six/four/eight-family quotas and is not reused. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-11-curriculum-g0-receiver.md#L95)
@@ -142,12 +125,10 @@ The earlier curriculum audit independently replayed all 1,653 records it checked
 - At 19:16, authoritative CIM inspection found no matching runner/auditor and free memory was 650.1 MiB. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-11-curriculum-g0-receiver.md#L228)
 - Free RAM was 1008.3 MiB at observation. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-11-curriculum-g0-receiver.md#L232)
 
-## 2026-10-20 registered run babysitter
-
+### 2026-10-20 registered run babysitter
 - Final Python action suite:19/19 passed, no graph or real recovery launched (`runs/python-actions/20261020T064341-1f6317fe/`). [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-20-registered-run-babysitter.md#L29)
 
-## 2026-10-21 curriculum execution
-
+### 2026-10-21 curriculum execution
 - Verified 35 original source/dependency/graph/annotation pins. Hashing peak RSS 71.99 MiB. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-21-curriculum-execution.md#L11)
 - Peak RSS56.33 MiB preparation/55.32 MiB audit. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-21-curriculum-execution.md#L45)
 - The registered180-second download ended with curl28 after29,671,071/307,234,795 bytes (about0.16 MB/s). [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-21-curriculum-execution.md#L57)
@@ -162,8 +143,7 @@ The earlier curriculum audit independently replayed all 1,653 records it checked
 - ## 2026-10-21T12:30:51.490300+00:00 - candidate-source audit implementation checks [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-21-curriculum-execution.md#L147)
 - ## 2026-10-21T12:33:12.378872+00:00 - first candidate audit checks and pacing review [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-21-curriculum-execution.md#L154)
 
-## 2026-10-22 babysit integration
-
+### 2026-10-22 babysit integration
 - Inspection of the actual curator manifest and all train/validation solver FENs proves maxPieces=6 was already enforced: train24 four-piece/28 five-piece/76 six-piece. validation20/27/81. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-22-babysit-integration.md#L67)
 - New fixed-rule construction completed cleanly in20261022T061942-7491a36c:19/44 training roots reached,512 branches,1 family,zero unknown,branch-bound,278.01s/81.19MiB. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-22-babysit-integration.md#L183)
 - The new, separately pinned validation-only sampler scanned the verified 6,157,341-row source in 376.3 seconds, peak RSS 168.6 MiB, 0.5 CPU duty. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-22-babysit-integration.md#L368)
@@ -174,25 +154,14 @@ The earlier curriculum audit independently replayed all 1,653 records it checked
 - 2026-10-23 pin-theme query v1 result: the registered prepare action completed (363.0s, 78.8 MiB peak RSS) and the separate source audit passed (58.3s, 99.5 MiB). [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-22-babysit-integration.md#L512)
 - The candidate family key retained too much exact geometry: the observed 1,650/1,653 unique signatures means it is too specific to populate the frozen family quotas. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-22-babysit-integration.md#L562)
 
-## 2026-10-23 babysit coupled feedback
-
+### 2026-10-23 babysit coupled feedback
 - 79/79 checks, 123284.3376 ms. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-23-babysit-coupled-feedback.md#L116)
 
-## 2026-10-23 babysit fen root stockfish
-
-- Train piece counts are 2/8/10 at four/five/six pieces. Validation counts are 4/3/13. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-23-babysit-fen-root-stockfish.md#L17)
-
-## 2026-10-23 babysit post interference promotion
-
+### 2026-10-23 babysit post interference promotion
 - completed with 71/71 passing, exit 0, 643024.3448 ms. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-23-babysit-post-interference-promotion.md#L48)
 - reports `not_registered`, 0/12 accepted. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-23-babysit-post-interference-promotion.md#L52)
 
-## 2026-10-23 babysit stage memory handoff
-
-- suite passes 18/18 in [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-23-babysit-stage-memory-handoff.md#L93)
-
-## 2026-10-23 babysit stage1 end to end
-
+### 2026-10-23 babysit stage1 end to end
 - Train: 24 boards, 6 families, 12 pairs, 6 per stratum (`research/data/lichess-stage1-synthetic-v1`, 16.7 s, 80 MiB). [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-23-babysit-stage1-end-to-end.md#L31)
 - A seeded puzzle-ID hash pre-selection (1/256, outcome-blind) finished the full 6,157,341-row scan in about 4 minutes: 967 eligible, 96 sampled. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-23-babysit-stage1-end-to-end.md#L41)
 - Independent audit passed all splits: train 24/6/12, validation 16/4/8 (4 per stratum), final 64/8/32 (16 per stratum). Families and source games disjoint. All certificates replayed. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-23-babysit-stage1-end-to-end.md#L43)
@@ -206,32 +175,27 @@ The earlier curriculum audit independently replayed all 1,653 records it checked
 - Within-event learning now works and is move-specific. Examples (event-start rankings before and after one pulse on the same board): success taught on `g7f7` raised it from rank 7/21 to 1/21 (`f0-pin-p0b`). Success on `c6b5` 3/26 -> 1/26. Failure on `h4h5` lifted the correct `h4g5` from 19/21 to 7/21. a punished move dropped out of the top three. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-23-babysit-stage1-end-to-end.md#L118)
 - Cross-block retention is weak. `f2-pin-p1a`'s correct move was rank 15/22 in block 1 and 11/22 in block 4. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-23-babysit-stage1-end-to-end.md#L120)
 
-## 2026-10-23 babysit stage2 checkpoint selection
-
-- Focused selector checks passed 3/3 (43441.698 ms). [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-23-babysit-stage2-checkpoint-selection.md#L48)
-
-## 2026-10-23 babysit status routing
-
+### 2026-10-23 babysit status routing
 - The v4 producer completed (receipt `runs/python-actions/20261023T061157-e89378d5`) in 589.0 seconds at 162.3 MiB peak RSS. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-23-babysit-status-routing.md#L63)
 
-## 2026-10-23 babysit synthetic microfamilies v2
-
-- Syntax check passed. Probe used 123 evaluations, 86.4 MiB peak RSS, and 1.1 seconds. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-23-babysit-synthetic-microfamilies-v2.md#L9)
-
-## 2026-10-23 babysit synthetic microfamilies
-
-- It used 350 classifier evaluations, 86.9 MiB peak RSS, and 2.9 seconds. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-23-babysit-synthetic-microfamilies.md#L9)
-
-## 2026-10-23 babysit training phases
-
+### 2026-10-23 babysit training phases
 - Registered v5 checks passed 27/27, exit 0, 86521.865 ms. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-23-babysit-training-phases.md#L44)
 
-## 2026-10-23 stage2 avoid mate domain
+### Receiver schedule and independent lesson replay
+- The preflight used a 32/16/32 schedule of synthetic conditions. Static checks and inert-array software checks passed. The plan still required a separately authorized graph run. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/literature/source-solution-register.md#L325)
+- The lesson audit independently checked 192/192 source and history rows and found no unknown actions. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/literature/source-solution-register.md#L425)
 
-- Rerunning the same focused suite passed 43/43, covering encoder, Stockfish value/choice binding, resumable blocks, matrix audit and fail-closed preflight. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-23-stage2-avoid-mate-domain.md#L35)
+## Keeping learned choices through later lessons
 
-## 2026-10-24 stage1 memory retention fix
+These checks distinguish how the system keeps an old answer from whether it can learn a new one.
 
+### Memory v8 proposal 2026-11 07
+- This changes several things at once: capture coverage (about 8 times more), no quiet neighbours in the store, the safe/unsafe balance (39% safe), and every full store holding the same 2,509 examples. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/design/neural-learning/memory-v8-proposal-2026-11-07.md#L15)
+
+### 2026-10-23 babysit stage memory handoff
+- suite passes 18/18 in [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-23-babysit-stage-memory-handoff.md#L93)
+
+### 2026-10-24 stage1 memory retention fix
 - Smoke r6 (action-relative cue): one success pulse lifts the certified move, often to rank 1, but informative lesson-start choices were 8/32 against 7-9/32 for every control. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-24-stage1-memory-retention-fix.md#L7)
 - A no-graph analysis (`research/reports/stage1-retention-probe-2026-10-24/cue-crosstalk.mjs`) shows 21-27 of A's ~29 action-cue cells are also driven by the interfering lessons' moves (capture-type cells 16/16, mover 10/10, vector 14/15, relative pieces 53/75). The signed overlap correlates with A's rank change (r = 0.27). [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-24-stage1-memory-retention-fix.md#L31)
 - The cross-talk diagnostic on v2 (200 lessons) gives the same picture as v1 (signed-overlap vs rank-change r = 0.22. Mean +0.92 when A worsened, -2.55 when it improved). `f3-blocked-p0a` is never acquired: its certified move stays last (7/7) even right after its own success lesson. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-24-stage1-memory-retention-fix.md#L43)
@@ -240,16 +204,41 @@ The earlier curriculum audit independently replayed all 1,653 records it checked
 - Findings (diagnostic, partly hypothesis): v7 retention needs A's own lessons in the surrogate (no-own-lesson control 0/4). The r11 learner plateaus near 12/24 training boards under rotation and shows no held-out-family transfer (2/24 = scratch). a supervised perceptron on the same tokens reaches 10/24 held out, so D2 looks representation-limited. Removing restrained recovery raises fit (18/24) but lowers probe retention (1/4), unresolved. 74/182 v7 Stockfish pulses oppose the verified outcome. MBON01 input is 13% plastic. MBON07 -> PAM11 is negative in the pinned graph (sign convention unverified). [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-24-stage1-memory-retention-fix.md#L131)
 - Diagnosis (partly hypothesis): exact-offset facts rarely repeat across families (79% of deciding v4 facts are unseen in training), and an offset alone does not say whether a piece can reach the landing square. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-24-stage1-memory-retention-fix.md#L147)
 
-## 2026-10-27 stage1 memory probes v1 v8 summary
-
+### 2026-10-27 stage1 memory probes v1 v8 summary
 - v3 &#124; r7 &#124; Stockfish child cue in the move's own token family, mover perspective &#124; 1/0/0/0/0 &#124; Same cross-talk. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-27-stage1-memory-probes-v1-v8-summary.md#L11)
 - v7 &#124; r11 &#124; alpha3 long-term punishment store (spaced) &#124; eta 0.5 lineage only: 3/4. no result &#124; Interrupted after 4/20 lineages. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-27-stage1-memory-probes-v1-v8-summary.md#L15)
 
-## 2026-10-30 stage1 full r14 d4 measurement mistake
-
+### 2026-10-30 stage1 full r14 d4 measurement mistake
 - The restrained compartments (MBON12 and MBON01) shift every capture by about the same amount, while the long-term alpha stores carry the move-specific valence: sign(MBON14 - MBON07) is correct on 95/96 training probe actions, against 34/96 naive. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-30-stage1-full-r14-d4-measurement-mistake.md#L18)
 
-## Receiver schedule and independent lesson replay
+## Preparing the next lesson set
 
-- The preflight used a 32/16/32 schedule of synthetic conditions. Static checks and inert-array software checks passed. The plan still required a separately authorized graph run. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/literature/source-solution-register.md#L325)
-- The lesson audit independently checked 192/192 source and history rows and found no unknown actions. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/literature/source-solution-register.md#L425)
+Use these records for avoided-mate positions, checkpoint selection and evidence checks before the next stage.
+
+### Stage2 avoid mate domain
+- It freezes the earliest qualifying block8/16/24/32. Controls inherit that block. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/design/puzzle-learning/stage2-avoid-mate-domain.md#L107)
+
+### Stage2 Prep 2026-10 29, README
+- Learner/evaluator gap map &#124; learner-evaluator-gap-map.md &#124; Citations spot-checked and correct (runtime factory:98, brain factory:13/70-71, retention observations:62-63, Stage 1 builder:68). [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/design/puzzle-learning/stage2-prep-2026-10-29/README.md#L9)
+
+### 2026-10-23 babysit stage2 checkpoint selection
+- Focused selector checks passed 3/3 (43441.698 ms). [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-23-babysit-stage2-checkpoint-selection.md#L48)
+
+### 2026-10-23 stage2 avoid mate domain
+- Rerunning the same focused suite passed 43/43, covering encoder, Stockfish value/choice binding, resumable blocks, matrix audit and fail-closed preflight. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-23-stage2-avoid-mate-domain.md#L35)
+
+## Checking boards and certified consequences
+
+These counts describe which boards and move outcomes could be checked before training.
+
+### 2026-10-08 lichess puzzle candidate corpus
+- It verifies each listed line is legal from the supplied FEN, samples deterministically with a bounded reservoir, groups by source game for stable 80/10/10 train/validation/final assignment, drops duplicate sampled puzzle IDs/positions, and records source/tool/output hashes. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-08-lichess-puzzle-candidate-corpus.md#L5)
+
+### 2026-10-23 babysit fen root stockfish
+- Train piece counts are 2/8/10 at four/five/six pieces. Validation counts are 4/3/13. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-23-babysit-fen-root-stockfish.md#L17)
+
+### 2026-10-23 babysit synthetic microfamilies v2
+- Syntax check passed. Probe used 123 evaluations, 86.4 MiB peak RSS, and 1.1 seconds. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-23-babysit-synthetic-microfamilies-v2.md#L9)
+
+### 2026-10-23 babysit synthetic microfamilies
+- It used 350 classifier evaluations, 86.9 MiB peak RSS, and 2.9 seconds. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-23-babysit-synthetic-microfamilies.md#L9)

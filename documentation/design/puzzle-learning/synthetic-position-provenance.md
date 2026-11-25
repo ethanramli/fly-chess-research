@@ -1,8 +1,6 @@
 # Synthetic positions derived from Lichess puzzles
 
-## Plan at a glance
-
-This page defines how a changed chess position keeps its source history without pretending that history produced the changed board. It changes data binding and independent audit records, not the learner or graph. A pass requires exact source/task hashes, legal all-action certificates, and disjoint family splits. That permits a pinned Stage 1 registration review; it does not authorize data generation or training.
+Save the original game and the changed board as separate records. Check the exact board, all move outcomes and data splits independently. Only rows that pass those checks can be proposed for the pinned Stage 1 registration.
 
 ## Result and next step
 

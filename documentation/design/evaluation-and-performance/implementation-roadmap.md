@@ -1,6 +1,6 @@
 # Volume 5, Chess: performance and evaluation route
 
-First show that the model can learn a choice and use that learning on a new board. Then time the same work before and after each software change. Keep a speed change only if it gives the same checked behavior. The 2026-10-06 roadmap proposed the stages below. [Measured costs](../../../research/reports/performance-checks/README.md)
+Start with the existing puzzle-learning gates. Wait for the retained-choice, unfamiliar-board and independent audit checks to pass before rating the model as a chess player. The 2026-10-06 roadmap then compares baseline and faster software on identical work. [Measured costs](../../../research/reports/performance-checks/README.md)
 
 ## Order and stop points
 

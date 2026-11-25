@@ -1,8 +1,6 @@
 # Feedback quality gate
 
-## Purpose and pass rule
-
-This plan tests whether teaching feedback is evidence about the fly's own checked decision. It changes what the teacher accepts as a lesson and excludes unsupported labels. A pass requires an independently checked consequence tied to the committed action; only then may feedback reach the learner.
+First record the move the model chooses without help. Then verify that exact move against the declared task. Teach only an outcome that can be replayed and checked. Tests of later choice and retention establish whether the feedback helped.
 
 The teacher must provide checked evidence about the consequence of the fly's own decision. A move label or a reinforcement pulse by itself is not enough to claim high-quality feedback.
 

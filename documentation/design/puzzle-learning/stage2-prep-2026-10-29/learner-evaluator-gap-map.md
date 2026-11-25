@@ -1,8 +1,6 @@
 # Stage 2 outcome-only gap map (2026-10-29)
 
-## Plan at a glance
-
-This read-only map identifies the code changes needed to replace engine teaching with verified outcomes in Stage 2. It changes the runtime wiring, evaluator contract, retention gate, and registration. A pass means the four-condition path exposes the required observations and cumulative retention checks. That permits offline software checks; it does not authorize a graph run.
+Replace engine scores with checked move outcomes in the Stage 2 learner. The software must produce the same observations in all four conditions and check earlier skills after the new lessons. Build the runner, evaluator and registrations together before any graph run.
 
 ## Result and next step
 

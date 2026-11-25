@@ -1,6 +1,6 @@
 # Multi-venue research and eLife eligibility
 
-The October 18, 2026 review looked for events that could present the same study while leaving eLife open as a journal target. The tables identify which choices still needed an eligibility check. The team had contacted no organizers and submitted no entries.
+Use the October 18, 2026 record of venue fit and open eligibility checks. It put CNS first for a later mechanism result, followed by an SfN abstract only if the study had genuinely new evidence. COSYNE was an immediate option if its deadline and child-presenter requirements could be met. ICYS and ISEF still required an eligible national or affiliate route. The team contacted no organizers and submitted no entries.
 
 ## Personal eligibility inputs
 

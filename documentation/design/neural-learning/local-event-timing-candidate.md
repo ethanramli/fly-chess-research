@@ -1,8 +1,10 @@
 # Local event timing candidate
 
-This pure function changes edge gain from explicit local events and elapsed model time, without a board or teacher label. It matters because timing may determine whether an association is retained or reversed. Its tests only release the function for later integration; they do not authorize graph learning or biological interpretation.
+Keep this numerical rule disconnected from the learner. The same sustained rate must produce the same gain change when reported at different sampling intervals. A separate response component handles that rate. It still needs a [signed feedback-path and integration check](dopamine-response-components.md) before graph use.
 
 2026-10-09. Disconnected numerical engineering hypothesis. This implements neither a fly training run nor a validated biochemical receptor model. [Source/mapping evidence and historical cue coverage](../../../archive/early-development/research/reports/plasticity-timing-candidate-2026-10-09/README.md).
+
+The result can decide whether the isolated equation reproduces the expected order of strengthening and weakening. The graph still needs a separately approved comparison.
 
 ## Contract
 

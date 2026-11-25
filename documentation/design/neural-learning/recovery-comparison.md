@@ -1,8 +1,8 @@
 # Local recovery comparison
 
-This comparison tests whether inactive-edge recovery can acquire, retain, and reverse two associations under equal exposure. It matters because recovery may repair a depressed edge or erase a useful correction. Every seed and control must meet the listed gates at alpha 0.05; otherwise the candidate does not advance.
+Ran on 2026-10-05. Result: [Recovery comparison](../../../archive/early-development/research/reports/recovery-comparison-v1-2026-10-05/README.md).
 
-**Chapter/question:** Volume 2, *The Classroom*: can the source-derived inactive-edge recovery candidate acquire, retain and reverse two cue associations under matched exposure? **Status:** completed computational comparison; the report owns the result.
+Teach two cues with the same exposure in each condition. Test whether letting an inactive connection recover helps the model learn, remember and change a choice. Require the useful feedback to beat absent and shuffled feedback at alpha 0.05 and require every starting seed to choose the taught answers.
 
 ## Conditions
 

@@ -2,7 +2,7 @@
 
 Ran on 2026-10-06. Result: [puzzle memory diagnostics](../../../research/reports/puzzle-memory-diagnostics/README.md).
 
-Follow a taught move through the model one step at a time. Compare its board input, cell response, feedback, stored change and next choice. A change in a connection helps only if it improves the next choice. Use the table to find the first step where that link breaks.
+First hold the learned state fixed and trace an unaided choice from input to score. If different moves look identical at the input, repair the input before changing memory. If the input differs but the scores do not, inspect the readout and the learned connection change separately.
 
 ## Which mechanisms may need replacement
 

@@ -2,7 +2,7 @@
 
 A table slot for every possible pair of cells would take 72.048 GB with four-byte numbers. Storing only the connections the graph contains takes 23.691 MiB for the wiring arrays. A running program also uses memory for other work. The sources behind the old estimates of **64 GB** and **about 250 MB** remain unidentified. [Volume 1, Chapter 4 plan](04-experimental-process.md)
 
-## What is stored
+## Estimate wiring memory from rows, connections and bytes
 
 The file `.cache/full.npz` is 39,910,529 bytes. Its headers give 134,209 neurons, 2,700,513 directed connections and 34,153,566 individual synapses. Each stored connection combines synapses between the same two cells. The source has 139,255 neurons before filtering. The file uses a five-synapse threshold. Its SHA-256 is `4d63295f5e0d9b9ca7b4cf7802f975c2fc9fad87f29ee451305ccab5de02abe2`. [Graph loader](../../../../.codebase/src/runtime/graph.mjs)
 

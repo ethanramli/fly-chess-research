@@ -1,8 +1,6 @@
 # Rate-compatible dopamine response components
 
-This page tests how a measured dopamine rate becomes short and long response signals for plasticity. It matters because treating every rate sample as a separate event can change both the size and direction of learning. The component remains disconnected until its rate contract and integration checks pass.
-
-2026-10-09. Source-motivated signal component, disconnected from graph learning. [Implementation](../../../.codebase/src/neural-learning/dopamine-response-components.mjs). It is not a solved retention rule or validated receptor model.
+Use two signals that follow the same dopamine rate at different speeds. Their difference gives the change signal a sign. This replaces a proposed adapter that changed the answer when one activity period was split into more samples. Connect the component to the learner only after checking actual signed feedback paths and matching the numerical result across time steps.
 
 ## Evidence and correction
 
@@ -10,7 +8,13 @@ The initial local event candidate cannot be connected by treating every firing-r
 
 Further source inspection recovered Gkanias's [primary article XML](https://raw.githubusercontent.com/elifesciences/elife-article-xml/master/articles/elife-75611-v1.xml) and [authors' timing implementation](https://github.com/InsectRobotics/IncentiveCircuit/blob/1610c80072fe8bb59bd397e7a61f716393a509b9/src/incentive/handler.py). Local raw copies are in the [research report](../../../archive/early-development/research/reports/plasticity-timing-candidate-2026-10-09/README.md). The code uses separate short/long relaxation coefficients and their difference in the plasticity rule. Unlike the previously cached generic models_base.py, this is the timing-specific implementation. The article treats the components as abstract local signals, not proven receptor concentrations. It also says backward conditioning in that model requires inhibitory MBON-to-DAN feedback. Its reduced circuit cannot be imported as the released graph.
 
-There is an unresolved text/code distinction: displayed equations 35/36 in the retrieved MathML use a shared decay coefficient, whereas handler.py uses distinct component coefficients. The implementation here follows the separate-filter structure in the code as a **continuous-time approximation**, not a verbatim transcription or claimed reproduction of every published equation. The timing code has an MIT header while the repository-level cached license is GPLv3+; no source body was copied into the production module. Downloaded source is preserved for inspection with attribution.
+| Record | How it treats the two signals |
+| --- | --- |
+| Printed equations 35/36 | Use the same decay coefficient. |
+| Authors’ timing code | Gives the signals different decay coefficients. |
+| FlyChess module | Uses two decay rates in a continuous-time approximation. |
+
+The timing code has an MIT header. The cached repository license is GPLv3+. FlyChess implemented its own equations. Before wiring in the component, use the existing signed connections to check whether modeled local dopamine can supply the feedback on which this choice depends.
 
 ## Minimal component and assumptions
 

@@ -4,6 +4,8 @@ The graph shows which memory-circuit output cells the eye route can reach throug
 
 2026-10-31. Static read-only count, no simulation. Script: [visual-route.py](visual-route.py). Raw output: [visual-route-output.json](visual-route-output.json). Graph file `.cache/full.npz`, SHA-256 `4d63295f5e0d9b9ca7b4cf7802f975c2fc9fad87f29ee451305ccab5de02abe2`. Annotations: `flywire-annotations-v2.1.0.tsv`, FlyWire consolidated cell types (as in [restart wiring count](../../restart-wiring-2026-10-30/wiring-count-output.txt)).
 
+For the bytes named by the historical artifact manifest, use the [original anatomy note at the baseline tag](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/reports/overnight-memory-plasticity-2026-10-31/anatomy/visual-pathway.md).
+
 ## What each kind of evidence can say
 
 | Level | Meaning here |

@@ -4,11 +4,11 @@
 
 The audit found 32 mistakes. The running memory v3 test had weak comparisons and supplied feedback through a shortcut, so its outcome could guide repairs but could not establish a learning advantage. Independent reviews found and repaired additional problems in memory v4 through v8. The fixes below concern the reported tasks and leave reasoning and a wiring-specific advantage open.
 
-Independent read-only audit by Codex (gpt-6.1-sol, effort high), requested by the researcher on 2026-11-04. Prompt: `prompt.txt`. It ran while memory v3 r2 was running, so v3 results are not included. Links are absolute paths as written by the auditor. **Serves:** Volume 1, Failed Attempts; Volume 2, Evidence for Learning.
+Start with three mistakes that made weak learning look stronger. The no-memory system lost every tie (A02). The shuffled comparison changed the lessons as well as their labels (A03). The saved result could not replay the evidence for each taught move (A04).
 
-**Treat the running v3 result as diagnostic only.** Its comparison and feedback defects remain present.
+The researcher requested the audit on 2026-11-04. It used saved code and receipts while the second v3 launch was running. That run’s eventual result is outside the audit. [Original audit scope and prompt](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/reports/mistake-diagnosis-2026-11-04/README.md)
 
-This audit read reports, producing code, tests and saved artifacts. No files changed; no Node commands, tests or simulations ran. The artifacts supersede the handoff: v3's first launch exhausted its JavaScript heap; `v3-r2` was running when inspected. Its registration records researcher approval.
+[Ranked audit](#a-ranked-mistakes) · [What the evidence supports](#c-what-the-evidence-supports-in-five-lines) · [Open questions](#d-questions-requiring-new-measurement)
 
 ## A. Ranked mistakes
 

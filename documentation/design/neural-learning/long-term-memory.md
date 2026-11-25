@@ -1,10 +1,8 @@
-Volume 2, The Classroom, chapters 3 and 5. Does the model's live activity improve a system that can recall a verified answer for an exact cue?
-
-# Long-term memory comparison
-
-This comparison tests whether live activity improves recall of a verified answer after a delay and after intervening lessons. It matters because immediate choice is not long-term memory. The schedule's passing cutoff decides whether a memory mechanism advances; a result between cutoffs or a failed audit remains unresolved.
+# Volume 2, The Classroom, chapters 3 and 5: Does the circuit improve stored recall?
 
 Ran on 2026-11-01. Result: [Long-term memory report](../../../research/reports/long-term-memory/README.md).
+
+Give the same memory lookup to two players. Add the circuit’s score to one and test whether it keeps every taught answer after a delay and still changes the one answer whose outcome changes. All four score margins must stay positive for their taught answers.
 
 ## Conditions and feedback
 
@@ -18,13 +16,15 @@ Use the sparse full graph, eight steps of activity calculation, local cubic memo
 
 Convert the existing score `0.8*(1 - responseSum/naiveSum)-0.32` to `clip(v/0.32,-1,1)`. Each condition chooses between two candidates with a common seeded draw. Logistic temperature .1 controls how strongly the higher score is favored. Each condition gets feedback for its own choices. The checker binds the assigned answer to the board, history, candidates, selected action and phase. The task uses assigned answers on chess-shaped inputs. Every eighth trial is unknown and emits no event or lookup write.
 
-Run the three informative conditions, then the combined system with absent, matched shuffled and disabled-learning controls. The neural pulse uses the model's own prediction at scale 1.2. The store receives the verified signed outcome. In the absent control, measure any neural drift without a pulse. Shuffle known pulses within each block while keeping their count and unknown positions. The disabled-learning condition delivers the true pulse and preserves both memory states.
+Run the three informative conditions, then the combined system with absent, matched shuffled and disabled-learning controls. The neural pulse uses the model’s own prediction. The fixed 1.2 scale determines stimulation strength and stays the same across feedback conditions. The store receives the verified signed outcome. In the absent control, measure any neural drift without a pulse. Shuffle known pulses within each block while keeping their count and unknown positions. The disabled-learning condition delivers the true pulse and preserves both memory states.
 
 ## Schedule and passing cutoff
 
+This pilot uses one starting seed and four assigned answers. Transfer requires a separate test on unused positions.
+
 Give each of four associations 24 acquisition trials, then use 24 trials to reverse association 0. Each trial gives two candidate forwards, one chosen pre-teaching forward and one teaching forward. Use presentation and gap durations of 1 and 4 model units. Test all items with memory fixed after each block, after 16 fixed-seed noisy frames of duration 4, and after reversal. The earlier 400-frame assay used a different retention cutoff.
 
-Require positive margins for all four items after acquisition, delay and reversal, with item 0 revised and items 1 to 3 retained. Compare all three systems on that criterion. Report rankings and online accuracy by block, score sources, controls and reliance on lookup. This one-seed pilot has no held-out transfer claim or checkpoint selection.
+Require positive margins for all four items after acquisition, delay and reversal, with item 0 revised and items 1 to 3 retained. Compare all three systems on that criterion. Report rankings and online accuracy by block, score sources, controls and reliance on lookup. Use the declared final checks without choosing a checkpoint after the run.
 
 ## Run and audit
 

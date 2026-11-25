@@ -1,8 +1,6 @@
 # Feedback dose after joint stability
 
-## Purpose and pass rule
-
-This plan tests how much verified feedback is needed after joint stability has been checked. It changes lesson dose, not the task or local rule. A pass requires dose-specific persistence and control gates; the result then selects a bounded follow-up, not a general learning claim.
+The dose test starts after joint stability is established. Keep the choices, feedback rule and controls fixed while changing how much verified practice the model receives. Use the smallest dose that passes every retained-choice and control check.
 
 Researcher-aligned engineering hypothesis, 2026-10-07. [Audited sibling failure](../../../archive/early-development/research/reports/multi-context-stability-transfer-v1-2026-10-07/README.md) and [offline diagnostic](../../../archive/early-development/research/reports/stability-transfer-diagnostic-v1-2026-10-07/README.md) show four negative but improved success margins. This motivates testing additional verified experience, without assuming volume is a cure. No external solution or new biological equation is proposed.
 
@@ -31,4 +29,3 @@ Status: specification only. Protocol, implementation and experiment remain pendi
 
 
 2026-10-07 dose controls prefix: absent dose8 success/success but dose32 failure/success, while informative both doses failure/success. Absence of external channel does not disable endogenous local adaptation; do not attribute dose32 loss uniquely to informative feedback. Shuffled/disabled and terminal audit remain pending, same live session8797/PID3628. All-dose sibling publisher prepared/syntax passes, gated on full and recovery audits;32 cases with all8 snapshots, no favorable selection. No sibling graph launched.
-

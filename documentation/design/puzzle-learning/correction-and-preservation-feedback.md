@@ -1,8 +1,6 @@
 # Correction and preservation feedback
 
-## Purpose and pass rule
-
-This plan tests whether the teacher can repair a wrong choice while protecting a correct sentinel. It changes lesson selection, not the local learning rule or readout. A pass requires selective repair, sentinel preservation, matched controls, and the frozen audit; only then may later retention or transfer work use it.
+Teach a move the model currently gets wrong and keep one it already gets right as a check. Compare every condition on the same lessons. Continue only when feedback repairs the wrong choice, preserves the correct one and passes the independent replay audit.
 
 2026-10-08. Prepared next condition after the complete bound-ray development comparison. This changes teacher experience selection, not the local learning rule or readout. Schedule artifacts exist; no graph result or new acceptance claim.
 

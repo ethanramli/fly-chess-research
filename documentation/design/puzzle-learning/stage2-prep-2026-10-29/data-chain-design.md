@@ -1,8 +1,6 @@
 # Stage 2 data chain design (king safety, check and mate)
 
-## Plan at a glance
-
-This page defines how Stage 2 source rows become auditable training experiences. It changes only data selection, family construction, and certificate checks. A pass requires disjoint splits, complete declared quotas, and certificates that match each task. That result permits the learner/evaluator implementation review; it does not authorize training.
+Build four kinds of board about check and mate. Prove every move’s task outcome, keep related boards together and fill the declared quotas. The overall pass score and some source themes are still open. Resolve those before building the missing checker and auditing the data.
 
 ## Result and next step
 
