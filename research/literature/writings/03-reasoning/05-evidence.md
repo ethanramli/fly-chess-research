@@ -12,6 +12,8 @@
 
 Use the tests chosen before the study: test combinations the model did not encounter during training, and paired cases where changing the verified consequence should change the best choice.
 
+Compare the unaided choices with choices under the same fixed search budget. Show which results survive lookup, no-memory, input shortcut and matched-compute controls.
+
 ## Working notes
 
 Add interview answers, sources, figures, and evidence links here as the chapter develops.

@@ -1,28 +1,28 @@
-# Local recovery experiment: matched exposure comparison
+# Local recovery comparison
 
-2026-10-05. Frozen [protocol](../../../archive/early-development/research/data/recovery-comparison-v1/protocol.json) before the first run. This tests a source-derived computational candidate on the released graph; it does not validate biological physiology, GF choice, chess learning or full-model adaptation. Original gamma4 V1/V2 failures remain unchanged.
+This comparison tests whether inactive-edge recovery can acquire, retain, and reverse two associations under equal exposure. It matters because recovery may repair a depressed edge or erase a useful correction. Every seed and control must meet the listed gates at alpha 0.05; otherwise the candidate does not advance.
 
-The [mapped recovery candidate](reversal-mechanism.md) can depress active-cue efficacy and recover inactive-cue efficacy under identified DAN modulation. The prior gamma4 experiment lacked that latter rule. These models also differ in cells, cue pools, presentation timing and readout, so their outcomes cannot isolate recovery as the sole cause of any difference.
+**Chapter/question:** Volume 2, *The Classroom*: can the source-derived inactive-edge recovery candidate acquire, retain and reverse two cue associations under matched exposure? **Status:** completed computational comparison; the report owns the result.
 
-Six new cue seeds (7001, 7013, 7027, 7043, 7057, 7079), four conditions, four acquisition presentations and twelve reversal presentations give 384 bounded training events. Cues are two disjoint 5% samples of eligible KC identities; they alternate in target-blind order. Initial punished identity counterbalances across seeds and reverses after acquisition. Balanced presentations control exposure rather than testing autonomous exploration or behavior-contingent action learning.
+## Conditions
 
-The teacher supplies cue presentations and a fixed direct stimulation pulse to the two mapped PPL103 cells when appropriate. It supplies no parameter deltas. The candidate reads measured excess KC and mapped PPL103/PAM02 endpoint activity, then changes only its 870 allowed efficacy gains. Recurrent DAN responses can cause changes without external feedback; the absent condition measures this drift rather than requiring it to remain zero. The stimulation is an experimental interface, not a reconstructed shock pathway.
+Use six new seeds `7001,7013,7027,7043,7057,7079`, two disjoint 5% KC cue samples, four acquisition presentations and 12 reversal presentations: 384 bounded training events. Counterbalance the initially punished cue and alternate target-blind cue order. The teacher stimulates the two mapped PPL103 cells; only the 870 allowed efficacy gains change. Compare informative punishment, no external pulse, phase-wise pulse-count-matched shuffled stimulation, and informative stimulation with plasticity disabled.
 
-Conditions: informative punishment, no external pulse, phase-wise pulse-count-matched shuffled stimulation, and informative stimulation with plasticity disabled. Every condition has identical cue identities and presentation order within a seed. The shuffled sequence may have accidental informative pairings; its exact permutation and counts are audited. Disabled state and probes must remain unchanged. There is no optimizer, externally calculated negative update, updated encoder or trained head.
+Use the fixed score `mean(MBON12) − mean(MBON01)`. Probes do not update memory. Require every seed to choose the safe cue after acquisition and reversal, positive target-signed effects, reversal greater than absent and shuffled controls at one-sided alpha `0.05`, exact reset/restoration, persistence, disabled controls, matched counts and unchanged wiring. Do not tune the decoder or gates after observing data.
 
-Fixed engineered score is mean activity of the four MBON12 cells minus mean activity of the two MBON01 cells, favoring the higher score. The decoder receives responses alone. Probes stimulate cues without updating memory; they do not supply labels. Baseline, acquisition, repeated-probe persistence, reversal, naive reset and learned-state restoration are recorded. Persistence is stored-state consistency without an elapsed biological-time model.
-
-Frozen gates require every seed to choose the safe cue after acquisition and reversal with positive target-signed effects. Reversal change must exceed absent and shuffled controls under exact one-sided sign tests at alpha 0.05. Exact reset/restoration, persistence, disabled controls, matched counts and fixed wiring/nonplastic parameters are also required. Every gate must pass; positive response movement alone is insufficient. Neither the decoder nor gates are tuned after observing results.
+## Commands
 
 ```powershell
 node --max-old-space-size=256 .codebase/scripts/compare-recovery.mjs --out research/reports/recovery-comparison-v1-2026-10-05 --cpu-duty 0.5
 node --max-old-space-size=256 .codebase/scripts/audit-recovery.mjs --run research/reports/recovery-comparison-v1-2026-10-05 --out research/reports/recovery-comparison-v1-2026-10-05/audit.json
 ```
 
-Use new output paths to repeat. The runner uses one sparse model per invocation, serial conditions, the 768 MiB RSS/256 MiB free-memory guard and duty pacing. Source, graph, annotation, mapping, readout and protocol identities are pinned. Each completed training event has an atomic checkpoint with current gains, local KC inputs, modulation factors and event hashes; no activation history per graph node or edge-by-batch tensor is retained. Trial summaries and the 24 condition results are bounded by the frozen schedule. Exact source files are archived with the raw run.
+Resume with `--resume STATE_JSON` into a new directory; `--max-trials N` bounds additional events. Keep the 768 MiB RSS, 256 MiB free-memory and duty `0.5` guards.
 
-Resume any completed checkpoint with `--resume STATE_JSON` into a new directory, preserving duty and identities. `--max-trials N` bounds additional training events. The independent audit of the complete original run checks all 384 local-update transitions; a resumed invocation alone lacks its prefix's checkpoint trace and is not a substitute for the full audit. A two-trial prefix replay across the acquisition/reversal boundary is a separate resumability check, not proof of every possible interruption or a full replay.
+## Result
 
-Interpretation must retain the remaining requirements: coarse subtype masks lack synapse-coordinate/receptor validation; restart-per-presentation dynamics differ from continuous physiology; negative modulation polarity is a source-derived model assumption; the software score is not an animal action or GF readout; independent biological predictions remain untested. Success here can support further candidate investigations but cannot establish consequence-based chess reasoning or useful transfer.
+[Raw report, audit and measurements](../../../archive/early-development/research/reports/recovery-comparison-v1-2026-10-05/README.md)
 
-Completed result: [raw report, audit and measurements](../../../archive/early-development/research/reports/recovery-comparison-v1-2026-10-05/README.md). Every frozen gate passes. Informative acquisition corrects one initial choice and strengthens five; all six choose the newly safe cue after reversal. Informative reversal effects exceed absent and shuffled controls in every seed. Reset/restoration and a two-trial resumed prefix match exactly. Original gamma4 failures remain intact. This is a candidate simulation association result, leaving biological validation, chess/GF interfaces, full-model adaptation and transfer unfinished.
+## Limits
+
+This is a reduced graph simulation with an engineered score and stimulation interface. It does not establish biological physiology, GF behavior, chess learning or transfer.

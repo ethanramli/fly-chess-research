@@ -4,9 +4,9 @@
 
 1. **C approved:** use the existing Lichess puzzle database and fetch the needed game histories. Generate training and development examples only; locked sets stay closed. The exclusion of earlier games must be verified with evidence, not folder names.
 2. **A1, build only:** build and test the eye-test runner and its saved run settings, and prepare its exact command and limits for review. **Do not run the fly simulation.**
-3. **B and A2 not approved.** The researcher noted the formula's recorded earlier failures, and asked why transfer had been restricted to changes inside the brain. Answer: that restriction was a mistake and is corrected in the [revision](restart-plan-revision-2026-11-03.md), problem 7 correction; it does not change the reasoning-first scope.
+3. **B and A2 not approved.** The researcher noted the formula's recorded earlier failures, and asked why transfer had been restricted to changes inside the brain. Answer: that restriction was a mistake; the canonical [restart plan](restart-plan-2026-10-30.md#training-transfer-and-combinations) now allows either declared brain memory or disclosed engineered memory, without changing the reasoning-first scope.
 
-**Original status line: proposals only. Nothing here is approved or has run.** Training, fly simulations and sealed test data stay blocked until the researcher approves a specific proposal below. The researcher asked for these on 2026-11-03, after the [peer-review fixes](../../../research/reports/overnight-peer-review-2026-11-02/fixes-2026-11-03.md). Each proposal unblocks one item that the fixes could not finish without a run or a decision.
+**Original status line: proposals only. Nothing here is approved or has run.** Training, fly simulations and sealed test data stay blocked until the researcher approves a specific proposal below. The researcher asked for these on 2026-11-03, after the [peer-review fixes](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/reports/overnight-peer-review-2026-11-02/fixes-2026-11-03.md). Each proposal unblocks one item that the fixes could not finish without a run or a decision.
 
 Order: **C (game source) first**, because the eye test needs twin pairs. Then **A (fly simulations)**. **B (memory formula)** is the formula that the second simulation in A tests.
 
@@ -61,7 +61,7 @@ Two simulations, run one after the other, never at the same time as another brai
 
 ### A1. Eye test v2
 
-**What it checks:** whether the brain's response to Eyes v2 input carries the safe-or-unsafe answer, and whether reachable connection strengths can turn that into a measurable difference. The rules are in the [revision](restart-plan-revision-2026-11-03.md), problem 5. Memory stays unchanged; the full fingerprint is checked after every pass.
+**What it checks:** whether the brain's response to Eyes v2 input carries the safe-or-unsafe answer, and whether reachable connection strengths can turn that into a measurable difference. The rules are in the canonical [restart plan](restart-plan-2026-10-30.md#read-only-eye-test). Memory stays unchanged; the full fingerprint is checked after every pass.
 
 **Inputs:** 48 twin pairs from 48 train-bucket games (Proposal C), task `capture`, with zero input collisions on the real retina.
 
@@ -125,7 +125,7 @@ For every positive connection from a visual Kenyon cell (KCg-d) to MBON05 (the �
 - `η = 0.5`, the existing default [choice]. `dt = 1` per feedback period. The run stops with an error if η · dt · |D| > 1 (the existing stability check).
 - No update while moves are scored. Only the chosen move's feedback period counts.
 
-Effect: when dopamine fires, active Kenyon cells weaken their connection to MBON05, so MBON05 responds less to that board and the move scores higher (the contract uses −MBON05). Inactive Kenyon cells recover toward 1. Gains can never exceed 1: the new value is a weighted average of the old gain and a number at most 1 ([proof](../../../research/reports/overnight-memory-plasticity-2026-10-31/pre-data-corrections.md), part 2).
+Effect: when dopamine fires, active Kenyon cells weaken their connection to MBON05, so MBON05 responds less to that board and the move scores higher (the contract uses −MBON05). Inactive Kenyon cells recover toward 1. Gains can never exceed 1: the new value is a weighted average of the old gain and a number at most 1 ([proof](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/reports/overnight-memory-plasticity-2026-10-31/pre-data-corrections.md), part 2).
 
 **Code:** this is the existing `ReversalMemory` in [reversal-memory.mjs](../../../.codebase/src/neural-learning/reversal-memory.mjs), given the γ4 connection map (MBON05 with PAM08) that the 2026-11-01 pilot runner already builds. No new learning code is needed.
 
@@ -133,7 +133,7 @@ Effect: when dopamine fires, active Kenyon cells weaken their connection to MBON
 
 | Claim | Source | What was read |
 |---|---|---|
-| Activating MBON05 alone makes flies avoid | Aso et al. 2014, eLife 3:e04580 | Results and Figures 2-3 ([neuron-reader review](../../../research/reports/neuron-reader-design-review-2026-10-31/README.md)) |
+| Activating MBON05 alone makes flies avoid | Aso et al. 2014, eLife 3:e04580 | Results and Figures 2-3 ([neuron-reader review](../../../research/reports/neuron-reader/README.md)) |
 | In γ4, odor followed by dopamine weakens the Kenyon-cell connection; the reverse order strengthens it; two dopamine receptors are involved | Handler et al. 2019, Cell | Abstract and figure legends only |
 | The equation form `dW = d · (k + W − 1)` | Gkanias et al. 2022, eLife (a model) | Part of the paper and its code |
 | One dopamine pair weakens and then restores an output response | Berry et al. 2018 | Abstract, introduction, part of results |
@@ -147,7 +147,7 @@ All are listed in the [source register](../../../research/literature/source-solu
 2. Activity above rest in a rate model stands for dopamine release. No timing between odor and dopamine is modeled, so the strengthening that Handler reports for the reverse order is not included.
 3. Punishment gives no MBON05 change, because no dopamine pathway in this map raises MBON05. A punished move is learned only by contrast with rewarded ones.
 4. η = 0.5 and the 0.2 floor are engineering choices, not measured values.
-5. The two MBON05 cells have different graph signs ([sign report](../../../research/reports/mbon05-sign-provenance-2026-11-01/README.md)). This is recorded, not corrected.
+5. The two MBON05 cells have different graph signs ([sign report](../../../research/reports/mbon05-sign/README.md)). This is recorded, not corrected.
 
 ### Known risks from earlier evidence
 

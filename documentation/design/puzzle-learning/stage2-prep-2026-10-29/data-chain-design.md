@@ -1,17 +1,27 @@
 # Stage 2 data chain design (king safety, check and mate)
 
+## Plan at a glance
+
+This page defines how Stage 2 source rows become auditable training experiences. It changes only data selection, family construction, and certificate checks. A pass requires disjoint splits, complete declared quotas, and certificates that match each task. That result permits the learner/evaluator implementation review; it does not authorize training.
+
+## Result and next step
+
+No Stage 2 data chain has run. The open decisions are the overall threshold and non-mate Lichess themes. Resolve those decisions, then implement the missing verifier and run the audit before any registration.
+
+## Supporting audit details
+
 Status: design proposal only (2026-10-29). Nothing here is generated, registered or run. Final rows were not opened. Citations are file:line. "Inference" marks my reasoning, not verified fact.
 
 ## 1. Sources
 
 - **Lichess mate and theme rows.** The curator filters by theme and piece count: `--themes` (curate-lichess-puzzles.mjs:28, 57, 206-207), `--max-pieces` (line 22, 210, 214). Set `--max-pieces 6` and test the solver position, since `--max-pieces` applies to the post-setup position (corpus doc line 21). Selection is outcome-blind (curate:59). Mate-in-one puzzles may have several mating moves (corpus doc line 7), so every mating move must be certified, not just the supplied one.
 - **Theme labels.** Inference: `mateIn1` and `mateIn2` cover actual mate. Escapable-check, mandatory-defense and misleading-improving rows probably have no clean theme. Verify the current Lichess theme list before using any label. Treat theme labels as sampling aids only (corpus doc line 7).
-- **Synthetic constructions.** Stage 1 built families from one source root with fixed templates (prepare-lichess-stage1-synthetic-families-v1.mjs:19-22 COMPOSITION; 136-177 template builders). Stage 2 needs new templates for: escapable check (one legal king escape), mandatory defense (only one move avoids mate or loss), and misleading improving move (a tempting capture or quiet move that permits mate within 2 plies, with a correct defense). Inference: these are new code, not an extension of Stage 1 templates.
+- **Synthetic constructions.** Stage 1 built families from one source root with fixed templates ([prepare-lichess-stage1-synthetic-families-v1.mjs](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/.codebase/scripts/data/prepare-lichess-stage1-synthetic-families-v1.mjs):19-22 COMPOSITION; 136-177 template builders). Stage 2 needs new templates for: escapable check (one legal king escape), mandatory defense (only one move avoids mate or loss), and misleading improving move (a tempting capture or quiet move that permits mate within 2 plies, with a correct defense). Inference: these are new code, not an extension of Stage 1 templates.
 
 ## 2. Family definition and disjointness
 
 - Split by source game with the stable hash (curate:159-161: 80% train, 10% validation, 10% final). Exact duplicate solver positions are dropped across splits (curate:238-243).
-- Family IDs must be disjoint across splits. The Stage 1 audit checks both family IDs and game IDs (audit-lichess-stage1-synthetic-families-v1.mjs:109-110). Keep both checks.
+- Family IDs must be disjoint across splits. The Stage 1 audit checks both family IDs and game IDs ([audit-lichess-stage1-synthetic-families-v1.mjs](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/.codebase/scripts/data/audit-lichess-stage1-synthetic-families-v1.mjs):109-110). Keep both checks.
 - Stage 1 family IDs use `s1syn-{split}-f{index}-{template}` (prepare:288). Use `s2syn-...`.
 
 ## 3. Target counts
@@ -71,7 +81,7 @@ Mirror `python actions/stage1_synthetic_data.py` (STEPS, lines 35-50). Each step
 
 1. `curate-stage2-sources`: theme and piece filter per split (curate-lichess-puzzles.mjs, `--max-pieces 6`).
 2. `fetch-pgn-{train,validation,final}`: game PGNs (the Stage 1 action only fetches final, line 36; train and validation sources are assumed to exist already - inference).
-3. `bind-sources-{split}`: bind rows to game history (bind-lichess-stage1-synthetic-sources-v1.mjs).
+3. `bind-sources-{split}`: bind rows to game history ([bind-lichess-stage1-synthetic-sources-v1.mjs](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/.codebase/scripts/data/bind-lichess-stage1-synthetic-sources-v1.mjs).
 4. `produce-{split}`: build families and pairs with `--max-attempts 3000`.
 5. `certify-{split}`: new step. Run the mate verifier on every row and pair. Store unknown results; do not drop them silently.
 6. `audit`: run the audit with the gates in section 6.

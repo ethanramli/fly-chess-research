@@ -1,24 +1,8 @@
-# Learning blockers: training-fixture diagnosis on 2026-10-06
+# Volume 1, Failed Attempts: What stopped stored memory from changing choices?
 
-2026-10-06. Researcher requested the specific problems and possible replacements so they can propose a fix. This is a diagnosis, not a selected replacement or a uniquely established cause.
+Ran on 2026-10-06. Result: [puzzle memory diagnostics](../../../research/reports/puzzle-memory-diagnostics/README.md).
 
-Subsequent researcher proposal: [a new fixed MBON-choice condition](../neural-learning/mbon-choice.md) is now implemented and running with fresh seeds, preserving the existing encoder, plasticity and dynamics. Statements below about no selected replacement describe the initial diagnosis. Old GF failures and the unresolved biological/credit/transfer requirements remain intact.
-
-Completed addendum: the new MBON condition passes all computational gates, including strict acquisition/reversal and ranking switches in 6/6 new seeds and effects above controls. This repairs the tested memory-to-choice bottleneck for this engineered condition. It does not repair absent puzzle neural delivery, establish natural downstream action control or satisfy delayed credit, broader adaptation or transfer. Original diagnoses/failures below remain historical evidence.
-
-## Two different failures
-
-The target remains experience-driven puzzle investigation, independently verified consequences, supported persistent neural adaptation and improved unfamiliar/counterfactual decisions. More turns, stored gains or successful external search do not prove this.
-
-**The puzzle loop has no neural feedback delivery.** `FeedbackRecorder.receive` in [puzzle-round.mjs](../../../archive/early-development/research/source-archives/codebase-before-2026-10-07/.codebase/src/lowram/puzzle-round.mjs) records an event and returns `appliedToNeurons: false`, `learningApplied: false`. The verifier checks bounded mate consequences, but the receiver cannot learn from them. This is missing integration, not a connected learner failing chess.
-
-**The isolated association learner changes memory but not its GF choices on board/action cues.** The [frozen experiment](../chess-input/board-action-association.md) changes existing KC-to-MBON efficacy; reset/restoration changes responses causally. Acquisition and reversal nevertheless each yield only 3/6 correct choices. None of the six informative seeds changes its choice from baseline. These are counterbalanced experimental punishment contingencies, not verified chess consequences; six encoder seeds are not six different puzzle families.
-
-The required path is:
-
-`board + candidate -> activity -> choice -> verified consequence -> identified neural feedback -> lasting local state -> improved later choice`.
-
-The puzzle path stops at a recorded consequence. The association path reaches persistent state but fails useful choice adaptation under the tested output. Connecting them now would not repair either problem.
+Follow a taught move through the model one step at a time. Compare its board input, cell response, feedback, stored change and next choice. A change in a connection helps only if it improves the next choice. Use the table to find the first step where that link breaks.
 
 ## Which mechanisms may need replacement
 
@@ -44,7 +28,7 @@ The association driver chooses A when `score(A) <= score(B)`, otherwise B. Calib
 
 A memory-induced rate change changes behavior only if it reverses the candidates' score ordering. Clipping can erase changes outside the panel range; max aggregation can ignore a change in the non-maximal cell. A response can also change without either issue and still retain its original ordering. Nonzero neural effects therefore do not establish adapted choice.
 
-Unclipped diagnostics still yield 3/6 correct acquisition and reversal choices in this experiment. A diagnostic MBON contrast yields 6/6 acquisition and 5/6 reversal. That suggests an upstream signal worth investigating, but does not prove an adequate policy or authorize silently replacing the failed frozen GF condition. A different output requires a justified new condition, new seeds and frozen gates.
+If the readout changes, compare it on new seeds under frozen rules. Keep the old output as a comparison.
 
 ## What the memory rule actually does
 
@@ -62,7 +46,7 @@ Numerical stability is checked; persistent gains and event count are checkpointe
 
 From g=1, k>0 and D<0 depress efficacy. When g<1 and k is small, appropriate nonzero modulation can recover efficacy. When D=0, nothing changes. Omitting punishment cannot therefore be assumed to erase an old memory; the network must supply the appropriate modulation. An unsupported negative update on omission would change the hypothesis rather than explain it.
 
-The [synthetic recovery comparison](../neural-learning/recovery-comparison.md) passes computational association/reversal gates with an engineered MBON readout. This is evidence against calling this rule universally incapable of adaptation. It does not establish biological validity, a working GF choice interface, delayed credit or transferable chess learning. Replacing the rule solely because the combined system fails would be premature.
+Keep the [synthetic recovery comparison](../neural-learning/recovery-comparison.md) separate from the board-action test. It uses a different readout.
 
 ## What the neural dynamics assume
 
@@ -73,15 +57,6 @@ The [synthetic recovery comparison](../neural-learning/recovery-comparison.md) p
 The candidate uses float32, initial alpha 0.5, initial bias 0.01, row-normalized anatomical magnitudes with recurrent scale 0.9, and eight updates from zero on each presentation. Stimulation is held during the presentation. These are engineering constants, not fitted biological conductances/time constants. Eight updates have no established biological duration.
 
 The anatomy audit has no annotated direct MBON-to-GF edges, although indirect paths exist. Reachability does not establish sufficient functional control. A short transient might miss downstream effects, or longer propagation might retain the wrong ordering. Neither explanation is established. Longer-horizon replay was proposed before this clarification, but has not run.
-
-## What existing interventions establish
-
-- Saved efficacy affects responses causally: reset/restoration reproduce changes. The failure is not simply failure to save/load memory.
-- Removing clipping alone does not rescue the board/action choices.
-- [Sixty post-training memory-subset replays](memory-ablation.md) change no choices. Removing shared stored changes after learning is insufficient; interference during acquisition remains possible.
-- [Thirty-two nonempty unilateral efficacy-floor profiles](efficacy-floor.md) also change no clipped or signed choices. Four additional profiles have empty masks and are controls. These profiles do not cover every possible configuration or supported mechanism.
-
-The evidence does not identify one defective equation. The unresolved issue is the composition of input representation, local memory, dynamics and output. The record-only receiver is definitely missing learning; the plasticity rule is not definitely the sole cause of the separate choice failure.
 
 ## What would make a proposed fix testable
 

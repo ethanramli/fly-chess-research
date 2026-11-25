@@ -1,62 +1,47 @@
-# Future evaluation: Stockfish reference-pool Elo calibration
+# Volume 5, Chess: can a measured pool place a frozen player?
 
-Date: 2026-10-06. Status: researcher-approved future design, not an implemented evaluator or frozen experimental protocol. The researcher accepted the two-stage proposal and requested documentation. Implementation remains future scope after the current learning goal; this adds no gate to that goal and establishes no chess strength or reasoning result.
+Play 50 new games with one fixed Fly model against a ladder of Stockfish opponents. Use those games to estimate the model’s strength on this local scale. A cheaper test is useful if it predicts the same ordering on games set aside before fitting. The October 11 plan replaces the early 100-game budget and needs a separate reference study and a new runner. A launch requires approval. [Existing runner](flybench.md) · [Earlier results](../../../research/reports/performance-checks/README.md)
 
-## Two stages
+## Meaning and exclusions
 
-First measure frozen FlyChess snapshots through complete games against a measured reference pool. Then learn and independently validate a cheaper mapping from benchmark features to that measured strength. Puzzle accuracy, centipawn loss and configured Stockfish strength alone are not calibrated Elo measurements.
+Report a frozen Fly on a **FlyBench local Stockfish reference scale**. Anchor unmodified minimum-strength Stockfish at 1320 points as a coordinate choice, not a claim about Chess.com, Lichess, FIDE or CCRL Elo. Negative local ratings are allowed. Exclude old games and the continuation listed in the performance report from placement, fitting, priors, checkpoint selection and stopping decisions. Fifty Fly games are a pilot, not a finite-estimate or narrow-interval guarantee.
 
-## Stage 1: game-based strength
+## Reference ladder and calibration
 
-1. Define the initial scale as **FlyChess reference-pool Elo**, valid for the published opponent pool, opening distribution and playing conditions. Assign one reference a declared conventional rating anchor; absolute numbers on this local scale are not FIDE, Chess.com or Lichess ratings. A connection to an external scale requires additional reference evidence under compatible conditions.
-2. Build a ladder from several pinned Stockfish strength settings, adding weaker reference players if necessary to obtain informative results near FlyChess's strength. Measure reference-versus-reference games under the same conditions and fit relative ratings jointly. Stockfish's configured `UCI_Elo` is an input setting, not a measured rating for our conditions. Keep the comparison graph connected to the anchor.
-3. Freeze each FlyChess snapshot and disable learning for the entire evaluation. Pin graph, model, persistent memory, encoder, readout, policy, source and benchmark identities, training exposure count and seeds. Check memory identity before and after evaluation. Reset transient state consistently between games; preserve board history within each game.
-4. Evaluate two separate modes: unaided all-legal move selection and selection with a fixed Monte Carlo investigation budget. Publish model-evaluation, node, depth and time limits and which limits fired. Stockfish acts as opponent or offline analyst, never as assistance to FlyChess's move selection.
-5. Use a predetermined opening sample with two games per opening, swapping colours. Freeze opponent selection, opening families, seeds, time/compute controls, draw/claim rules, timeout handling and adjudication rules before the scored run. A resource interruption or artificial move cap must not silently become a chess loss or draw. Full-game legality, repetition and termination support are prerequisites for the runner.
-6. Fit ratings from wins, draws and losses using an explicitly specified statistical model. Report uncertainty that accounts for paired openings and estimated reference ratings. Keep paired games together when resampling. All losses or all wins may only support a bound; expand the ladder in a separately declared follow-up rather than manufacture a precise finite rating.
+The native-only option keeps supported Stockfish unchanged; if the Fly loses at the floor, report scores and a model-dependent upper bound. The recommended wrapper uses only Stockfish. Each reference turn obtains the minimum-strength move with `UCI_LimitStrength=true`, `UCI_Elo=1320`, one thread, `32 MiB` hash, pondering off and `100 ms` search; with probability `p` play it, otherwise uniformly sample sorted legal UCI moves using a pinned PRNG. Log branch, RNG, engine suggestion, selected move and full history, and obtain the suggestion even on random branches. Candidate `p` values are `0, 0.1, 0.3, 0.6, 1`. They are engineering settings, not Elo values; do not interpolate them or force monotone ordering.
 
-An initial **100 games per snapshot per mode** is a proposed pipeline pilot, not a precision guarantee. Prespecify the final sample or a statistically justified sequential stopping rule before reporting confirmatory intervals. Exact ladder, anchor, openings, estimator and precision target remain to be selected and frozen; they have not been validated.
+Run engine-only games before Fly placement, with one serial Stockfish process, complete history each turn and hash cleared each search. Keep wrapper RNG streams separate; Stockfish internal randomness is not recoverable.
 
-## Stage 2: benchmark-to-Elo prediction
+| Phase | Schedule | Games |
+|---|---|---:|
+| Reference fitting | 20 colour-swapped opening pairs per adjacent p edge; four edges | 160 |
+| Held-out checks | Five fresh pairs per adjacent edge | 40 |
+| Cross-edge check | Ten fresh pairs, p=0.1 versus p=0.6 | 20 |
+| Total pilot | Before Fly placement | 220 |
 
-For multiple frozen snapshots, collect both game-based ratings and a versioned benchmark feature vector. Candidate features include tactical accuracy, handling of defensive replies, endgame performance and position-assessment errors. Record each criterion and evaluation budget separately. These features are proposals, not evidence that the current model supports every task.
+Freeze schedules first. Exclude validation games from fitting. Use simultaneous simulation envelopes for held-out W/D/L and pair scores plus a predeclared aggregate discrepancy test at `alpha=0.05`. Proceed only with a finite connected fit, usable uncertainty, no unresolved separation and no failed model check. If it fails, preserve it and propose a new ladder/budget; do not relabel candidate levels as calibrated.
 
-Start with a simple predictor of reference-pool Elo, accounting for uncertainty in the game-based targets. Keep unaided and searched targets separate. Compare predictions with a simple constant baseline before adopting a more complex model.
+## Fifty fresh Fly games
 
-Split by independent training run/snapshot lineage and position family: neighbouring checkpoints from the same run stay in the same partition. Separate calibration fitting, model selection and disjoint validation. Final research test families must never supply fitting, sampling, tuning or checkpoint-selection evidence. Validate on FlyChess snapshots; success on a Stockfish-only benchmark does not establish transfer to FlyChess.
+Freeze the target first: default continuity is the original untrained seed-47 player, recreated and parameter-hash checked without old outcomes. Pin graph, parameters/checkpoint, physiological memory, encoder, readout, policy and source hashes. A learned snapshot is separate. Use independent model/opening/allocation/opponent seeds; freeze learning and check persistent identity before/after each game.
 
-Publish held-out prediction error, bias and prediction-interval coverage, along with the range of strengths represented in calibration. Do not extrapolate a precise rating beyond that range. Retain occasional complete-game evaluations to detect drift when the encoder, readout, policy or benchmark changes. A cheaper benchmark is useful only if its held-out accuracy and evaluation cost justify replacing some game runs.
+| Phase | Games | Rule |
+|---|---:|---|
+| Placement | 10 | One colour-swapped pair against each calibrated rung |
+| Scoring | 40 | Ten fresh pairs against each of two selected rungs |
 
-## Laptop execution and evidence
+Selection is frozen: all placement losses select the two weakest measured references; all wins select the two strongest; otherwise select the two references nearest 0.5, ties by lower measured rating then reference ID. Record inversions and inspect residuals. The 10 placement games are evidence but excluded from the primary fit; freeze the 40-game schedule after placement and never stop early.
 
-- Run one game and one sparse FlyChess instance at a time. Start with one Stockfish thread and 32–64 MiB hash as an engineering proposal; measure actual combined process memory rather than treating hash size as total engine memory.
-- Retain `node --max-old-space-size=256`, the 768 MiB runner RSS guard, at least 256 MiB free system memory and `--cpu-duty 0.5`. Bound the child process too and record combined memory. Freeze pacing and clock accounting in the protocol; CPU rest is not biological consolidation. Do not infer external rating equivalence from our compute budget.
-- Pin Stockfish version, executable and network hashes, all strength settings, threads, hash, engine options and per-move/game compute or time limits. Record hardware, elapsed/CPU time, peak RSS and exact commands.
-- Stream PGN plus structured game/move records. Atomically checkpoint game schedules, completed results, snapshot identities and any resumable current-game state, including history, clocks and RNG state. Prevent duplicate result acknowledgements. If exact mid-game recovery is unsupported, retain the interrupted record and restart under a declared policy.
-- Preserve raw outcomes, protocol, manifests, rating fit inputs/results, uncertainty calculations and predictor validation artifacts. Engineering/resume audits cannot substitute for measured strength or unfamiliar/counterfactual reasoning evidence.
+## Openings, fit and uncertainty
 
-## Source and assumptions
+Pin ordinary legal openings from a documented licensed book or curated source, with legality/provenance checks, disjoint fitting/validation/placement/scoring manifests and two colour-swapped games per opening. Do not reuse the old random six-ply set or final-test families.
 
-Primary source: [Stockfish official FAQ, “The Elo rating of Stockfish”](https://official-stockfish.github.io/docs/stockfish-wiki/Stockfish-FAQ.html#the-elo-rating-of-stockfish), accessed 2026-10-06. Coverage: official HTML FAQ, particularly its rating-context section; no engine binary or calibration experiment was inspected or run. It supports the dependence of Elo on the opponent pool, openings and playing conditions and the need for an anchor. It does not validate our proposed ladder, sample size, predictor or a conversion to human ratings.
+Fit scored competitors jointly with a Davidson W/D/L model: `t=10^((Rw-Rb+c)/400)`, `Z=t+1+nu*sqrt(t)`, `P(White win)=t/Z`, `P(draw)=nu*sqrt(t)/Z`, `P(Black win)=1/Z`; fix the anchor, estimate ratings, colour `c` and `nu>=0`. Glicko is only a labelled progress display. Bootstrap at least `2,000` seeded resamples of complete opening pairs, clustering repeated opening families, and propagate reference uncertainty. Report nonconvergent/separated replicates and endpoint fits; never drop failures for a narrow interval. If a two-sided interval is not estimable, publish a one-sided profile bound or state that the data do not determine a rating. Do not substitute predicted games for observations or claim decimal accuracy.
 
-The two-stage architecture, paired schedule, conventional local anchor, pilot size, resource settings and validation partitioning are project design choices accepted by the researcher, not findings attributed to Stockfish. No raw game/calibration evidence exists for this proposal. See the [source register](../../../research/literature/source-solution-register.md) and [accepted scope](../../../README.md).
+Keep one sparse Fly and one game at a time; preserve `node --max-old-space-size=256`, duty `0.5`, combined RSS `768 MiB` and free memory `256 MiB`. A `400`-ply cap, guard, timeout or crash is an interruption, never a draw/loss. Preserve schedules, RNG, receipts and histories atomically, restart only unfinished games from their opening, and independently replay legality/outcomes before fitting.
 
-## First implementation deliverable
+Source boundaries: [Stockfish FAQ](https://official-stockfish.github.io/docs/stockfish-wiki/Stockfish-FAQ.html) and [UCI commands](https://official-stockfish.github.io/docs/stockfish-wiki/UCI-Protocol-and-Stockfish-Commands.html) support engine controls but not this mixture or target scale; [Davidson 1970](https://doi.org/10.1080/01621459.1970.10481082) supports the ties-model scope, not this formula, schedule or precision. Register and pin final implementations in the [source register](../../../research/literature/source-solution-register.md).
 
-Prepare and freeze the match protocol, then implement a resumable complete-game runner with independent legality, outcome, frozen-memory and recovery checks. Collect measured snapshot ratings before fitting the faster predictor. This document authorizes no claim that the evaluator, calibrated predictor or original learning objective is complete.
+## Cheaper predictor
 
-## 2026-10-06: Pondering condition
-
-The researcher also requests [pondering](pondering.md). Calibrate search with and without pondering separately from unaided play. Freeze permissions for both players, record opponent-time computation and total compute, and control shared-hardware contention. Compare equal-total-compute performance as well as realistic game-clock performance; post-move latency alone hides work performed during the opponent's turn. No ponder-enabled rating or predictor exists yet.
-
-## Detailed implementation roadmap
-
-See [performance and evaluation implementation](implementation-roadmap.md) for proposed modules, state contracts, build order, recovery rules and acceptance checks. All new APIs/scripts there are proposals, not available commands.
-
-## 2026-10-10: FlyBench first implementation
-
-The researcher now requests implementation. [FlyBench v1](flybench.md) implements 50 adaptive colour-paired Stockfish games, frozen player adapters, nominal/reference-supplied Glicko estimates, game-boundary recovery and replay audit. This advances runner infrastructure; it does not establish the measured reference pool or decimal accuracy. Earlier future-scope statements remain historical. See the [software record](../../../archive/early-development/research/reports/flybench-software-2026-10-10/README.md).
-
-## 2026-10-11: Revised Stockfish-only proposal
-
-The researcher requests a better proposal and excludes the original 13 games. See the [replacement specification](stockfish-only-calibration-proposal.md) for a measured local ladder, an explicitly custom error policy below native strength, fresh snapshot identity and scoring, and uncertainty/failure gates. The [mistake record](../../../research/journal/discussions/2026-10-11-stockfish-calibration-revision.md) records the seed-change and RD-reset errors. This supersedes loss-count extrapolation; no human-scale or decimal-accuracy claim is established.
+For multiple snapshots, record versioned benchmark features and game ratings, keeping unaided, searched and [pondering](pondering.md) conditions separate. Split by training lineage and position family before fitting; neighbouring checkpoints stay together and final research families supply no fitting, tuning, sampling or selection evidence. Compare a small predictor with an intercept-only baseline, account for target uncertainty, and validate held-out error, bias, interval coverage and supported strength range. Retain occasional complete-game checks after encoder/readout/search changes. A benchmark replaces games only when held-out accuracy and cost justify it.

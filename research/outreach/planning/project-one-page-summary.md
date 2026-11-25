@@ -1,14 +1,8 @@
 # FlyChess: one-page outreach summary
 
-**Prepared:** 2026-09-30  
-**Status updated:** 2026-11-09
-**Purpose:** Optional background link for researchers who request more detail. This is not evidence of endorsement or a completed biological model.
+FlyChess asks whether a model wired like a fruit fly can learn from its choices and use what it learned on unfamiliar chess boards. The early tests found learning on familiar examples. The project is paused after the first memory checks failed to establish selective learning and transfer. The next proposed graph check asks whether verified feedback can bring a safe capture to the top of the model’s ranking. [Current research status](../../../documentation/current-status.md)
 
-## Research question
-
-Can a from-scratch simulation constrained by a released *Drosophila* connectome learn useful strategic evaluations from experience and feedback, then transfer them to unfamiliar chess positions and new combinations of motifs?
-
-Chess is a controlled task environment for studying learning, credit assignment, selective calculation, and transfer. The project does **not** claim that biological flies understand chess or that a connectome alone supplies cognition.
+Prepared 2026-09-30. Earlier evidence recorded on 2026-11-09.
 
 ## Design commitments
 
@@ -29,9 +23,9 @@ The following results predate the 2026-10-30 research restart and are historical
 
 The six-seed association follow-up strengthened the rewarded preference in 6/6 runs, but only 3/6 selected the new target after reversal, so its full acceptance test failed. The record-only puzzle round did not apply feedback to neurons or learn. These results do not establish a biologically justified reward pathway, chess learning, or transfer.
 
-## Current status
+## Why the first memory test stopped
 
-As of 2026-11-09, the project is stopped pending the researcher's decision on Volume 2, chapters 3 and 5. The predeclared single-shot capacity gate for revision 4 failed on two of three development boards. A later sequential exact search found safe-capture settings on all three, but it followed the failed gate and has not had independent review. Reward-only and valence probes still left safe captures below their best rivals on all three boards. No full revision-4 learning run is recorded, and sealed test games remain unused. Properties 1–3 remain unmet; there is no transferable-reasoning result. See [current research status](../../../documentation/current-status.md), the [stop report](../../reports/fly-connections-memory-v1-2026-11-07/stop-report-2026-11-09.md), and the [next checkpoint](../../../documentation/next-checkpoint.md).
+On 2026-11-09 the declared test put the safe capture first on one of three development boards. The later exact search found settings for all three after the gate failed, and no independent review checked that follow-up. Neither reward-only nor valence feedback put a safe capture first on those boards. No full revision-4 learning run is recorded and the sealed games remain unused. [Stop report](../../reports/fly-connections-memory-v1-2026-11-07/README.md)
 
 ## Questions for expert feedback
 
@@ -42,9 +36,8 @@ As of 2026-11-09, the project is stopped pending the researcher's decision on Vo
 
 ## Project evidence
 
-- [Project overview](../../project/project_overview.md)
+- [Project overview at the pre-cleanup baseline](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/project/project_overview.md)
 - [Feedback-driven learning direction](../../../documentation/design/research-goals/feedback-learning.md)
 - [Mushroom-body learning prototype](../../../documentation/design/neural-learning/gamma4-plasticity.md)
 - [Association validation and failed gates](../../../documentation/design/neural-learning/gamma4-association-tests.md)
 - [Puzzle-feedback round](../../../documentation/design/puzzle-learning/record-only-round.md)
-

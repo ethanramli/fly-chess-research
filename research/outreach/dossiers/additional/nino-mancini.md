@@ -5,11 +5,6 @@
 **Timezone:** Eastern Time, UTC−4 on the access date (EDT).  
 **Contact route:** `nino.mancini@mpfi.org`, listed on the official MPFI profile. **Confidence: high** (institutional profile gives role and address; availability is unknown).
 
-## Relevant work
-
-1. Amin et al., [“Avoidance engages dopaminergic punishment in Drosophila”](https://doi.org/10.1101/2025.07.07.663268), bioRxiv preprint (2025; not peer reviewed): links an avoidance action to dopaminergic punishment signals and memory.
-2. Sapkal et al., [“Neural circuit mechanisms underlying context-specific halting in Drosophila”](https://doi.org/10.1038/s41586-024-07854-7), *Nature* (2024): maps context-dependent action stopping and its circuit basis.
-
 ## Fit and outreach
 
 **FlyChess fit:** Useful for the teacher/action boundary: action consequences can interact with reinforcement circuitry, so a chess reward cannot simply be injected as an arbitrary scalar without a justified interface.
@@ -31,8 +26,12 @@ I’m not claiming biological validation or chess transfer. A brief pointer woul
 Best,  
 [Name]
 
+## Relevant work
+
+1. Amin et al., [“Avoidance engages dopaminergic punishment in Drosophila”](https://doi.org/10.1101/2025.07.07.663268), bioRxiv preprint (2025; not peer reviewed): links an avoidance action to dopaminergic punishment signals and memory.
+2. Sapkal et al., [“Neural circuit mechanisms underlying context-specific halting in Drosophila”](https://doi.org/10.1038/s41586-024-07854-7), *Nature* (2024): maps context-dependent action stopping and its circuit basis.
+
 ## Sources accessed 2026-09-30
 
 - [Official MPFI profile](https://mpfi.org/science/our-scientists/nino-mancini-2/) — current appointment and direct email.
 - [bioRxiv primary preprint (2025)](https://doi.org/10.1101/2025.07.07.663268) — not peer reviewed.
-- [Nature primary paper (2024)](https://doi.org/10.1038/s41586-024-07854-7).

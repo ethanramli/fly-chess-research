@@ -18,7 +18,6 @@ DIRECTORY_MAPS = {
     "documentation/README.md",
     "documentation/design/README.md",
     "research/README.md",
-    "research/journal/README.md",
     "research/literature/README.md",
     "research/literature/writings/README.md",
     "research/outreach/README.md",
@@ -145,23 +144,29 @@ def check(root):
         return git("show", f":{path}", root=root).decode("utf-8-sig")
 
     pages = {path for path in files if maintained_readme(path)}
+    markdown_pages = {
+        path for path in files
+        if path.endswith(".md") and not path.startswith(("archive/", ".agents/"))
+    }
     anchors = {}
     errors = []
     link_count = 0
+    linked_markdown = defaultdict(set)
     for missing in sorted(DIRECTORY_MAPS - pages):
         errors.append(f"{missing}: required README is absent from Git")
 
-    for page in sorted(pages):
+    for page in sorted(markdown_pages):
         lines = list(markdown_lines(read(page)))
         starts = [number for number, line in lines if line.strip() == START_MAP]
         ends = [number for number, line in lines if line.strip() == END_MAP]
-        has_map = page in DIRECTORY_MAPS or bool(starts or ends)
+        is_map = page in pages
+        has_map = is_map and (page in DIRECTORY_MAPS or bool(starts or ends))
         map_valid = len(starts) == len(ends) == 1 and starts[0] < ends[0]
         if has_map and not map_valid:
             errors.append(f"{page}: expected one ordered directory-map marker pair")
 
         parent = posixpath.dirname(page) or "."
-        expected_dirs = children.get(parent, set())
+        expected_dirs = children.get(parent, set()) if is_map else set()
         found_dirs = set()
         found_pages = set()
         map_pages = set()
@@ -185,22 +190,41 @@ def check(root):
                         anchors[target] = heading_ids(read(target))
                     if fragment not in anchors[target]:
                         errors.append(f"{page}:{number}: missing heading {target}#{fragment}")
+                if target in markdown_pages:
+                    linked_markdown[page].add(target)
+                elif target in children:
+                    index = posixpath.join(target, "README.md")
+                    if index in markdown_pages:
+                        linked_markdown[page].add(index)
                 found_pages.add(target)
-                if map_valid and starts[0] < number < ends[0]:
+                if is_map and has_map and map_valid and starts[0] < number < ends[0]:
                     immediate = posixpath.relpath(target, parent).split("/")[0]
                     if immediate in expected_dirs:
                         found_dirs.add(immediate)
                     map_pages.add(target)
 
-        if has_map and map_valid:
+        if is_map and has_map and map_valid:
             for folder in sorted(expected_dirs - found_dirs):
                 errors.append(f"{page}: directory map is missing {folder}/")
-        if page == "research/reports/README.md":
+        if is_map and page == "research/reports/README.md":
             for path in sorted(markdown[parent] - map_pages):
                 errors.append(f"{page}: report map is missing {posixpath.basename(path)}")
-        if re.fullmatch(r"documentation/design/[^/]+/README\.md", page):
+        if is_map and re.fullmatch(r"documentation/design/[^/]+/README\.md", page):
             for path in sorted(markdown[parent] - found_pages):
                 errors.append(f"{page}: design index is missing {posixpath.basename(path)}")
+
+    reachable = set()
+    pending = ["README.md"] if "README.md" in markdown_pages else []
+    while pending:
+        page = pending.pop()
+        if page in reachable:
+            continue
+        reachable.add(page)
+        pending.extend(linked_markdown[page] - reachable)
+    for path in sorted(markdown_pages - reachable):
+        errors.append(
+            f"{path} is not linked from any page. Link it from its folder README, or merge it into the page that owns its facts."
+        )
 
     return errors, len(pages), link_count
 

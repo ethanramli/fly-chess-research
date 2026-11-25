@@ -1,5 +1,7 @@
 # Visual pathway: which memory compartments the eyes can reach
 
+The graph shows which memory-circuit output cells the eye route can reach through Kenyon cells. It supplies connection counts. It does not measure how those connections change with feedback.
+
 2026-10-31. Static read-only count, no simulation. Script: [visual-route.py](visual-route.py). Raw output: [visual-route-output.json](visual-route-output.json). Graph file `.cache/full.npz`, SHA-256 `4d63295f5e0d9b9ca7b4cf7802f975c2fc9fad87f29ee451305ccab5de02abe2`. Annotations: `flywire-annotations-v2.1.0.tsv`, FlyWire consolidated cell types (as in [restart wiring count](../../restart-wiring-2026-10-30/wiring-count-output.txt)).
 
 ## What each kind of evidence can say
@@ -56,8 +58,8 @@ Rejected alternative: KCab-p with α3/α1. α3 has dip evidence, but only 6% of 
 
 Fast KC-to-MBON signs stay positive. DAN modulation here is a separate modulatory quantity, as in existing code. A muscarinic pathway, if ever added, is a modulatory term and never a sign flip of KC-to-KC edges. Transmitter sign says nothing about mAChR-B kinetics, and Manoim reports no kinetics (only a 2 s ACh puff and 30 Hz imaging).
 
-## Dated source-coverage addendum, 2026-10-31 continuation
+## Source coverage for the visual pathway
 
 Selected direct Li2020 primary passages now corroborate MBON32 gamma2 (network-hierarchy text), PPL103 gamma2alpha-prime1 (Figure36/37 legends and body), and some PAM08 subtypes' gamma4 designation. [Saved access](../source-recheck.json). This is narrower than verifying every type/compartment pair or its FlyWire crosswalk; the original unverified rows remain labeled accordingly. Figure6 supplement1 was still not inspected.
 
-Li's atypical-MBON section states the absence of functional/physiological data at publication. This is not a claim that no later physiology exists; a current exhaustive survey was not performed. MBON32/35 output polarity, actual DAN resting rates and the implemented suppression route remain unresolved. The synthetic receiver is not a verified functional implementation of these cells. [Final disposition](../MORNING-REPORT.md).
+Li's atypical-MBON section states the absence of functional/physiological data at publication. This is not a claim that no later physiology exists; a current exhaustive survey was not performed. MBON32/35 output polarity, actual DAN resting rates and the implemented suppression route remain unresolved. The synthetic receiver is not a verified functional implementation of these cells. [Final disposition](../README.md).

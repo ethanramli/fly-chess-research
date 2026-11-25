@@ -1,13 +1,10 @@
 # Idea brief: Strategic evaluation in a connectome-constrained model
 
-> **Historical proposal, superseded for the primary research question on 2026-10-10.** This brief proposed rubric-supervised position assessment. Preserve it as an early idea and supervised-comparison source, not the current research aim. The current question is whether a simple organism-derived system can achieve reasoning, operationalized as transferable consequence-sensitive chess reasoning in a fly-connectome-constrained computational model. See [the current scientific contribution](../design/research-goals/scientific-contribution.md).
-
-- Date started: 2026-09-28
-- Historical status: The supervised-position-assessment framing was superseded; literature, rubric, and protocol remained incomplete.
+Historical proposal, started 2026-09-28. It asked whether a model wired like a fly could use a score sheet to judge unfamiliar chess positions. The primary question changed on 2026-10-10. Use the [current research goal](../design/research-goals/scientific-contribution.md) for the question and constraints that guide today’s work.
 
 ## Historical central question
 
-Can a model constrained by a fly connectome learn abstract strategic evaluation and use it to generalize to unfamiliar chess positions without relying primarily on deep search or memorized moves?
+Can a model built around the fly's wiring learn to judge unfamiliar chess positions without long searches or memorized moves?
 
 Chess is a controlled testbed for studying evaluation, planning, and transfer. The project does not claim that a biological fly understands chess. A connectome is a wiring constraint, not a complete working brain; neuron dynamics, input encoding, output mapping, training, and software search remain explicit model choices.
 
@@ -17,7 +14,7 @@ The contribution would concern the computational ingredients of strategic cognit
 
 ## Historical working hypothesis
 
-Rubric-supervised position evaluation will improve transfer to held-out positions and novel combinations of strategic motifs relative to an appropriate move-prediction or outcome-learning baseline, after controlling for search, parameters, data, and compute.
+The proposed test would teach the model a score sheet for positions. It would compare that learner with one trained to predict moves or learn from outcomes. The question was which did better on unseen positions and new combinations of chess patterns under the same search, data, parameters and compute limits.
 
 ## Minimum viable experiment
 

@@ -1,5 +1,15 @@
 # Synthetic positions derived from Lichess puzzles
 
+## Plan at a glance
+
+This page defines how a changed chess position keeps its source history without pretending that history produced the changed board. It changes data binding and independent audit records, not the learner or graph. A pass requires exact source/task hashes, legal all-action certificates, and disjoint family splits. That permits a pinned Stage 1 registration review; it does not authorize data generation or training.
+
+## Result and next step
+
+The runtime branch exists, but the current binder cannot reach it and the four-stratum data gate is unmet. Build the separate source/task panel binding, complete the independent audit, and keep the final split sealed.
+
+## Supporting audit details
+
 2026-10-23. Data and runtime contract for one-ply Stage 1 counterfactuals. This allows a hypothetical board to retain Lichess provenance without pretending the modified position occurred in the recorded game. The panel binder and Stockfish UCI collector now accept an explicitly FEN-rooted task while verifying its source record separately. No synthetic prepared dataset, independent split audit, or training authorization exists yet.
 
 ## Two separate records
@@ -44,10 +54,10 @@ Before any Stage 1 registration can use a derived position, an independent audit
 
 ## Current evidence and stop condition
 
-Validation capture-counterfactual v2 replayed 822 one-piece flips from 74 Lichess roots. Exact signature comparison with training v2 found 377 validation signatures absent from training, but the existing stratum classifier found no pinned-apparent-defender examples, only 12 open-to-blocked pairs, and 152 check-state cases unknown to that classifier. The current candidate output does not meet the frozen four-stratum data gate. The new panel/runtime binding does not waive that gate, resolve the no-G0 instruction, supply an independent family audit, or authorize `fly babysit` to load a learner. Data generation and independent source/split audit remain necessary before a new pinned stage registration.
+Validation capture-counterfactual v2 replayed 822 one-piece flips from 74 Lichess roots. Exact signature comparison with training v2 found 377 validation signatures absent from training, but the existing stratum classifier found no pinned-apparent-defender examples, only 12 open-to-blocked pairs, and 152 check-state cases unknown to that classifier. The current candidate output does not meet the frozen four-stratum data gate. The new panel/runtime binding does not waive that gate, resolve the receiver instruction, supply an independent family audit, or authorize `fly babysit` to load a learner. Data generation and independent source/split audit remain necessary before a new pinned stage registration.
 
 ## Partial implementation - 2026-10-23
 
 `stockfish-review-collector.mjs` distinguishes the existing standard-start PGN route from an explicit `historyKind: "synthetic-root-position"`. Synthetic requests require zero played plies, a complete canonical FEN with no castling or en-passant rights, and a retained audited source-prefix hash; UCI receives `position fen <task FEN> moves <candidate>`. Legacy contexts without a history kind keep the standard-start replay check. This prevents the engine from analyzing the source game's board when a task is rooted at a changed FEN.
 
-Scope correction: inspection of the production call path shows this is not yet reachable through the current Stage 1 binder, which still requires a source PGN to reproduce the task position. Do not treat the collector branch as synthetic-panel support or a runnable data path. Next implement the separate source/task panel binding and its independent preparation audit; keep the four-stratum gate, family split, and final seal intact. No Stockfish process, learner, graph, or G0 work was run.
+Scope correction: inspection of the production call path shows this is not yet reachable through the current Stage 1 binder, which still requires a source PGN to reproduce the task position. Do not treat the collector branch as synthetic-panel support or a runnable data path. Next implement the separate source/task panel binding and its independent preparation audit; keep the four-stratum gate, family split, and final seal intact. No Stockfish process, learner, or graph work was run.

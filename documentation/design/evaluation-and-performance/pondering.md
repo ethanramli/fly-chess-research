@@ -1,6 +1,6 @@
 # Future performance: thinking during the opponent turn
 
-2026-10-06. Status: researcher-requested future feature; proposed design, not implemented or validated. Preserve the learning-first sequence and frozen experiments.
+Proposed 2026-10-06 at the researcher’s request. Compare a player that calculates during the opponent’s turn with the same player that waits. Give both the same clock and resource rules. Keep the existing learning experiments first. This feature still needs implementation and a test.
 
 ## Behavior
 

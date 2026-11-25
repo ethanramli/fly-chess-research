@@ -5,11 +5,6 @@
 **Timezone:** Central European Summer Time, UTC+2.  
 **Contact route:** Official NeuroPSI group-leader page. **Confidence: medium-high** (institutional role and research route are current; no email is guessed).
 
-## Relevant work
-
-1. Eschbach et al., [“Recurrent architecture for adaptive regulation of learning in the insect brain”](https://doi.org/10.1038/s41593-020-0607-9), *Nature Neuroscience* (2020): connectomic, experimental, and computational analysis of feedback to dopamine neurons.
-2. Eschbach et al., [“Circuits for integrating learned and innate valences in the insect brain”](https://doi.org/10.7554/eLife.62567), *eLife* (2021): analyzes how learned and innate signals combine in larval fly circuits.
-
 ## Fit and outreach
 
 **FlyChess fit:** Particularly close to the unresolved question of how reinforcement signals are regulated by circuit feedback, and how local plasticity affects later choices. Her work offers a mechanistic critique path, while remaining distinct from the adult graph used by FlyChess.
@@ -31,8 +26,11 @@ I would value a pointer to a paper or a brief methodological comment. I understa
 Best,  
 [Name]
 
+## Relevant work
+
+1. Eschbach et al., [“Recurrent architecture for adaptive regulation of learning in the insect brain”](https://doi.org/10.1038/s41593-020-0607-9), *Nature Neuroscience* (2020): connectomic, experimental, and computational analysis of feedback to dopamine neurons.
+2. Eschbach et al., [“Circuits for integrating learned and innate valences in the insect brain”](https://doi.org/10.7554/eLife.62567), *eLife* (2021): analyzes how learned and innate signals combine in larval fly circuits.
+
 ## Sources accessed 2026-09-30
 
 - [Official NeuroPSI profile and group page](https://neuropsi.cnrs.fr/en/departments/cnn/group-leader-claire-eschbach/) — current appointment, research, and contact route.
-- [Nature Neuroscience primary paper (2020)](https://doi.org/10.1038/s41593-020-0607-9).
-- [eLife primary paper (2021)](https://doi.org/10.7554/eLife.62567).

@@ -12,6 +12,8 @@
 
 Treat 64 GB as an unverified historical estimate. Label any reconstruction separately from the original estimate. Support the approximately 250 MB figure with a measured peak RSS tied to the exact command.
 
+Explain how the project preserves the exact board, unaided choice, certificate, teaching signal, local update and published checkpoint. Show readers where to find commands and identities and how to tell a reproduced record from a new outcome.
+
 ## Working notes
 
 - [Memory estimate calculation and measurement limits](04-memory-estimate-calculation.md).

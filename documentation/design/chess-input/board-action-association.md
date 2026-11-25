@@ -1,4 +1,6 @@
-# Board/action cue association experiment
+# Volume 2, To Learn: Can overlapping board cues support learned choices?
+
+Ran on 2026-10-05. Result: [chess input comparisons](../../../research/reports/chess-input-comparisons/README.md).
 
 2026-10-05. Frozen candidate engineering experiment, not verified chess feedback or biological validation.
 
@@ -20,7 +22,3 @@ node --max-old-space-size=256 .codebase/scripts/audit-chess-cue-learning.mjs --r
 Use new output paths. The serial full-graph driver has the 768 MiB RSS/256 MiB free-memory guard, heap 256, duty pacing and per-event atomic memory checkpoints. `--resume STATE_JSON` requires the same input/source/model/mapping/calibration/protocol/duty identities and a new directory. `--max-trials N` limits additional completed events. Checkpoints retain gains and the most recent local observations sufficient for auditing the recurrence, without unbounded neural activation history. A passing resume test covers its specific interruption only.
 
 The candidate remains an unfitted, source-derived physiological approximation with coarse masks and restart-per-presentation dynamics. Direct PPL103 stimulation is an experimental feedback substitute. Software persistence is not measured biological retention. Passing this association comparison would support the next interface experiment; it cannot pass the independent biological gate, establish whole-model adaptation, count as a puzzle-and-feedback learning round, or demonstrate unfamiliar/counterfactual reasoning under search.
-
-Completed result: [raw report, independent audit and diagnostics](../../../archive/early-development/research/reports/chess-cue-association-v1-2026-10-05/README.md). Overall acceptance fails: acquired and reversed GF choices are correct in only 3/6, and no informative seed changes its choice from baseline in either phase. All 384 updates audit correctly; persistence/reset/restoration, controls and fixed state pass. Five reversal effects exceed controls but do not achieve the required choices. Removing clipping diagnostically still yields 3/6 in each phase, while MBON diagnostics yield 6/6 acquisition and 5/6 reversal; neither can replace the frozen decoder/gates. Common-cell interference and readout preference need causal investigation. This result prevents treating the new cue/calibration interface as a working learner.
-
-Later diagnostic: [60 memory-subset interventions](../diagnostics/memory-ablation.md) retain only unique, shared or other cells' efficacy changes, alongside intact and naive controls. None changes a decoded choice; all remain 3/6 in each phase. Resetting shared state after training does not rescue behavior, but does not rule out interference while learning or nonlinear interactions. Every mask audits correctly and intact/naive numerical responses reproduce exactly. No new learning rule or acceptance was substituted.

@@ -1,6 +1,6 @@
 # The Earth Prize 2027 — entry and project planning
 
-Checked 12 October 2026. The researcher changed the competition-planning target from OPSI to The Earth Prize. Project selection is pending; this worksheet is not a completed submission, registration or commitment to change FlyChess.
+The researcher switched from OPSI to Earth Prize planning on 12 October 2026. The first open decision was which environmental problem the team could measure. The project and registration were still open. The dates below are those recorded in the planning review.
 
 ## Verified entry facts
 
@@ -16,7 +16,7 @@ The [judging criteria](https://www.theearthprize.org/competition) allocate 25 po
 
 ## Fit with FlyChess
 
-The present FlyChess study asks about consequence-sensitive learning and transfer in a connectome-constrained computational model. Its inspected results do not establish an environmental outcome. Two planning routes remain open:
+The FlyChess results reviewed on 12 October did not measure an environmental outcome. The worksheet considered two routes:
 
 - Develop a separate environmental project with a stakeholder and a feasible local pilot.
 - Explore a distinct application of the modeling work, but only after identifying an actual environmental decision, an appropriate comparison and measurable benefit.
@@ -64,7 +64,7 @@ This is a proposed work plan, not the competition’s official stage schedule.
 | 11–24 January | Complete the Blueprint, source references and pitch. |
 | 25–28 January | Review all portal fields and submit early; preserve a copy and confirmation. |
 
-Tomorrow’s McCurdy meeting can help clarify FlyChess’s scientific next step. Her offered computational introductions do not imply environmental-project expertise. Discuss an Earth Prize connection only if a concrete application emerges.
+The planning note kept the 13 October meeting focused on FlyChess. It reserved Earth Prize discussion for a concrete environmental application.
 
 ## Outstanding information
 

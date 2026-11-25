@@ -5,11 +5,6 @@
 **Timezone:** Eastern Time, UTC−4 on the access date (EDT).  
 **Contact route:** `ak3625@columbia.edu`, listed on the official Columbia profile. **Confidence: high** (current institutional profile lists appointment and address; availability is unknown).
 
-## Relevant work
-
-1. Eschbach et al., [“Recurrent architecture for adaptive regulation of learning in the insect brain”](https://doi.org/10.1038/s41593-020-0607-9), *Nature Neuroscience* (2020): combines connectomic, functional, and computational evidence about recurrent feedback around learning signals.
-2. Litwin-Kumar et al., [“Optimal degrees of synaptic connectivity”](https://doi.org/10.1016/j.neuron.2017.01.030), *Neuron* (2017): analyzes how sparse connectivity shapes what a network can represent and how well it can learn associations.
-
 ## Fit and outreach
 
 **FlyChess fit:** Direct match for connectome-constrained computation, the consequences of sparse wiring, and model-based predictions. Particularly useful before interpreting any performance change as an emergent learning capability.
@@ -31,8 +26,11 @@ Could you suggest one comparison on unseen positions that would most clearly sep
 Best,  
 [Name]
 
+## Relevant work
+
+1. Eschbach et al., [“Recurrent architecture for adaptive regulation of learning in the insect brain”](https://doi.org/10.1038/s41593-020-0607-9), *Nature Neuroscience* (2020): combines connectomic, functional, and computational evidence about recurrent feedback around learning signals.
+2. Litwin-Kumar et al., [“Optimal degrees of synaptic connectivity”](https://doi.org/10.1016/j.neuron.2017.01.030), *Neuron* (2017): analyzes how sparse connectivity shapes what a network can represent and how well it can learn associations.
+
 ## Sources accessed 2026-09-30
 
 - [Official Columbia profile](https://zuckermaninstitute.columbia.edu/ashok-litwin-kumar-phd) — appointment, contact, and selected works.
-- [Nature Neuroscience primary paper (2020)](https://doi.org/10.1038/s41593-020-0607-9).
-- [Neuron primary paper (2017)](https://doi.org/10.1016/j.neuron.2017.01.030).

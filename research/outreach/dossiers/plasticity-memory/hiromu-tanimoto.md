@@ -1,7 +1,11 @@
 # Hiromu Tanimoto
 
-**Status:** Draft research dossier; verify immediately before outreach.  
+**Status:** Draft research dossier; verify immediately before outreach.
 **Last verified:** 2026-09-30
+
+## Why this person is relevant
+
+The Neuroethology lab studies Drosophila learning and memory, including memory formation, consolidation and recall, using behavioral analysis and targeted neural manipulation. Its recent work directly investigates how reward intensity is represented in dopaminergic neurons, relevant to modeling teacher feedback without equating an external score with a biological update. [S2, S4]
 
 ## Snapshot
 
@@ -10,10 +14,6 @@
 - **Local time:** Sendai, Japan; Japan Standard Time (UTC+9) on 2026-09-30. [S3]
 - **Professional contact route:** The official Tohoku faculty listing publishes `hiromu.tanimoto.d3@tohoku.ac.jp` (rendered with a full-width at-sign there); his 2026 paper also lists `hiromut@m.tohoku.ac.jp` for correspondence. Prefer the official university listing. [S1, S4]
 - **Verification confidence:** High for role, laboratory and contact; high for the date-specific timezone.
-
-## Why this person is relevant
-
-The Neuroethology lab studies Drosophila learning and memory, including memory formation, consolidation and recall, using behavioral analysis and targeted neural manipulation. Its recent work directly investigates how reward intensity is represented in dopaminergic neurons, relevant to modeling teacher feedback without equating an external score with a biological update. [S2, S4]
 
 ## Current and relevant work
 
@@ -37,26 +37,6 @@ The lab’s experimental system and paradigms are primarily fly sensory/appetiti
 
 - **Tzu-Ting Huang — Assistant Professor, Tohoku University, Neuroethology lab.** The university describes her work as molecular and circuit mechanisms of action planning, decision-making and sensorimotor coordination underlying learning. She is a particularly relevant route for the project’s currently unresolved input/action mappings. Her official profile lists a university phone and lab website, but no personal email; contact through the department’s lab route. [S7, S2]
 - The current English laboratory faculty listing identifies Professor Tanimoto, Associate Professor Masayuki Koganezawa and Assistant Professor Huang; it does not provide a postdoctoral or graduate-member roster. [S2]
-
-## Personalized draft
-
-**Subject:** A bounded question on reward intensity and reversal in a fly connectome model
-
-Dear Professor Tanimoto,
-
-I’m [name], a [year/grade] student building an independent, connectome-constrained Drosophila simulation that learns from puzzle experience and feedback. The released wiring is preserved. We have a mapped gamma4 association prototype with persistent local efficacy, but it remains an engineered approximation: our full acceptance gate failed because only 3 of 6 seeds chose correctly after reward reversal. Natural sensory, action, and reward mappings for chess remain unresolved, and I do not claim flies understand chess or that learning is validated.
-
-Your 2026 Current Biology paper on presynaptic computation of reward intensities through Dop1R1 and Dop2R, together with the 2025 work on receptor regulation, seems directly relevant to the gap between a teacher’s scalar feedback and a plausible neural teaching signal.
-
-Could you suggest the minimal biological distinction we should preserve to test whether weak reversal reflects reward-intensity coding or memory persistence? If this is better suited to Dr. Tzu-Ting Huang’s work on decision and sensorimotor circuits, I would appreciate a public lab contact route.
-
-I can send a one-page summary and exact acceptance results if useful.
-
-Best,
-[name]
-[School or independent-research status]
-[Jakarta, Indonesia / timezone]
-[Stable project link, optional]
 
 ## Sources (accessed 2026-09-30)
 

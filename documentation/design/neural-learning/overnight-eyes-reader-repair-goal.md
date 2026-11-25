@@ -1,5 +1,7 @@
 # Overnight goal: Eyes, graph and neuron-reader repairs
 
+This execution brief repairs and verifies the eyes-to-graph-to-reader path before any approved graph run. It matters because a sign, mapping, or reader defect can invalidate every downstream learning result. The bounded loop stops on failed prerequisites and reports readiness; it does not expand the research question.
+
 Requested 2026-11-01. This document is the execution brief for a future `/goal` invocation. Saving it does not start experiments.
 
 ## Objective and authority
@@ -17,10 +19,10 @@ Follow repository AGENTS.md instructions. Use approximately eight hours from exe
 - Repository `AGENTS.md` and [current status](../../current-status.md).
 - [Approved restart plan](../research-goals/restart-plan-2026-10-30.md).
 - [Neuron-reader design](neuron-reader.md).
-- [MBON05 provenance](../../../research/reports/mbon05-sign-provenance-2026-11-01/README.md) and [conditioning protocol/adapter](../../../research/reports/mbon05-sign-conditioning-2026-11-01/README.md).
-- [Graph audit](../../../research/reports/neuron-reader-graph-audit-2026-11-01/README.md), [Eyes identity trace](../../../research/reports/eyes-retina-identity-2026-11-01/README.md) and [reader build](../../../research/reports/neuron-reader-build-2026-10-31/README.md).
-- [F03/F04 pre-data corrections](../../../research/reports/overnight-memory-plasticity-2026-10-31/pre-data-corrections.md).
-- [Latest live-memory comparison](../../../research/reports/long-term-memory-v1-live-comparison-2026-11-01/README.md).
+- [MBON05 provenance](../../../research/reports/mbon05-sign/README.md) and [conditioning protocol/adapter](../../../research/reports/mbon05-sign/README.md).
+- [Graph audit](../../../research/reports/neuron-reader/README.md), [Eyes identity trace](../../../research/reports/eyes-retina-identity-2026-11-01/README.md) and [reader build](../../../research/reports/neuron-reader/README.md).
+- [F03/F04 pre-data corrections](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/reports/overnight-memory-plasticity-2026-10-31/pre-data-corrections.md).
+- [Latest live-memory comparison](../../../research/reports/long-term-memory/README.md).
 
 Reconcile historical statements against the latest raw artifacts rather than treating every pending statement as current.
 

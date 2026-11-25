@@ -5,11 +5,6 @@
 **Timezone:** Hong Kong Time, UTC+8.  
 **Contact route:** `yukinori@ust.hk`, listed on the official HKUST faculty profile. **Confidence: high** (official profile gives role and address; availability for independent mentorship is unknown).
 
-## Relevant work
-
-1. Takakura et al., [“Differential second messenger signaling via dopamine neurons bidirectionally regulates memory retention”](https://doi.org/10.1073/pnas.2304851120), *PNAS* (2023): distinct dopamine-neuron signaling pathways regulate retention in fly memory circuits.
-2. Takakura et al., [“Rpd3/CoRest-mediated activity-dependent transcription regulates the flexibility in memory updating in Drosophila”](https://doi.org/10.1038/s41467-021-20898-x), *Nature Communications* (2021): links consolidation-related transcription to later memory updating.
-
 ## Fit and outreach
 
 **FlyChess fit:** Directly relevant to persistent state, retention, and updating after a changed contingency. The studies can help identify what the current engineered persistence rule leaves unspecified; they do not validate chess learning or the project’s graph mapping.
@@ -31,8 +26,11 @@ The project is engineering-only; reward interfaces and chess transfer remain unr
 Best,  
 [Name]
 
+## Relevant work
+
+1. Takakura et al., [“Differential second messenger signaling via dopamine neurons bidirectionally regulates memory retention”](https://doi.org/10.1073/pnas.2304851120), *PNAS* (2023): distinct dopamine-neuron signaling pathways regulate retention in fly memory circuits.
+2. Takakura et al., [“Rpd3/CoRest-mediated activity-dependent transcription regulates the flexibility in memory updating in Drosophila”](https://doi.org/10.1038/s41467-021-20898-x), *Nature Communications* (2021): links consolidation-related transcription to later memory updating.
+
 ## Sources accessed 2026-09-30
 
 - [Official HKUST faculty profile](https://facultyprofiles.hkust.edu.hk/profiles.php?profile=yukinori-hirano-yukinori) — role and published email.
-- [PNAS primary paper (2023)](https://doi.org/10.1073/pnas.2304851120).
-- [Nature Communications primary paper (2021)](https://doi.org/10.1038/s41467-021-20898-x).

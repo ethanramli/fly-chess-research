@@ -1,6 +1,6 @@
 # Transfer and combination tests: complete protocol (2026-11-03)
 
-**Status: researcher-directed protocol, 2026-11-03.** It completes Phase B and Phase C of the [restart plan](restart-plan-2026-10-30.md) section 8, as the [peer review of 2026-11-02](../../../research/reports/overnight-peer-review-2026-11-02/ranked-problems.md) required (problem 8). It replaces the outline in section 8 and the unapproved [combination draft](../../../research/reports/overnight-memory-plasticity-2026-10-31/combination-test-spec.md); both stay preserved. Nothing here may run before Phase A passes. No puzzles are generated and no sealed data is opened by this document.
+**Status: researcher-directed protocol, 2026-11-03.** It completes Phase B and Phase C of the [restart plan](restart-plan-2026-10-30.md) section 8, as the [peer review of 2026-11-02](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/reports/overnight-peer-review-2026-11-02/ranked-problems.md) required (problem 8). It replaces the outline in section 8 and the unapproved [combination draft](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/reports/overnight-memory-plasticity-2026-10-31/combination-test-spec.md); both stay preserved. Nothing here may run before Phase A passes. No puzzles are generated and no sealed data is opened by this document.
 
 The research question stays: can a simulated fly reason, meaning apply many unrelated ideas to solve an unfamiliar problem?
 
@@ -18,7 +18,7 @@ The research question stays: can a simulated fly reason, meaning apply many unre
 
 ## Rules for every phase
 
-1. **Input:** Eyes v2 with zero input collisions ([revision](restart-plan-revision-2026-11-03.md), problem 1).
+1. **Input:** Eyes v2 with zero input collisions ([restart plan](restart-plan-2026-10-30.md#input-scores-and-teaching)).
 2. **Scoring:** every proposed move is scored from unchanged stored memory with `frozenScores` (revision, problem 4). The same single move score scores every task. There is no idea selector, no task label, no context signal and no hand-written rule that combines ideas.
 3. **Memory (corrected later on 2026-11-03):** each phase declares, before data, either brain memory only or FlyChess with a disclosed engineered memory, as the researcher allowed on 2026-11-01. Results are reported for the declared system. The exact-recall store alone is always a comparison arm. An engineered-memory condition must also beat the same retrieval on raw eyes, on random or rewired features, with no memory and with mismatched memory (revision, problem 7 correction). Zero exact repeats between test and training inputs. The first version of this rule said "brain memory only"; that was a mistake.
 4. **Feedback:** only the fly's own chosen move gets feedback, through the modeled dopamine cells, from an independent checker certificate. Unknown gives nothing. No feedback on test sets.
@@ -164,4 +164,4 @@ Two ideas is the smallest test, not "many". So Phase C has two steps. **C1 combi
 
 ## Links
 
-[Restart plan revision 2026-11-03](restart-plan-revision-2026-11-03.md) · [Fix report](../../../research/reports/overnight-peer-review-2026-11-02/fixes-2026-11-03.md) · [Restart plan](restart-plan-2026-10-30.md)
+[Restart plan](restart-plan-2026-10-30.md) · [Fix report](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/reports/overnight-peer-review-2026-11-02/fixes-2026-11-03.md)

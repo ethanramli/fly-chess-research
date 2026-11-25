@@ -1,12 +1,10 @@
 # Kenyon-cell scale check from the calibration replay, 2026-11-14
 
-Volume 2, *The Classroom*, chapters 3 (*To Learn*) and 5 (*Evidence for Learning*). This is development evidence that sets one number for the [three-board feedback test](../../../../documentation/design/neural-learning/three-board-feedback-test-2026-11-14.md). It is not a learning result.
+## Result
 
-**Result.** The proposed Kenyon-cell scale, **0.014047**, can be locked. Capping each cell's rate at this value changes almost nothing on the three development boards. Across all 5,177 Kenyon cells at zero background drive, only one cell (dump position 1336) reaches the cap, on two moves in total: one on `SjmcbcGu:16` and one on `5XRGyGSj:13`. No cell reaches it on `Q04sIPQ5:13`. Neither move is a lesson move or a safe capture. I could not recompute the exact value, because the 6,046-connection map needs the graph and annotation files, which are not in the replay package or this checkout. Every check I could make agrees with `scale.json`.
+The scale sets the largest activity value the feedback test can use for each cell. At 0.014047, a separately reported graph calculation kept at least 99% of the difference between any two moves' activity patterns on three development boards. The replay found only two readings above that limit, from the same cell on two different boards. The separate calculation also reported that the starting scores cleared the cutoff on all three boards in both circuits. This sets an input scale for Volume 2, *The Classroom*. The replay made no learning updates.
 
-**Correction and update, 2026-11-14 (later the same day).** The first version of this paragraph said the cap was reached "on one move per board". That was wrong: it is two moves across two boards, as the table below always showed. Codex then reran the full 6,046-connection calculation on the graph machine. Codex reports that 0.014047 keeps at least 99% of every measured difference before teaching, and that all three boards clear the starting-gap cutoff in both circuits. Codex's output files are not in this repository.
-
-## What the replay is
+## What was tested
 
 The researcher made a replay to recover the cell readings that journal item 25 had used. The original dump existed only on the Windows laptop. The replay reran the tracked diagnostic `diagnose-kc-sparseness-v1.mjs --scope all --thresholds 0,0.01 --dump-all` on the three known development boards, at commit `4a2c3964`. It made no learner updates and used no sealed games ([manifest](replay-files/manifest.json), [replay notes](replay-files/replay-readme.md)).
 
@@ -15,7 +13,7 @@ The researcher made a replay to recover the cell readings that journal item 25 h
 - **One copied file was edited.** `inputs/check_scale.mjs` found the graph code by a path that only worked from its original folder. After the copy moved it deeper into this report, it could not start. On 2026-11-14 its import line was repointed from `../../.codebase/src/runtime/graph.mjs` to `../../../../../../.codebase/src/runtime/graph.mjs`. Nothing else changed. The package's original is SHA-256 `4de708afff88a56473ce4bcceaf8ab6ad00cc6cc84c218d71ef8d84f0a29434c`; the edited copy is `69f869e774763aa89206dc1a155d1a6618ec272e51dfc3ed4f0276a57ed7a660`. Run it from the repository root: `node research/reports/fly-connections-memory-v1-2026-11-07/calibration-replay-2026-11-14/replay-files/inputs/check_scale.mjs PATH/TO/all-kc.json`. On this Mac it now loads the dump and stops only because `.cache/full.npz` is absent.
 - In the dump, `theta 0` rows are the default drive (0.01 to every neuron) and `theta 0.01` rows are zero drive.
 
-## Checks and results
+### Checks and results
 
 The two scripts in [checks](checks/) only read data. Each takes the extracted package folder as its argument. Their full outputs are saved beside them: [inspect-dump-output.txt](checks/inspect-dump-output.txt) and [inspect-pairs-output.txt](checks/inspect-pairs-output.txt).
 
@@ -25,7 +23,7 @@ The two scripts in [checks](checks/) only read data. Each takes the extracted pa
 - The graph (`4d63295f…`), the annotations (`30be6c73…`) and the gamma mapping check (`3be788df…`) match the pins of the original dry-run registration (`python actions/memory/fly-connections-memory-v1-dryrun-step.json` in commit `8e217a1b^`).
 - **The local-inhibition files differ from that registration.** The replay's `apl-midpoint/package.json` is `034ba699…` against the historical `176feecb…`, and `sites.npz` is `cb83c177…` against `3fa7733f…`. The replay notes explain the `sites.npz` difference as a ZIP platform marker with identical arrays. They do not explain `package.json`. I could not check either file, because they are not in the package. The scale holds for the inputs it was computed on, so the test must pin the replay's rebuilt files.
 
-**Dump structure.** The dump has six rows: 3 boards × 2 drive levels, with 46, 37 and 23 legal moves. Every row holds 5,177 rates, all finite and zero or above. That gives 1,035 + 666 + 253 = 1,954 move pairs, as `scale.json` reports.
+**Saved activity.** The file has six groups of readings, one for each of the three boards at each of two background drive levels. The boards have 46, 37 and 23 legal moves, for 1,035 + 666 + 253 = 1,954 move pairs. Each move has 5,177 activity rates, all finite and zero or above.
 
 **Agreement with the published diagnostic** (`diagnostic.log` against journal item 18):
 
@@ -56,7 +54,7 @@ The two scripts in [checks](checks/) only read data. Each takes the extracted pa
 | `5XRGyGSj:13` | 99.0054% | a8b8 with, most likely, c6b8 |
 
 - **Why those moves:** only pairs that include a1b1 or a8b8 lose anything. Each such pair loses the same amount, shown in the previous table.
-- **Why "most likely":** the partner comes from an all-cell stand-in for the map, with each cell counted once. It isn't close: c3b1 is 0.102 from a1b1 against 0.141 for the next move, and c6b8 is 0.102 from a8b8 against 0.399. Each worst pair is two moves landing on the same square.
+- **Why "most likely":** the replay compared moves by counting each cell once. The full calculation counts cells by their connections, which the replay package lacks. By the simpler comparison, c3b1 is 0.102 from a1b1 against 0.141 for the next move, and c6b8 is 0.102 from a8b8 against 0.399. Each worst pair is two moves landing on the same square.
 - **Thin margin:** under that stand-in the same pairs keep 98.92%, just under 99%. The 99% pass depends on the exact connection weighting and holds by a small margin, as the method intends: it picks the smallest scale that passes.
 
 **First board's starting ranking at default drive** ([probe.json](replay-files/valence-baseline/probe.json)):
@@ -70,10 +68,19 @@ The two scripts in [checks](checks/) only read data. Each takes the extracted pa
 
 **Shared cells, recorded before any feedback data.** At zero drive, each safe capture and its default-drive rival share 97–99% of their active cells (all-cell stand-in): f6e4/b8d7 98.6%, f2e3/g2g3 97.0%, g8g7/f7f6 99.1%. The moves differ mainly in how strongly cells fire, not in which cells fire. That is the condition behind the non-selective lift in journal item 21, and the swapped-label condition of the test is designed to detect it.
 
-## What this does not show
+### Limits
 
 - It does not show the scale works during feedback. These readings come from forward passes without dopamine pulses, so the test checks the cap again during lessons.
 - It does not show the quiet circuit can learn.
 - This check does not reproduce the 6,046-connection weighting itself. That needs `.cache/full.npz` and `.cache/flywire-annotations-v2.1.0.tsv`. Codex's rerun of [check_scale.mjs](replay-files/inputs/check_scale.mjs) on the graph machine covers it, as reported above.
 
-Back to the [fly connections memory report](../README.md).
+## What went wrong
+
+- The first summary said "on one move per board". The result is two moves across two boards.
+- The local package lacked the graph and annotation files needed to recompute the 6,046-connection weighting. The later graph machine calculation reported the full result, but its output files are outside this repository.
+
+## Files
+
+- [Three-board feedback test plan](../../../../documentation/design/neural-learning/three-board-feedback-test-2026-11-14.md)
+- [Replay files](replay-files/) and [read-only checks](checks/)
+- [Fly connections memory report](../README.md)

@@ -1,10 +1,10 @@
 # Source investigation log
 
-Access date: 2026-10-30. Scope confirmed by the researcher; formal review declined. This is a targeted investigation, not a systematic or exhaustive review. Primary experimental papers, primary computational papers, and authors' original preprints were used for scientific claims. Secondary search hits were not treated as primary evidence. No experiments ran.
+Use this record to repeat the 2026-10-30 source search or check what the reviewer could read. The researcher confirmed the scope and declined a formal review. The [source findings and proposed comparison](README.md) are separate. This focused search can identify sources for the next design decision. The search did not measure or screen the complete literature.
 
-## Parent search queries actually executed
+## Exact search queries
 
-Available web search was used after `firecrawl --status` failed because the CLI was absent. The installed research-index skill documents the preferred paper index, whose tools/CLI were unavailable. The general web fallback was therefore used; it is not described as a paper-index search.
+The team used web search after `firecrawl --status` failed because the CLI was absent and the paper-index tools were unavailable. The scientific claims draw on original experimental and computational papers and authors’ preprints.
 
 1. `Drosophila mushroom body memory interference Kenyon cell overlap active sparse memory APL primary study`
 2. `Drosophila long-term memory synaptic tagging memory allocation compartment-specific retention interference primary experimental study`
@@ -33,7 +33,7 @@ Searches deliberately included theory, interfering/generalizing representations,
 
 ## Read coverage and access artifacts
 
-The main loaded sources and actual read limits are recorded in [the source register](../source-solution-register.md), [primary-source notes](primary-source-notes.md), and the recommendation. Web-source retrieval included PMC/publisher text, PubMed metadata, original PMLR PDF methods and the authors' arXiv preprint construction. Read coverage means text/excerpts inspected; it does not mean every figure, supplement or result was reviewed.
+The main loaded sources and actual read limits are recorded in [the source register](../source-solution-register.md), [source coverage](README.md), and the [study plan](../../../documentation/design/neural-learning/memory-interference.md). Web-source retrieval included PMC/publisher text, PubMed metadata, original PMLR PDF methods and the authors' arXiv preprint construction. Read coverage means text/excerpts inspected; it does not mean every figure, supplement or result was reviewed.
 
 - [Raw parent access captures](source-evidence/web-access.json): selected opens/finds/searches, including failure responses.
 - [Focused capture and download record](source-evidence/access-and-downloads.json): additional methods access, downloads and limitations.

@@ -1,5 +1,7 @@
 # Integrated local rate-timing candidate
 
+This candidate combines local dopamine response components with a bounded rate-to-gain rule while preserving graph signs and topology. It matters because a timing rule must be checked against the actual feedback paths before integration. Static path evidence can select the next audit, but cannot prove net inhibition or learning.
+
 2026-10-09. Disconnected mathematical candidate; no graph dynamics or training. [Code](../../../.codebase/src/neural-learning/rate-timing-plasticity-candidate.mjs), [tests](../../../.codebase/tests/neural-learning/rate-timing-plasticity-candidate.test.mjs).
 
 ## Static feedback-path result

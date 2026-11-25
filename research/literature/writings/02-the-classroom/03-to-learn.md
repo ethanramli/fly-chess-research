@@ -11,7 +11,7 @@
 
 ## Evidence boundary
 
-The episodic memory is an engineered component. The [version 8 report](../../../reports/engineered-memory-test-v8-2026-11-07/README.md) records what passed in that test. A claim that this was the only workable approach would need evidence ruling out the alternatives.
+The episodic memory is an engineered component. The [version 8 report](../../../reports/engineered-memory-test/README.md) records what passed in that test. A claim that this was the only workable approach would need evidence ruling out the alternatives.
 
 ## Working notes
 

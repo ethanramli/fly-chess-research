@@ -1,5 +1,7 @@
 # MBON05 complete descriptive results
 
+Neither version kept the required 0.70 fraction of its earlier lead after waiting. The table shows each lead over the other answer, including checks before practice and after the taught answer changed. [Main result and cutoff](README.md)
+
 Seed 4101; two arbitrary associations; engineering pilot only. Margins use the unchanged per-variant relative-response calibration. All phases, conditions and associations are below. A positive margin is a correct ranking, including the initial untrained other item; it is not proof of acquisition.
 
 |Variant|Control|Phase|Association 0 margin|Association 1 margin|
@@ -25,7 +27,7 @@ Seed 4101; two arbitrary associations; engineering pilot only. Margins use the u
 
 Wall 791.42 seconds; reported peak RSS 315.36 MiB. Local audit jointPass=False. This is not a six-seed gate or biological pass.
 
-[Raw summary](../../../runs/overnight-eyes-reader-2026-11-01/mbon05-released-v1/summary.json), [all trial/frame receipts](../../../runs/overnight-eyes-reader-2026-11-01/mbon05-released-v1), [separate replay](../../../runs/overnight-eyes-reader-2026-11-01/mbon05-released-v1/audit-v2.json).
+Raw summary on this laptop at `runs/overnight-eyes-reader-2026-11-01/mbon05-released-v1/summary.json`, all trial/frame receipts on this laptop at `runs/overnight-eyes-reader-2026-11-01/mbon05-released-v1`, separate replay on this laptop at `runs/overnight-eyes-reader-2026-11-01/mbon05-released-v1/audit-v2.json`.
 
 |Variant|Control|Phase|Association 0 margin|Association 1 margin|
 |---|---|---|---:|---:|
@@ -50,5 +52,5 @@ Wall 791.42 seconds; reported peak RSS 315.36 MiB. Local audit jointPass=False. 
 
 Wall 785.95 seconds; reported peak RSS 315.38 MiB. Local audit jointPass=False. This is not a six-seed gate or biological pass.
 
-[Raw summary](../../../runs/overnight-eyes-reader-2026-11-01/mbon05-curated-v1/summary.json), [all trial/frame receipts](../../../runs/overnight-eyes-reader-2026-11-01/mbon05-curated-v1), [separate replay](../../../runs/overnight-eyes-reader-2026-11-01/mbon05-curated-v1/audit-v2.json).
+Raw summary on this laptop at `runs/overnight-eyes-reader-2026-11-01/mbon05-curated-v1/summary.json`, all trial/frame receipts on this laptop at `runs/overnight-eyes-reader-2026-11-01/mbon05-curated-v1`, separate replay on this laptop at `runs/overnight-eyes-reader-2026-11-01/mbon05-curated-v1/audit-v2.json`.
 

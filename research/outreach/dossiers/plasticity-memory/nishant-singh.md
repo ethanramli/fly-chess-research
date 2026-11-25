@@ -1,7 +1,11 @@
 # Nishant Singh
 
-**Status:** Draft research dossier; verify immediately before outreach.  
+**Status:** Draft research dossier; verify immediately before outreach.
 **Last verified:** 2026-09-30
+
+## Why this person is relevant
+
+Singh has a directly attributable computational study with Nadkarni on presynaptic endoplasmic-reticulum effects on short-term synaptic plasticity. That work is relevant to reasoning about state, calcium dynamics and synaptic history, although the modeled preparation is mammalian hippocampus rather than the fly mushroom body. [S4]
 
 ## Snapshot
 
@@ -10,10 +14,6 @@
 - **Local time:** Pune, India; India Standard Time (UTC+5:30) on 2026-09-30. [S2]
 - **Professional contact route:** No personal professional email is listed on his institutional profile. The PI profile publishes `suhita@iiserpune.ac.in`, which is the verifiable lab contact route. [S1, S3]
 - **Verification confidence:** High for current role and group; moderate for direct contact (only the group-level route is public).
-
-## Why this person is relevant
-
-Singh has a directly attributable computational study with Nadkarni on presynaptic endoplasmic-reticulum effects on short-term synaptic plasticity. That work is relevant to reasoning about state, calcium dynamics and synaptic history, although the modeled preparation is mammalian hippocampus rather than the fly mushroom body. [S4]
 
 ## Current and relevant work
 
@@ -36,26 +36,6 @@ The verified paper concerns hippocampal synapses and short-term plasticity, not 
 ## Junior or assistant routes
 
 - **Suhita Nadkarni — Associate Professor and group leader.** IISER Pune lists her research area and public professional email. [S3]
-
-## Personalized draft
-
-**Subject:** Student question about synaptic state and apparent reversal
-
-Dear Dr. Singh,
-
-I’m [name], a [year/grade] student working independently on a connectome-constrained Drosophila simulation of learning from puzzle experience and feedback. Our wiring stays fixed. We have an engineered gamma4 prototype that stores local efficacy at mapped mushroom-body connections, but it has not passed the full acceptance gate: only 3 of 6 seeds made the correct choice after contingency reversal. This is engineering evidence, not biological validation; chess reward, sensory and action mappings remain unresolved.
-
-I read your 2021 work with Dr. Nadkarni on presynaptic endoplasmic reticulum and short-term plasticity in hippocampal synapses. I understand the preparation differs from the fly mushroom body, but the modeling question about hidden synaptic state and activity history is close to a problem we face: persistent efficacy alone may not explain our reversal failures.
-
-Which omitted state variable or timescale most often makes a synaptic model’s apparent retention or reversal behavior misleading? A short pointer to a paper or method would already help.
-
-If direct contact is not listed publicly, I can route the question through the lab’s official address. I can send a brief model summary if useful.
-
-Best,
-[name]
-[School or independent-research status]
-[Jakarta, Indonesia / timezone]
-[Stable project link, optional]
 
 ## Sources (accessed 2026-09-30)
 

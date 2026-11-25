@@ -1,3 +1,7 @@
+# Six connections restored from saved memory
+
+Restoring the six connections in the table put the taught answer first for all four items. Its lead on the changed answer still missed the original cutoff. The rows identify the Kenyon cells (KC), the output cell (MBON), and the connection strength (gain) at each saved stage. T2 and T3 are the earlier training checks. Delay and Rev are the checks after waiting and after changing the answer. [Main report](README.md)
+
 |Slot / graph edge|KC root (index)|MBON root (index)|Sign / retained contacts|Gain T2 → T3 → Delay → Rev|
 |---|---|---|---|---|
 |87 / 921737|720575940610505426 (9000)|720575940621164720 (46203)|+1 / 6|0.200010984 → 0.200000062 → 0.241815032 → 0.819550051|

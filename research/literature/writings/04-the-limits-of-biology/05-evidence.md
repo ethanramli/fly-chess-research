@@ -13,6 +13,8 @@
 
 State the model and every assumption of the proof exactly.
 
+Give the storage variables, precision, update rule and retrieval assumptions behind each proof. State the predictions and any counterexamples before comparing them with measured behavior.
+
 ## Working notes
 
 Add interview answers, sources, figures, and evidence links here as the chapter develops.

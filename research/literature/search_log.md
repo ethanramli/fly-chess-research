@@ -1,10 +1,11 @@
 # Literature search log
 
-Record searches so they can be repeated and refined. Search scholarly databases and library catalogs relevant to the field; Google Scholar is one discovery tool, not a quality filter.
+Use this log to repeat the targeted search for sources on fly wiring, learning and transfer. Use primary papers or original code for scientific claims. Treat search summaries as leads and record which sections were actually read. The rows give the exact search and its follow-up.
+
+## Exact queries
 
 | Date | Database / source | Exact query and filters | Results screened | Useful items / notes | Next search |
 |---|---|---|---:|---|---|
-| | | | | | |
 | 2026-09-29 | Upstream primary source and arXiv | `memory efficient forward gradient zeroth order training MeZO reservoir computing connectome Drosophila chess`; read pinned fly-chess model, sparse kernel and defaults | Targeted selection, not systematic | Sparse backward already exists upstream; batch/worker overhead and CPU pass budget are distinct constraints. Checkpointing and zeroth-order methods are established. | Compare sample efficiency of from-scratch criterion supervision under equal CPU budgets. |
 | 2026-09-29 | Primary publications / arXiv | `site.pnas.org acquisition chess knowledge AlphaZero concept 2022`; `site.arxiv.org chess counterfactual concept training position evaluation generalization` | Targeted selection, not systematic | McGrath et al. concept/behavior study informs evaluation. Search does not establish novelty of changed-position training. | Search controlled-intervention training and chess concept generalization systematically before claiming novelty. |
 

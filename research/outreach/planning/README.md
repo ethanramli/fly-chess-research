@@ -1,12 +1,14 @@
 # Outreach planning and templates
 
-Use these files to ask a researcher for focused scientific feedback. Start with the writing guide, then compare the project summary with the latest research status before reusing its claims.
+Use these pages to prepare one bounded, source-checked request. Campaign pages and JSON records are the source for what was sent.
 
-- [Guide to writing a request](cold-email-guide.md) — How to choose a question and check the sources.
-- [Dossier template](dossier-template.md) — A reusable structure for background research.
-- [Project one-page summary](project-one-page-summary.md) — Background and the scope of the evidence.
-- [Current research status](../../../documentation/current-status.md) — Findings and limits to use in a new request.
+- [Cold-email guide](cold-email-guide.md) — write, check, and follow up on one request.
+- [Dossier template](dossier-template.md) — record person-specific evidence.
+- [Project summary](project-one-page-summary.md) — state the question, limits, and current evidence.
+- [Clark evidence brief](damon-clark-brief-evidence-2026-10-14.md) — correct the synthetic-task interpretation before sharing the [one-page brief](damon-clark-one-page-brief-2026-10-14.md).
+- [Mentor contacts and research hubs](mentor-contacts-and-research-hubs.md) — consolidated candidate and hub routes.
+- [Li Yan McCurdy meeting](li-yan-mccurdy-meeting-2026-10-13.md) — preparation and confirmed arrangements.
 
-See [individual drafts](../drafts/README.md) for past draft sets and the [outreach journal](../../journal/outreach/README.md) for dated planning notes. The [previous planning index](https://github.com/ethanramli/fly-chess-research/blob/3262856e24edf3cda34bd3170a72ee88f8de4334/research/outreach/planning/README.md) preserves older routes.
+Before sending, recheck the current role, address, cited work, and requested kind of help. Put delivery status in the matching campaign record.
 
-[Outreach overview](../README.md)
+[Outreach overview](../README.md) · [Sent copies](../drafts/README.md)

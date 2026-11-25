@@ -1,8 +1,8 @@
 # Volume 3: Reasoning
 
-**Live integration evidence, 2026-11-01:** The [one-seed controlled pilot](../../../reports/long-term-memory-v1-live-comparison-2026-11-01/README.md) tested long-term-memory v1 during actual choices. On this trace, systems with memory made fewer wrong choices after the consequence changed, but all three informative systems ended with the same number of correct choices. The memory system made no more correct choices than the lookup-only system. On this pilot, adding the live neural score did not improve the result. That score still favored the action that had been correct before the change. The external memory overrode the neural score; the result does not show that the neural system learned the new consequence. This pilot supports the method, not unfamiliar-concept transfer or reasoning.
+Volume 3 asks whether the model can combine learned ideas to solve an unfamiliar problem. In a one-seed pilot on 2026-11-01, memory reduced wrong choices after the outcome changed. Adding the live neural score gave no improvement over looking up the stored answer. The neural score still preferred the formerly correct choice. [Controlled pilot](../../../reports/long-term-memory/README.md)
 
-**Engineering evidence, 2026-11-01:** [Long-term-memory v1](../../../reports/engineered-episodic-memory-2026-11-01/README.md) is the researcher's name for a bounded memory component outside the connectome. It passed tests of exact-cue recall and selective revision on preserved development examples; a separate test reconstructed a scalar value. This gives the study a usable way to store information, but it does not show reasoning or transfer to unfamiliar concepts. The methods must say that this memory component can retrieve stored consequences. The study must compare it with a system that uses the same retrieval without the connectome.
+A separate engineering check showed that the memory outside the circuit could bring back a stored outcome from its exact cue, change one stored answer and reconstruct a stored value. The next comparison needs the same memory lookup with and without the circuit. Unfamiliar combinations remain untested here. [Memory engineering](../../../reports/engineered-episodic-memory-2026-11-01/README.md)
 
 ## Researcher clarification, 2026-11-01
 
@@ -12,7 +12,7 @@ This study may use engineered memory and other computing aids if it clearly desc
 
 The current engineered-memory work provides a tool for testing reasoning in this volume. Test combinations that were kept separate from training, and paired cases where a changed consequence should change the best move. Compare the full system with lookup-only and no-memory controls to separate useful recall from applying concepts. Keep resource use bounded and describe every departure from fly biology. No result has yet established reasoning.
 
-The separate study of biological memory limits belongs in Volume 4. It informs this volume but does not prevent testing the engineered system. See the [record of memory authorization and the candidate design](../../../reports/apl-locality-feasibility-2026-11-01/engineered-memory-scope-clarification.md).
+The separate study of biological memory limits belongs in Volume 4. It informs this volume. The researcher authorized a separate study with an engineered store. [Authorization record](../../../reports/apl-locality-feasibility-2026-11-01/README.md#what-was-tested)
 
 This folder is the writing workspace. No chapter manuscript has been drafted yet.
 
@@ -37,4 +37,4 @@ Confirmed by the researcher, 2026-11-04.
 6. [Constraints](06-constraints.md)
 7. [Conclusion](07-conclusion.md)
 
-[Superseded 2026-11-01 outline](superseded-outline-2026-11-01/README.md)
+[Superseded 2026-11-01 outline](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/literature/writings/03-reasoning/superseded-outline-2026-11-01/README.md)

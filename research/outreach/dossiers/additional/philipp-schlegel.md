@@ -5,11 +5,6 @@
 **Timezone:** British Summer Time, UTC+1.  
 **Contact route:** `pms70@cam.ac.uk`, listed on the official Cambridge directory profile. **Confidence: high** (current title and address are institutionally listed; availability is unknown).
 
-## Relevant work
-
-1. Schlegel et al., [“Whole-brain annotation and multi-connectome cell typing of Drosophila”](https://doi.org/10.1038/s41586-024-07686-5), *Nature* (2024): consensus cell typing and cross-connectome comparison, including tests of wiring stereotypy.
-2. Berg et al., [“Sexual dimorphism in the complete connectome of the Drosophila male central nervous system”](https://doi.org/10.1101/2025.10.09.680999), bioRxiv preprint (2025; not peer reviewed): compares connectome structure across sex and CNS regions.
-
 ## Fit and outreach
 
 **FlyChess fit:** Exceptional for checking whether FlyWire identity annotations and adult connectome assumptions support a specific proposed circuit interface. His work directly cautions against assuming that labels or wiring transfer cleanly across datasets and individuals.
@@ -31,8 +26,12 @@ A brief pointer to a tool, paper, or common pitfall would help. I understand tha
 Best,  
 [Name]
 
+## Relevant work
+
+1. Schlegel et al., [“Whole-brain annotation and multi-connectome cell typing of Drosophila”](https://doi.org/10.1038/s41586-024-07686-5), *Nature* (2024): consensus cell typing and cross-connectome comparison, including tests of wiring stereotypy.
+2. Berg et al., [“Sexual dimorphism in the complete connectome of the Drosophila male central nervous system”](https://doi.org/10.1101/2025.10.09.680999), bioRxiv preprint (2025; not peer reviewed): compares connectome structure across sex and CNS regions.
+
 ## Sources accessed 2026-09-30
 
 - [Official Cambridge directory profile](https://www.zoo.cam.ac.uk/directory/dr-philip-schlegel) — current title, group, interests, and work.
-- [Nature primary paper (2024)](https://doi.org/10.1038/s41586-024-07686-5).
 - [bioRxiv preprint (2025)](https://doi.org/10.1101/2025.10.09.680999) — explicitly not peer reviewed as of the access date.

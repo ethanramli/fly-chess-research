@@ -1,6 +1,8 @@
-# G0 reversal history diagnostic
+# Initial association assay reversal history diagnostic
 
-2026-10-13. Draft specification; not a frozen executable protocol or launched experiment. Follows the [replay-verified G0 failure](../../../runs/curriculum-g0-assay-v1-resumed5/audit.json). The original protocol, gates and failed result remain preserved.
+This diagnostic compares reversal after keeping the learned state with reversal after resetting it at the same boundary. It matters because a failed reversal could reflect persistent memory or another defect. If the branches differ under identical later lessons, investigate retained state; if not, keep the competing causes open.
+
+2026-10-13. Draft specification; not a frozen executable protocol or launched experiment. Follows the replay-verified the initial association assay failure (on this laptop at `runs/curriculum-g0-assay-v1-resumed5/audit.json`). The original protocol, gates and failed result remain preserved.
 
 ## Question and intervention
 
@@ -18,7 +20,7 @@ Report all eight context choices and oriented margins before and after reversal,
 
 Predeclare interpretation: reset passing while retained fails supports a history-dependent limitation in this configuration; failure in both leaves reversed acquisition/control separation unresolved; success in both calls for examination of reproducibility and the original single-shuffle condition. Improvements shared by controls do not establish informative teaching causality. Eight contexts and one projection do not support broad population or biological claims. Do not infer which memory component is responsible from a whole-memory reset.
 
-Complete all matched diagnostic exposures even if an intermediate threshold fails, because the registered question concerns the branch comparison. This is a new diagnostic stopping contract, not a change to the original study. A resource/certificate/integrity failure stops execution and leaves outcomes incomplete. This diagnostic cannot pass G0 or authorize C01; curriculum advancement still needs an independently audited complete accepted prerequisite assay across all three effective replicas.
+Complete all matched diagnostic exposures even if an intermediate threshold fails, because the registered question concerns the branch comparison. This is a new diagnostic stopping contract, not a change to the original study. A resource/certificate/integrity failure stops execution and leaves outcomes incomplete. This diagnostic cannot pass the initial association assay or authorize C01; curriculum advancement still needs an independently audited complete accepted prerequisite assay across all three effective replicas.
 
 ## Implementation and release requirements
 
@@ -28,4 +30,4 @@ Fixtures must verify matched exposure, complete-state reset, branch independence
 
 This is a researcher engineering hypothesis derived from the failed run, not a new externally sourced biological solution. Record the hypothesis and intervention in the source-to-solution register before experimental use. Implementation, frozen registration, fixture validation and graph execution are outstanding.
 
-2026-10-13 implementation update: [schedule builder](../../../.codebase/src/neural-learning/g0-reversal-history-diagnostic.mjs) constructs 24 stages and 672 teaching episodes with explicit stage-entry memory interventions. Seven targeted tests passed, covering certified/matched schedules and branch object isolation plus the existing G0 unknown, binding, pending-frame and disabled-state checks. The schedule does not execute memory resets. Runner, branch recovery, independent auditor, frozen registration and graph execution remain outstanding.
+2026-10-13 implementation update: [schedule builder](../../../.codebase/src/neural-learning/g0-reversal-history-diagnostic.mjs) constructs 24 stages and 672 teaching episodes with explicit stage-entry memory interventions. Seven targeted tests passed, covering certified/matched schedules and branch object isolation plus the existing the initial association assay unknown, binding, pending-frame and disabled-state checks. The schedule does not execute memory resets. Runner, branch recovery, independent auditor, frozen registration and graph execution remain outstanding.

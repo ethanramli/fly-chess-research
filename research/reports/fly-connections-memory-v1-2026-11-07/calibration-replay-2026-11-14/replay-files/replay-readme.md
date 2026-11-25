@@ -1,5 +1,7 @@
 # FlyChess memory calibration replay
 
+Use these files to check the cell activity before teaching and reproduce the input scale calculation. Testing what happens during feedback requires a separate recording.
+
 14 November 2026 · Volume 2, *To Learn* and *Evidence for Learning*
 
 The old FlyChess diagnostic regenerated the cell activity on three development boards. It ran with the original background activity and with background activity set to zero. These are pre-teaching readings. The replay changed no learned weights and used no sealed games.

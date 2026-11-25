@@ -1,8 +1,6 @@
-# Forcing investigation and positional learning
+# Volume 2, To Learn: Can a quiet move support a verified later payoff?
 
-2026-10-11 completion addendum: the [full twelve-stage curriculum](../puzzle-learning/principles-curriculum.md) now specifies operational lesson targets, definitions of done, feedback/credit pathways, controls and cumulative retention. This earlier discussion is preserved. The new specification is a design deliverable; no lesson is marked learned and required integrations are unresolved.
-
-Date: 2026-10-11, Asia/Jakarta. Researcher hypothesis and implementation proposal; no policy change, new learner, graph run or experiment authorization. This makes the existing [piece-relationship goal](../research-goals/piece-relationships-and-selective-investigation.md) concrete and extends the earlier [Capablanca review](../../../research/literature/feedback-quality-deep-review-2026-10-08/review.md#capablanca-and-a-lean-calculation-budget).
+Compare a quiet move with other legal moves after checking for an immediate tactic. Count its payoff only if the model or teacher can show the later consequence in the declared check. Test familiar examples and unfamiliar combinations separately. The [twelve-stage curriculum](../puzzle-learning/principles-curriculum.md) gives the lesson order.
 
 The researcher proposes learning elementary principles, then combining them in unfamiliar situations. Their desired chess behavior is to investigate forcing moves and use positional improvements when a sound tactical opportunity is not found. Puzzle exposure alone does not establish learned recognition or compositional transfer.
 
@@ -36,7 +34,7 @@ Order investigation with forcing moves first while keeping quiet alternatives re
 | [mapped-puzzle-brain.mjs](../../../.codebase/src/puzzle-learning/mapped-puzzle-brain.mjs) | Frozen-memory action assessment, verified replay and local updates | Record unaided all-legal ranking before feedback. Its search adapter returns neutral leaf value zero, so it cannot currently support meaningful learned positional leaf evaluation. |
 | [monte-carlo-puzzle-search.mjs](../../../.codebase/src/search-and-feedback/monte-carlo-puzzle-search.mjs) | Separate history-preserving hypothetical search with fixed bounds | Preserve the existing search for supported tasks. It currently validates bounded forced-mate objectives; generic positional play is not supported by changing a task string. |
 | [consequence-value-readout.mjs](../../../.codebase/src/neural-learning/consequence-value-readout.mjs) | Experimental fixed reference-relative MBON contrast | Preserve the [failed unfamiliar-board result](../../../archive/early-development/research/reports/consequence-value-feasibility-v1-2026-10-10/README.md). This is an uncalibrated valence prototype, not an accepted general position evaluator. |
-| [verified-sequence-feedback.mjs](../../../.codebase/src/search-and-feedback/verified-sequence-feedback.mjs) and [feedback quality gate](../puzzle-learning/feedback-quality-gate.md) | Certificate-bound feedback and earlier-choice evidence | Reuse declared proof/receipt contracts; independently recheck each exact history/action/criterion. Unknown produces no event. Earlier quiet-move credit needs an explicit temporal mechanism and audited linkage, not only prose. |
+| [verified-sequence-feedback.mjs](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/.codebase/src/search-and-feedback/verified-sequence-feedback.mjs) and [feedback quality gate](../puzzle-learning/feedback-quality-gate.md) | Certificate-bound feedback and earlier-choice evidence | Reuse declared proof/receipt contracts; independently recheck each exact history/action/criterion. Unknown produces no event. Earlier quiet-move credit needs an explicit temporal mechanism and audited linkage, not only prose. |
 
 The [bound-ray encoder](../../../.codebase/src/chess-input/bound-ray-relational-cue.mjs) currently requires a capture in its one-reply task. It is not a drop-in quiet-position encoder. Preserve its original failed experiments; do not broaden frozen task contracts in place.
 
@@ -86,7 +84,7 @@ Access date: 2026-10-11. Coverage: retrieved HTML text and publisher PDF text; n
 
 These excerpts support instructional principles. Conditional interpretation, feature selection, proof-family construction and the curriculum/control design are researcher/assistant hypotheses; the sources do not provide a fly plasticity mechanism, candidate-count setting or proof of grandmaster mental algorithms.
 
-## 2026-10-11 addendum: opponent plans and adversarial replies
+## Check the opponent?s plan
 
 Researcher clarification: selective calculation must investigate the opponent's moves and plans, not only rank one's own candidates. The researcher supplied a quotation attributed to Carlsen as motivation; its attribution is not verified or used as external evidence. This extends the contract above without changing code, frozen experiments or the accepted learner.
 
@@ -106,11 +104,11 @@ Current Monte Carlo search already alternates players and changes value perspect
 
 Add development fixtures where an attractive forcing move is refuted by a quiet defense, and where activating our piece lets the opponent exploit an abandoned duty. Also include positions where preventing an opponent pawn break is preferable to direct activation. Freeze unfamiliar/counterfactual families before training. Measure reply omission separately from wrong valuation or insufficient depth; independently certified teacher feedback must include the relevant defensive coverage. Ordinary selective search may inspect a subset, while the teacher's consequence certificate must satisfy its complete declared proof scope. No chosen weak opponent line can certify success. Unaided prediction remains recorded before search/feedback, memory stays frozen during investigation, and informative learning/control/persistence gates remain unchanged.
 
-## 2026-10-11 addendum: recommended curriculum entry point
+## Start with capture and recapture
 
 Ordering refinement: the quiet activation family above is the first proposed bridge to positional learning, not the first lesson of the entire curriculum. Start with the already specified [capture/recapture relationship](../research-goals/minimal-consequence-transfer.md): can the capturing piece be taken on the opponent's next legal turn? The existing certificate enumerates those replies; it measures immediate recapturability only, not whether a move is good, whether the opponent must recapture, or whether a sacrifice is justified. Legal movement rules are supplied by the symbolic chess interface, not newly learned visual perception.
 
-The [previous capture-retention assay](../../../archive/early-development/research/reports/capture-retention-assay-v3-2026-10-07/README.md) failed its transfer gates. The apparent 5/8 accuracy was an unchanged action preference tied with controls, and its nominal seeds were not behaviorally independent. Preserve this evidence. Before any replacement study, review the unresolved relation-to-memory-to-choice contract with new development evidence, fresh untouched final families and genuinely distinct declared replications; do not repeat the frozen assay unchanged or tune on its final cases. Existing verified feedback/local physiology remain the learning boundary.
+The earlier capture-retention result is in the [search and feedback report](../../../research/reports/search-and-feedback-checks/README.md). Use fresh development evidence and untouched final families for a replacement study.
 
 | Stage | Relationship or skill | What builds on the prior stage |
 |---|---|---|

@@ -1,7 +1,11 @@
 # Scott Waddell
 
-**Status:** Draft research dossier; verify immediately before outreach.  
+**Status:** Draft research dossier; verify immediately before outreach.
 **Last verified:** 2026-09-30
+
+## Why this person is relevant
+
+His group investigates Drosophila memory-directed behavior, mushroom-body reward learning, motivational state, and how dopaminergic reinforcement circuits shape memory. That work is close to the project’s unresolved question of how a feedback event could act through an identified reward pathway and produce persistent, behaviorally relevant change. [S3]
 
 ## Snapshot
 
@@ -10,10 +14,6 @@
 - **Local time:** Oxford, United Kingdom; British Summer Time (UTC+1) on 2026-09-30. [S2]
 - **Professional contact route:** His Oxford profile lists `scott.waddell@dpag.ox.ac.uk`; the lab page is another appropriate route. [S1, S3]
 - **Verification confidence:** High for role and contact (current Oxford institutional profile); moderate for the exact timezone offset (date-specific civil-time source).
-
-## Why this person is relevant
-
-His group investigates Drosophila memory-directed behavior, mushroom-body reward learning, motivational state, and how dopaminergic reinforcement circuits shape memory. That work is close to the project’s unresolved question of how a feedback event could act through an identified reward pathway and produce persistent, behaviorally relevant change. [S3]
 
 ## Current and relevant work
 
@@ -36,24 +36,6 @@ He is a senior department leader and may have limited time for an unsolicited st
 ## Junior or assistant routes
 
 - **Anna Cook — Postdoctoral Research Scientist, Waddell lab; Early Career Research Fellow, Reuben College.** Oxford’s profile says she studies how dopamine-neuron heterogeneity affects learning and memory encoding in the Drosophila mushroom body and received an EMBO postdoctoral fellowship in 2025. Her institutional profile is a strong first contact for a narrowly framed question about reinforcement heterogeneity. No personal email is listed on the profile; use its contact route or the Waddell lab. [S7]
-
-## Personalized draft
-
-**Subject:** Student question about dopamine heterogeneity and reversal in a fly learning model
-
-Dear Professor Waddell,
-
-I’m [name], a [year/grade] student working independently on a connectome-constrained Drosophila simulation that learns from puzzle experience and feedback. My current prototype preserves the released wiring and has an engineered mushroom-body association rule, but it has not passed our reversal criterion: only 3 of 6 seeds selected the newly rewarded cue after contingency reversal. We have not established natural chess sensory, action, or reward mappings, and I do not claim that the model has learned chess.
-
-I read your group’s work on state-dependent dopaminergic reinforcement, especially the 2024 study of hungry flies. My question is narrowly about designing the next test: for a sparse connectome-constrained model, which should we prioritize to make reversal failure interpretable—identified reward-neuron recruitment, state-dependent reinforcement gain, or competing memory traces?
-
-If a postdoctoral researcher in your group is a better person to ask, I would be grateful for a suggested contact route. I can send a one-page methods summary if useful.
-
-Best,
-[name]
-[School or independent-research status]
-[Jakarta, Indonesia / timezone]
-[Stable project link, optional]
 
 ## Sources (accessed 2026-09-30)
 

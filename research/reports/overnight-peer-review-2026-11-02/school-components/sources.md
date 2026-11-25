@@ -1,5 +1,7 @@
 # Sources for the brain-component review
 
+The papers identify the fly structures that inspired the model. The saved code checks identify which structures the program actually uses and where it uses a shortcut.
+
 Sources were accessed on 2026-11-02. These notes were rewritten on 2026-11-03.
 The code shows what the program does. [File-match codes](source-hashes.json) identify the exact files.
 
@@ -33,4 +35,4 @@ The code review covered the exact store, decision rule, local memory updates, li
 Sparse means storing only connections that exist rather than a table of every possible pair.
 We read saved review files; we did not run the full fly simulation again.
 No complete literature search or first-in-the-field claim was made.
-[Return to the report](report.md).
+[Return to the report](../README.md).

@@ -1,5 +1,9 @@
 # Adaptive all-legal review: useful-choice gate failed
 
+## Purpose and pass rule
+
+This plan tests whether reviewing the learner's current all-legal mistake repairs the full choice. It changes which verified lessons are selected, while controls receive the same sequence. A pass requires full-root repair, persistence, reset, and nondegenerate matched controls; only then may unfamiliar-position evaluation begin.
+
 ## Relationship to the research objective
 
 The researcher reaffirmed on 2026-10-06 that the goal is reasoning. This experiment is a diagnostic prerequisite, not a replacement objective or a reasoning benchmark. Repairing choices on this one board would not establish transferable consequence evaluation. The intended pipeline remains bounded investigation on a separate board, independently verified feedback about consequences and errors in investigation, supported persistent adaptation, and frozen evaluation on unfamiliar and counterfactual puzzle families. Measure unaided decisions and decisions under the same investigation budget separately. Repeated exposure counts, changed gains and successful external search do not establish reasoning. Long-delay credit assignment, richer consequence feedback and broader model adaptation remain unfinished.

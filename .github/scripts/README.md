@@ -46,7 +46,7 @@ To allow one exception, add a line to `.github/scripts/allowed-exceptions.txt`: 
 
 ## check-numbers-kept.py: result numbers survive edits
 
-It compares the repository with a base commit, given as `--base`. For each Markdown file under `research/` or `documentation/` that changed or was deleted since the base, it collects every number in the old version that has a decimal point, a percent sign or a slash, such as `0.71`, `26%` or `26/48`. Each of those numbers must still appear in some tracked Markdown file under `research/` or `documentation/`.
+Use `--base` to choose the old revision. The check reads the old version of every Markdown file changed or deleted under `research/` and `documentation/`. It collects numbers such as `0.71`, `26%` and `26/48` and checks that each still appears in tracked Markdown under those two directories.
 
 The error says: "NUMBER from PATH is gone. Put it back in the report that owns this result."
 

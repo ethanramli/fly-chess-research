@@ -1,7 +1,11 @@
 # Anna Cook
 
-**Status:** Draft research dossier; verify immediately before outreach.  
+**Status:** Draft research dossier; verify immediately before outreach.
 **Last verified:** 2026-09-30
+
+## Why this person is relevant
+
+Cook’s current research asks how dopamine-neuron heterogeneity influences learning and memory encoding in the Drosophila mushroom body. That makes her a close junior-level contact for the project’s failed contingency reversal and unresolved reward-neuron mapping. [S1]
 
 ## Snapshot
 
@@ -11,14 +15,10 @@
 - **Professional contact route:** `anna.cook@dpag.ox.ac.uk`, published on her current Oxford DPAG profile. [S1]
 - **Verification confidence:** High for current role, research focus, and direct institutional contact route.
 
-## Why this person is relevant
-
-Cook’s current research asks how dopamine-neuron heterogeneity influences learning and memory encoding in the Drosophila mushroom body. That makes her a close junior-level contact for the project’s failed contingency reversal and unresolved reward-neuron mapping. [S1]
-
 ## Current and relevant work
 
 - **2025 — EMBO postdoctoral fellowship and current Waddell-lab project.** Oxford describes her work on dopamine-neuron heterogeneity and memory encoding; the fellowship supports this current project. [S1]
-- **2026 — “Multisensory learning recruits visual neurons into an olfactory memory engram,” preprint.** Cook is a coauthor on this follow-up preprint. It is not a peer-reviewed publication in the source checked; it follows the 2023 multisensory paper that was retracted in 2026, so this preprint should be evaluated on its own data and status. [S5, S6]
+- **2026 — “Multisensory learning recruits visual neurons into an olfactory memory engram,” preprint.** Cook is a coauthor on this follow-up preprint. It is not a peer-reviewed publication in the source checked; it follows the 2023 multisensory paper that was retracted in 2026, so this preprint should be evaluated on its own data and status.
 - Her profile lists earlier cerebellar synapse/cell work from **2017 and 2018**; those are prior projects and not evidence of her current fly results. [S1]
 
 ## Specific overlap with FlyChess
@@ -29,34 +29,14 @@ Our gamma4 prototype has mapped KC-to-MBON edges and persistent engineered effic
 
 Which single measurement would best distinguish failure to recruit an appropriate dopamine-neuron population from persistence of the original cue memory during reversal?
 
-## Reasons they may not be the best first contact
+## Limits of the fit
 
 Her current project is experimental cellular/molecular neuroscience, and she may not work directly with connectome-scale simulation or chess. The 2026 follow-up preprint should be treated as provisional. [S1, S5]
 
-## Junior or assistant routes
+## Other contacts
 
 - **Scott Waddell — Professor of Neurobiology and Waddell Group leader.** Oxford lists his direct professional email and lab research focus; contact him if the question concerns the group’s broader reinforcement framework. [S4, S7]
 - No additional junior route is needed for this dossier; the lab’s official roster lists several postdoctoral researchers, but Cook is the closest direct match to the proposed question. [S7]
-
-## Personalized draft
-
-**Subject:** Student question on dopamine-neuron heterogeneity during reversal
-
-Dear Dr. Cook,
-
-I’m [name], a [year/grade] student building an independent connectome-constrained Drosophila simulation that learns from puzzle experience and feedback. Our released wiring stays fixed. We have a mapped gamma4 association prototype with persistent local efficacy, but it remains an engineered approximation and failed the full acceptance gate: only 3 of 6 seeds chose the newly rewarded cue after contingency reversal. We have not established the natural reward, sensory, or action pathways for chess, and I do not claim that flies understand chess or that learning is validated.
-
-Your current work on dopamine-neuron heterogeneity and memory encoding seems especially relevant to this reversal failure. I also saw your recent preprint on multisensory recruitment, which I am treating as provisional rather than assuming its conclusions.
-
-Which single measurement would best distinguish failure to recruit an appropriate dopamine-neuron population from persistence of the original cue memory during reversal?
-
-If useful, I can send a one-page summary with the six-seed outcomes and current limitations.
-
-Best,
-[name]
-[School or independent-research status]
-[Jakarta, Indonesia / timezone]
-[Stable project link, optional]
 
 ## Sources (accessed 2026-09-30)
 

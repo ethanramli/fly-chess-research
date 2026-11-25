@@ -1,14 +1,14 @@
 # Evidence notes for the Clark one-page draft
 
-14 October 2026. Internal verification notes, separate from the [one-page brief](damon-clark-one-page-brief-2026-10-14.md). Draft only; no email, attachment or referral response was sent. These notes preserve the evidence checks and interpretation corrections rather than placing a long audit inside the letter.
+14 October 2026. Internal verification notes for the [one-page brief](damon-clark-one-page-brief-2026-10-14.md). Draft only; no email, attachment or referral response was sent. These notes preserve the evidence checks and interpretation corrections rather than placing a long audit inside the letter.
 
 ## Correction of the 8/8 versus 2/8 interpretation
 
-The researcher's initial recollection described eight learned chess puzzles and two successes on unfamiliar positions. The inspected record instead identifies **G0 synthetic association acquisition**: eight artificial four-bit input signals and two options, A/B. Its 2/8 score is the no-external-feedback control on the same eight signals. It is not the learned model's unfamiliar-position accuracy. The researcher acknowledged possible misunderstanding; the brief uses the verified task identity and condition counts.
+The researcher's initial recollection described eight learned chess puzzles and two successes on unfamiliar positions. The inspected record instead identifies **synthetic association acquisition**: eight artificial four-bit input signals and two options, A/B. Its 2/8 score is the no-external-feedback control on the same eight signals. It is not the learned model's unfamiliar-position accuracy. The researcher acknowledged possible misunderstanding; the brief uses the verified task identity and condition counts.
 
 The receiver takes a public four-bit signal and candidate A/B option, hashes that combination under a fixed projection seed, and chooses a bounded set of existing Kenyon cells to stimulate. The model receives neural input, not a human-readable four-digit number, chess board or outcome label. Synthetic contingency outcomes remain private to the verifier/teacher until feedback. The first training examples include 0000/A as success and 0001/B as success; reversal swaps the task assignments. These are artificial contingencies, not rewritten chess truth.
 
-Source: [actual receiver and encoder](../../../.codebase/src/neural-learning/curriculum-g0.mjs), [frozen contingency table](../../../archive/early-development/research/data/curriculum-g0-receiver-v1/contingencies.json), [G0 design](../../../documentation/design/neural-learning/curriculum-g0-assay.md).
+Source: [actual receiver and encoder](../../../.codebase/src/neural-learning/curriculum-g0.mjs), [frozen contingency table](../../../archive/early-development/research/data/curriculum-g0-receiver-v1/contingencies.json), [curriculum design](../../../documentation/design/neural-learning/curriculum-g0-assay.md).
 
 The claim “a model without reasoning would score 0/8 on unfamiliar positions” has no valid baseline justification. Chance, a fixed preference or a simpler learned relationship can produce successes without the project's operational reasoning capability. Conversely, failed transfer at the tested scope does not establish universal inability. A reasoning claim needs disjoint families, consequence-changing counterfactuals, controls and causal memory evidence under the predefined gates.
 
@@ -16,10 +16,10 @@ The claim “a model without reasoning would score 0/8 on unfamiliar positions�
 
 | Draft claim | Inspected evidence | Scope limit |
 |---|---|---|
-| G0 acquisition 8/8 versus 2/8, 3/8, 0/8 | [Raw phase results](../../../runs/curriculum-g0-assay-v1-resumed5/result.json) | First computational replica, trained synthetic associations; no unfamiliar chess test. |
+| Curriculum acquisition 8/8 versus 2/8, 3/8, 0/8 | Raw phase results (on this laptop at `runs/curriculum-g0-assay-v1-resumed5/result.json`) | First computational replica, trained synthetic associations; no unfamiliar chess test. |
 | Retention 8/8 after 16 intervening experiences | Same raw interference phase | Numerical simulated teaching; no claim of biological consolidation or elapsed-time retention. |
-| Reversal 7/8 ties mismatched 7/8 and fails | Same raw reversal phase; G0Passed=false | Minimum accuracy passes, informative advantage and direction/specificity fail. Later replicas unrun. |
-| Separate replay reproduces the G0 outcome | [Audit](../../../runs/curriculum-g0-assay-v1-resumed5/audit.json), passed=true, G0Passed=false | Software reproduction using archived sources; not independent biological validation or an external expert replication. |
+| Reversal 7/8 ties mismatched 7/8 and fails | Same raw reversal phase; curriculumPassed=false | Minimum accuracy passes, informative advantage and direction/specificity fail. Later replicas unrun. |
+| Separate replay reproduces the curriculum outcome | Audit (on this laptop at `runs/curriculum-g0-assay-v1-resumed5/audit.json`), passed=true, curriculumPassed=false | Software reproduction using archived sources; not independent biological validation or an external expert replication. |
 | Current-error/alternative feedback repairs one familiar puzzle | [Completed report](../../../archive/early-development/research/reports/adaptive-contrastive-coverage-v1-2026-10-07/README.md) | One inspected development fixture; its counterfactual failed. |
 | Two familiar successful choices coexist | [Terminal shared-memory report](../../../archive/early-development/research/reports/multi-context-stability-v1-2026-10-07/README.md) | Familiar contexts; search-only controls also solved them with search. The distinctive benefit was unaided choice. |
 | Four siblings fail in all conditions | [Sibling assessment and audit](../../../archive/early-development/research/reports/multi-context-stability-transfer-v1-2026-10-07/README.md) | Previously inspected development probes, not untouched final families. |

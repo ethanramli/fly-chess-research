@@ -1,5 +1,7 @@
 # Graph simulation and storage tests
 
+These checks cover loading wiring, updating activity, saving model state and recovering the last complete checkpoint.
+
 [Tests guide](../README.md) · [Code guide](../../README.md)
 
 - [circuit.test.mjs](circuit.test.mjs)

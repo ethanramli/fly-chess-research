@@ -1,5 +1,9 @@
 # Adaptive contrastive feedback coverage
 
+## Purpose and pass rule
+
+This plan tests whether pairing a verified failure with a verified success repairs the learner's current wrong choice. It changes lesson selection and keeps every legal action and matched control fixed. A pass requires the all-legal repair, persistence, reset, and control gates below; only then may the design move to disjoint transfer.
+
 The audited single-pair screens changed selected comparisons without producing correct all-legal choices. V2's forcing-prior search succeeded in baseline and all controls but reviewed a fixed failing anchor, leaving the learner's top wrong preference untouched. The next bounded experiment addresses that coverage gap.
 
 The fly first chooses unaided from every legal action. The teacher independently verifies that committed choice. A verified failure is paired with a separately verified success discovered through bounded investigation, and both experiences are replayed through the existing reinforcement interface. Record every legal action's score after each event. After the complete pair, repeat with the current top failing preference, up to a frozen pair budget. Stop on verified unaided success, unknown current-choice verification, or the budget. Unknown supplies no teaching event or invented negative label.

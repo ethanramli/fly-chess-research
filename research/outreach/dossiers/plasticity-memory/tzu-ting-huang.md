@@ -1,7 +1,11 @@
 # Tzu-Ting Huang
 
-**Status:** Draft research dossier; verify immediately before outreach.  
+**Status:** Draft research dossier; verify immediately before outreach.
 **Last verified:** 2026-09-30
+
+## Why this person is relevant
+
+Huang’s stated focus is the molecular and circuit basis of action planning, decision-making and sensorimotor coordination underlying learning behavior. This is a particularly close fit for the project’s unresolved mapping from chess position to sensory activity and from selected move to neural/action output. [S1, S2]
 
 ## Snapshot
 
@@ -10,10 +14,6 @@
 - **Local time:** Sendai, Japan; Japan Standard Time (UTC+9) on 2026-09-30. [S3]
 - **Professional contact route:** Her official faculty profile lists the Neuroethology lab website and department phone, but no personal email. The lab’s official faculty page lists Tanimoto’s public email `hiromu.tanimoto.d3@tohoku.ac.jp` (the page displays a full-width at-sign). [S1, S2]
 - **Verification confidence:** High for role and research focus; moderate for direct contact (no personal email on her profile).
-
-## Why this person is relevant
-
-Huang’s stated focus is the molecular and circuit basis of action planning, decision-making and sensorimotor coordination underlying learning behavior. This is a particularly close fit for the project’s unresolved mapping from chess position to sensory activity and from selected move to neural/action output. [S1, S2]
 
 ## Current and relevant work
 
@@ -37,26 +37,6 @@ Her earlier papers primarily concern C. elegans sensory aging and behavior, and 
 
 - **Hiromu Tanimoto — Professor and Neuroethology lab leader.** The official faculty listing provides his public email and describes the lab’s associative learning work in Drosophila. [S2, S6]
 - The current official laboratory page identifies Huang as assistant professor but does not list graduate students or postdoctoral researchers. [S2]
-
-## Personalized draft
-
-**Subject:** Student question on testing a sensory/action interface for a fly model
-
-Dear Dr. Huang,
-
-I’m [name], a [year/grade] student developing an independent connectome-constrained Drosophila simulation that learns from puzzle experience and feedback. We preserve the released wiring and have built a separate puzzle/search pipeline, but the biological interfaces remain open: our hand-designed board encoding is not yet a justified sensory pathway, and the move decoder is not a validated action pathway. The current gamma4 association prototype is engineering-only and failed full reversal acceptance in 3 of 6 seeds. I do not claim that flies understand chess or that learning is validated.
-
-Your Tohoku profile describes work on action planning, decision-making and sensorimotor coordination in learning behavior, which seems directly relevant to the interface question. I am trying to keep sensory encoding, choice and feedback experimentally separable rather than infer those functions from wiring alone.
-
-What is one minimal behavioral or neural control that would show a board-to-circuit encoding preserves decision-relevant sensory information rather than merely correlating with the output choice?
-
-If this is better routed through the Neuroethology group, I would appreciate the public contact route. I can share a concise architecture diagram and current limitations.
-
-Best,
-[name]
-[School or independent-research status]
-[Jakarta, Indonesia / timezone]
-[Stable project link, optional]
 
 ## Sources (accessed 2026-09-30)
 

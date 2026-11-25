@@ -5,11 +5,6 @@
 **Timezone:** Pacific Time, UTC−7 on the access date (PDT).  
 **Contact route:** Official Allen Institute profile and institutional contact route. **Confidence: medium** (current role and research area are officially listed; no direct email is published on the profile or guessed here).
 
-## Relevant work
-
-1. Fushiki et al., [“Recurrent architecture for adaptive regulation of learning in the insect brain”](https://doi.org/10.1038/s41593-020-0607-9), *Nature Neuroscience* (2020): connects mushroom-body feedback architecture to adaptive learning models.
-2. Eschbach et al., [“Circuits for integrating learned and innate valences in the insect brain”](https://doi.org/10.7554/eLife.62567), *eLife* (2021): analyzes how learned and innate signals are integrated in fly circuits.
-
 ## Fit and outreach
 
 **FlyChess fit:** His earlier fly work combines identified circuits and computational accounts of learning, while his current Allen Institute role addresses functional heterogeneity in dopamine circuits. That makes him a useful bridge for questioning how a model should represent distinct reinforcement populations.
@@ -31,8 +26,11 @@ The project remains engineering-only; chess transfer is unresolved. A brief poin
 Best,  
 [Name]
 
+## Relevant work
+
+1. Fushiki et al., [“Recurrent architecture for adaptive regulation of learning in the insect brain”](https://doi.org/10.1038/s41593-020-0607-9), *Nature Neuroscience* (2020): connects mushroom-body feedback architecture to adaptive learning models.
+2. Eschbach et al., [“Circuits for integrating learned and innate valences in the insect brain”](https://doi.org/10.7554/eLife.62567), *eLife* (2021): analyzes how learned and innate signals are integrated in fly circuits.
+
 ## Sources accessed 2026-09-30
 
 - [Official Allen Institute profile](https://alleninstitute.org/person/akira-fushiki) — current role and research area; contact via institutional route.
-- [Nature Neuroscience primary paper (2020)](https://doi.org/10.1038/s41593-020-0607-9).
-- [eLife primary paper (2021)](https://doi.org/10.7554/eLife.62567).

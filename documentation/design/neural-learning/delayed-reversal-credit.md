@@ -1,5 +1,7 @@
 # Delayed source-rule credit candidate
 
+This candidate gives delayed feedback credit to the earlier action through a decaying trace instead of the current event alone. It matters because reversal feedback may arrive after the action. The listed source-rule checks decide whether the candidate is worth integration; passing arithmetic does not make it a validated learner.
+
 2026-10-08. Separate computational candidate; not biologically validated, not a completed feedback learner. Existing Gamma4Memory, ReversalMemory, frozen protocols and failures remain untouched.
 
 ## Source and adaptation

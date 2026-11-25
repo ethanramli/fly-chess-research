@@ -22,4 +22,4 @@ Confirmed by the researcher, 2026-11-04.
 5. [Overture](05-overture.md)
 6. [1v1?](06-1v1.md)
 
-[Superseded 2026-11-01 outline](superseded-outline-2026-11-01/README.md)
+[Superseded 2026-11-01 outline](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/literature/writings/05-chess/superseded-outline-2026-11-01/README.md)

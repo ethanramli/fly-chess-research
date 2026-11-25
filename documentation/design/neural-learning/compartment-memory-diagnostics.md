@@ -1,5 +1,7 @@
 # Compartment memory: preservation, recovery and timing diagnostics
 
+This plan separates three possible causes of forgetting: recovery that overwrites a correction, overlapping input, and a readout that chooses another bad action. It matters because each cause needs a different repair. The first diagnostic that separates them controls the next implementation; a mixed or failed result keeps the mechanism unresolved.
+
 2026-10-07. Proposed diagnostic and mechanism-development sequence based on [Fushiki reading notes](../../../research/literature/fushiki-reading-notes-2026-10-07.md). Not a frozen experimental protocol or installed learning rule. Preserve active smothered acquisition and completed gates. The objective remains useful persistent puzzle learning followed by unfamiliar/counterfactual reasoning, then latency optimization and scaling.
 
 ## Roadblock and competing explanations

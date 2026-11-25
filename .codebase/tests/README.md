@@ -4,7 +4,7 @@ This folder contains software checks grouped by the code they exercise, plus a s
 
 <!-- directory-map -->
 - [chess-input/](chess-input/README.md): checks for board and move encodings, including Eyes and public cue variants.
-- [data/](data/): checks that audit synthetic Lichess data families and exclude older games.
+- [data/](data/README.md): checks data boundaries, including exclusion of older games.
 - [evaluation-and-performance/](evaluation-and-performance/): the FlyBench test for ratings, outcomes, UCI handling, and bounded synthetic-player integration.
 - [neural-learning/](neural-learning/README.md): checks for memory, readouts, learning components, and evidence-recording tools; passing checks do not establish useful learning.
 - [puzzle-learning/](puzzle-learning/README.md): checks for puzzle tasks, curricula, assessment, and feedback behavior.

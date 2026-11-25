@@ -1,10 +1,10 @@
-# Ethan Ramli — outreach interview profile (2026-10-01)
+# Ethan Ramli â€” outreach interview profile (2026-10-01)
 
-Purpose: working notes for selecting researchers and writing future individual emails. These are Ethan's self-reported preferences, not independently verified credentials or finished email copy. The scientific direction is recorded separately in [the project vision note](../../project/researcher_vision_2026-10-01.md).
+Use Ethan’s self-reported preferences to select researchers and draft individual emails. His project asks whether a model built from a fruit fly’s wiring can learn from chess consequences and use that learning on unfamiliar boards. Evidence for transfer is still open. [Researcher’s vision](../../project/researcher_vision_2026-10-01.md)
 
 ## Interview documentation rule
 
-Ethan asked that any new information from the interview be documented. Before asking a question, consult the existing project overview, design notes, decision log and journal to avoid asking him to repeat a previously recorded answer. Record new personal background and outreach preferences here or in a dated successor note; record new research aims or methodological decisions in the project notes and, when consequential, the decision log and journal. Keep proposed goals separate from measured results. If an earlier note is superseded, add a dated correction and link the evidence rather than silently rewriting experiment history.
+Ethan asked that any new information from the interview be documented. Check the existing profile, vision and project history before asking Ethan to repeat an answer. Record new personal background and outreach preferences here. Put new research aims and methods in the plans, results in their reports and consequential decisions in [history](../../../documentation/history.md). Correct an outdated fact in its own page and link the evidence.
 
 ## Confirmed from Ethan's answers
 
@@ -36,16 +36,14 @@ Three personalized mentorship inquiries were sent from Ethan's school Gmail on 2
 
 Those sent copies reflect what was known before Ethan clarified his coding role. Preserve them as historical records; future replies should accurately describe his current level of technical understanding if asked.
 
-## Pending interview questions before a larger campaign
-
-Campaign update, 2026-10-03: Ethan accepted the simpler draft wording as a base for future emails and requested 18 contacts for today, grouped as three priority, six medium and nine low priority. The [researched shortlist](../campaigns/shortlist-2026-10-03.md) includes the three existing unsent drafts plus 15 additional researchers. The [reusable template](email-template-ethan.md) preserves his preferred voice with recipient-specific questions. This resolves the selection work mentioned in item 5 below; individual sends have not been performed.
+## Preferred email voice and open questions
 
 Outreach voice update, 2026-10-03: Ethan prefers the direct, personal wording of his edited Hige draft over the original formal phrasing. Match that voice in future drafts, including plain language about his coding contribution and an explicit aspiration to submit to eLife. Keep each recipient's scientific question specific. His concern about a model memorizing answers is an intended distinction to test; current chess feedback is record-only, so memorization is not a demonstrated chess result.
 
 1. Ethan has now said AI writes most code and that he does not yet understand the code or math. He is unsure which technical area to learn first. Do not ask him to choose prematurely or restate the division of labor; ask what support would help him begin learning and checking the work.
-2. The [cognitive-science framing](../../project/cognitive_science_framing.md), [training plan](../../../documentation/design/supervised-baselines/training-plan.md), and [journal](../../journal/experiments/2026-09-30-feedback-and-conditioning.md) already propose held-out positions, novel motif combinations, fixed-search comparisons and ablations. Do not ask Ethan to restate these. If needed for a concrete protocol, ask only which measure or failure criterion he wants to prioritize, and label that choice as pending.
+2. The [cognitive-science framing](../../project/cognitive_science_framing.md) and [training plan](../../../documentation/design/supervised-baselines/training-plan.md) already propose held-out positions, novel motif combinations, fixed-search comparisons and ablations. The deleted [journal entry](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-09-30-feedback-and-conditioning.md) records the older discussion. Do not ask Ethan to restate these. If needed for a concrete protocol, ask only which measure or failure criterion he wants to prioritize, and label that choice as pending.
 3. The substantive Leo Club work is building the Indonesia CMS; exact formal title and whether Ethan wants it named in particular emails remain open. School-name preference remains open. Repository-sharing preference is resolved: one-page summary first, repository only after a mentoring relationship exists.
 4. For future researchers, which support would he prefer to request first: a single critique, periodic mentorship, a call, or publication advice? Preserve each person's actual fit and avoid asking all 18 for the same commitment.
 5. Which outreach categories should be called high, medium, and low priority? The proposed expansion of three high-, six medium-, and nine low-priority contacts is a planning request, not a researched or approved send list.
 
-Sending update, 2026-10-03: Ethan subsequently explicitly instructed Gmail to send the selected 18-person batch. All 18 individualized messages were sent and verified in Gmail Sent, bringing total outreach to 21 distinct researchers. See the [campaign record](../campaign-2026-10-03.json) and [contact log](../outreach-index.md). The earlier interview note itself was not send authorization; the later direct instruction supplied it.
+Ethan accepted the short email style and asked for 18 contacts: three priority, six medium and nine low priority. He later instructed Gmail to send the batch on 2026-10-03. Sent confirmed all 18 messages, taking the total to 21 researchers. Use the [shortlist](../campaigns/shortlist-2026-10-03.md) for the contact choices and the [cold-email guide](cold-email-guide.md) for the reusable format. See the [campaign record](../campaign-2026-10-03.json) and [contact log](../outreach-index.md). The earlier interview note itself was not send authorization; the later direct instruction supplied it.

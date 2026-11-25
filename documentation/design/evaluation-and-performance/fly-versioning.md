@@ -14,6 +14,6 @@ An evidence record is not automatically a new Fly version. Promote `Fly v1.01`, 
 
 Each promoted version gets a manifest that pins its parent version, graph, physiological and learned memory state, model parameters, encoder, readout, policy, training protocol/data, software/dependency identities, and validation report hashes. Include the reason for promotion and known limits. Record promotions and rollbacks in the decision log, current status, and dated journal, with links to the preserved run and audit.
 
-The first numbered release, `Fly v1.01`, follows establishment of a formally pinned baseline. Current G0 neutral-association evidence is still in progress and is not a chess-trained Fly release. Synthetic, preflight, software, search, or isolated metric evidence must retain its proper label and cannot be presented as chess learning, transfer, reasoning, or a version promotion.
+The first numbered release, `Fly v1.01`, follows a formally pinned baseline. Label synthetic association, preflight, software, search and isolated measurements by the task they exercised. A Fly version requires the independent checks below.
 
 [Current status](../../current-status.md) · [Evaluation and performance](README.md) · [Project instructions](../../../AGENTS.md)

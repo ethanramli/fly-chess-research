@@ -1,5 +1,7 @@
 # Full-frame rate timing memory adapter
 
+This adapter turns each full neural activity frame into local rates, traces, and bounded edge-gain updates. It matters because the timing candidate needs a defined path from continuous activity to persistent memory. Contract and inert checks decide whether integration work can continue; no assessment trajectory may update memory unless the runner declares it.
+
 2026-10-09. [Implementation](../../../.codebase/src/neural-learning/rate-timing-memory.mjs) and [inert checks](../../../.codebase/tests/neural-learning/rate-timing-memory.test.mjs). This is an unintegrated engineering branch, not a reviewed assay adapter or a validated plasticity solution.
 
 ## Concrete integration contract

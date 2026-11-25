@@ -1,8 +1,19 @@
 # Damon A. Clark — referral research brief
 
-14 October preparation: [one-page project draft](../../planning/damon-clark-one-page-brief-2026-10-14.md) and [internal evidence check](../../planning/damon-clark-brief-evidence-2026-10-14.md). The G0 eight-association result is distinct from chess puzzle or transfer accuracy.
+14 October preparation: [one-page project draft](../../planning/damon-clark-one-page-brief-2026-10-14.md) and [internal evidence check](../../planning/damon-clark-brief-evidence-2026-10-14.md). The eight-association curriculum result is distinct from chess puzzle or transfer accuracy.
 
 Prepared and sources accessed: 13 October 2026, Asia/Jakarta. Research briefing, not an email or an adopted learning mechanism.
+
+## Why the referral makes sense for FlyChess
+
+This is a reasoned project-fit assessment, not Clark's evaluation of the project. His combination of circuit experiments and models is relevant to questions such as:
+
+- What does anatomical wiring constrain once neural dynamics, sensory input and readout are chosen?
+- Which independent measurements or interventions could validate a modeled computation?
+- How can successful task behavior arise through different mechanisms, and how would we distinguish them?
+- Which test could separate a representation limitation from a memory or readout limitation?
+
+The reviewed program emphasizes vision and sensorimotor computation. It does not establish a specialization in chess, mushroom-body reward-omission learning or the current curriculum failure. Ask which part he can help evaluate, rather than assuming he has a plasticity repair ready. FlyChess's symbolic inputs bypass modeled eyes; these visual papers do not supply an implemented sensory system for our learner.
 
 ## Referral context
 
@@ -15,17 +26,6 @@ Clark is a Yale professor of Molecular, Cellular and Developmental Biology, Phys
 His lab studies neural computation through fly visual behavior, neural measurements, circuit manipulation and mathematical models. It asks how circuits infer useful information from sensory inputs and convert it into behavior. [Lab research statement](https://clarklab.yale.edu/).
 
 Published professional contact: `damon.clark@yale.edu`, on the official lab site. Use McCurdy's introduction as the immediate contact route; do not imply that Clark has already agreed to advise or supervise. The site's general recruitment notice addresses undergraduate/graduate/postdoctoral applicants and does not establish a high-school mentoring offer.
-
-## Why the referral makes sense for FlyChess
-
-This is a reasoned project-fit assessment, not Clark's evaluation of the project. His combination of circuit experiments and models is relevant to questions such as:
-
-- What does anatomical wiring constrain once neural dynamics, sensory input and readout are chosen?
-- Which independent measurements or interventions could validate a modeled computation?
-- How can successful task behavior arise through different mechanisms, and how would we distinguish them?
-- Which test could separate a representation limitation from a memory or readout limitation?
-
-The reviewed program emphasizes vision and sensorimotor computation. It does not establish a specialization in chess, mushroom-body reward-omission learning or the current G0 failure. Ask which part he can help evaluate, rather than assuming he has a plasticity repair ready. FlyChess's symbolic inputs bypass modeled eyes; these visual papers do not supply an implemented sensory system for our learner.
 
 ## First reading: recommended preparation for talking with Clark
 
@@ -61,7 +61,7 @@ Current-role correction: Clark's alumni page still labels him a Princeton postdo
 
 “I am building a from-scratch connectome-constrained model with a local modeled learning mechanism. Some familiar choices improve, but transfer remains unresolved, and the latest simple-association assay failed the reversal control comparison. What experiment would best separate a limitation of the representation, the local memory mechanism and the readout, while testing what the anatomical wiring contributes?”
 
-Have the [plain-English curriculum and status](../../../../documentation/design/puzzle-learning/principles-curriculum-plain-english.md), one failed transfer example and the exact interface assumptions ready. Refresh experiment status before a future conversation. Ask what role is realistic: an initial critique, a relevant paper, a discussion with someone in the lab or periodic guidance.
+Have the [plain-English curriculum and status](../../../../documentation/design/puzzle-learning/principles-curriculum.md), one failed transfer example and the exact interface assumptions ready. Refresh experiment status before a future conversation. Ask what role is realistic: an initial critique, a relevant paper, a discussion with someone in the lab or periodic guidance.
 
 ## Source coverage and limits
 

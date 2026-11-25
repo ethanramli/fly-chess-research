@@ -1,8 +1,9 @@
 # Research goals and hypotheses
 
-This folder explains what the project aims to establish and what evidence each claim requires. Read the [memory handoff](memory-handoff-2026-11-07.md) first for the active claim and gap; older goals and proposals are dated and retain their original approval status.
+This folder holds the research question, the approved restart plan, and plans for tests that have not run. Results belong in [experiment reports](../../../research/reports/README.md); these pages link to those reports instead of duplicating their findings. Read the [memory handoff](memory-handoff-2026-11-07.md) before memory work.
 
-- [Restart plan revision, 2026-11-03](restart-plan-revision-2026-11-03.md): researcher-directed decisions fixing the peer-review problems (input, unchanged-memory scoring, Eye test v2, en-passant group, answer file).
+- [Science rules](science-rules.md) govern each experiment.
+- [Restart plan](restart-plan-2026-10-30.md): approved 2026-10-30; includes the neuron-reader revision and the 2026-11-03 peer-review decisions.
 - [Three proposals awaiting approval, 2026-11-03](approval-proposals-2026-11-03.md): the game source and split, the two fly simulations (Eye test v2 and the MBON05 memory test) with commands, times and memory limits, and the memory formula with its sources. Not approved; nothing has run.
 - [Transfer and combination tests, 2026-11-03](transfer-and-combination-protocol-2026-11-03.md): complete tasks, comparison systems, pass scores and stopping rules for Phases B and C.
 
@@ -25,10 +26,11 @@ Researcher intent and evidence requirements. These notes do not claim reasoning 
 - [Smallest credible consequence-transfer milestone](minimal-consequence-transfer.md)
 - [Mechanism contract for elementary transfer](minimal-transfer-mechanism.md)
 
-- [Long-term memory proposal: Phase 1 scoping, pending confirmation](../../../research/reports/long-term-memory-proposal-2026-11-01/README.md).
+- [Long-term memory proposal: Phase 1 scoping, pending confirmation](../../../research/reports/long-term-memory/README.md).
 
 - [Active memory-only goal: causal diagnosis and mechanism decision, 2026-11-01](../../../research/reports/memory-interference-diagnosis-2026-11-01/README.md): later authorization, independently replayed development evidence and prospective discriminators; no selected biological rule.
 
-- [Memory goal, 2026-11-04](memory-goal-2026-11-04.md): strict memory-only goal for Volume 2 (chapters To Learn, Evidence for Learning) and its done criteria.
 - [Memory handoff, 2026-11-07](memory-handoff-2026-11-07.md): **read first.** The memory the claims need (Properties 1 through 4), what exists, the gap, mistakes and rules; supersedes the 2026-11-04 goal as the requirement.
 - [Memory /goal prompt, 2026-11-07](memory-goal-prompt-2026-11-07.md): paste-ready goal for a new chat to meet Properties 1 through 3.
+
+The dated memory goal and prompt remain historical source pages; the handoff is the current requirement. The [five-volume series plan](five-volume-series.md) remains the project-wide scope.

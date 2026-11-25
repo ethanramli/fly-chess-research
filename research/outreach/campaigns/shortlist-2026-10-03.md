@@ -1,6 +1,6 @@
 # Researcher shortlist — 2026-10-03
 
-**Status:** All 18 selected messages sent and verified in Gmail Sent on 2026-10-03 after Ethan explicitly instructed Gmail to send. Including the three earlier contacts, total outreach is 21 researchers. [Exact sent copies and IDs](../campaign-2026-10-03.json).
+Gmail Sent confirmed all 18 messages on 2026-10-03 after Ethan asked to send them. The three earlier messages brought the total to 21 researchers. [Exact sent copies and IDs](../campaign-2026-10-03.json).
 
 Ethan requested 18 contacts for today: three priority, six medium, nine low priority. This set includes the three existing unsent Gmail drafts (Hige, Claridge-Chang, Aso), plus 15 additional contacts from the outreach dossiers. It excludes Waddell, Cozens and Pisokas, already emailed on 2026-10-01.
 
@@ -8,7 +8,7 @@ These are recommendations based on fit with the adult-fly project and its curren
 
 Contact routes were checked against public institutional pages, lab pages or primary-paper correspondence on 2026-10-03. A published address is not confirmation that the recipient accepts mentorship inquiries. Research links support the proposed topic; they do not imply Ethan has read each paper.
 
-Use [the plain-language template](../planning/email-template-ethan.md), with an individual research paragraph and question. The older dossier drafts are reference material and still need their placeholders and scientific claims reviewed before use.
+Use the [cold-email guide](../planning/cold-email-guide.md), with an individual research paragraph and question. The older dossier drafts are reference material and still need their placeholders and scientific claims reviewed before use.
 
 ## Priority — 3
 

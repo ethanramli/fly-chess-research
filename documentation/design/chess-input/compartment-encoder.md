@@ -1,14 +1,10 @@
-# Compartment encoder: candidate conjunction and eligible-pool hypothesis
+# Volume 1, Choices: Does pairing features with the move change the input?
 
-2026-10-06. The original reasoning goal remains useful consequence-driven learning with unfamiliar/counterfactual transfer. This is an engineering input hypothesis motivated by training-only evidence, not a new biological learning rule or an established repair.
-
-## Evidence motivating the comparison
-
-The [audited positive puzzle pilot](../../../archive/early-development/research/reports/positive-puzzle-pipeline-v1-2026-10-06/README.md) fails useful full-root acquisition. The [audited saved-memory probe](../../../archive/early-development/research/reports/positive-puzzle-memory-probe-2026-10-06/README.md) shows that the first event's sole PAM02 gain change raises almost all candidates by a common offset, improving the successful candidate's margin over the leading failure by only about 1.07e-8. Incomplete review coverage also remains unresolved. No result establishes universal incapacity or that volume cannot help.
+Ran on 2026-10-06. Result: [chess input comparisons](../../../research/reports/chess-input-comparisons/README.md).
 
 The pinned mapping has 84 unique PAM02-eligible KCs and 664 PPL103-eligible KCs; 55 belong to both. These overlapping masks remain unchanged. Stimulating a mapped KC does not guarantee a measured selective memory effect after propagation. Do not present projection quotas as anatomical separation or eligibility validation.
 
-## Implemented factors, neural results pending
+## What changes
 
 [New encoder](../../../.codebase/src/chess-input/compartment-chess-cue.mjs) wraps the preserved relational V2 feature inventory. Four conditions separate two changes:
 
@@ -25,9 +21,6 @@ The prior source evidence for sparse-code overlap and compartment-dependent plas
 
 ## Validation and next experiment
 
-All 86 project tests pass: exact original baseline stimulus, fixed physical dose across every legal training-fixture candidate, eligible pool membership, symmetry preservation, counterfactual context visibility, task/history preservation, rejection of labels and illegal candidates, and configuration bounds. An initial illegal-action test mistakenly used a legal queen move; it was corrected before any neural experiment. Software invariance is not unfamiliar reasoning or validated biology.
-
-Full-graph learning comparison is not yet frozen or run. Before execution, declare fresh seeds, all four input conditions, matched informative/absent/shuffled/disabled controls, the identical board/action teaching sequence, budgets, acquisition/reversal or full-root gates, causal persistence and independent receipt/recovery audits. Do not change completed gate thresholds or fit the decoder. Unknown still supplies no teaching event. Record stimulation overlap and actual KC/DAN activity independently of choices.
+For the full graph comparison, declare fresh seeds, all four input conditions, matched informative/absent/shuffled/disabled controls, the identical board/action teaching sequence, budgets, acquisition/reversal or full-root gates, causal persistence and independent receipt/recovery audits. Do not change completed gate thresholds or fit the decoder. Unknown still supplies no teaching event. Record stimulation overlap and actual KC/DAN activity independently of choices.
 
 After an independently validated learning prerequisite, test useful all-legal puzzle repair and then frozen unfamiliar/counterfactual families. Natural visual/reward interfaces, delayed eligibility and learned strategic leaf evaluation remain unimplemented or unproved; this input change does not silently substitute for them.
-

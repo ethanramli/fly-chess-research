@@ -1,6 +1,6 @@
-# Verified contrastive choice feedback
+# Volume 1, Experimental Process: Can feedback explain a better legal move?
 
-The adaptive puzzle loop previously verified and replayed only the committed move. If every adaptive choice failed, its experience stream contained only failures; a shuffled channel control then had no positive/negative variation to shuffle. A useful higher-information teacher record should also verify at least one legal alternative after commitment and preserve both consequences in the same board, actor, history and task context.
+The teacher helper is built. A training comparison still needs a frozen plan and launch approval. After the model picks a move, check that move and at least one legal alternative against the same bounded objective. Teach both outcomes only when the chosen move is proved wrong and an alternative is proved successful. This gives the lesson a useful contrast even when every initial choice fails.
 
 The new teacher-only helper [contrastive-choice-review.mjs](../../../.codebase/src/search-and-feedback/contrastive-choice-review.mjs) accepts a committed move and a small bounded list of candidate alternatives. It independently verifies each action with the existing certificate path. It marks a contrast only when the chosen action is a verified failure and an alternative is a verified success under the declared bounded objective. Proof exhaustion remains unknown and is excluded from `experiences`. The helper does not expose labels during policy choice, compute a neural update, change plasticity, or claim full-game loss from a bounded-mate failure.
 

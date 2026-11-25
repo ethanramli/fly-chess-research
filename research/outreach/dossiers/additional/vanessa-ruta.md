@@ -5,11 +5,6 @@
 **Timezone:** Eastern Time, UTC−4 on the access date (EDT).  
 **Contact route:** The [Ruta Lab contact page](https://www.therutalab.com/contact) / institutional lab inquiry route. **Confidence: medium-high** (official lab route is current; no direct email is transcribed here).
 
-## Relevant work
-
-1. Handler et al., [“Distinct Dopamine Receptor Pathways Underlie the Temporal Sensitivity of Associative Learning”](https://www.cell.com/cell/fulltext/S0092-8674(19)30611-7), *Cell* (2019): reports trial-by-trial association reversal tied to timing and distinct dopamine-receptor pathways.
-2. Coleman et al., [“A modular circuit coordinates the diversification of courtship strategies”](https://www.nature.com/articles/s41586-024-08028-1), *Nature* (2024): examines circuit organization linking sensory cues to behavioral choice across species.
-
 ## Fit and outreach
 
 **FlyChess fit:** The 2019 study provides an unusually close empirical comparison for the project’s unresolved reversal problem; the 2024 work adds a circuit-level perspective on flexible cue-to-action routing. Neither establishes a biological chess interface.
@@ -31,8 +26,12 @@ I’m not presenting the simulation as biologically validated or as evidence of 
 Best,  
 [Name]
 
+## Relevant work
+
+1. Handler et al., [“Distinct Dopamine Receptor Pathways Underlie the Temporal Sensitivity of Associative Learning”](https://www.cell.com/cell/fulltext/S0092-8674(19)30611-7), *Cell* (2019): reports trial-by-trial association reversal tied to timing and distinct dopamine-receptor pathways.
+2. Coleman et al., [“A modular circuit coordinates the diversification of courtship strategies”](https://www.nature.com/articles/s41586-024-08028-1), *Nature* (2024): examines circuit organization linking sensory cues to behavioral choice across species.
+
 ## Sources accessed 2026-09-30
 
 - [Official Rockefeller scientist profile](https://www.rockefeller.edu/our-scientists/heads-of-laboratories/989-vanessa-ruta/) — current appointment and research; [Ruta Lab](https://www.therutalab.com/contact) — contact route.
 - [Cell primary paper (2019)](https://www.cell.com/cell/fulltext/S0092-8674(19)30611-7).
-- [Nature primary paper (2024)](https://www.nature.com/articles/s41586-024-08028-1).

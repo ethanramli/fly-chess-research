@@ -13,6 +13,8 @@
 
 Link the measured interference evidence, for example `research/journal/experiments/2026-11-01-memory-interference-causal-diagnosis.md`.
 
+Separate a lost stored change from an intact change that no longer affects the model's output. Consider input overlap, retrieval failure and scoring offsets alongside storage loss.
+
 ## Working notes
 
 Add interview answers, sources, figures, and evidence links here as the chapter develops.

@@ -6,21 +6,15 @@ Recipient: asoy@janelia.hhmi.org (route)
 
 Subject: Student mentorship inquiry: what cell targeting can establish about learning
 
-Dear Dr Yang,
+## Recipient-specific excerpt
 
-I'm Ethan Ramli, a 16-year-old Singaporean grade 11 student in Jakarta. I enjoy chess, and discovering the public adult fly connectome made me wonder whether a small circuit model could learn to make better decisions from puzzles and feedback.
+> Dear Dr Yang,
+>
+> Your contribution to the associative-learning driver-line resource connects to the neuron identities I still need to justify in my simulation. The resource pairs cell targeting with functional tests, which seems essential before treating a labeled population as a teaching pathway. I do not want to choose arbitrary cells and call the scalar I inject dopamine. What evidence would you require before using an identified population as the feedback target in a simplified model?
 
-Your contribution to the associative-learning driver-line resource connects to the neuron identities I still need to justify in my simulation. The resource pairs cell targeting with functional tests, which seems essential before treating a labeled population as a teaching pathway. I do not want to choose arbitrary cells and call the scalar I inject dopamine. What evidence would you require before using an identified population as the feedback target in a simplified model?
+[Complete archived message](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/outreach/drafts/2026-10-04/ethan-he-yang.md)
 
-In six simple association tests, the model preferred the rewarded option more after training. But when I changed which option earned the reward, it chose the new option in only three tests, so it failed the full test. I haven't established whether the mechanism is biologically sound. The chess part currently records feedback without learning from it.
-
-I define the research question and training rubric, AI makes most of the code, and I am still learning the underlying methods. I have no research adviser. I'd like to develop this into a sound study that I could eventually submit to eLife.
-
-Would you be willing to offer a brief view on that question? If the project fits your interests, I'd also value occasional mentorship. I can send a one-page methods summary first.
-
-Thank you for your time,
-Ethan Ramli
-High-school student | Jakarta, Indonesia
+Shared passages used in this message include [Introduction about using the released wiring](../shared-message-passages.md#introduction-about-using-the-released-wiring) · [Association test result](../shared-message-passages.md#association-test-result) · [Project ownership and assistance](../shared-message-passages.md#project-ownership-and-assistance) · [Request for a brief view](../shared-message-passages.md#request-for-a-brief-view) · [Signature](../shared-message-passages.md#signature).
 
 ## Research and contact verification
 

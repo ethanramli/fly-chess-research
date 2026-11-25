@@ -1,5 +1,7 @@
 # [Expert name]
 
+Name the researcher’s finding that bears on FlyChess and the one question you would ask about it.
+
 **Status:** Draft research dossier; verify immediately before outreach.  
 **Last verified:** 2026-09-30
 

@@ -1,5 +1,7 @@
 # Rate-compatible dopamine response components
 
+This page tests how a measured dopamine rate becomes short and long response signals for plasticity. It matters because treating every rate sample as a separate event can change both the size and direction of learning. The component remains disconnected until its rate contract and integration checks pass.
+
 2026-10-09. Source-motivated signal component, disconnected from graph learning. [Implementation](../../../.codebase/src/neural-learning/dopamine-response-components.mjs). It is not a solved retention rule or validated receptor model.
 
 ## Evidence and correction

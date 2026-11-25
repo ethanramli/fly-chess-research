@@ -1,12 +1,12 @@
 # Python actions
 
-FlyChess uses Python actions to run long experiments without filling an AI session with terminal receipts. An action takes the exact command, inputs and limits from a JSON registration. It saves the command and raw output under `runs/python-actions/` and prints short updates when a run reaches a milestone, hits a limit, or ends. The same registration tells the next session which run, logs and checkpoints to inspect.
+Use a Python action when you need to repeat a command or watch a long job. A JSON registration names the command, inputs, limits and output folder. The runner saves full logs under `runs/python-actions/` on this laptop and prints a short message when progress changes or the job stops.
 
-Use [`fly.cmd`](../fly.cmd) for the usual workflow. It calls the [shared Python runner](curriculum.py), which checks input hashes, identifies the process it owns, and handles registered launches, audits and recovery. [Pause and recovery controls](fly_controls.py) support that runner. A [separate audit monitor](audit_status.py) can observe an existing Windows audit by PID and log paths when it was launched outside the runner.
+[`fly.cmd`](../fly.cmd) calls the [shared runner](curriculum.py). The runner checks input hashes, records the process it starts and handles recovery. See the [pause controls](fly_controls.py) or the [monitor for a separately launched audit](audit_status.py).
 
 ## Inspect a run
 
-From the repository root in Windows PowerShell, use the Python environment at `%USERPROFILE%\.venv-class\Scripts\python.exe` that `fly.cmd` expects. Read the [current research handoff](../documentation/next-checkpoint.md) first. It identifies the checkpoint and the current pause. Choose the registration for the run you want to inspect.
+Read [current status](../documentation/current-status.md) first. Choose the registration for the job you want to inspect. Run the commands below from the repository root in PowerShell. The launcher uses `%USERPROFILE%\.venv-class\Scripts\python.exe`.
 
 ```powershell
 .\fly.cmd status
@@ -16,22 +16,22 @@ From the repository root in Windows PowerShell, use the Python environment at `%
 .\fly.cmd --config "python actions\curriculum-step.json" plan audit
 ```
 
-Bare `status` shows the default campaign's readiness. The example with `--config` selects the legacy single-step registration to demonstrate the command shape. `watch` stops observing when its time window ends. `plan audit` previews the command and its blockers. See the [command guide](../documentation/design/puzzle-learning/python-curriculum-actions.md) for job commands and recovery.
+`status` with no configuration shows the default campaign. The example selects the tracked [single step registration](curriculum-step.json). `watch` stops showing updates when its time window ends. `plan audit` shows the command and anything that prevents it from starting. [Command and recovery guide](../documentation/design/puzzle-learning/python-curriculum-actions.md)
 
 ## Find a registration or tool
 
 <!-- directory-map -->
 | Folder | What it holds |
 | --- | --- |
-| [`chess-data/`](chess-data/) | Extract and verify Lichess archives, fetch source games, prepare lesson batches, and report batch progress. |
-| [`curriculum/`](curriculum/README.md) | Where the curriculum builders write registrations for new steps. |
-| [`memory/`](memory/) | [Compile](memory/build_fly_connections_apl.py) and test the contact-site packages the memory model reads. |
+| Chess data (on this laptop at `python actions/chess-data`) | Prepare games and lessons. For example, [verify an extracted Lichess archive](chess-data/verify_lichess_archive.py). |
+| [Curriculum](curriculum/README.md) | Find registrations and the scripts that write them. |
+| Memory inputs (on this laptop at `python actions/memory`) | [Build a package of contact sites](memory/build_fly_connections_apl.py) for the memory model. |
 <!-- /directory-map -->
 
 The root keeps the shared runner, its tests and the default single-step registration used by the launcher.
 
 ## When an action earns its place
 
-For recurring work, start with the existing runner and register the underlying command once. Write Python when it removes a repeated workflow, such as polling a process, checking for a published checkpoint, or collecting a bounded result across many jobs. A one-off terminal check or edit can stay a terminal check or edit. For long runs, save full logs and receipts to disk and return only the changed milestones, terminal state, and errors.
+Register a repeated command with the existing runner first. Write an action when it can watch a process, find a published checkpoint or collect a bounded result across jobs. Use a terminal command for a single check or edit.
 
 Use the [archive](../archive/README.md#retired-python-actions) for past run registrations, fixed-run monitors, experiment analyses and benchmark campaigns. For replay, use the revision and registration recorded by the run.

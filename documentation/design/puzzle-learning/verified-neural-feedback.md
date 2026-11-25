@@ -1,5 +1,9 @@
 # Verified neural puzzle feedback: useful-choice gate failed
 
+## Purpose and pass rule
+
+This plan tests whether verified neural delivery changes the learner's unaided full-root choice. It changes only the feedback delivery path and compares identical controls. The archived report records the failed full-root gate; no reviewed margin or search result permits transfer or a reasoning claim.
+
 2026-10-06. Status: experiment/audits complete; neural delivery and persistence work, full-root learned task choice fails. This isolated path follows the researcher's [passed fixed MBON choice prerequisite](../neural-learning/mbon-choice.md). It leaves the historical record-only runner and browser unchanged.
 
 [Completed raw evidence](../../../archive/early-development/research/reports/puzzle-neural-v1-2026-10-06/README.md): 32 verified neural receipts/updates, 24 certificates and one-event resume audit correctly. Informative reviewed good-minus-bad mean improves from -0.00060517 to +0.00188254 while absent/shuffled/disabled remain negative. Full-root informative and shuffled choices nevertheless move from Qf6 to non-mating Qd7; absent/disabled stay Qf6. Qd7 was unreviewed. Matched depth-one search selects mate before/after for every condition. 52 tests pass; main run 116.80 MiB peak RSS, 211.754 elapsed seconds, 107.454 CPU seconds, duty 0.5. Reviewed improvement cannot override the failed full-root outcome or establish transfer.

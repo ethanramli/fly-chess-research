@@ -5,11 +5,6 @@
 **Timezone:** British Summer Time, UTC+1.  
 **Contact route:** Official Cambridge Department of Zoology profile / LMB group route. **Confidence: medium-high** (institutional pages confirm role and work area; no direct email guessed).
 
-## Relevant work
-
-1. Randel et al., [“Combining brain-wide activity imaging with electron microscopy reveals a distributed brain network for processing threatening somatosensory stimuli”](https://doi.org/10.1101/2025.09.25.678485), bioRxiv preprint (2025): includes Wang and overlays activity with ultrastructure to identify sensory and action-selection pathways.
-2. Winding et al., [“The connectome of an insect brain”](https://doi.org/10.1126/science.add9330), *Science* (2023): establishes the larval whole-brain structural context for learning, value computation, and action selection.
-
 ## Fit and outreach
 
 **FlyChess fit:** Relevant to the difficult bridge from activity patterns to neuron identity and circuit pathways, and to the distinction between an anatomical map and functional evidence. This could help scope future interface validation.
@@ -31,8 +26,12 @@ I’m asking for a narrow methodological pointer, not a collaboration commitment
 Best,  
 [Name]
 
+## Relevant work
+
+1. Randel et al., [“Combining brain-wide activity imaging with electron microscopy reveals a distributed brain network for processing threatening somatosensory stimuli”](https://doi.org/10.1101/2025.09.25.678485), bioRxiv preprint (2025): includes Wang and overlays activity with ultrastructure to identify sensory and action-selection pathways.
+2. Winding et al., [“The connectome of an insect brain”](https://doi.org/10.1126/science.add9330), *Science* (2023): establishes the larval whole-brain structural context for learning, value computation, and action selection.
+
 ## Sources accessed 2026-09-30
 
 - [Official Lucy Cavendish profile](https://www.lucy.cam.ac.uk/fellows/kun-wang) — current postdoctoral role and research; see also [Cambridge Zoology profile](https://www.zoo.cam.ac.uk/directory/dr-kun-wang).
 - [Randel et al. primary preprint (2025)](https://doi.org/10.1101/2025.09.25.678485) — not peer reviewed.
-- [Science primary paper (2023)](https://doi.org/10.1126/science.add9330).

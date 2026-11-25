@@ -4,7 +4,7 @@ Ethan Ramli | Grade 11, Jakarta | Draft, 14 October 2026
 
 Dear Professor Clark,
 
-Dr Li Yan McCurdy suggested that I prepare a brief about my project for you. My interest in chess and neuroscience led me to ask: **could a simple organism's neural architecture support reasoning?** I am approaching a computational version of that question: can a model constrained by the released Drosophila connectome learn useful consequences through experience and apply that learning to unfamiliar chess positions?
+Dr Li Yan McCurdy suggested that I write to you. I would value your advice on how to tell whether failed retraining comes from what the model sees, how it learns or how it picks an answer. I am testing whether a model built from the released fruit-fly wiring can learn from the consequences of its choices and use that learning on unfamiliar chess boards.
 
 **What I am building.** The simulation starts without pretrained chess weights and preserves released neuron identities, graph topology and sign conventions. Symbolic board/action information supplies the input; modeled activity-dependent plasticity changes permitted memory state on selected existing connections. A separate teacher checks consequences and supplies feedback, while the modeled learning mechanism determines the local updates. The sensory, teaching and output interfaces are engineered approximations whose biological justification remains incomplete. I lead the research questions and teaching design; AI assists substantially with implementation, and I am learning the underlying methods.
 

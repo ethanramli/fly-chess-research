@@ -1,10 +1,8 @@
 # Idea bank
 
-Capture curiosities without committing to them. An idea is a starting point, not yet a research gap.
+Write down questions before choosing which ones to study.
 
-| Date | Topic or problem | Why I care / who it affects | What I currently wonder | Possible evidence or method | Feasibility questions |
-|---|---|---|---|---|---|
-| 2026-09-28 | How strong can a connectome-constrained fruit-fly model become at chess? | Curiosity about the newly released fly brain map and the limits of small biological nervous systems | Can a simulated fly brain play chess, and what parts of its performance come from the connectome versus training and search? | Reproduce and benchmark existing fly-chess agents; compare learning/search configurations and matched baselines | A chess-playing connectome demo already exists; need to establish a distinct contribution, audit the implementation, identify an advisor, and check compute/data licenses |
+On 2026-09-28, the question was how well a model of fly wiring could play chess and where its strength would come from. The proposed comparison would reproduce an existing chess demo and vary learning and search with the same compute budget. It needed an implementation audit, a distinct research question, an advisor and a check of data and compute licenses.
 
 ## Prompts
 

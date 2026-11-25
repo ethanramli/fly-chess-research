@@ -23,4 +23,4 @@ Confirmed by the researcher, 2026-11-04.
 6. [Survival?](06-survival.md)
 7. [Where I Failed](07-where-i-failed.md)
 
-[Superseded 2026-11-01 outline](superseded-outline-2026-11-01/README.md)
+[Superseded 2026-11-01 outline](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/literature/writings/04-the-limits-of-biology/superseded-outline-2026-11-01/README.md)

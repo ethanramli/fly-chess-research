@@ -1,6 +1,6 @@
 # Additional professors with eLife research publications — 2026-10-04
 
-Eight new professors have verified current institutional roles and authorship of an eLife research article. All are new to the preceding 70-person catalog: **78 dossiers total**. Each has a researched dossier, public professional contact and an individual email written in Ethan's established outreach style. All eight messages were sent under Ethan's standing instruction to email everyone added to the dossiers, then independently read back from Gmail Sent with exact recipient, subject and body checks.
+All eight professors were emailed under Ethan’s standing instruction. Gmail Sent matched each recipient, subject and body. Delivery and replies were unverified. The eight additions brought the 70-person catalog to **78 dossiers total**. Each dossier records an institutional role, public professional contact and eLife research article.
 
 ## Ranked fit to current needs
 

@@ -1,25 +1,10 @@
 # Move search and feedback tests
 
-[Tests guide](../README.md) · [Code guide](../../README.md)
+Run `npm test` from the repository root. Tests compare bounded search and proof checks against small positions with known consequences.
 
-[Design and scientific boundaries](../../../documentation/design/search-and-feedback/README.md)
+- [Seeded search](monte-carlo-puzzle-search.test.mjs) checks move exploration under the declared limits.
+- [Mate proof](mate-certificate.test.mjs) and [capture proof](capture-retention-certificate.test.mjs) check legal replies and reject invalid consequences.
+- [All-legal action domain](capture-retention-action-domain.test.mjs) tests history, unknown results, en passant and promotion.
+- [Feedback records](experience-feedback.test.mjs) check what the teacher can record after a choice. [Stockfish targets](stockfish-target.test.mjs) check score perspective and unavailable engine estimates.
 
-- [adaptive-choice-review.test.mjs](adaptive-choice-review.test.mjs)
-- [contrastive-choice-review.test.mjs](contrastive-choice-review.test.mjs)
-- [delta-forcing-candidates.test.mjs](delta-forcing-candidates.test.mjs)
-- [experience-feedback.test.mjs](experience-feedback.test.mjs)
-- [experimental-puzzle-search.test.mjs](experimental-puzzle-search.test.mjs)
-- [mate-certificate.test.mjs](mate-certificate.test.mjs)
-- [capture-retention-certificate.test.mjs](capture-retention-certificate.test.mjs)
-- [monte-carlo-puzzle-search.test.mjs](monte-carlo-puzzle-search.test.mjs)
-- [paired-candidate-assessment.test.mjs](paired-candidate-assessment.test.mjs)
-- [trace-consequence-review.test.mjs](trace-consequence-review.test.mjs)
-- [verified-consequence-clips.test.mjs](verified-consequence-clips.test.mjs)
-- [verified-feedback.test.mjs](verified-feedback.test.mjs)
-- [verified-line-explanation.test.mjs](verified-line-explanation.test.mjs)
-
-Run `npm test` from the repository root. Software checks do not establish biological validation or useful learning.
-
-- [Stockfish score perspective, unavailable targets and fixed value checks](stockfish-target.test.mjs).
-
-- [capture-retention-action-domain.test.mjs](capture-retention-action-domain.test.mjs): every legal action, proof-class/history/task binding, unknown, en passant and promotions.
+[All software tests](../README.md) · [Search and feedback plans](../../../documentation/design/search-and-feedback/README.md)

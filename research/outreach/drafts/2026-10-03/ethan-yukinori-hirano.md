@@ -12,23 +12,17 @@ Priority: Medium
 
 Student mentorship inquiry: updating learned preferences
 
-## Email
+## Recipient-specific excerpt
 
-Dear Dr Hirano,
+> Dear Dr Hirano,
+>
+> Your work on long-term memory and flexible memory updating in flies connects to something I'm stuck on. My prototype can strengthen a rewarded preference, but it does not reliably change that preference when the reward changes. I'm wondering what biological process the model might be missing.
+>
+> Would you be open to occasional mentorship, starting with what to check when an old rewarded preference does not change? I'd appreciate your honest view of the approach. I can send a one-page methods summary first.
 
-I'm Ethan Ramli, a 16-year-old Singaporean grade 11 student in Jakarta. I enjoy chess, and discovering the public adult fly connectome made me wonder whether a model using that wiring could learn to make better decisions through experience and feedback.
+[Complete archived message](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/outreach/drafts/2026-10-03/ethan-yukinori-hirano.md)
 
-Your work on long-term memory and flexible memory updating in flies connects to something I'm stuck on. My prototype can strengthen a rewarded preference, but it does not reliably change that preference when the reward changes. I'm wondering what biological process the model might be missing.
-
-In all six simple tests, the model preferred the rewarded option more after training. But when I changed which option earned the reward, it chose the other option in only three tests. So it failed the full test. I haven't established whether the mechanism is biologically sound, and the chess part currently records feedback without learning from it.
-
-I define the research question and training rubric, AI makes most of the code, and I am still learning the underlying methods. I have no research adviser. I'd like to develop this into a sound study that I could eventually submit to eLife.
-
-Would you be open to occasional mentorship, starting with what to check when an old rewarded preference does not change? I'd appreciate your honest view of the approach. I can send a one-page methods summary first.
-
-Thank you for your time,
-Ethan Ramli
-High-school student | Jakarta, Indonesia
+Shared passages used in this message include [Introduction about discovering the public wiring map](../shared-message-passages.md#introduction-about-discovering-the-public-wiring-map) · [Six initial tests](../shared-message-passages.md#six-initial-tests) · [Project ownership and assistance](../shared-message-passages.md#project-ownership-and-assistance) · [Signature](../shared-message-passages.md#signature).
 
 ## Preparation record
 

@@ -1,5 +1,7 @@
 # Move policies, benchmarks, and opponents
 
+These modules choose moves, run benchmark games and record scores against named opponents.
+
 [Src guide](../README.md) · [Code guide](../../README.md)
 
 [Design and scientific boundaries](../../../documentation/design/evaluation-and-performance/README.md)

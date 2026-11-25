@@ -1,6 +1,6 @@
-# Myelination and synaptic learning: biological distinctions
+﻿# Myelination and synaptic learning: biological distinctions
 
-2026-10-06 researcher asks whether learning can be drilled into weights and how to strengthen "mynelnation", interpreted provisionally as myelination. No biological intervention or model change is authorized or installed by this interpretation.
+Wrapping a nerve fiber can affect how quickly and precisely it sends a signal. The sources below give no basis for using wrapping to teach the FlyChess model. They address the researcher’s 2026-10-06 question about strengthening "mynelnation", taken provisionally to mean myelination. No intervention was approved or installed.
 
 ## Axon wrapping is distinct from the learning mechanism
 
@@ -16,4 +16,4 @@ Training should target useful, persistent discrimination through verified experi
 
 The project already keeps wiring fixed and tests gain adaptation on mapped KC-to-MBON edges. Appropriate timing, feedback specificity, representation overlap, dose and persistence must be measured independently. Numerical updates and CPU-rest scheduling are not physiological durations or consolidation. Volume alone has failed the tested repetition schedule; that does not establish that every curriculum fails. The original goal requires unfamiliar/counterfactual transfer after learning, with frozen evaluation and matched controls.
 
-No glial, myelin or conduction-speed adaptation is modeled here. These sources refine the mechanism boundary; no new source-derived fix is installed. See [source register](source-solution-register.md), [living-fly evidence](living-fly-learning.md) and [current positive-channel experiment](../../documentation/design/neural-learning/positive-feedback-v1.md).
+No glial, myelin or conduction-speed adaptation is modeled here. These sources refine the mechanism boundary; no new source-derived fix is installed. See [source register](source-solution-register.md), [living-fly evidence](living-fly-learning.md) and [current positive-channel experiment](../../documentation/design/neural-learning/positive-feedback.md).

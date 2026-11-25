@@ -1,6 +1,6 @@
-# Living-fly learning: primary experimental evidence
+﻿# Living-fly learning: primary experimental evidence
 
-2026-10-06 researcher asks whether a fly can learn at all. Yes: the following are primary experiments on living Drosophila, not connectome simulations. They motivate controlled association/retention/reversal prerequisites, not a claim of chess reasoning.
+Living fruit flies can learn which smell predicts an outcome and remember that pairing later. The studies below answer the researcher’s question of 2026-10-06. They motivate separate checks of initial learning, memory after a delay and a changed answer in FlyChess.
 
 ## Acquisition and retention
 
@@ -18,4 +18,4 @@ Flies avoided a shock-paired odor after acquisition. Reversing the odor/shock co
 
 Living-fly association learning is established experimental evidence. That does not establish transferable chess reasoning, validate our exact equations/readout/stimulation, or show that released wiring alone reproduces memory. Our unresolved question is whether the implemented experiences, feedback pathways and memory dynamics produce useful persistent choices and unfamiliar transfer. Animal results justify testing supported mechanisms; they are not a replacement for simulation validation.
 
-No new learning mechanism or protocol change is introduced by this evidence note. Weight freezing remains a proposed alternative whose effect on the research question must be explicit. Baseline wiring is already fixed; learned snapshots are frozen during evaluation. See [source register](source-solution-register.md), [weight-freezing boundary](../../documentation/design/research-goals/fixed-weight-proposal.md) and [positive-channel experiment](../../documentation/design/neural-learning/positive-feedback-v1.md).
+No new learning mechanism or protocol change is introduced by this evidence note. Weight freezing remains a proposed alternative whose effect on the research question must be explicit. Baseline wiring is already fixed; learned snapshots are frozen during evaluation. See [source register](source-solution-register.md), [weight-freezing boundary](../../documentation/design/research-goals/fixed-weight-proposal.md) and [positive-channel experiment](../../documentation/design/neural-learning/positive-feedback.md).

@@ -1,5 +1,9 @@
 # Feedback dose after joint stability
 
+## Purpose and pass rule
+
+This plan tests how much verified feedback is needed after joint stability has been checked. It changes lesson dose, not the task or local rule. A pass requires dose-specific persistence and control gates; the result then selects a bounded follow-up, not a general learning claim.
+
 Researcher-aligned engineering hypothesis, 2026-10-07. [Audited sibling failure](../../../archive/early-development/research/reports/multi-context-stability-transfer-v1-2026-10-07/README.md) and [offline diagnostic](../../../archive/early-development/research/reports/stability-transfer-diagnostic-v1-2026-10-07/README.md) show four negative but improved success margins. This motivates testing additional verified experience, without assuming volume is a cure. No external solution or new biological equation is proposed.
 
 Start each condition at the predetermined terminal informative joint-stability memory. Keep graph, signs, encoder, readout, stimulation current and local rule fixed. Use the two existing training contexts only. Predefine cumulative budgets of8 and32 additional positive experiences, alternating their independently certified successful board/action cues. Correct experiences receive the existing PAM02 interface; unknown verification supplies no event. Unlike adaptive repair, correct choices must not silently skip the declared dose. This is explicit positive rehearsal, not punishment of correct choices or exposure to sibling solutions.

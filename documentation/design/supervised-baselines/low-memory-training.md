@@ -1,6 +1,8 @@
-# Supervised baseline: sparse training within laptop memory limits
+# Volume 1, Experimental Process: Can exact sparse training fit on a laptop?
 
-Date: 2026-09-29. Status: **training-kernel feasibility measured; chess learning and transfer not demonstrated.**
+Ran on 2026-09-29. Result: [supervised baseline report](../../../research/reports/supervised-baseline/README.md).
+
+Start with fresh weights and teach an evaluator what makes one chess position better. Store and process only the connections the graph contains. Add one small batch of training signals at a time so the work can fit in laptop memory. Compare performance on familiar and unfamiliar positions at the same number of board passes and elapsed time.
 
 ## Decision
 
@@ -8,32 +10,9 @@ Train a position evaluator from scratch through the released connectome, with ex
 
 The researcher explicitly rejected pretrained weights on 2026-09-29. The reason for studying transfer is that familiar-position performance may not survive unfamiliar play; memorization by the reference model has not been established by a controlled test here.
 
-The RAM problem has a concrete solution. Whether the resulting evaluator can learn useful strategic reasoning with a small CPU budget remains an experimental question. Smaller RAM use cannot guarantee sample efficiency or playing strength.
+Compare memory and elapsed time at the same quality. The training pipeline starts with a bounded pilot before any transfer comparison.
 
-For the subsequent request for an algorithmic breakthrough in CPU cost, see [the cached-circuit proposal and prior-work review](cached-circuit-training.md). It is an unverified acceleration candidate; its speed and convergence claims are separate from the measured exact kernel.
-
-## What was actually measured
-
-Run `npm run fetch:graph`, `npm test`, then `npm run benchmark` with Node 22 or newer. No packages, GPU, Python environment, or paid services are needed for these commands. The download is approximately 40 MB, cached locally and checked against a pinned SHA-256.
-
-The [machine-readable measurement](../../../archive/early-development/research/reports/lowram-feasibility.json) records a real run on this laptop, an i5-10210U with about 7.6 GiB installed RAM:
-
-| Quantity | Observed |
-|---|---:|
-| Neurons in the released graph | 134,209 |
-| Directed neuron-pair connections | 2,700,513 |
-| Recurrent steps per position | 8 |
-| Trainable parameters | 5,603,747 |
-| Criterion outputs | 8 |
-| Persistent numeric arrays, including graph and gradients | 77.72 MiB |
-| Peak resident memory of benchmark process, including graph loading | 130.01 MiB |
-| Median forward + backward + update | 0.648 seconds |
-| Connections with changed magnitudes after 20 updates | 1,331,951 |
-| Artificial-target loss, before / after | 0.03037 / 0.001984 |
-
-This used the actual released graph, a starting-board input, and **one arbitrary target vector**. Fitting it is an engineering test, not evidence of chess skill, generalization, or a validated eight-criterion rubric. Peak memory is process RAM, not total system RAM. Only roughly 1.2–1.6 GiB was free during inspection/measurement. The soft memory guard checks between updates; Node's heap flag does not cap typed-array memory or provide an operating-system hard limit.
-
-The graph already embodies the upstream release's connection threshold and selected neurons. This implementation removes no further neurons or edges. It is not an unthresholded reconstruction of every biological synapse.
+For the subsequent request for an algorithmic breakthrough in CPU cost, see [the cached-circuit proposal and prior-work review](cached-circuit-training.md). That plan tests approximate updates separately from the exact kernel.
 
 ## Why the usual recipe is expensive
 
@@ -75,7 +54,7 @@ These choices define a rate model with saturating activation and a linear criter
 
 With P trainable values and E connections, resident numeric storage is approximately `8P + 9E + 4N(2T+7)` bytes, plus row pointers, IO indices, small outputs and runtime overhead. Here 9E includes indices, signs and the original synapse-count array; weights and gradients are already in P. Optimizer momentum would add 4P bytes; Adam's two moments add 8P. The new exact Adam path adds approximately 42.7 MiB for the two-output model and stores both moments in resumable v2 checkpoints. At T=8, activation checkpointing adds computation to save only a few MiB and is unnecessary for the measured serial implementation.
 
-Five tests cover numerical derivatives for every parameter family on a small independently finite-differenced model, gradient accumulation, core learning/sign preservation, allocation reuse, and a frozen-core control. A full-graph test separately checks memory, nonzero core updates and fixture-loss reduction. These tests do not validate the scientific hypothesis.
+Check each parameter family's derivatives on a small model. Test accumulation, sign preservation and buffer reuse. Use a separate full graph fixture to measure memory and check whether core updates reduce the fixture loss.
 
 ## The learning algorithm: spend passes on distinctions
 
@@ -118,38 +97,9 @@ Precompute labels and legal transitions on disk. Do not regenerate them every ep
 
 Avoid large self-play/MCTS generation until the evaluator passes the pilot. Search multipliers can dominate training cost: 100 neural evaluations per move are 100 forward passes, not one sample. No playing-strength promise follows from the RAM benchmark.
 
-## What remains before a real learning claim
+## Commands
 
-### Optimizer comparison after one development epoch
-
-### Coverage-pilot result
-
-The expanded dataset contains 169 training pairs, 56 validation pairs and 55 untouched test pairs across disjoint game families. Its integrity audit checked legal parent/child relationships, cross-split family and position separation, target shapes, file checksums and material labels. One paced Adam epoch processed all 169 pairs in 486.33 seconds with 174.53 MiB peak RSS. Validation MSE was 0.068923 for material and 0.083037 for capture, compared with training-mean constant MSE of 0.074113 and 0.102572. Pair-difference MSE was 0.055689 and 0.090555, compared with constant pair-difference MSE of 0.058524 and 0.096560.
-
-At family level, material pair-difference MSE beat the constant baseline in all 8 validation families; capture did so in 5 of 8. Against a side-to-move-only baseline, material beat it in all 8 families and capture in 7 of 8. These are descriptive counts on related random-game positions, not statistical significance or strategic transfer. The capture-label audit remains incomplete, and the final test split has not been used for model selection. See [dataset audit](../../../archive/early-development/research/reports/coverage-pilot-v2-audit.json) and [family summary](../../../archive/early-development/research/reports/coverage-family-summary.json).
-
-After freezing the checkpoint, a separate one-pass evaluation read all 55 reserved test pairs from 8 unseen game families. The resulting raw MSE was 0.032032 for material and 0.040906 for capture; pair-difference MSE was 0.022159 and 0.109845. No test score was fed back into training or selection. Because the report lacks an independently calculated test baseline and the capture-label audit is incomplete, this is a reproducible held-out measurement rather than a successful transfer claim. See [test report](../../../archive/early-development/research/reports/coverage-test-evaluation.json).
-
-The capture-label audit is now complete at the implementation level: an independently written material calculation and capture/recapture traversal matched all 560 generated target values across train, validation and test. It retained chess.js for legal move generation, so it does not independently validate chess.js itself or the scientific value of the bounded target. See [capture audit](../../../archive/early-development/research/reports/coverage-capture-label-audit.json).
-
-The inverse-variance follow-up used weights 1.464577 for material and 0.535423 for captures, derived only from training labels. With otherwise matched shuffled Adam settings, final validation loss was 0.072733. Material pair-difference MSE improved to 0.027415, while capture pair-difference MSE rose to 0.076676, slightly worse than its constant baseline. This option also trades one criterion against another and is not promoted as a general improvement. Peak RSS was 172.62 MiB. See [criterion-balance comparison](../../../archive/early-development/research/reports/criterion-balance-epoch1.json).
-
-A saved-checkpoint evaluation of the initial chess position ran successfully but predicted about -0.11794 for material/16 and +0.69904 for signed capture gain/9; both rule-defined targets are zero. This is direct evidence that the small pilot does not yet provide reliable position evaluation. Do not confuse the working training/inference path with a trained chess engine. See [raw evaluator output](../../../archive/early-development/research/reports/checkpoint-start-position.json).
-
-The bounded-shuffle follow-up used the same initialization, Adam learning rate and 72-pair count with buffer size 24. Peak RSS was 172.82 MiB; measured process CPU time between start and finish events was 89.02 seconds over 182.08 elapsed seconds with duty 0.5. Aggregate validation loss improved to 0.068740, but material MSE worsened from 0.027458 to 0.062765 while capture MSE improved from 0.168919 to 0.109518. Pair-difference MSE was 0.028991 for material (worse than the constant baseline) and 0.073686 for captures. This is an uneven tradeoff, not an across-criterion improvement or a time-to-quality win. Preserve per-criterion gates and inspect target balance before promoting this option. See [shuffle comparison](../../../archive/early-development/research/reports/shuffle-comparison-epoch1.json).
-
-The 169-pair coverage pilot provides a larger resource check. One resumed second epoch completed 338 total updates in 773.4 seconds with bounded shuffle and `--cpu-duty 0.5`; peak process RSS was 175.4 MiB. Validation loss changed from 0.074551 after epoch 1 to 0.073817 after epoch 2, but the frozen test split moved from material/capture MSE 0.032032/0.040906 to 0.039981/0.034796. Because the criteria trade off, the first epoch remains the selected checkpoint under the rule “improve validation without sacrificing a criterion”; epoch 2 is retained as an audit artifact, not promoted. This demonstrates that the serial sparse Adam path fits comfortably under the laptop memory budget, while useful chess generalization remains unresolved. See [epoch 2 test evaluation](../../../archive/early-development/research/reports/coverage-test-epoch2.json).
-
-The exact Adam run (`runs/adam-paced-001`, seed 47, learning rate 0.001, CPU duty 0.5) completed 72 pairs at 172.92 MiB peak RSS. Training plus final validation took 158.84 seconds including pacing. Validation loss was 0.074709, versus 0.074886 for exact SGD and 0.074580 for the more expensive rotating-cache hybrid. These are endpoints at different elapsed times and optimizer settings, not matched time-to-quality results.
-
-Adam's criterion pair-difference MSE values were 0.027948 and 0.074510, compared with training-mean constant predictions at 0.028646 and 0.076646. The approximately 2.4% and 2.8% reductions are modest development evidence. They do not establish strategic evaluation, seed robustness, internal-circuit necessity or final-test transfer. The final checkpoint contains all seven parameter arrays, fourteen Adam moment arrays and optimizer step 72. Resuming from step 24 reproduced the uninterrupted step-72 endpoint: actual file sizes and SHA-256 checks matched across all 21 arrays, optimizer/config/cursor metadata matched, and validation metrics matched exactly. This checks this fixed-order run on the current backend; shuffled-order resume remains unverified. See [comparison report](../../../archive/early-development/research/reports/optimizer-comparison-epoch1.json) and [resume evidence](../../../archive/early-development/research/reports/adam-resume-equivalence.json).
-
-- Finalize the criteria, comparison labels and held-out intervention families.
-- Streamed input, paired losses, resumable SGD/Adam checkpoints and bounded validation are implemented. Masked labels and the complete rubric remain outstanding.
-- Run the diverse-position pilot; report throughput distributions, memory and transfer for all controls/seeds.
-- Establish whether gains come from internal adaptation rather than the head, easy target formulas, teacher answers, source-family leakage or search.
-
-The current result resolves whether full released-graph gradient updates inherently require several GB: they do not. It does not yet resolve how much strategic evaluation this architecture can learn in the available hours.
+For the historical engineering benchmark, the commands were `npm run fetch:graph`, `npm test` and `npm run benchmark`. A paired run takes the form `npm run train -- --dataset DATASET --out NEW_RUN` with the dataset and settings in the [dataset contract](dataset-format.md). Keep the final test sets separate.
 
 ## Sources and novelty boundary
 

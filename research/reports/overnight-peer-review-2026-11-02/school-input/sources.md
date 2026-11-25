@@ -1,5 +1,7 @@
 # Sources for the input review
 
+The rules of chess define the special capture the review checked. The saved software check shows what information the program actually provided for that move.
+
 Sources were accessed on 2026-11-02. These notes were rewritten on 2026-11-03.
 The code and saved check establish the input example. A paper is not used as a substitute for that code check.
 Saved file-comparison values are in [checks.json](checks.json).
@@ -35,4 +37,4 @@ We searched local files for the eye-signal test, the en-passant test, and refere
 File searches included eyes, twin, and restart. Other reviewers' output was excluded.
 Only the three related public sources above were checked. No complete literature or novelty search was done.
 Novelty means a contribution not already established in earlier work.
-[Return to the report](report.md).
+[Return to the report](../README.md).

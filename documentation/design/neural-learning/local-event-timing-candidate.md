@@ -1,10 +1,12 @@
 # Local event timing candidate
 
+This pure function changes edge gain from explicit local events and elapsed model time, without a board or teacher label. It matters because timing may determine whether an association is retained or reversed. Its tests only release the function for later integration; they do not authorize graph learning or biological interpretation.
+
 2026-10-09. Disconnected numerical engineering hypothesis. This implements neither a fly training run nor a validated biochemical receptor model. [Source/mapping evidence and historical cue coverage](../../../archive/early-development/research/reports/plasticity-timing-candidate-2026-10-09/README.md).
 
 ## Contract
 
-The pure [step function](../../../.codebase/src/neural-learning/timing-plasticity-candidate.mjs) receives gain g, bounded KC/DAN traces x/y, bounded local phasic events k/d, elapsed model time and explicit configuration. No board, move, outcome, target weight, engine score or reward label enters it. It returns a new state without changing its inputs. Deriving phasic events from raw neural activity remains unimplemented: passing each tonic rate sample as another event would be a different and sampling-dependent mechanism.
+The pure [step function](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/.codebase/src/neural-learning/timing-plasticity-candidate.mjs) receives gain g, bounded KC/DAN traces x/y, bounded local phasic events k/d, elapsed model time and explicit configuration. No board, move, outcome, target weight, engine score or reward label enters it. It returns a new state without changing its inputs. Deriving phasic events from raw neural activity remains unimplemented: passing each tonic rate sample as another event would be a different and sampling-dependent mechanism.
 
 For one event, first decay preceding traces:
 

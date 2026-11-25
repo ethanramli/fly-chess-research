@@ -1,5 +1,7 @@
 # Sources for the research-method review
 
+A test can show learning on familiar-looking boards while missing whether learned ideas work in new combinations. These sources explain that distinction and the controls needed before claiming transfer.
+
 Access date: 2026-11-02. Simple-English rewrite: 2026-11-03.
 These are focused checks, not a complete literature search or a proof of novelty (a new contribution).
 
@@ -31,4 +33,4 @@ It does not show that the project's proposed statistical calculation is wrong.
 The local code and saved trial support the implementation findings. File file-match codes are in [findings.json](findings.json).
 The proof check appears in [checks.json](checks.json). Separate AI reviewers are not independent biological experiments.
 No new eLife policy review or complete neuroscience literature review was needed for these findings.
-[Return to the report](report.md).
+[Return to the report](../README.md).

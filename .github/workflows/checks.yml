@@ -1,0 +1,36 @@
+name: Repository checks
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install locked Node dependencies
+        run: npm ci
+      - name: Check README navigation
+        run: python3 .github/scripts/check-readme-navigation.py
+      - name: Check page rules
+        run: python3 .github/scripts/check-pages.py
+      - name: Check preserved result numbers
+        run: python3 .github/scripts/check-numbers-kept.py --base HEAD~1
+      - name: Test repository checks
+        run: python3 .github/scripts/test_checks.py
+      - name: Test code
+        run: npm test

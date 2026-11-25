@@ -1,65 +1,23 @@
-# Historical supervised training plan: working draft
+# Volume 1, Experimental Process: Can a score sheet teach chess evaluation?
 
-**Status:** Draft; the exact rubric, labels, and model configuration are not yet specified.
+This September 2026 proposal tested whether a score sheet could teach a chess evaluator from scratch. The project changed direction on 2026-10-10. See the [current research goals](../research-goals/README.md) for the approved question and this page for the historical comparison.
 
-**Direction clarified (2026-09-30):** The researcher intends the rubric as feedback on experience, with adaptation arising from a justified learning mechanism inside the simulated fly. The supervised conditions below remain baseline/protocol-draft material; they do not yet specify this revised experiment. The immediate gate is reward-pathway, plasticity and persistent-memory specification followed by basic association/retention/reversal checks. The completed puzzle round only records feedback. See [the consolidated discussion and design direction](../research-goals/feedback-learning.md) and [implementation evidence](../puzzle-learning/record-only-round.md). A working learning round precedes latency optimization and scaling.
+## What to compare
 
-**Laptop constraint and initialization (2026-09-29):** Start learning from scratch; do not import pretrained chess weights. Use the [low-memory training design](low-memory-training.md), which includes a measured full released-graph training kernel, CPU projections, proposed changed-position supervision, and remaining experiment gates. Serial sparse gradient updates have been measured below 3 GB; useful chess transfer has not yet been demonstrated. Budget every position pass, including repeats and paired examples.
+1. Train one model to predict moves and measure its unaided choices.
+2. Use that model in sequential search with a fixed budget.
+3. Train a second evaluator from scratch to predict a score for each aspect of a board. Run it with the same search budget.
 
-## Scientific aim
+If the comparison includes Stockfish targets, give that condition its own label. Use the same game families, compute and parameter budgets wherever possible. Record the input, output, simulator, code version, hardware and every source of help the model gets.
 
-Test whether explicit, structured position feedback helps a connectome-constrained model acquire strategic evaluation and generalize to unfamiliar chess positions. Chess is the testbed for a cognitive-science question, not the sole object of interest.
+## What would count
 
-Keep separate:
+Define the score sheet's criteria, perspective, scale, labels and reliability before choosing data. Keep game families separate for training, validation and final testing. Before opening the final games, agree on the cutoffs and choose the checkpoints on validation data. The draft did not set the cutoffs or a launch command.
 
-1. **Learning:** how parameters and representations change during training.
-2. **Decision computation:** how the frozen model evaluates a position and how optional search uses that evaluation.
-3. **Evaluation:** whether the frozen system transfers to positions and motif combinations absent from training.
+On unfamiliar boards, check each criterion, move quality, legal move rate and tactical errors. Include combinations of familiar patterns in the final families. Test with search off and at a fixed budget. Track latency, memory, compute and uncertainty across seeds. If full games are included, record the opponent settings, openings and colors.
 
-## Minimum experiment
+## Inputs and permissions
 
-### Stage A: define the rubric
+Use licensed game and connectome records. Check privacy, approval and consent before collecting any human games. Website play, live rating, online learning, explanations and pondering need separate tests.
 
-Specify each criterion, its scale, perspective, aggregation, label source, and reliability before coding or tuning. Candidate criteria may include king safety, material, activity, space, pawn structure, threats, and tactical vulnerability, but the final list must be justified and operationalized.
-
-Create training, validation, and final test sets with puzzle IDs and motif leakage controlled. Include novel combinations of familiar motifs in the final test where feasible.
-
-### Stage B: establish baselines
-
-Freeze the existing model and record position-evaluation quality, move quality, puzzle performance, legal-move rate, inference time, model/search memory, and search simulations. Establish a one-shot baseline and a sequential-search baseline under matched budgets.
-
-### Stage C: test the training signal
-
-Compare at least:
-
-- existing imitation/self-play or move-prediction training;
-- rubric-supervised position evaluation; and
-- optional Stockfish-target supervision, clearly distinguished from human-style rubric supervision.
-
-Match data, parameter, and compute budgets as far as possible. Freeze checkpoints before final evaluation.
-
-### Stage D: isolate search and architecture
-
-Run ablations with search disabled or held constant. Report whether improvements remain in the evaluator itself, rather than attributing the performance of a model-plus-search system to the connectome-constrained model alone. Report the input encoding, readout, trainable parameters, simulator, and all engineered components.
-
-### Stage E: frozen evaluation
-
-Evaluate held-out positions, novel motif combinations, tactical blunders, criterion-level assessments, and full games against documented fixed opponents. Use multiple seeds and report uncertainty, compute, peak RAM, latency, and legality handling.
-
-## Out-of-scope extensions
-
-The following may be valuable later but are not evidence for the core cognitive claim:
-
-- public website and online learning from human games;
-- live rating estimates;
-- qualitative explanation generation;
-- opponent-time pondering and cache reuse;
-- personalized models;
-- threat/escape-circuit routing as a separate hypothesis;
-- adaptive puzzle curricula beyond the controlled training-signal comparison.
-
-If pursued, each extension needs its own question, baseline, evaluation, and decision log entry. Human-game data require consent, a data policy, and appropriate permissions.
-
-## Interpretation rule
-
-A high playing rating alone does not establish strategic cognition. The strongest claim requires transfer to unfamiliar positions, interpretable criterion-level behavior, and evidence that the result is not primarily caused by external search, legality filtering, teacher labels, or uncontrolled engineering.
+The [sparse training plan](low-memory-training.md) and [dataset contract](dataset-format.md) document the available software comparison. Neither sets the missing cutoff for this draft.

@@ -1,5 +1,9 @@
 # Training volume experiment: 8/32/128 repetition budgets failed
 
+## Purpose and pass rule
+
+This plan tests whether repeating the same verified experiences repairs the earlier failure. It changes exposure count while holding coverage, feedback, and controls fixed. A pass requires persistent full-root improvement across the frozen budgets; a margin increase without correct choice does not advance the reasoning claim.
+
 2026-10-06 completion correction: the frozen repetition experiment is complete, superseding running statements below. All three gates fail for both encoders at 8/32/128. Absolute informative finishes Kf5, relational informative Qf5; reviewed margins plateau without useful full-root choice. The independent audit passes 1,024 transitions, 1,056 certificate uses and exact pending-receipt resume. Shuffle is nondegenerate. [Raw results, exact commands and per-invocation resource/recovery records](../../../archive/early-development/research/reports/training-volume-resumed2-2026-10-06/README.md). Repetition alone did not repair this fixed schedule in this range; wider coverage, other schedules and greater doses remain separate hypotheses. The prepared Monte Carlo puzzle pipeline has now started after volume/prefix invocations terminated; results and audits are pending.
 
 2026-10-06. Researcher asked whether insufficient volume, rather than a defective learning mechanism, explains the failures, and warned against assuming human-like plasticity. This is a plausible competing explanation. Four/eight-event fixture failures are evidence at those budgets; they do not establish incapacity at larger doses. The causal replay also does not establish that recovery is the unique problem. Preserve every failed gate without generalizing beyond its tested scope.

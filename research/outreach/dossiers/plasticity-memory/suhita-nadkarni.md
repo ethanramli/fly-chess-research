@@ -1,7 +1,11 @@
 # Suhita Nadkarni
 
-**Status:** Draft research dossier; verify immediately before outreach.  
+**Status:** Draft research dossier; verify immediately before outreach.
 **Last verified:** 2026-09-30
+
+## Why this person is relevant
+
+Nadkarni’s group builds detailed biophysical/computational models of synaptic processes and plasticity. That expertise can help distinguish a mechanistic, stateful synapse model from a generic parameter update and make explicit which physiological assumptions our engineered local efficacy rule would need to justify. [S1, S3]
 
 ## Snapshot
 
@@ -10,10 +14,6 @@
 - **Local time:** Pune, India; India Standard Time (UTC+5:30) on 2026-09-30. [S2]
 - **Professional contact route:** IISER Pune lists `suhita@iiserpune.ac.in`. [S1]
 - **Verification confidence:** High for role, area and public professional email; high for the date-specific timezone.
-
-## Why this person is relevant
-
-Nadkarni’s group builds detailed biophysical/computational models of synaptic processes and plasticity. That expertise can help distinguish a mechanistic, stateful synapse model from a generic parameter update and make explicit which physiological assumptions our engineered local efficacy rule would need to justify. [S1, S3]
 
 ## Current and relevant work
 
@@ -37,26 +37,6 @@ Her listed work centers on computational and biophysical synaptic mechanisms, in
 
 - **Nishant Singh — Research Associate, IISER Pune Biology; listed research group: Dr. Suhita Nadkarni.** His 2021 primary paper with Nadkarni models presynaptic ER contributions to short-term plasticity. The IISER profile does not list a personal email; use the group’s institutional contact route. [S7, S6]
 - The IISER profile also lists **Vasundhara Rathore** as a Research Associate in the group, but does not provide a current project, individually attributable recent work, or a public email. I could not support the requested individual research dossier from the official information available. [S8]
-
-## Personalized draft
-
-**Subject:** Student question on specifying synaptic state for retention and reversal
-
-Dear Professor Nadkarni,
-
-I’m [name], a [year/grade] student developing an independent connectome-constrained simulation of fly learning from puzzle experience and feedback. Our wiring is fixed, while an engineered gamma4 prototype stores local efficacy state at mapped Kenyon-cell-to-MBON connections. It has not passed the full acceptance gate: after contingency reversal, only 3 of 6 seeds chose the newly rewarded cue. This is engineering evidence, not biological validation; natural reward, sensory and action mappings for chess remain unresolved, and I do not claim chess learning.
-
-I read your group’s computational work on synaptic plasticity, including the 2025 preprint on nanoscale active-zone organization and the 2022 PLOS Computational Biology model of astrocytic gliotransmitter release. I’m trying to avoid treating persistent efficacy as a sufficient biological explanation.
-
-What is the smallest set of synaptic state variables and timescales we should define before a local efficacy rule can make a meaningful testable claim about retention and reversal? If a research associate in your group is a more suitable contact, I would be grateful for a public route.
-
-I can send a short methods summary and the failed-seed breakdown.
-
-Best,
-[name]
-[School or independent-research status]
-[Jakarta, Indonesia / timezone]
-[Stable project link, optional]
 
 ## Sources (accessed 2026-09-30)
 

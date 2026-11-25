@@ -1,5 +1,9 @@
 # Transfer assessment after stability
 
+## Purpose and pass rule
+
+This plan tests whether a stable learned choice survives a disjoint position and changed relation. It changes the evaluation context after memory is frozen. A pass requires the frozen transfer and audit conditions; only then may feedback dose or curriculum progression be considered.
+
 2026-10-07 preparation only. The active [stability trial](../../../archive/early-development/research/reports/multi-context-stability-v1-2026-10-07/README.md) must finish controls and independent full/search/recovery audits before serial transfer graph work. No intermediate successful checkpoint may be selected.
 
 Separate [evaluator](../../../.codebase/scripts/puzzle-learning/evaluate-stability-transfer.mjs) is prepared and syntax-checked. It requires the terminal stability report, audit and completion marker, declared acquired-memory identity and joint acquisition. It never replays feedback. Both conditions' memory snapshots and fixed encoder/model/readout are pinned by the future protocol. Rest activity is reconstructed from the common training warm-start snapshot and frozen throughout evaluation, making it match the training contract rather than silently using naive rest.

@@ -1,5 +1,9 @@
 # Stage 2 verifier gap audit (2026-10-29)
 
+## Purpose and pass rule
+
+This audit identifies which Stage 2 consequences the current verifier can prove and which remain unknown. It changes no learner or data. A pass requires every declared task to have a matching certificate scope; that permits data preparation, while an unknown still supplies no teaching event.
+
 Scope: can the existing code certify every Stage 2 stratum and counterfactual pair? Code-reading audit only. No graph, run, or fly command was executed. Paths are relative to `.codebase/src/` unless noted.
 
 ## Strata

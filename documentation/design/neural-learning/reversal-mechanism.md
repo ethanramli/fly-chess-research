@@ -1,5 +1,7 @@
 # Reversal mechanism: source evidence and implementation limits
 
+This page compares a source-derived gain-recovery rule and records what its current graph mapping can and cannot show. It matters because a numerical recovery result is not the same as reliable reversal. Full-graph controls, reversal, and biological predictions remain the release gates; until they pass, this stays a candidate comparison.
+
 2026-10-05. Status: investigated candidate; no new learning rule implemented. Preserve original gamma4 V1/V2 failures and their equations.
 
 Later implementation addendum, 2026-10-05: retrieved upstream model code at commit `1610c80072fe8bb59bd397e7a61f716393a509b9`, preserved its GPL license in the inspection cache, and implemented an isolated computational comparison in `reversal-memory.mjs`. Its numerical/restore tests pass; no full-graph candidate learning experiment or chess integration has run. The original status above describes the earlier evidence check.

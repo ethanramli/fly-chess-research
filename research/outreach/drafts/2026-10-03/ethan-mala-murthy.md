@@ -12,23 +12,17 @@ Priority: Low
 
 Student mentorship inquiry: independent predictions from a fly model
 
-## Email
+## Recipient-specific excerpt
 
-Dear Dr Murthy,
+> Dear Dr Murthy,
+>
+> Your work on the adult fly connectome and the relationship between circuit activity and behavior connects to the evidence I hope to build. I want to identify a prediction that can be checked independently of my software choices, so a successful simulation means more than passing a test I designed.
+>
+> Could you offer a pointer on an independent prediction that would make the model scientifically useful? I'd appreciate your honest view of the approach. I can send a one-page methods summary first.
 
-I'm Ethan Ramli, a 16-year-old Singaporean grade 11 student in Jakarta. I enjoy chess, and discovering the public adult fly connectome made me wonder whether a model using that wiring could learn to make better decisions through experience and feedback.
+[Complete archived message](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/outreach/drafts/2026-10-03/ethan-mala-murthy.md)
 
-Your work on the adult fly connectome and the relationship between circuit activity and behavior connects to the evidence I hope to build. I want to identify a prediction that can be checked independently of my software choices, so a successful simulation means more than passing a test I designed.
-
-In all six simple tests, the model preferred the rewarded option more after training. But when I changed which option earned the reward, it chose the other option in only three tests. So it failed the full test. I haven't established whether the mechanism is biologically sound, and the chess part currently records feedback without learning from it.
-
-I define the research question and training rubric, AI makes most of the code, and I am still learning the underlying methods. I have no research adviser. I'd like to develop this into a sound study that I could eventually submit to eLife.
-
-Could you offer a pointer on an independent prediction that would make the model scientifically useful? I'd appreciate your honest view of the approach. I can send a one-page methods summary first.
-
-Thank you for your time,
-Ethan Ramli
-High-school student | Jakarta, Indonesia
+Shared passages used in this message include [Introduction about discovering the public wiring map](../shared-message-passages.md#introduction-about-discovering-the-public-wiring-map) · [Six initial tests](../shared-message-passages.md#six-initial-tests) · [Project ownership and assistance](../shared-message-passages.md#project-ownership-and-assistance) · [Signature](../shared-message-passages.md#signature).
 
 ## Preparation record
 

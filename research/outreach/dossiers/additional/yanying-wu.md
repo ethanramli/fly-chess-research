@@ -5,11 +5,6 @@
 **Timezone:** British Summer Time, UTC+1.  
 **Contact route:** Official Oxford researcher profile / Waddell Group contact route. **Confidence: medium-high** (Oxford page confirms role and research; direct email is not guessed; her long postdoctoral tenure makes availability uncertain).
 
-## Relevant work
-
-1. Wu et al., [“Magnesium efflux from Drosophila Kenyon cells is critical for normal and diet-enhanced long-term memory”](https://doi.org/10.7554/eLife.61339), *eLife* (2020): identifies a Kenyon-cell process required for long-term memory.
-2. Wu et al., [“Spaced Training Forms Complementary Long-Term Memories of Opposite Valence in Drosophila”](https://doi.org/10.1016/j.neuron.2020.03.013), *Neuron* (2020): shows that spaced training can produce parallel memories with opposing valence.
-
 ## Fit and outreach
 
 **FlyChess fit:** Relevant to where memory persists and why repeated exposure can create more than a single scalar preference. This could inform what the project should measure during retention and reversal, without implying that its current efficacy state is biological memory.
@@ -31,8 +26,11 @@ A brief pointer to a paper or measurement would be very helpful. I understand if
 Best,  
 [Name]
 
+## Relevant work
+
+1. Wu et al., [“Magnesium efflux from Drosophila Kenyon cells is critical for normal and diet-enhanced long-term memory”](https://doi.org/10.7554/eLife.61339), *eLife* (2020): identifies a Kenyon-cell process required for long-term memory.
+2. Wu et al., [“Spaced Training Forms Complementary Long-Term Memories of Opposite Valence in Drosophila”](https://doi.org/10.1016/j.neuron.2020.03.013), *Neuron* (2020): shows that spaced training can produce parallel memories with opposing valence.
+
 ## Sources accessed 2026-09-30
 
 - [Official Oxford researcher profile](https://www.dpag.ox.ac.uk/team/yanying-wu) and [Waddell Group page](https://www.dpag.ox.ac.uk/research/waddell-group) — current role and contact route.
-- [eLife primary paper (2020)](https://doi.org/10.7554/eLife.61339).
-- [Neuron primary paper (2020)](https://doi.org/10.1016/j.neuron.2020.03.013).

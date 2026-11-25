@@ -1,8 +1,8 @@
 # Additional dossier outreach — 2026-10-04
 
-All 14 newly researched recipients were sent individual personalized emails after Ethan explicitly renewed his instruction to send to everyone. Current institutional profiles and primary research/contact sources were reopened before sending. Gmail search found no prior sent message to these 14 addresses. Every new message was read back from Sent and matched the exact recipient, subject and HTML body. No delivery, reply or endorsement is inferred from Sent.
+Across 70 dossiers, **60 people were emailed directly** and eight forwarding or contact requests covered the other 10. Gmail Sent confirmed the new messages, while delivery, replies and endorsement were unverified.
 
-Across all 70 dossiers: **60 direct initial emails and forwarding/contact requests covering 10 additional people**. Eight routing messages cover those ten people; their receipt remains unconfirmed. No new bounce notifications were found in the Gmail search performed after sending.
+The team sent individual emails to all 14 newly researched recipients after Ethan renewed his instruction. The team reopened the institutional, research and contact sources first. Gmail search found no prior message to these 14 addresses and no new bounce after sending. Each new Sent copy matched the exact recipient, subject and HTML body.
 
 | Researcher | Direct recipient | Gmail Sent | Local draft |
 |---|---|---|---|

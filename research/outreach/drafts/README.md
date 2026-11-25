@@ -1,11 +1,10 @@
-# Individual message drafts
+# Sent outreach copies
 
-This index routes to historical individual message text grouped by preparation date or cohort. Drafts show proposed wording; use [campaign records](../campaigns/README.md#sent-and-routed-contact-history) to determine whether a message was sent or routed. Dossier and draft content is not proof of delivery or endorsement.
+These dated pages record messages sent through Gmail. Each record quotes the recipient-specific wording and links its complete archived message. The [shared passages](shared-message-passages.md) preserve words reused across messages. Every individual page records its recipient, subject, send status, and any available message ID. A sent copy does not prove delivery or a reply.
 
-- [Initial drafts](initial/README.md) — earliest individual versions.
-- [2026-10-03 drafts](2026-10-03/README.md) — first dated set.
-- [2026-10-04 drafts](2026-10-04/README.md) — main dated set.
-- [2026-10-04 new-researcher drafts](2026-10-04-new/README.md) — expansion cohort.
-- [2026-10-04 eLife-author drafts](2026-10-04-elife/README.md) — eLife publication cohort.
+- [2026-10-03 sent copies](2026-10-03/README.md) — first 18-person batch.
+- [2026-10-04 sent copies](2026-10-04/README.md) — direct and forwarding/contact-request batch.
+- [2026-10-04 expansion copies](2026-10-04-new/README.md) — additional researchers.
+- [2026-10-04 eLife copies](2026-10-04-elife/README.md) — eight eLife-author messages.
 
-[Outreach overview](../README.md) · [Campaign and send history](../campaigns/README.md)
+Use the [campaign records](../campaigns/README.md) for coverage tables and verification. Use the [dossier catalog](../dossier-catalog.md) for person-specific evidence. No unsent draft set remains in this folder; future unsent messages should live in one clearly named working set rather than a dated duplicate.

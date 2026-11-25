@@ -1,6 +1,6 @@
 # Manuscript outline
 
-Working article type: empirical computational cognitive-modeling paper.
+Use this outline to draft a paper about what the model learned from experience. Fill in the results once the relevant tests have run.
 
 ## Working title
 
@@ -8,7 +8,7 @@ Experience-dependent plasticity and transferable reasoning in a fly-connectome-c
 
 ## Abstract
 
-Describe whether a simple organism-derived computational model can acquire reasoning. Explain why chess tests transfer of consequence-sensitive evaluation, then summarize the learning mechanism, matched conditions, held-out measures, and conclusion supported by the evidence. Distinguish model capability from cognition in a living fly, and chess transfer from reasoning across domains. Report playing strength separately.
+State what the model learned and whether it used that learning on unfamiliar boards. Name the teaching method, the comparison groups and the measured outcome. Keep any conclusion within the model and the tasks tested. Report playing strength separately.
 
 ## Introduction
 

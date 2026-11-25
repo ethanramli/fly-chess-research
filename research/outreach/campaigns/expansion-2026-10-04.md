@@ -1,8 +1,8 @@
 # Additional researcher dossiers — 2026-10-04
 
-**Later send update (2026-10-04):** Ethan renewed his instruction to send to everyone. All 14 new individual emails were then sent after contact and research rechecks, and verified by exact recipient, subject and body in Gmail Sent. See [send log](sent-2026-10-04-expansion.md). The preparation account below preserves the earlier research-only state.
+All 14 new individual emails were sent on 2026-10-04 after Ethan renewed his instruction and the contacts and research were rechecked. Gmail Sent matched each recipient, subject and body. [Send log](sent-2026-10-04-expansion.md)
 
-Added 14 distinct researchers to the existing 56-person collection: **70 dossiers total**. This expansion prepares research and individual drafts; no Gmail draft or message was created for these new people. Previous outreach to the original 56 retains its separate direct-versus-routing status.
+The team first prepared 14 dossiers and local drafts, bringing the 56-person collection to **70 dossiers total**. Gmail work followed that preparation. The earlier 56 contacts keep their original direct or forwarding status.
 
 ## Where to start
 

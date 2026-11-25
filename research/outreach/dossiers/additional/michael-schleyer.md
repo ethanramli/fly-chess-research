@@ -5,11 +5,6 @@
 **Timezone:** Japan Standard Time, UTC+9.  
 **Contact route:** Official Hokkaido University faculty profile. **Confidence: medium-high** (current role and research are institutionally confirmed; use the page’s contact route rather than an inferred email).
 
-## Relevant work
-
-1. Toshima & Schleyer, [“IR76b-expressing neurons in Drosophila melanogaster are necessary for associative reward learning of an amino acid mixture”](https://doi.org/10.1098/rsbl.2023.0519), *Biology Letters* (2024): separates sensory-neuron roles in reward and punishment learning.
-2. Weiglein et al., [“Aversive teaching signals from individual dopamine neurons in larval Drosophila show qualitative differences in their temporal ‘fingerprint’”](https://doi.org/10.1002/cne.25037), *Journal of Comparative Neurology* (2020): compares identified dopamine-neuron teaching signals.
-
 ## Fit and outreach
 
 **FlyChess fit:** Strong for reward-interface caution and the possibility that neighboring or similar neuron classes carry functionally different teaching signals. His work also offers a behavioral-learning perspective on how to validate the feedback path.
@@ -31,8 +26,11 @@ I’m asking for a bounded conceptual pointer; I understand the cited experiment
 Best,  
 [Name]
 
+## Relevant work
+
+1. Toshima & Schleyer, [“IR76b-expressing neurons in Drosophila melanogaster are necessary for associative reward learning of an amino acid mixture”](https://doi.org/10.1098/rsbl.2023.0519), *Biology Letters* (2024): separates sensory-neuron roles in reward and punishment learning.
+2. Weiglein et al., [“Aversive teaching signals from individual dopamine neurons in larval Drosophila show qualitative differences in their temporal ‘fingerprint’”](https://doi.org/10.1002/cne.25037), *Journal of Comparative Neurology* (2020): compares identified dopamine-neuron teaching signals.
+
 ## Sources accessed 2026-09-30
 
 - [Official Hokkaido University profile](https://www2.sci.hokudai.ac.jp/dept/bio/en/teacher/schleyer-michael) — current appointment and research focus.
-- [Biology Letters primary paper (2024)](https://doi.org/10.1098/rsbl.2023.0519).
-- [Journal of Comparative Neurology primary paper (2020)](https://doi.org/10.1002/cne.25037).

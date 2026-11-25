@@ -1,4 +1,6 @@
-# Memory ablation: causal replay after failed choices
+# Volume 1, Failed Attempts: Does resetting shared memory restore the right choice?
+
+Ran on 2026-10-05. Result: [puzzle memory diagnostics](../../../research/reports/puzzle-memory-diagnostics/README.md).
 
 2026-10-05. Diagnostic interventions only; no learning rule is changed.
 
@@ -13,9 +15,3 @@ The original GF calibration and clipped decoder stay fixed; all raw/signed signa
 ```powershell
 node --max-old-space-size=256 .codebase/scripts/ablate-chess-memory.mjs --out research/reports/chess-memory-ablation-v1-2026-10-05 --cpu-duty 0.5
 ```
-
-Completed [raw result and independent mask audit](../../../archive/early-development/research/reports/chess-memory-ablation-v1-2026-10-05/README.md): 60 interventions, 120 read-only cue presentations. **No intervention changes a decoded choice in either phase for any seed.** Every subset and naive control remains 3/6 correct per phase. All/naive responses match exactly; every gain-reset mask and readout computation audits correctly. One resumed intervention reproduces its original record exactly. All 46 existing tests pass.
-
-This rejects a rescue by these specific post-training shared-state resets, not every causal role of overlap. Shared activation during learning may already have affected other stored states. The intervention does not establish why the GF preference remains fixed, which upstream pathway needs repair, or whether another encoder/physiology would learn. The original failed gates remain unchanged. Further sensitivity tests must distinguish available memory-to-GF control from the changes actually produced by the learning rule, with source-supported physiological predictions before enabling verified puzzle learning.
-
-2026-10-06 follow-up review: [fixed unilateral efficacy-floor profiles](efficacy-floor.md) also produce no clipped or signed choice changes. Thirty-two profiles have nonempty masks; four empty masks are explicitly controls rather than evidence of intervention. This narrows the tested sensitivity, but cannot establish universal lack of control or justify changing a learning rule. The complete objective remains unsatisfied.

@@ -1,58 +1,59 @@
-# APL locality feasibility after the causal memory diagnosis
+# APL locality feasibility
 
-**Subsequent researcher authority, 2026-11-01:** engineered/external memory is allowed if fully disclosed and useful for investigating reasoning. [Scope clarification and next episodic-memory candidate](engineered-memory-scope-clarification.md). This supersedes APL geometry as the next mandatory engineering path; preserved APL evidence remains relevant to the separate biological condition.
+## Result
 
-**Latest attachment result and researcher clarification, 2026-11-01:** the original 215,419-contact analysis completed during interruption. Separate brute-force sample arithmetic confirms branch-sensitive midpoint attachment, including a 402.96-micrometre cable displacement. [Result and audit scope](attachment-result-and-next-gate.md). The researcher explicitly permits computational bypasses: complete endpoints remain necessary for an exact anatomical claim, but are not a prerequisite for a declared approximate condition with attachment-sensitivity controls. Continue computational mechanism development without claiming exact geometry. No memory repair or new learner experiment is yet established.
+The APL data path is compatible at the retained-pair level, but exact local geometry is not established. The corrected scan processed 34,156,320 logical rows in 59.96 seconds and found zero mismatches across 10,343 retained pairs, covering 98,592 APL-to-KC and 116,827 KC-to-APL contacts. A fixed canonical sample matched 126/126 records to the lite midpoint, but no presynaptic or postsynaptic endpoint; the finite sample therefore supports a midpoint proxy only. The attachment analysis found a 402,964.69 nm cable displacement in one sample, so the midpoint cannot be used as exact anatomical local inhibition. No learner experiment, memory repair, or biological locality claim was established.
 
-**Current conclusion, 2026-11-01 later addendum:** both exact v783 APL skeletons are acquired; the corrected v3 decoder reconciles all 215,419 contacts on all 10,343 retained KC/APL pairs. A fixed canonical first-batch comparison identifies midpoint-only correspondence in 126/126 retained-pair records (125 pairs, both directions). This clears selected count compatibility and supports a finite-sample midpoint interpretation. Complete canonical APL-side endpoints, source-skeleton attachment/branch certainty and a working local-inhibition memory intervention remain unproved. The earlier literal-blank-root source rejection below is withdrawn and preserved only as an analysis mistake.
+## Versions
 
-2026-11-01. Active memory-only goal. Previous goal turn made progress: the [causal diagnosis](../memory-interference-diagnosis-2026-11-01/README.md) and separate local-state audit identified a contribution from six strong shared KCg-d-to-MBON05 synapses; no biological repair was selected. This continuation checks the existing APL circuit's anatomical data prerequisite. No new learner/graph experiment is launched by this report.
+| Version | Date | What changed | Result |
+| --- | --- | --- | --- |
+| Static preflight v1 | 2026-11-01 | Checked both released APL identities and retained graph pairs. | The self-check passed, but the run stopped before output because Windows path spelling disagreed. |
+| Static preflight v2 | 2026-11-01 | Normalized manifest paths and added a path self-check. | The retained inventory matched the cached source: 10,343 pairs, 98,592 APL-to-KC contacts and 116,827 KC-to-APL contacts. |
+| Contact subset v1 | 2026-11-01 | Scanned the generation-pinned 316,819,225-byte export. | 1,826 records matched 215,419 expected contacts; all 10,343 pairs mismatched. The parser had excluded repeated blank roots, so this rejection was withdrawn. |
+| Contact subset v2 | 2026-11-01 | Added repeated-root carry and equivalence checks. | The 180-second guard stopped the run; its partial output is not a count result. |
+| Contact subset v3 | 2026-11-01 | Used single-thread Arrow streaming with first-10,000-row checks. | All 34,156,320 logical rows completed in 59.96 seconds with zero pair mismatches. |
+| Canonical point comparison | 2026-11-01 | Compared the fixed first 65,536 canonical records. | 126/126 retained-pair records matched the lite midpoint. The endpoints were 64.62–191.25 nm apart, with a 126.30 nm median. The midpoint was 32.31–95.62 nm from the APL end in this sample. |
+| Attachment analysis | 2026-11-01 | Projected all 215,419 proxies and compared midpoint and APL-side endpoint paths. | Medians were 289.55 nm right and 300.21 nm left; the fixed sample had five cases above 1000 nm and three above 5000 nm. |
 
-Authoritative process inspection at continuation found no live graph learner. The exact retained APL roots are right `720575940613583001` (index 17267), left `720575940624547622` (index 64810), with GABA annotations. The installed NumPy 2.5.2 is reused; no dependency is added.
+The retained specifications are historical versions of these rows. The v1 contact rejection was withdrawn after the repeated-root correction. The v2 elapsed-guard stop was partial and is not a count result. The canonical probe was bounded to 32 MiB total, 8 MiB per request, 24 requests and 90 seconds; it read 1,770,575 bytes across 12 ranges in 36.22 seconds. The fixed sample contained 65,536 records, including 196 APL-involving records, and 126 matched retained-pair records across 125 pairs. The source export was 316,819,225 bytes; its generation was 1733428450553759. The complete canonical Feather object is 9,492,998,242 bytes and was not downloaded.
 
-## Work and evidence
+## What was tested
 
-- [Static preflight specification](static-preflight-spec.md): all anatomically defined KC/APL pairs, fixed graph/signs, cached-source reconciliation and coordinate limits.
-- [Primary data access](primary-data-access.md): source researcher is checking public same-release skeleton/contact endpoints; a cached public study's geometry is not automatically transferable.
+The static check used the laptop's existing NumPy 2.5.2 installation.
 
-## Mistakes and corrections, before further execution
+The work used the two released APL skeletons, sparse retained KC/APL pairs, and public source receipts. The contact export was pinned by generation `1733428450553759`, MD5 `9ca493e2314cc03aaf8b03e80f1643e8`, and SHA-256 `dfcb423d9f685d56c81160e50ca158c9ab589871cb01922af2a5b8c4442216b1`. Processing stayed within the declared 180-second or 600-second bounds, 2048 MiB RSS, 256 MiB free memory, and CPU duty .5 where those bounds applied. The canonical probe read 1,770,575 bytes across 12 ranges in 36.22 seconds with observed RSS below 44 MiB; it did not download the 9,492,998,242-byte Feather object.
 
-The first static action's self-check passed, but its main check failed before output-directory creation: Windows `str(relative_path)` produced backslashes while a pinned-graph dictionary lookup used a forward-slash key. This is a path-normalization error, not an anatomy/data mismatch. V1 source/config and the action's failure log remain preserved (`runs/python-actions/20261101T112029-b234996c/stderr.txt`). Use a separately versioned correction that normalizes manifest keys to POSIX spelling, with a self-check for the actual relative path. No result is inferred from the failed check.
+The attachment result used all 215,419 retained contact proxies. Its run took 590.06 seconds and 294.27 CPU seconds, with sampled RSS 124.9 MiB and sampled free memory 6030.9 MiB. The fixed 126-record sample had a 23.13 nm median and a 402,964.69 nm maximum cable displacement. Synapse `71867708` had 402.96 micrometres of cable displacement despite 63.69 nm Euclidean midpoint-to-endpoint separation; synapse `126363606` had 95.68 micrometres.
 
-Initial batched skill reads again exceeded their requested output budget; no full-coverage claim relies on the truncated output. The needed ponytail instructions were reread separately. Keep subsequent source extracts bounded.
+The independent audit used no network, graph propagation, learner update, outside AI call or parallel worker. It completed in 106.245 s with 160.082 MiB peak observed RSS and 6404.176 MiB minimum observed free memory. Its limits remained 180 s, 2048 MiB RSS and 256 MiB free memory. It independently checked the 10,343 retained pairs, 215,419 selected rows and the 126-record sample, but it did not establish full raw-row-to-subset correspondence. A corrected full-source attempt stopped at 180.654109 seconds with 184.371094 MiB RSS and 6151.183594 MiB free memory before completion; that failure is preserved in the raw audit JSON and script.
 
-All research/processing stays with native same-provider roles or public primary data; no outside AI provider receives unpublished project material. Exact contact geometry, useful inhibition, revised storage, joint memory gates and sealed confirmation remain unproved.
+The attachment analysis also recorded residual medians of 289.55 nm right and 300.21 nm left, with maxima 2673.64 nm and 2349.03 nm. Synapse `71867708` had nearest-segment residuals of 464.37 nm and 443.71 nm; synapse `126363606` had a 65.39 nm Euclidean offset and 95.68 micrometres of cable displacement. The arithmetic audit checked all 252 canonical midpoint/endpoint projections and reconstructed all 126 tree paths; it did not independently recompute all 215,419 projections.
 
-## Source compatibility rejection
+The computational bypass specification defines a two-pass tree kernel, `z(v) = sum_u input(u) * exp(-tree_distance(u,v) / L)`, as an explicitly approximate engineering condition. It requires geometric alternatives, matched absent/shuffled/disabled-plasticity controls, and a declared contact-to-current contract before any learner use. It was not connected to a learner here.
 
-The static v2 inventory passes: all 10,343 retained KC/APL aggregate pairs match the cached source, totaling 98,592 APL→KC and 116,827 KC→APL synapses. The two same-release skeletons were acquired by the source researcher. The separate generation-pinned lite coordinate export completes with matching MD5, SHA-256 and gzip CRC/EOF; this is a successful transfer, not proof of its semantics.
+The researcher clarified the engineering scope on 2026-11-01:
 
-The [complete extraction result](../../../runs/memory-retention-2026-11-01/apl-contact-subset-v1/result.json) rejects count compatibility: after 34,156,320 parsed rows, only 1,826 records match retained pairs against 215,419 expected contacts, and all 10,343 pairs mismatch. Preserve the entire mismatch list and raw source/receipts. No local APL model may be fitted from this export as though it were the missing complete contact table. Whether it represents a different annotation/coordinate product, sampling or other selection is unresolved; the mismatch alone does not identify the cause. Next use canonical endpoint-bearing data or establish the export transformation, rather than tuning away missing contacts.
+> i dont care about cheating memory, as long as it can be a useful technique to find evidence for reasoning (though we have to cleraly state it in our lietarture ofc)
 
-Additional inspection mistakes: a no-auth CAVE probe initially used a table metadata path for a view; the documented view metadata path was then tested separately. Both returned 404, which establishes neither authentication failure nor absence of the public data. A PowerShell 5 binary peek used an unavailable `-AsByteStream` option; it failed before reading and was unnecessary because the binary footer had already been verified in Python. The canonical public Feather endpoint does honor bounded byte ranges and its sampled footer ends in `ARROW1`.
+This permits an engineered episodic store as a separately labelled reasoning investigation. It does not establish reasoning, authorize pretrained chess substitution, or make APL geometry a completed biological result. A lookup-only controller with the same memory and compute budget remains a required comparator when retrieval can rank actions.
 
-### Correction before source rejection is used
+## What went wrong
 
-The first extraction assumed each CSV row contained complete root IDs. A bounded reread found repeated blank roots: the first 30 rows contain one complete pair, 24 rows with both roots blank and five with only the presynaptic root blank. The format may compress repeated identifiers. Therefore the first result does **not** establish biological/source count incompatibility; its parser excluded unresolved-identity rows. Preserve its source/config/output as an invalid completeness test. Resolve the primary format/export rule before a corrected full scan. The earlier chat's source rejection was too strong and is withdrawn pending that check.
+- The first static check used Windows backslashes for a path stored with forward slashes; v2 normalized the path and added a self-check.
+- The first contact scan treated blank repeated roots as missing identities; v3 carried roots across batches and withdrew the earlier incompatibility claim.
+- A no-auth CAVE metadata probe used one incorrect view path and then a documented path; both returned 404 and establish neither authentication failure nor data absence.
+- A PowerShell binary peek used an unavailable option; the existing Python footer check already supplied the needed evidence.
+- A tuple-key diagnostic could not be JSON serialized; the corrected display used records without changing input data.
+- The independent audit first assumed NumPy and PyArrow shared an environment; it was corrected to use bounded standard-library parsing without changing source artifacts.
+- The independent audit then rejected an all-empty marker batch despite a carried root; the correction distinguishes empty marker batches from unresolved leading nulls.
+- A concurrent action handle blocked one launch; process inspection confirmed no active action before the explicit rerun.
+- One inline Python command failed Windows quoting before execution; the corrected form completed.
+- An upstream public retrieval script contains a credential literal. It was not executed; the retained copy is redacted.
 
-A diagnostic display also initially attempted to JSON-serialize tuple-valued counter keys; Python rejected that display before output. The corrected display used records, preserving the raw input. These are analysis errors, not evidence that APL contact data are absent.
+## Files
 
-The v2 main action was initially requested while its self-test command still had a running tool handle. The action launch lock rejected the overlap before output creation. The original test handle subsequently completed successfully, OS inspection found no remaining action, and the main output directory was absent. Only then was the main action launched explicitly. No existing experiment or partial extraction was restarted.
-
-The complete-row v2 decoder then reached its 180-second elapsed guard. Its partial output is preserved and cannot certify counts. A separately named v3 uses installed single-thread Arrow streaming, with exact first-10,000-row and cross-batch equivalence checks before another full scan; scientific assertions and the 180-second bound are unchanged. This is an analysis-performance repair, not a longer learning exposure or evidence of source incompatibility.
-
-The canonical Arrow range probe independently succeeds: schema includes both endpoint coordinate triplets, root IDs, synapse ID and cleft score. It retrieved the fixed first 65,536-row batch using 1,770,575 total bytes across 12 ranges in 36.22 s, under 44 MiB observed RSS. This proves bounded access to a canonical endpoint-bearing sample, not full APL coverage or a verified whole-file hash. The 9.5-GB object was not downloaded.
-
-## Corrected complete result and geometric next discriminator
-
-The [v3 source subset](../../../runs/memory-retention-2026-11-01/apl-contact-subset-v3/result.json) completes the unchanged 180-second task in 59.96 seconds. Its first-10,000-row expansion matches the preserved v2 function exactly, including cross-batch root carry. All 34,156,320 logical rows are processed; every retained pair agrees, with zero mismatches. V1 and timed-out v2 remain preserved.
-
-The [canonical point comparison](../../../runs/memory-retention-2026-11-01/apl-point-semantics-v1/result.json) reports every one of 126 retained-pair canonical records. Each matches a lite midpoint, with no presynaptic/postsynaptic match. Canonical endpoint separation spans 64.62–191.25 nm (median 126.30 nm), so the midpoint-to-APL-side Euclidean offset in this sample is 32.31–95.62 nm. Do not infer a global bound from that finite sample. The [next attachment analysis](contact-attachment-spec.md) measures every proxy point's exact closest segment and compares sampled APL-side and midpoint cable paths. It uses no new learner, weights, graph topology or labels.
-
-[Independent data audit](data-prerequisite-audit-review.md) is being performed by a separate same-provider implementation; its full-source raw re-scan is not a neural or biological replication. Geometry remains a prerequisite for later registered informative/control learning, not a substitute for the memory goal.
-
-[Researcher-authorized computational bypass specification](computational-bypass-spec.md): linear-memory tree filtering, explicit geometric uncertainty and prospective learner controls; [disconnected prototype](tree-kernel-prototype.mjs).
-
-
-Software closeout: the disconnected tree-kernel check passes. Full npm test completes 762 tests: 756 pass, six fail with exactly the same failure names as the prior regression record. [Machine summary](software-verification-computational-bypass-v1.json), [raw UTF-16 log](software-tests-computational-bypass-v1.txt). No complete-suite pass is claimed. Existing failures and concurrent code are untouched.
-
+- Plans and specifications: [the primary data review](primary-data-access.md) and the byte-pinned [contact attachment specification](contact-attachment-spec.md). Superseded specifications and agent reviews are folded into this report; their intact pre-cleanup copies remain at the [baseline tag](https://github.com/ethanramli/fly-chess-research/tree/before-cleanup-2026-11-24/research/reports/apl-locality-feasibility-2026-11-01).
+- Code: [tree-kernel-prototype.mjs](tree-kernel-prototype.mjs).
+- Raw results: `runs/` paths on this laptop, including `runs/memory-retention-2026-11-01/apl-contact-subset-v3/result.json`, `runs/memory-retention-2026-11-01/apl-point-semantics-v1/result.json`, and `runs/memory-retention-2026-11-01/apl-contact-attachment-v1/result.json`.
+- Source receipts: [source-evidence](source-evidence/), including the retained [Amin README](source-evidence/amin-readme.md) and access hashes.

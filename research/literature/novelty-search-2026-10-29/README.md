@@ -1,6 +1,6 @@
 # Novelty search: whole-connectome plasticity learning with transfer tests (2026-10-29)
 
-A scoping search, not a systematic review. A Haiku sub-agent ran the search using web search on 2026-10-29. It checked abstracts, model cards and search snippets. **It did not open full texts**, and items marked UNVERIFIED are supported only by snippets. Check the primary sources before making a publication claim.
+The search found no examined project that combined whole-brain fly wiring, modeled biological learning, verified consequences and transfer checks against matched controls. It used abstracts, model cards and snippets, so check primary full texts before claiming priority. Items based on snippets are marked UNVERIFIED. The search ran on 2026-10-29.
 
 Question: Has any published or released work combined all of these: (1) a whole-brain Drosophila connectome with fixed topology and signs; (2) learning only through a modelled biological plasticity rule, with no backpropagation on connectome weights; (3) consequence feedback, such as reward or punishment; (4) transfer tests on held-out families or counterfactuals against matched controls; and (5) chess?
 
@@ -22,8 +22,6 @@ Question: Has any published or released work combined all of these: (1) a whole-
 - The closest overall is cesp99/fly-chess (1 and 5). It learns by imitation and engine targets, not by modelled plasticity, and has no transfer or matched-control tests.
 - The closest on the plasticity side is Bennett et al. 2021 (2 and 3, on a reduced MB model).
 
-**Use in this project:** this supports describing FlyChess as "apparently the first" only with these limits stated. It is not a novelty proof. A full-text review is needed before any publication.
+## Scope of the novelty claim
 
-## Wording correction, 2026-11-18
-
-This note serves Volume 1, Chapter 3, Choices. The scoping search found no study that combined a whole-brain fruit-fly connectome, modeled biological plasticity, consequence feedback and transfer tests against matched controls; chess was an additional criterion. Because the search covered abstracts, model cards and snippets, it cannot establish that FlyChess is the first such project. The earlier suggestion to call it "apparently the first" was too strong for this search. This correction supersedes the wording recommendation above. Check the primary full texts before making a publication claim. No new literature search was performed for this correction.
+This note serves Volume 1, Chapter 3, Choices. The scoping search found no study that combined a whole-brain fruit-fly connectome, modeled biological plasticity, consequence feedback and transfer tests against matched controls; chess was an additional criterion. Because the search covered abstracts, model cards and snippets, it cannot establish that FlyChess is the first such project. The original wording recommendation is preserved at the [before-cleanup tag](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/literature/novelty-search-2026-10-29/README.md).

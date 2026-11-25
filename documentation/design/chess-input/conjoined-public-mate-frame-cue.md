@@ -1,10 +1,10 @@
-# Public action-context conjunction for mate lessons
+# Volume 1, Choices: Can public move context distinguish mate lesson cues?
+
+Ran on 2026-10-08. Result: [chess input comparisons](../../../research/reports/chess-input-comparisons/README.md).
 
 2026-10-08. Engineering input hypothesis; graph learning untested. [Prior audited failure and input overlap](../../../archive/early-development/research/reports/adaptive-mate-error-v1-2026-10-08/README.md). Earlier overlap was mainly shared feature content, not hash collision.
 
 The separate conjoined-public-mate-frame-cue.mjs reuses the public frame validator and feature inventory, then binds each feature to the public current action before projection into the same mapped KC pool. An action-free endpoint binds the last public move in PGN, or none when no move exists. This makes board/action context explicit without outcomes, teacher labels, attack queries, new neurons or changed wiring. It retains absolute coordinates; transfer is unproved. No new biological mechanism or natural sensory mapping is claimed.
-
-Static preflight: all 26 legal actions and their independently certified one-ply endpoints, both encoders, 104 frame encodings. Matched max 8 cells/current 12, current 1.5 each; repeated encoding exact and extra teacher labels rejected. Qe6/Qh7 action cue overlap baseline 7/8 versus conjoined 0/8. [Raw preflight](../../../archive/early-development/research/reports/mate-conjoined-input-preflight-2026-10-08/result.json). Dose is lower than the old run, so include contemporaneous baseline with identical new settings; never attribute a historical comparison solely to conjunction.
 
 Next frozen screen: two encoder variants, each informative/no-channel/matched-permuted/disabled, same model, memory rule, task, board and fixed experiences Qe6 failure/Qh7 success repeated twice. Permutation[1,0,3,2] preserves count/magnitude with zero label agreement, explicitly an anticorrelated control rather than random null. Record all-legal unaided rankings before each event and baseline/final. Qe6 need not remain the chosen action under the new dose/encoder: report scheduled-target limitation, ties and initially correct ceilings. Do not tune seed or retarget an already frozen run.
 

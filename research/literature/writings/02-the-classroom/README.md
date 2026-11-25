@@ -24,4 +24,4 @@ Confirmed by the researcher, 2026-11-04.
 6. [Constraints](06-constraints.md)
 7. [Conclusion](07-conclusion.md)
 
-[Superseded 2026-11-01 outline](superseded-outline-2026-11-01/README.md)
+[Superseded 2026-11-01 outline](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/literature/writings/02-the-classroom/superseded-outline-2026-11-01/README.md)

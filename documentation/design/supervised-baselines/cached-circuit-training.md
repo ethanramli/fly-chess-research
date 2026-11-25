@@ -1,24 +1,8 @@
-# Supervised baseline: cached-circuit training hypothesis
+# Volume 1, Experimental Process: Can cached circuit updates reach the same quality sooner?
 
-2026-09-29. Boundary-corrected prototype now implemented and checked; whole-model time-to-quality improvement remains unproven.
+Ran on 2026-09-29. Result: [supervised baseline report](../../../research/reports/supervised-baseline/README.md).
 
-## First measured result
-
-`src/lowram/circuit.mjs` implements a local surrogate with cached outside activity and outside adjoint forces. Ten tests now pass, including exact anchor-gradient agreement on directed loops that leave and re-enter the circuit, finite differences away from the anchor, and rollback after a nonfinite update. These checks validate the local mathematics and implementation, not chess reasoning.
-
-On two training positions, the same 4,096-neuron block contains 289,037 trainable connections (10.7% of the released graph). Twelve local updates, including block setup, the full-gradient anchor and a full-model verification, took 2.92–3.19 seconds. Twelve exact updates of the **same block parameters** took 6.41–6.53 seconds. The observed ratio was 2.05–2.19x, with similar small training-loss reductions and process peak RSS at most 221.2 MiB. Anchor relative gradient error was approximately 1.5e-7. See [the full measurement](../../../archive/early-development/research/reports/circuit-feasibility.json).
-
-This is a same-block microbenchmark. It does not compare against unrestricted full-parameter training, establish a benefit across circuit rotations, measure held-out generalization or justify a 2x whole-project claim. Both examples come from one training game family. Reproduce with `npm ci`, `npm run fetch:graph`, `npm test`, and `node scripts/benchmark-circuit.mjs`.
-
-## Recommendation
-
-### First complete rotation result
-
-The 72-pair `cached-hybrid` pilot visited all 33 blocks, completed 864 local steps plus 72 exact all-parameter updates, and reached a process peak of 264.52 MiB. Its final validation loss was 0.074580, compared with 0.074886 after 72 exact updates alone. Hybrid training plus final validation took 287.94 seconds; the two exact segments together took 83.58 seconds, including their final validations and excluding their initial validations. These are unequal-cost endpoint comparisons, not time-to-quality measurements. The modest endpoint improvement does not justify a speedup claim. The simple rotation remains experimental, and exact sparse training remains the baseline. See [run summaries](../../../archive/early-development/research/reports/rotating-circuit-epoch1.json).
-
-Investigate **local circuit training with cached forward and backward messages, corrected by periodic full-connectome passes**. Start all learned weights from scratch. Use position-criterion and changed-position losses. Keep the released topology and all its signs; rotate training across circuits rather than permanently discarding most of the brain.
-
-This addresses the remaining cost of full-brain computation. The already measured sparse kernel is the reference implementation and fallback for accurate gradients. Its 130 MiB engineering measurement does not establish the cache method's cost or chess learning ability.
+Train with only part of the circuit on each step and reuse saved signals from the rest. Periodically recompute the whole circuit to correct stale signals. Compare elapsed time and result quality with the exact full calculation on the same boards. Start with fresh weights, keep the released connections and signs, and rotate which circuits get updated.
 
 ## Closest research, and what it actually supports
 

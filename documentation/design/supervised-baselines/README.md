@@ -1,12 +1,12 @@
 # Supervised training baselines
 
-This folder contains gradient/Adam-trained systems used as engineering work or comparison baselines, plus historical study drafts. Read [the cached-circuit training hypothesis](cached-circuit-training.md) first for the baseline design. Such training does not replace the project's feedback-driven endogenous-learning objective.
+Use these plans to find supervised comparisons for the fly model. In these comparisons, the trainer receives a target for each board and calculates updates directly.
 
-- [Supervised baseline: cached-circuit training hypothesis](cached-circuit-training.md)
-- [Supervised baseline dataset: streaming and split contract](dataset-format.md)
-- [Supervised baseline: sparse training within laptop memory limits](low-memory-training.md)
-- [Historical supervised study protocol: working draft](protocol-template.md)
-- [Historical supervised training plan: working draft](training-plan.md)
+- [Cached circuit plan](cached-circuit-training.md) compares short updates in one block with exact whole graph updates.
+- [Dataset contract](dataset-format.md) shows how each pair is stored and how to keep game families apart.
+- [Sparse training plan](low-memory-training.md) describes the exact update and the laptop budget.
+- [Score sheet study](training-plan.md) records the draft comparison of move prediction, search and position scores.
+- [Results](../../../research/reports/supervised-baseline/README.md) link to the measured memory, timing and prediction errors.
 
 [Current status](../../current-status.md) · [All design topics](../README.md)
 

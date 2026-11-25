@@ -1,4 +1,6 @@
-# Board and action cue encoder: engineered input interface
+# Volume 1, Choices: Can the same input rule distinguish board actions?
+
+Ran on 2026-10-05. Result: [chess input comparisons](../../../research/reports/chess-input-comparisons/README.md).
 
 2026-10-05. Implemented experimental input interface; no learning gate is enabled.
 
@@ -23,5 +25,3 @@ node --max-old-space-size=256 .codebase/scripts/probe-chess-cues.mjs --out resea
 The driver stays sparse and serial, uses the 768 MiB RSS/256 MiB free-memory guard and heap 256, and atomically checkpoints each completed candidate. `--resume CANDIDATE_DIRECTORY/state.json` requires identical source/input/config/encoder/calibration-panel identities and a new output directory. Each full-graph probe verifies all graph and parameter hashes. Repeated probes must reproduce exactly. This panel covers 92 distinct board/action inputs and four repeated presentations; it establishes only engineered input sensitivity and calibration behavior, not successful choices, natural biological interfaces, puzzle learning or transfer.
 
 The remaining link is a supported experience/credit schedule and an independently validated choice response under informative, absent, shuffled and disabled learning controls. Do not enable `learn` because the encoder/readout or this panel passes. Preserve original gamma4 and GF-clipping failures; test unfamiliar and changed puzzles under fixed search budgets before interpreting improvements as reasoning.
-
-Completed engineering evidence: [raw panel, audits and tail resume](../../../archive/early-development/research/reports/chess-cue-panel-v1-2026-10-05/README.md). All 92 board/action inputs have distinct GF responses within their own position, with one cross-position alias (91 response pairs globally). The new frozen calibration retains 23/23/18/17 distinct scores across the four positions. All four repeats and one-candidate tail resume reproduce exactly; hashes remain unchanged. Forty-six tests pass. Signals are small and some calibrated scores tie; unseen learned-state range and useful choice polarity remain untested. No puzzle feedback reaches memory through this input probe.

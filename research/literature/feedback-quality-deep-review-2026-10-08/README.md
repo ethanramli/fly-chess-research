@@ -1,11 +1,10 @@
 # Feedback quality deep review
 
-Access date: 2026-10-08, Asia/Jakarta. Research is ongoing. This package separates primary-source findings, current-code evidence and proposed adaptations. It does not award the learner an 8/10 score or claim transferable reasoning.
+In the saved timing test, feedback raised the score of the safe capture and raised the unsafe alternative by even more. The next lesson should teach the model’s actual mistake and check whether the safe move stays ahead afterward.
 
-The user requested a deep investigation of weak improvement per experience, Xiaomi MiMo coding feedback, Stockfish evaluation/search, Capablanca's economical play, and additional ways to improve learning within laptop limits.
+This review compared teaching methods, chess evaluation and economical move search for use on a laptop. It reused saved data and read primary sources on 2026-10-08, Asia/Jakarta. The proposed repairs still require a test.
 
-- [Detailed review and intervention order](review.md)
-- [Proposed operational feedback contract](../../../documentation/design/puzzle-learning/feedback-quality-improvement.md)
+- [Proposed operational feedback contract](../../../documentation/design/puzzle-learning/feedback-quality-gate.md)
 - [Retrospective timing margin audit](../../../archive/early-development/research/reports/feedback-quality-review-2026-10-08/timing-margin-audit.json)
 - [Source-to-solution register](../source-solution-register.md)
 - Raw Exa results and fetched excerpts are in `raw/`. They preserve retrieval output rather than claiming complete article/PDF coverage.
@@ -37,3 +36,21 @@ Exa discovery: 19 successful searches requesting 95 result slots across MiMo, en
 No new external learning equation or chess evaluation function has been adopted. Sources are registered for review/design only before any experimental use.
 
 2026-10-08 subsequent evidence: [complete comparison and recovery](../../../archive/early-development/research/reports/bound-ray-feedback-development-completion-2026-10-08/README.md) confirm useful acquisition remains failed despite average margin gains. [Correction and preservation](../../../documentation/design/puzzle-learning/correction-and-preservation-feedback.md) is the next registered teacher-plan hypothesis; software tested, graph untested.
+
+## Finding that changes the next action
+
+The bottleneck is not only teacher correctness. A useful event needs a discriminating experience, objective-matched evidence, a selective neural update and retained transfer. The latest timing fixture already preferred its safe capture. Informative replay increased that score by **0.00079142**, but increased the unsafe alternative by **0.00085386**; the safe-minus-unsafe margin fell by **0.0000624391**. No-channel replay fell by **0.0000605001**, so the informative-minus-no-channel margin change was **-0.00000193901**. Calling the **76** changed entries progress would hide this distinction. The replay took **0.62 seconds**, while the complete four-arm invocation took **26.33 seconds**; the opposite-valence one-event control was not count-balanced. This is a descriptive two-action decomposition, not a universal failure claim. [Timing-margin audit](../../../archive/early-development/research/reports/feedback-quality-review-2026-10-08/timing-margin-audit.json).
+
+The current weaknesses are action-specific updates, task mismatch, compressed feedback, an unproven prediction-error direction, shared-cue interference, candidate-subset evaluation, neutral search value, missing delayed credit, weak exposure selection, and non-independent old replication. Measure differential margins and regressions, keep certified task outcomes separate from engine utility, encode checked contrastive consequences, evaluate all legal choices, and keep fresh disjoint and counterfactual families. The current receiver uses board/action plus PAM02/PPL103 stimulation but no explanation; `ReversalMemory` is not proven to descend value error; `MappedPuzzleBrain.evaluate` returns **0**; a final pulse does not identify an earlier choice.
+
+## Source-backed adaptations and limits
+
+MiMo-7B sections **3.2–3.3** support executable criteria, difficulty-stratified partial rewards and filtering, but not imported models, optimizers or weights. MiMo-V2.6 and Gagar support correctness before relative quality; SCoRe supports measuring wrong-to-right against right-to-wrong revisions. These systems start with pretrained or supervised capabilities, so their gains cannot transfer quantitatively to a scratch connectome. A proposed lesson should record the unaided all-legal ranking, independently verify the action and one alternative, extract the smallest checked refutation, replay separate failure and alternative events, then test delayed unaided retention. Unknown gives no event.
+
+Stockfish's pinned sf_19 search uses iterative deepening, alpha-beta, move ordering, transposition reuse, reductions, pruning and quiescence; NNUE is a learned static evaluator with incremental features. Its normalized score and WDL are engine-specific, not bounded mate proofs or fly win probabilities. The target probe recorded **124** analyses, **82** usable exact UCI targets and **8–11** deadline-failing actions per board/budget tied with the winner at maximum utility; “exact” means an unbounded UCI score report, not a mathematical proof. Keep certified task outcomes, checked witnesses, engine estimates, budget sensitivity and candidate regret separate.
+
+Capablanca's *Chess Fundamentals* supports purposeful plans, restraint, activity and checked alternatives, not a fixed candidate count or measured cognition. Chase and Simon support a relation/chunk hypothesis, not neural variable binding. Reward shaping, prioritized replay and heterogeneous teaching pathways remain declared comparisons; no arbitrary activity bonus, unbounded replay or externally optimized parameter replaces endogenous learning.
+
+The current local rule is `g_next = g + eta * D * (k + g - 1)`; at fixed nonzero `D`, its equilibrium is `g = 1 - k`, so changing `|D|` changes approach rate, not the equilibrium. This is a computational approximation, not gradient descent. A first checked contrastive lesson should freeze memory, record the unaided ranking, verify the committed action and alternative, bind the exact objective/horizon/defense scope, replay separate events, test the next choice, then test delayed retention with learning off. It does not establish sequence credit or biological eligibility.
+
+The researcher's **4/10** usefulness judgment is not a measured scale. A proposed **ten-point** engineering checklist gives one point each for exact context binding, criterion-matched evidence, checked contrast, credit scope, neural delivery, selective directional improvement, retention without regression, unaided all-legal improvement, disjoint/counterfactual transfer, and improvement per total compute. **Eight** checked properties is only a reporting shorthand; selectivity, retention, unaided improvement and transfer remain mandatory. No **8/10** result or automatic acceleration is supported.

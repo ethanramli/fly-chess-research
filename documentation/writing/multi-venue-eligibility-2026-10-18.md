@@ -1,6 +1,6 @@
 # Multi-venue research and eLife eligibility
 
-Checked 18 October 2026, Asia/Jakarta. Advisory research only: no organizer contacted, account created, abstract uploaded, registration, submission or mentorship agreement. This note follows the researcher's preference to present the same research at multiple compatible events while retaining eLife as a journal target.
+The October 18, 2026 review looked for events that could present the same study while leaving eLife open as a journal target. The tables identify which choices still needed an eligibility check. The team had contacted no organizers and submitted no entries.
 
 ## Personal eligibility inputs
 
@@ -38,7 +38,7 @@ ISPO is excluded from the recommended portfolio: its 2027 guide requires Indones
 
 ## Compatible strategy and unresolved checks
 
-Keep one research archive, with frozen datasets, raw outcomes, assistance/contribution records and versioned claims. Use it for distinct conference abstracts/posters, student competition reports and one full journal manuscript. Versions should transparently identify actual new results and prior dissemination, rather than conceal repeated work by changing titles. Keep final-test families sealed despite presentation deadlines. The currently documented G0 result remains failed at the reversal control gate; no new simulation or live-process check was performed here.
+Keep one source record for datasets, results, assistance and author contributions. Each abstract, poster or report should disclose which results already appeared and which are new. Keep final-test families sealed despite presentation deadlines. The learning test cited in this review had failed its reversal control.
 
 Priority: consider COSYNE only if the already-supported mechanistic result and author approvals justify the immediate deadline; otherwise prepare for CNS*2027, a genuinely later-progress SfN abstract, and eLife when the scientific study is ready. Treat ICYS and ISEF as conditional additions until entry routes are cleared. Earth Prize remains conditional on environmental fit, not personal age eligibility.
 
@@ -66,4 +66,4 @@ All accessed 18 October 2026. Exa returned 96 search-result slots across journal
 - [Earth Prize rules](https://www.theearthprize.org/rules); [ISPO guide](https://ispo.competzy.com/guide).
 - [COPE guidance on concurrent and duplicate submissions](https://publicationethics.org/guidance/cope-position/handling-concurrent-and-duplicate-submissions): general publishing guidance, not a verified eLife-specific clause.
 
-[Writing navigation](README.md) | [Dated corrections](../../research/journal/outreach/2026-10-18-multi-venue-eligibility.md)
+[Writing navigation](README.md) · [October journal record](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/outreach/2026-10-18-multi-venue-eligibility.md)

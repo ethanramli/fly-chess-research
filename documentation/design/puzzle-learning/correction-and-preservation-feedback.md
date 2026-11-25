@@ -1,5 +1,9 @@
 # Correction and preservation feedback
 
+## Purpose and pass rule
+
+This plan tests whether the teacher can repair a wrong choice while protecting a correct sentinel. It changes lesson selection, not the local learning rule or readout. A pass requires selective repair, sentinel preservation, matched controls, and the frozen audit; only then may later retention or transfer work use it.
+
 2026-10-08. Prepared next condition after the complete bound-ray development comparison. This changes teacher experience selection, not the local learning rule or readout. Schedule artifacts exist; no graph result or new acceptance claim.
 
 ## Evidence motivating selection
@@ -15,6 +19,14 @@ Use only the current training-family unaided rankings. First recheck both candid
 The fixed four-event lesson reviews: the target's currently preferred verified failure, its verified success, the sentinel's verified success, and its verified failure. All are separately checked experiences. A sentinel is an additional experience, not evidence of biological consolidation or a teacher-generated neural correction. Use fresh ranking/memory binding before each delivered event. Explanations/transitions remain teacher-side records unless an independently validated neural input mechanism is introduced.
 
 Preserve the four-slot budget. If a valid target or sentinel is absent, return an explicit unready result with no improvised punishment or fabricated reward. The graph runner must checkpoint such a stop. Selection records all eligible/unknown panels, priority, role, exact starting memory, intended exposure count and displaced uniform reviews. Controls replay the informative learner's frozen schedule; never independently choose easier schedules for controls. A matched shuffle must preserve positive/negative counts and differ from informative order.
+
+## Frozen comparison protocol
+
+The protocol asks whether this four-event, context-balanced schedule changes choices more selectively than the same verified events with no external channel, a count-balanced channel whose labels are swapped within move identity, or the same informative channel with plasticity disabled. It also compares score-blind matched sampling with targeting the most-negative training margin and its weakest positive preservation sentinel. This is a narrow one-seed screen on two candidate moves and one-ply capture-retention certificates. It does not test strategic quality, all-legal choice, delayed retention, unfamiliar transfer or general reasoning, and no result may be called an 8/10 outcome.
+
+Use the pinned `correction-preservation-schedules-v2/schedules.json` and manifest without editing them. The selected schedule is `tr-06` plus `tr-03`; the score-blind schedule is `tr-05` plus `tr-02`. Verify every embedded certificate against the pinned training records. Run both schedules from the same scratch state under informative, no-channel, shuffled and disabled arms: eight serial runs in total. The shuffled assignment must be published before training, preserve counts and differ from the informative assignment.
+
+Before execution, freeze and hash the runner, independent auditor, recovery checks, schedule, certificate identities, initial state, seed and resource bounds. Require exact event receipts, matched exposure, unchanged fixed-state hashes, pending-receipt recovery and an independent replay. Do not run this protocol until those checks are frozen and hash-pinned.
 
 ## Required comparison before graph launch
 

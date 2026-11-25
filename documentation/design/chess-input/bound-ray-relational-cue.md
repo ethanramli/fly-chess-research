@@ -1,4 +1,6 @@
-# Candidate-bound slider geometry cue
+# Volume 1, Choices: Can the input expose a piece between a slider and its target?
+
+Ran on 2026-10-07. Result: [chess input comparisons](../../../research/reports/chess-input-comparisons/README.md).
 
 2026-10-07. Experimental symbolic-input hypothesis motivated by the failed capture-retention transfer assay. The existing connectome, synaptic rule, readout, and teacher remain unchanged. No neural training or reasoning result is claimed.
 
@@ -12,16 +14,6 @@ The [prototype encoder](../../../.codebase/src/chess-input/bound-ray-relational-
 The cue does not receive a proof, checked outcome, future reply, safety label, Stockfish score, or search result. It does not ask whether a move is legal for the slider or whether the blocker prevents a capture. It exposes board geometry so any predictive relation must still be acquired from feedback. The x-coordinate is reflected to a shared absolute distance and rank is actor-normalized; this intentionally treats horizontal mirrors as equivalent for this relation.
 
 The fixed dose remains 14 mapped KC cells with total current 21. Up to four selected cells are reserved by a frozen hash rule for relation-family inputs; remaining cells carry the existing board/action features. This is an engineering allocation, not a biological compartment claim. Different relation tokens can still collide, recurrent activity can still interfere, and the same cue can activate arbitrary mapped downstream pathways.
-
-## Static evidence
-
-The [train/validation audit](../../../archive/early-development/research/reports/capture-retention-assay-v3-2026-10-07/bound-ray-input-audit.json) reads only the frozen training and validation files and leaves the final split unopened. At the same dose, all 24 cues changed their selected KC sets relative to v3; all 12 panels had distinct bound-ray token inventories between their candidates; at least one relation-family cell was selected for every cue. Mean within-panel selected-cell overlap increased from 3.25 to 4.25 on training and from 3.0 to 4.0 on validation. Higher overlap is not an improvement claim: this input deliberately preserves shared geometric features. These are input-level facts, not measured KC responses or a learned representation.
-
-Software checks cover blocker-present versus open-line geometry, deterministic mapping, the fixed dose, unchanged board history, and rejection of outcome-like task fields. The full project suite passes 138/138. The [implementation audit](../../../archive/early-development/research/reports/capture-retention-assay-v3-2026-10-07/README.md#bound-ray-input-prototype) records the source/report identity and limitations.
-
-## Read-only graph activity screen
-
-The frozen [activity probe](../../../archive/early-development/research/reports/bound-ray-activity-probe-v1-2026-10-07/README.md) compared v3 and bound-ray inputs on training/validation only, from one common scratch state. It confirms positive endpoint activity for all 246 selected relation-token entries and exact readout replay under the unchanged graph. Yet bound-ray ranked only 4/8 training pairs and 2/4 validation pairs correctly, compared with v3's 4/8 and 3/4. Bound-ray chose `a1a4` on every training panel; its apparent training accuracy came from four matching labels and did not track the relation consistently. Validation mean success-minus-failure margin was slightly negative. Thus the engineered relation reaches active KC cells, but the untrained readout does not consistently rank consequences correctly. This is the next link to test with verified feedback and matched controls, not a reason to add more features or repetitions. No plastic updates, learned representation, transfer, or final-family files were involved.
 
 ## Next discriminating experiment
 

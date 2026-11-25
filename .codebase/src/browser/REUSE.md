@@ -11,7 +11,7 @@ navigation follows GameNav.tsx. These are ports, not unchanged React components.
 The local application adds legal move input, promotions, game sessions, PGN export
 and fly inference. No React runtime, Stockfish worker or analysis engine is loaded.
 
-The model starts from seed 47 and anatomical initial recurrent magnitudes. For
+The model starts from seed 47. Connections between neurons start with the strengths recorded in the anatomy-based setup. For
 each legal successor position, its first untrained output is evaluated serially.
 White maximizes this output; Black minimizes it. Equal scores retain legal-move
 enumeration order. This is a fixed one-ply readout policy, not a learned move head.

@@ -1,6 +1,6 @@
 # Graded feedback and Stockfish value teaching
 
-Access date: 2026-10-08. This material prepares a condition that must be frozen separately. It is not evidence that neural evaluation improved.
+Compare a teacher that reports how much better one move is with a teacher that reports only whether it worked. Choose and freeze the comparison before running it. The sources reviewed on 2026-10-08 help define the comparison. No improvement was measured here.
 
 Primary sources and adaptations:
 
@@ -24,3 +24,5 @@ The constants 0.005 and 0.025 apply to estimated game-point loss on a scale from
 For each legal move, the code takes the smallest and largest estimates from at least two matching computation budgets. It uses those ranges to calculate a range of possible estimated loss. If that range crosses the zero-signal boundary, feedback is withheld. The resulting envelope describes disagreement between the supplied engine estimates. It does not bound the true game outcome or give a statistical confidence interval.
 
 This clarification describes the inspected local implementation. It adds no source verification, experiment, or biological validation.
+
+[Saved Stockfish WDL explanation](sources/stockfish-wdl-readme.md)

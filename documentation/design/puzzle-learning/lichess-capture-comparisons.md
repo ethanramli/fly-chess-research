@@ -1,5 +1,9 @@
 # Lichess capture comparisons and data readiness
 
+## Purpose and pass rule
+
+This plan tests whether Lichess-derived capture tasks provide clean, auditable comparisons. It changes source selection and proof checks while keeping the task boundary fixed. A pass requires provenance, legal all-action certificates, and disjoint splits; only then may rows enter a learner registration.
+
 22 October 2026. Training-data work, not a qualified receiver, trained chess model or reasoning result.
 
 ## Why the first audited corpus is insufficient
@@ -34,9 +38,9 @@ The matched captures remove an always-capture or fixed piece-value explanation f
 
 ## Gates before use
 
-Finish the source scan and independent source audit; restore actual histories and independently recheck consequences. Inspect training-only yield and missing strata. Register causal counterfactual/family splits and a task-specific acceptance protocol. Resolve the frozen G0 receiver evidence before graph teaching. Run informative feedback with matched controls, persistence, retention and unaided all-legal evaluation. No data-preparation exit code grants stage advancement.
+Finish the source scan and independent source audit; restore actual histories and independently recheck consequences. Inspect training-only yield and missing strata. Register causal counterfactual/family splits and a task-specific acceptance protocol. Resolve the frozen receiver evidence before graph teaching. Run informative feedback with matched controls, persistence, retention and unaided all-legal evaluation. No data-preparation exit code grants stage advancement.
 
-[Current owned work](../../handoffs/curriculum-reasoning-state.md) · [Raw data studies and registrations](../../../archive/early-development/research/reports/lichess-foundations-pilot-2026-10-21/README.md) · [Full learning-loop contract](lichess-foundations-loop.md)
+[Current owned work](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/handoffs/curriculum-reasoning-state.md) · [Raw data studies and registrations](../../../archive/early-development/research/reports/lichess-foundations-pilot-2026-10-21/README.md) · [Full learning-loop contract](lichess-foundations-loop.md)
 
 ## 22 October completion and next fixed-rule study
 

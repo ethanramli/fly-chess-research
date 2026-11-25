@@ -1,6 +1,8 @@
-# Matched representation comparison: puzzle-choice gates failed
+# Volume 2, To Learn: Do matched input representations change puzzle choices?
 
-2026-10-06. [Frozen specification](../../../archive/early-development/research/data/representation-learning-v1/protocol.json) completed and audited; **both encoders fail their fixture-repair and specificity gates**. This tests whether the new input helps persistent choices, rather than treating input invariance/overlap as learning. The full objective remains consequence-sensitive reasoning that transfers to unfamiliar/counterfactual families.
+Ran on 2026-10-06. Result: [chess input comparisons](../../../research/reports/chess-input-comparisons/README.md).
+
+Use the [frozen protocol](../../../archive/early-development/research/data/representation-learning-v1/protocol.json). It compares persistent choices with the same dose, regardless of whether the cues look more distinct.
 
 V2 is a separate module; V1 source and raw evidence remain untouched. It canonicalizes actor-relative castling-rights order after colour exchange. Two additional tests verify colour/rank equivalence with full and asymmetric castling rights, and exact physical matching on every legal training candidate. All 57 tests pass. Reflection still remains disabled when castling rights exist.
 
@@ -18,11 +20,3 @@ node --max-old-space-size=256 .codebase/scripts/audit-representation-learning.mj
 ```
 
 The run has 32 experience attempts across eight conditions. One fixed four-experience schedule does not test complete feedback coverage, contingency reversal or adaptive curriculum. Direct KC/PPL103 stimulation is experimental; both encoders bypass the eyes. Same-position repair does not establish biology, rich multi-ply error feedback, long-delayed credit, broader adaptation, actual Monte Carlo reasoning or held-out transfer. Existing failed gates remain preserved. No test families enter this comparison.
-
-## Completed result
-
-Absolute informative finishes at non-mating Kf5; relational informative remains at non-mating Qf5. Both reviewed safe-minus-bad means improve and cross zero, but neither corrects the complete legal ranking. Informative-minus-absent margin-change effects are 0.00263023 absolute and 0.00354534 relational; their descriptive difference is +0.00091510. This favorable subset metric cannot override full-root failure or establish a general representation advantage.
-
-Although safe/adverse flags are mixed, the frozen four-event permutation happens to leave their order unchanged. Shuffled controls are therefore identical and uninformative; specificity gates remain failed. Do not retry seeds until a favorable shuffle appears or infer specificity from absence alone. A separate frozen longer-volume permutation can test a different schedule without changing this record.
-
-All 32 local transitions and 84 certificate uses independently audit, as do matched doses, full roots, reset/restoration and exact after-update one-event resumed prefix. Main 1,696 presentations: 111.19 MiB peak RSS, 669.727 elapsed seconds, 335.625 CPU seconds; heap 256/duty 0.5. Prefix 26 presentations: 111.59 MiB, 13.978 elapsed seconds, 7.828 CPU seconds. Fifty-seven tests pass. [Raw evidence](../../../archive/early-development/research/reports/representation-learning-v1-2026-10-06/README.md).

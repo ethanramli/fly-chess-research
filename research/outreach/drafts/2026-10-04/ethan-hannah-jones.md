@@ -6,21 +6,15 @@ Recipient: hjones1@uni-koeln.de (direct)
 
 Subject: Student mentorship inquiry: checking the anatomy behind a model's readout
 
-Dear Dr Jones,
+## Recipient-specific excerpt
 
-I'm Ethan Ramli, a 16-year-old Singaporean grade 11 student in Jakarta. Chess and the public adult fly connectome led me to ask whether a model constrained by that wiring could learn useful decisions through experience and feedback.
+> Dear Dr Jones,
+>
+> Your anatomy work in the Ito group connects to a basic assumption I want to check. I am using annotated fly neurons, but I don't yet know what anatomical evidence is enough to interpret an output as part of a sensory-to-action pathway. Which resource or check would you recommend before assigning a functional role to a group of neurons?
 
-Your anatomy work in the Ito group connects to a basic assumption I want to check. I am using annotated fly neurons, but I don't yet know what anatomical evidence is enough to interpret an output as part of a sensory-to-action pathway. Which resource or check would you recommend before assigning a functional role to a group of neurons?
+[Complete archived message](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/outreach/drafts/2026-10-04/ethan-hannah-jones.md)
 
-In six simple association tests, the model preferred the rewarded option more after training. But when I changed which option earned the reward, it chose the new option in only three tests, so it failed the full test. I haven't established whether the mechanism is biologically sound. The chess part currently records feedback without learning from it.
-
-I define the research question and training rubric, AI makes most of the code, and I am still learning the underlying methods. I have no research adviser. I'd like to develop this into a sound study that I could eventually submit to eLife.
-
-Would you be open to occasional mentorship, starting with whether this part of the approach makes sense? I'd appreciate a candid assessment and can send a one-page methods summary first.
-
-Thank you for your time,
-Ethan Ramli
-High-school student | Jakarta, Indonesia
+Shared passages used in this message include [Introduction about learning from experience](../shared-message-passages.md#introduction-about-learning-from-experience) · [Association test result](../shared-message-passages.md#association-test-result) · [Project ownership and assistance](../shared-message-passages.md#project-ownership-and-assistance) · [Mentorship about the approach](../shared-message-passages.md#mentorship-about-the-approach) · [Signature](../shared-message-passages.md#signature).
 
 ## Research and contact verification
 

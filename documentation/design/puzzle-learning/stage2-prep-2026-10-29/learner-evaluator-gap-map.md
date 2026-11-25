@@ -1,5 +1,15 @@
 # Stage 2 outcome-only gap map (2026-10-29)
 
+## Plan at a glance
+
+This read-only map identifies the code changes needed to replace engine teaching with verified outcomes in Stage 2. It changes the runtime wiring, evaluator contract, retention gate, and registration. A pass means the four-condition path exposes the required observations and cumulative retention checks. That permits offline software checks; it does not authorize a graph run.
+
+## Result and next step
+
+The map found missing evaluator exports, Stockfish-only branches, and unresolved encoder and sentinel bindings. Confirm the Stage 1 outcome-only registration first, then implement the ordered work list and run its offline checks.
+
+## Supporting audit details
+
 Read-only map. No file was edited, moved or executed. Line numbers are from the files as read on 2026-10-29. Items marked **(inference)** are reasoning from the code, not verified by running it.
 
 ## 1. Existing Stage 2 and its Stockfish dependencies

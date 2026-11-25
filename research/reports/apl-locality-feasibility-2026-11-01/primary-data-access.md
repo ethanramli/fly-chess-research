@@ -1,6 +1,6 @@
 # FlyWire v783 APL locality: primary-data access
 
-**Parent continuation addendum, 2026-11-01, after the access-only role finished:** the generation-pinned lite object has since been acquired in full and verified against its provider MD5. After correcting compact blank-root serialization, all 215,419 retained KC/APL contacts on 10,343 pairs reconcile. The fixed canonical first batch was acquired with bounded byte ranges, and all 126 retained-pair records match lite midpoints only. [Current result and preserved parser failures](README.md). The access role's original coverage/decision below remains its dated scope; full canonical APL-side endpoint coverage and attachment/physiology validation are still missing.
+We obtained the two neuron skeletons and verified the smaller contact file against the provider’s checksum. After fixing how the parser read blank neuron fields, the file matched all 215,419 Kenyon-cell contacts with APL across 10,343 cell pairs. All 126 records from the bounded first batch of the reference file matched the halfway points between the two cells. Measuring distances along APL still requires the contact points on APL itself. [Current result and preserved parser failures](README.md).
 
 Access checked 2026-11-01, approximately 11:18–11:25 UTC. Scope: public primary sources, small metadata/range requests, and the two individual APL skeletons. No graph simulation, learner change, package installation, credential lookup/use, or whole-brain contact-table download was performed.
 
@@ -79,3 +79,9 @@ The paper uses hemibrain v1.1 and 8 nm coordinates. Its equation sums KC→APL-i
 - One PowerShell projection displayed null console fields despite valid saved JSON; the receipts were inspected directly and later displays used proper objects. One inline Python command failed Windows quote handling before executing; its corrected single-quoted form completed. Neither failure changed experiment data.
 - An upstream public Amin retrieval script embeds a credential literal. It was neither used nor tested; the retained source redacts it and its receipt distinguishes downloaded-original and retained-redacted hashes. Do not execute the upstream script unreviewed.
 - Provider, full-table row coverage, lite coordinate semantics and per-pair contact reconciliation remain explicitly unresolved by this bounded access check. No claim of a biological solution follows from these results.
+
+## Additional saved measurements
+
+### Third version of the contact parser
+
+- V3 changes the parser implementation to installed PyArrow 26.0.0's single-thread, 1-MiB streaming CSV batches over gzip. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/reports/apl-locality-feasibility-2026-11-01/contact-subset-v3-spec.md#L5)

@@ -1,5 +1,9 @@
 # Delayed-consequence acquisition requirements
 
+## Purpose and pass rule
+
+This plan tests whether a consequence can credit an earlier action after bounded intervening calculation. It changes the timing between action and feedback while keeping the task and controls fixed. A pass requires delayed-credit, retention, reset, and disjoint-transfer gates; otherwise the design remains a candidate mechanism.
+
 2026-10-07. Development specification; no frozen learning protocol or completed transfer experiment.
 
 The [all-legal certificate audit](../../../archive/early-development/research/reports/delayed-transfer-solvability-2026-10-07/README.md) confirms that the existing rook-concession fixture has an immediate mating alternative. It remains useful for teacher replay and explicit root-action feedback, but accuracy on it cannot demonstrate learning to investigate a delayed concession. The inspected support counterfactual is also development evidence, not untouched final testing.

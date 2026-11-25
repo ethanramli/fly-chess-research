@@ -13,6 +13,8 @@
 
 A configured Stockfish level does not give a calibrated Elo rating. Follow the Elo calibration design, including pinned snapshots, engine settings, openings, colours, time control, and rating uncertainty.
 
+Publish the frozen player identity, opponent settings, opening pairs, resource limits, stopping rule, score uncertainty and raw games with the estimate.
+
 ## Working notes
 
 As the chapter develops, add interview answers, sources, figures, and links to supporting evidence.

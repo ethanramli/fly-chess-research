@@ -1,5 +1,7 @@
 # Conditional retention and revisability without freezing
 
+This analysis asks whether an inactive cue can remain protected while an active cue stays changeable. It matters because a memory that never changes cannot learn reversals. The bounds below decide whether the candidate is safe enough for a later waveform test; arithmetic alone cannot authorize a graph or biological claim.
+
 2026-10-09. Analytical consequences of the existing candidate, not graph or biological validation. [Reproducible arithmetic](../../../archive/early-development/research/reports/plasticity-timing-candidate-2026-10-09/derive-retention-reversal.mjs) and [output](../../../archive/early-development/research/reports/plasticity-timing-candidate-2026-10-09/retention-reversal-bounds.json).
 
 ## Correction to the preceding interpretation

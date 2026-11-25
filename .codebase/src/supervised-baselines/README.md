@@ -1,5 +1,7 @@
 # Supervised training code
 
+These modules train and compare models using labeled chess positions.
+
 [Src guide](../README.md) · [Code guide](../../README.md)
 
 [Design and scientific boundaries](../../../documentation/design/supervised-baselines/README.md)

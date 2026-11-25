@@ -1,5 +1,9 @@
 # Verified temporal consequence interface
 
+## Purpose and pass rule
+
+This plan tests whether a verified consequence can be scheduled as bounded neural frames without supplying a parameter update. It changes timing and receipt handling while keeping verification before teaching. A pass requires balanced conditions, resumable frames, and executor evidence; only then may a graph pilot be interpreted.
+
 2026-10-09. [Planner](../../../.codebase/src/puzzle-learning/temporal-feedback-plan.mjs), [inert tests](../../../.codebase/tests/puzzle-learning/temporal-feedback-plan.test.mjs). A prepared experience-to-stimulus interface; it executes no neural model and supplies no parameter delta.
 
 The planner independently rechecks a consequence certificate against exact board/history, candidate and task using the existing verifier. Claimed status, actor, teachability and certificate digest must match that verification. Unknown verification returns no frames and does not invoke the encoder. Known cases produce one cue presentation at a fixed frame, one bounded PPL103 pulse, and explicit intervening/tail frames. Favorable feedback places the pulse before the cue; adverse feedback places it with the cue. This is a declared experimental temporal code, not evidence for a natural positive-valence pathway or delayed multi-ply credit.

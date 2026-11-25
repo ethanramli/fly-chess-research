@@ -1,5 +1,7 @@
 # Search and teacher feedback
 
+Use these plans to choose how the model explores moves and how the teacher checks a consequence. For example, the proof replay checks a search result before it becomes a teaching record. [Completed checks](../../../research/reports/search-and-feedback-checks/README.md)
+
 This topic covers how FlyChess investigates candidate moves and how a teacher supplies verified consequences. Read [Forcing investigation and positional learning](forcing-and-positional-curriculum.md) first for the overall proposal. Bounded investigation uses a separate board; teacher evidence is distinct from learned neural evaluation, and unknown outcomes produce no teaching event.
 
 - [Teacher replay clips: independently verified consequence contexts](consequence-clips.md)

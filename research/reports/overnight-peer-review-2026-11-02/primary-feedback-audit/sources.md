@@ -1,7 +1,7 @@
 # Sources for the feedback and checking review
 
 Access date: 2026-11-02. Simple-English rewrite: 2026-11-03.
-the empty-answer check and the missing safety checks before training starts are established by local code and small checks. No external paper is needed to prove those branches.
+Local code and small checks showed how the checker handles an empty answer and which safety checks were missing before training. The sources below explain the design choices behind the proposed repairs.
 [Finding records](findings.json) identify exact source files and file-match codes.
 
 ## Saving data through a crash
@@ -24,4 +24,4 @@ No new crash-saving defect was filed against the pilot, which already states its
 
 No complete literature or novelty search was done. No claim of being first was made.
 Saved graph activity was not independently recalculated. No manuscript was sent to another AI service for review.
-[Return to the report](report.md).
+[Return to the report](../README.md).

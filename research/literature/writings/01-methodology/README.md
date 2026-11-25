@@ -17,4 +17,4 @@ Confirmed by the researcher, 2026-11-04.
 5. [AI Usage](05-ai-usage.md)
 6. [Appreciation](06-appreciation.md)
 
-[Superseded 2026-11-01 outline](superseded-outline-2026-11-01/README.md)
+[Superseded 2026-11-01 outline](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/literature/writings/01-methodology/superseded-outline-2026-11-01/README.md)
