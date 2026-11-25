@@ -2,6 +2,7 @@
 
 Past decisions, mistakes and changes in direction, newest first. Experiment results live in the [reports](../research/reports/README.md). The [status page](current-status.md) records what is open now.
 
+- 2026-11-25: A fresh README Maestro gardening pass removed the planted versioned copy, broken link, code label and dated addendum. The same idea-bank fact remained on two pages, even though the scripted checks passed.
 - 2026-11-25: Shortened the research-goal plans while preserving approved cutoffs, the five-volume outline and the two separate questions about the modeled circuit and the living fly. [Research goals](design/research-goals/README.md)
 - 2026-11-25: Moved repeated sent-message wording to one page and kept each original archived message linked from its recipient record. [Sent archive](../research/outreach/drafts/README.md)
 - 2026-11-25: Folded APL locality review notes and superseded specifications into the canonical report while retaining the primary data review, exact-byte contact attachment specification, raw run outputs and source evidence. [Report](../research/reports/apl-locality-feasibility-2026-11-01/README.md)
