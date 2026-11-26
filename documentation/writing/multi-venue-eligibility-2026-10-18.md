@@ -1,12 +1,12 @@
 # Multi-venue research and eLife eligibility
 
-Use the October 18, 2026 record of venue fit and open eligibility checks. It put CNS first for a later mechanism result, followed by an SfN abstract only if the study had genuinely new evidence. COSYNE was an immediate option if its deadline and child-presenter requirements could be met. ICYS and ISEF still required an eligible national or affiliate route. The team contacted no organizers and submitted no entries.
+This is the eligibility record from October 18, 2026. The rules below describe the sources available on that date. Keep the recommendation separate from any confirmed eligibility. It put CNS first for a later mechanism result, followed by an SfN abstract only if the study had genuinely new evidence. COSYNE was an immediate option if its deadline and child-presenter requirements could be met. ICYS and ISEF still required an eligible national or affiliate route. The team contacted no organizers and submitted no entries.
 
 ## Personal eligibility inputs
 
 Researcher states: born 22 January 2010; Singaporean citizen; resident and studying in Indonesia; high-school graduation July 2028. Age is 16 on this check date and 17 after 22 January 2027. Secondary-school status therefore continues throughout the listed 2027 events. Exact school accreditation/enrollment and any organizer exception remain unverified. Citizenship, school location, age, selection route, research originality and publication status are separate requirements.
 
-## Recommended venues
+## Venue rules as recorded on October 18, 2026
 
 | Venue | Purpose and date | Personal eligibility | Reuse/publication boundary |
 |---|---|---|---|
@@ -36,7 +36,7 @@ Its required scope is environmental sustainability. A finding about compact conn
 
 ISPO is excluded from the recommended portfolio: its 2027 guide requires Indonesian citizenship and restricts manuscripts entered/currently selected elsewhere. Singaporean citizenship fails the first condition absent an explicit organizer exception. SSEF/National STEM Talent Search are not established routes from an Indonesian school: the published MOE-school requirement matters, and NSTS requires an SSEF award. Mentor involvement does not override nationality, school or publication rules.
 
-## Compatible strategy and unresolved checks
+## Proposed route and checks still open
 
 Keep one source record for datasets, results, assistance and author contributions. Each abstract, poster or report should disclose which results already appeared and which are new. Keep final-test families sealed despite presentation deadlines. The learning test cited in this review had failed its reversal control.
 

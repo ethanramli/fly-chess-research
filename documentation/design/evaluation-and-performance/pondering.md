@@ -1,6 +1,6 @@
 # Future performance: thinking during the opponent turn
 
-Proposed 2026-10-06 at the researcher’s request. Compare a player that searches during the opponent’s turn with the same player that waits. Measure time to respond and choice quality under the same total compute and again under a fixed game clock. The design gives no numeric cutoff. Freeze the comparison before using it to choose a controller.
+Proposed 2026-10-06 at the researcher’s request. Compare the same player with and without calculation during the opponent’s turn. Measure reply time and choice quality at equal total compute and at a fixed game clock. The researcher must approve the protocol and cutoff before any comparison runs.
 
 ## Behavior
 

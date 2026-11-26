@@ -1,6 +1,6 @@
 # Volume 3: Reasoning
 
-Volume 3 asks whether the model can combine learned ideas to solve an unfamiliar problem. Test unfamiliar combinations with the same stored lookup and with or without the circuit. That comparison still needs evidence.
+Volume 3 asks whether the model can combine learned ideas to solve an unfamiliar problem. Compare the full system with an identical lookup-only control on unfamiliar combinations and boards with changed consequences. A useful outcome must distinguish a learned combination from a stored answer. This remains a planned comparison.
 
 ## Earlier comparison on familiar choices
  In a one-seed pilot on 2026-11-01, memory reduced wrong choices after the outcome changed. Adding the live neural score gave no improvement over looking up the stored answer. The neural score still preferred the formerly correct choice. [Controlled pilot](../../../reports/long-term-memory/README.md)

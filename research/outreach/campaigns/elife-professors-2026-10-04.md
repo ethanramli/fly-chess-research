@@ -1,6 +1,6 @@
 # Additional professors with eLife research publications — 2026-10-04
 
-Use the ranked list to find work on learning from feedback, changing an old answer and routing sensory signals.
+These were the eight additions reviewed and emailed on 2026-10-04. Start with the contacts on reward, reversal and memory because those were the immediate problems. The later ranks cover sensory and movement interfaces. The individual source and Sent records are linked in each row.
 
 ## Ranked fit to current needs
 

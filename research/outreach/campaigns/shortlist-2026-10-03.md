@@ -1,6 +1,6 @@
 # Researcher shortlist — 2026-10-03
 
-Gmail Sent confirmed all 18 messages on 2026-10-03 after Ethan asked to send them. The three earlier messages brought the total to 21 researchers. [Exact sent copies and IDs](../campaign-2026-10-03.json).
+Gmail Sent confirmed 18 messages on 2026-10-03, bringing the total to 21 researchers. [Exact sent copies and IDs](../campaign-2026-10-03.json)
 
 ## Priority — 3
 

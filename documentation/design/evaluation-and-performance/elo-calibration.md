@@ -1,6 +1,6 @@
 # Volume 5, Chess: can a measured pool place a frozen player?
 
-Use fresh games between fixed Stockfish settings to build a local reference ladder. Then play 50 new Fly games against the ladder. A cheaper predictor is useful only if it predicts those results on games kept out of its fit. The October 11 design replaces the earlier 100-game plan. It needs a separate reference study, a runner and researcher approval. [Existing runner](flybench.md) · [Earlier results](../../../research/reports/performance-checks/README.md)
+Build a reference ladder using fixed Stockfish settings. Play 50 new games with one frozen Fly version against that ladder. If the fit cannot give a two-sided interval, report a one-sided bound or say the data do not determine a rating. The October 11 plan replaced the early 100-game budget. A new runner and researcher approval are required. [Existing runner](flybench.md) · [Recorded results](../../../research/reports/performance-checks/README.md)
 
 ## Meaning and exclusions
 

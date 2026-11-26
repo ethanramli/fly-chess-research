@@ -2,7 +2,7 @@
 
 Use the table to see which part of a source FlyChess used and what the source could support. The owning report records the result. Open the linked literature notes for the exact version and the material the reviewer read.
 
-A Kenyon cell (KC) receives signals in the fly’s learning circuit. DAN means dopamine neuron. MBON means mushroom-body output neuron. APL is the name of a neuron that reduces Kenyon-cell activity.
+A Kenyon cell (KC) receives signals in the fly’s learning circuit. DAN means dopamine neuron. MBON means mushroom-body output neuron. APL is the anterior paired lateral neuron that reduces Kenyon-cell activity. PAM and PPL are named groups of dopamine neurons. DopR1, DopR2 and DAMB are dopamine receptors.
 
 ## Recording rule
 
@@ -10,7 +10,7 @@ Researcher requirement (2026-10-06): “document every solution found through ou
 
 ## Source register
 
-| Source, access and coverage | Supported claim | Adaptation, limits and status |
+| Source and sections read | What the source showed | How FlyChess used it and where the evidence stops |
 |---|---|---|
 | Handler et al., *Cell* 2019, [DOI](https://doi.org/10.1016/j.cell.2019.05.040), accessed 2026-10-08 and 2026-10-30. Abstract, results, legends and selected methods; supplements were not fully read. | DopR1/DopR2 and odor–dopamine order can produce depression or potentiation; brief independent pulses may not overwrite an active association. | Motivates local eligibility and a two-way candidate. It does not set FlyChess rates, signs, cell mapping or a chess rule. Candidate and fixture only; [plasticity design](../../documentation/design/neural-learning/bidirectional-plasticity-without-freezing.md), [memory package](memory-interference-2026-10-30/README.md). |
 | Cohn et al., *Cell* 2015, [PMC4732734](https://pmc.ncbi.nlm.nih.gov/articles/PMC4732734/), accessed 2026-10-31. Main text through Experimental Procedures; supplements not used. | Sugar and shock drive different DAN groups; paired activation depresses selected MBON responses, while DAN-alone activation can potentiate. | Supports a reciprocal-dip fixture and warns against universal inactive-edge protection. No absolute tonic rate or visual-KC mapping. Fixture source; no graph training or biological validation. [Overnight memory report](../reports/overnight-memory-plasticity-2026-10-31/README.md). |

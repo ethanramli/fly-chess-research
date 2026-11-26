@@ -1,6 +1,6 @@
 # Feedback quality deep review
 
-In the saved timing test, feedback raised the score of the safe capture and raised the unsafe alternative by even more. The next lesson should teach the model’s actual mistake and check whether the safe move stays ahead afterward.
+On one saved position, feedback raised the safe capture’s score by 0.00079142 and the unsafe alternative’s by 0.00085386. The gap shrank by 0.0000624391. A later lesson should teach the model’s actual mistake and recheck the full legal ranking after other practice.
 
 This review compared teaching methods, chess evaluation and economical move search for use on a laptop. It reused saved data and read primary sources on 2026-10-08, Asia/Jakarta. The proposed repairs still require a test.
 

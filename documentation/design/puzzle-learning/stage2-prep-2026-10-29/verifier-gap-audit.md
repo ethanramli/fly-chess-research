@@ -2,7 +2,7 @@
 
 Before preparing Stage 2 boards, check whether existing proof code can certify every task’s exact outcome. Add the missing proof cases before using those tasks. A move with no determinate proof supplies no teaching event.
 
-Scope: can the existing code certify every Stage 2 stratum and counterfactual pair? Code-reading audit only. No graph, run, or fly command was executed. Paths are relative to `.codebase/src/` unless noted.
+Scope: can the existing code certify every Stage 2 stratum and counterfactual pair? This code-reading audit did not execute the verifier. Treat the proposed horizon coverage as an inference until checked with saved examples. Paths are relative to `.codebase/src/` unless noted.
 
 ## Strata
 

@@ -1,6 +1,6 @@
 # Volume 5, Chess: performance and evaluation route
 
-Start with the existing puzzle-learning gates. Wait for the retained-choice, unfamiliar-board and independent audit checks to pass before rating the model as a chess player. The 2026-10-06 roadmap then compares baseline and faster software on identical work. [Measured costs](../../../research/reports/performance-checks/README.md)
+Start with the [puzzle-learning checks](../puzzle-learning/feedback-quality-gate.md), [frozen transfer test](../puzzle-learning/stability-transfer-assessment.md) and independent replay. Keep the chess rating work behind those checks. Then test each speed change against identical work with the earlier software. [Recorded performance](../../../research/reports/performance-checks/README.md)
 
 ## Order and stop points
 

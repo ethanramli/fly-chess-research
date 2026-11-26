@@ -2,6 +2,8 @@
 
 Read [the first association checks](gamma4-association-tests.md) to see how the project tests a learned choice before trying chess. This folder holds plans. Each linked report owns the measurements.
 
+For an example, go from the [engineered store plan](engineered-memory-test.md) to its [results and audits](../../../research/reports/engineered-memory-test/README.md). The [experiment rules](../research-goals/science-rules.md#what-can-learn) explain the cell names.
+
 ## Learn a choice and change it
 
 - [First association checks](gamma4-association-tests.md) asks whether feedback teaches a choice and can change it.
@@ -12,7 +14,9 @@ Read [the first association checks](gamma4-association-tests.md) to see how the 
 - [Learned history](g0-reversal-history-diagnostic.md) compares keeping earlier memory with restoring the original state.
 - [Curriculum prerequisite](curriculum-g0-assay.md) tests whether the teaching system can replay and recover a controlled association.
 - [Why the old answer persists](reversal-mechanism.md) describes the recovery candidate and links its fixed-association result.
-- [Where forgetting starts](compartment-memory-diagnostics.md) tests input overlap, connection recovery and how choices are read out.
+- [Input coverage](compartment-memory-diagnostics.md) compares two inputs under the same teaching rule.
+- [Saved recovery diagnostic](saved-recovery-diagnostic.md) asks whether earlier connection strengths restore a choice.
+- [Shared dopamine comparison](shared-dopamine-comparison.md) tests keeping separate teaching signals or averaging them.
 
 ## Change only the active connections
 

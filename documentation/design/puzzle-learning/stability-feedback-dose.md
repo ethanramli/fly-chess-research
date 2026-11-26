@@ -1,6 +1,6 @@
 # Feedback dose after joint stability
 
-The dose test starts after joint stability is established. Keep the choices, feedback rule and controls fixed while changing how much verified practice the model receives. Use the smallest dose that passes every retained-choice and control check.
+Start after the [shared-memory test](shared-memory-multi-context-acquisition.md) shows that the old choices and new choice stay correct together. Keep the choices, feedback rule and controls fixed while changing how much verified practice the model receives. Use the smallest dose that passes every retained-choice and control check.
 
 Researcher-aligned engineering hypothesis, 2026-10-07. [Audited sibling failure](../../../archive/early-development/research/reports/multi-context-stability-transfer-v1-2026-10-07/README.md) and [offline diagnostic](../../../archive/early-development/research/reports/stability-transfer-diagnostic-v1-2026-10-07/README.md) show four negative but improved success margins. This motivates testing additional verified experience, without assuming volume is a cure. No external solution or new biological equation is proposed.
 

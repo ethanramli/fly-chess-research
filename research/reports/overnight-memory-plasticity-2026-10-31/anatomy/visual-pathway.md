@@ -65,3 +65,7 @@ Fast KC-to-MBON signs stay positive. DAN modulation here is a separate modulator
 Selected direct Li2020 primary passages now corroborate MBON32 gamma2 (network-hierarchy text), PPL103 gamma2alpha-prime1 (Figure36/37 legends and body), and some PAM08 subtypes' gamma4 designation. [Saved access](../source-recheck.json). This is narrower than verifying every type/compartment pair or its FlyWire crosswalk; the original unverified rows remain labeled accordingly. Figure6 supplement1 was still not inspected.
 
 Li's atypical-MBON section states the absence of functional/physiological data at publication. This is not a claim that no later physiology exists; a current exhaustive survey was not performed. MBON32/35 output polarity, actual DAN resting rates and the implemented suppression route remain unresolved. The synthetic receiver is not a verified functional implementation of these cells. [Final disposition](../README.md).
+
+## Comparator correction used in restart planning
+
+Of the counted positive visual Kenyon-cell connections, MBON05/27/09 received 4208/5495 (76.6%) of their synapses from KCg-d. MBON07/06 received 3257/3793 (85.9%) from KCab-p. The v4 and v5 readers already included MBON07 and MBON14, accounting for 1903/3793 (50.2%) of the latter population. These are static counts. [Original comparator correction](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/design/research-goals/restart-plan-2026-10-30.md#L113)

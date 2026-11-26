@@ -1,8 +1,8 @@
-# Gamma4 association and reversal test
+# Volume 2, The Classroom: Can feedback teach and then change a choice?
 
-Teach the model one correct choice and then teach the opposite choice. Before interpreting the test, trace whether each proposed feedback cell can send an increasing or decreasing signal along existing edges to the learning circuit. A missing path blocks that interpretation. [Report](../../../research/reports/puzzle-memory-diagnostics/README.md)
+Ran on 2026-09-30. Result: [association and reversal report](../../../research/reports/puzzle-memory-diagnostics/README.md).
 
-**Chapter/question:** Volume 2, *The Classroom*: can verified feedback change a fixed gamma4 choice and reverse it when the rewarded cue changes? **Status:** completed computational plan; both V1 and V2 failed the frozen acceptance gate. This page keeps the plan; reports own results.
+Teach the model which of two cues is rewarded. Then reward the other cue. Use the gamma4 compartment, one part of the fly’s learning circuit. Check that the feedback cells can send the intended signal along existing connections before attributing the choice to that pathway.
 
 ## Conditions
 

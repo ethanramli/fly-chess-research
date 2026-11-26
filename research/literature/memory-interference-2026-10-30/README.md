@@ -27,3 +27,7 @@ Check whether the model learns the new answer, remembers the old one and can cha
 - [Search record](search-log.md) gives the exact queries and access limits. The researcher approved targeted coverage and declined a formal review. [Saved requests](source-evidence/web-access.json)
 - [Source register](../source-solution-register.md) links the source identities and adaptations.
 - [Later model diagnosis](../../reports/memory-interference-diagnosis-2026-11-01/README.md) records the experiments that followed.
+
+## October review ratings
+
+The reviewer rated feasibility 4/5 because the existing code and saved evidence supported a bounded comparison. The reviewer rated novelty 2/5 and left it open. These figures were judgments about the proposal. [Original review record](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/literature/memory-interference-2026-10-30/README.md#L21)

@@ -6,13 +6,28 @@ The audit found 32 mistakes. The running memory v3 test had weak comparisons and
 
 Start with three mistakes that made weak learning look stronger. The no-memory system lost every tie (A02). The shuffled comparison changed the lessons as well as their labels (A03). The saved result could not replay the evidence for each taught move (A04).
 
+## What was tested
+
 The researcher requested the audit on 2026-11-04. It used saved code and receipts while the second v3 launch was running. That run’s eventual result is outside the audit. [Original audit scope and prompt](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/reports/mistake-diagnosis-2026-11-04/README.md)
 
-[Ranked audit](#a-ranked-mistakes) · [What the evidence supports](#c-what-the-evidence-supports-in-five-lines) · [Open questions](#d-questions-requiring-new-measurement)
+### What the evidence supports
 
-## A. Ranked mistakes
+1. Knight/bishop identity on e4 is linearly readable across the 48 tested backgrounds; broad visual competence and deployed use are unproved.
+2. Memory v1 fails its registered reversal test; its acquisition design cannot demonstrate learning.
+3. Engineered v2 reaches 20 to 22 of 38 new pairs and fails its gates; this does not establish universal memory or representation incapacity.
+4. Six shared local states causally contribute to one interference failure; the baseline theorem excludes only a fixed-response shared-baseline repair family.
+5. No audited reasoning result or connectome-specific learning advantage is established; v3 remains diagnostic pending its outcome and the defects above.
 
-"Invalidates" distinguishes an unsupported interpretation from an accurately reported failed experiment. Corrected historical defects remain listed.
+[Ranked audit](#a-ranked-mistakes) · [What the evidence supports](#what-the-evidence-supports) · [Open questions](#d-questions-requiring-new-measurement)
+
+## What went wrong
+
+### A. Ranked mistakes
+
+The critical defect demanded score gaps the model could not produce. The major defects include automatic tie losses, unmatched controls and incomplete move evidence. The full table records severity and which conclusions each defect affected.
+
+<details>
+<summary>Open the full audit table and evidence links</summary>
 
 | ID | Category | What went wrong | Evidence | Why: root cause | Severity | Invalidates a stated conclusion? |
 |---|---|---|---|---|---|---|
@@ -51,9 +66,14 @@ The researcher requested the audit on 2026-11-04. It used saved code and receipt
 
 Checks that **did not** establish defects: main v2/v3 scaling uses practice data; the game splits are disjoint; PGN history indexing is consistent; reward perspective matches the narrow capture criterion; v2 capacity exceeds its writes, so eviction did not cause its failure. No nondeterministic forward result was established.
 
+</details>
+
 ## Peer review findings
 
 The following findings came from the saved peer-review prompts and replies. They are retained here so the report remains complete after discussion files are removed.
+
+<details>
+<summary>Open the full proposal and code review findings for versions 4 through 8</summary>
 
 ### Memory v4 proposal
 
@@ -84,6 +104,8 @@ The following findings came from the saved peer-review prompts and replies. They
 - The gate required a complete `judgeV8` adapter with `minCorrect:0`, `minMargin:0`, game-grouped bootstrap and comparator order. Because this was an outcome-informed eighth version, confirmatory claims required untouched replication or a declared sequential policy. Matched descriptive ledgers were suggested to separate quiet removal from increased capture coverage, and the value rule was corrected to captured value minus capturing value.
 - Code review initially found unbound v5 references, missing `verdict.rule`, unchecked `summary.storeCounts`, an unisolated margin-floor test, and resume checks that omitted ledger/permutation hashes. The corrected review found no required fixes: **7/7** task tests, **29/29** non-CLI auditor tests and **14** targeted regression tests passed; the CLI test remained unverified because child-process spawning returned `EPERM`. The final verdict was the reviewer cleared launch after the dry run and audit.
 
+</details>
+
 ## B. Cross-cutting root causes
 
 1. **Pass rules did not encode the scientific claim.** Impossible margins, automatic-zero controls, pooled retention and omitted absent-arm comparisons let executable outcomes diverge from acquisition, retention or causal learning.
@@ -91,14 +113,6 @@ The following findings came from the saved peer-review prompts and replies. They
 3. **Evidence contracts stopped at hashes or summaries.** Scheduled-event semantics, certificates, local updates and full rankings were lost before independent auditing.
 4. **Proxy measurements were promoted to explanations.** Anatomical overlap, nonzero rates, one-square decoding and relative distances were treated as stronger causal or biological evidence than they provide.
 5. **Operational truth was duplicated.** Runner, launcher, registration, manifest and status documents disagreed about limits, permissions and terminal state.
-
-## C. What the evidence supports in five lines
-
-1. Knight/bishop identity on e4 is linearly readable across the 48 tested backgrounds; broad visual competence and deployed use are unproved.
-2. Memory v1 fails its registered reversal test; its acquisition design cannot demonstrate learning.
-3. Engineered v2 reaches 20 to 22 of 38 new pairs and fails its gates; this does not establish universal memory or representation incapacity.
-4. Six shared local states causally contribute to one interference failure; the baseline theorem excludes only a fixed-response shared-baseline repair family.
-5. No audited reasoning result or connectome-specific learning advantage is established; v3 remains diagnostic pending its outcome and the defects above.
 
 ## D. Questions requiring new measurement
 
@@ -119,3 +133,8 @@ Next: read **A02–A04** before interpreting v3’s eventual score.
 ### Detectable change in the second v4 review
 
 - Its stated models give MDEs of approximately 26.86 and 52.68 positions, so mark the study exploratory now. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/reports/mistake-diagnosis-2026-11-04/peer-review-v4-round2.md#L56)
+
+## Files
+
+- [Original audit and source references](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/reports/mistake-diagnosis-2026-11-04/README.md)
+- [Engineered memory reports and results](../engineered-memory-test/README.md)

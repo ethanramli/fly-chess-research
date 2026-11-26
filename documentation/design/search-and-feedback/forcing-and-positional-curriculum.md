@@ -6,7 +6,7 @@ The researcher proposes learning elementary principles, then combining them in u
 
 ## First test: free a trapped piece to allow mate
 
-Proposed next step: prepare a small new **quiet activation prerequisite** family, not a whole positional evaluator.
+Start the curriculum with the [capture and recapture lesson](#start-with-capture-and-recapture). For the first quiet-move lesson, free a blocked bishop so that it allows mate on a later turn. Change the blocker so the same move fails. Prove both outcomes against every required reply. Use only checked boards, and postpone a broader curriculum comparison until this test passes.
 
 1. Construct development positions where a quiet root move frees a blocked rook or bishop and permits an independently provable bounded mating continuation against every required defense. Require that the root action is neither check nor capture; document whether it creates an immediate threat. Another family can later require a genuinely quiet multi-move manoeuvre.
 2. Construct changed-support or changed-blocker counterfactuals where that same-looking quiet action fails the identical bounded criterion. Vary irrelevant locations within training; reserve disjoint relational compositions and new families for frozen testing. Do not invent certificates for schematic examples.
@@ -30,49 +30,23 @@ These are conditional guides to investigation, not an exhaustive account of gran
 | Manage weaknesses | Pawn structure, exposed king, attackable pieces/squares and access routes | Repair, defend or compensate for a weakness; exploit or create an opponent weakness. A doubled pawn or exposed square is not automatically decisive. |
 | Restrict the opponent and preserve useful options | Enemy routes, pawn breaks, exchange possibilities and changes of game phase | Compare restricting an enemy piece with activating one's own. Exchanges, pawn advances and king activity depend on context. |
 
-Source basis: GM Bryan Smith explains prioritizing checks, captures and threats during calculation, including checking replies at later branches ([article](https://www.chess.com/article/view/forcing-moves-part-1)). Capablanca discusses development, coordinated attacks, exploiting weaknesses, restraining opposing pieces and pawn holes ([primary book](https://www.gutenberg.org/cache/epub/33870/pg33870-images.html), sections 6, 21-24, 31-33). Thomas Willemze gives a concrete worst-piece manoeuvre in Carlsen-Vaculik, including preparing an outpost and removing its defender ([publisher excerpt](https://www.newinchess.com/media/wysiwyg/product_pdf/9200.pdf), printed pages 9-10). The worst-piece prescription is supported here as modern instruction, not attributed as a verbatim Capablanca rule.
-
 ## Avoid a binary tactics/position switch
 
 Do not use `if (checksOrCaptures.length) playTactic(); else improveWorstPiece();`. A losing check can exist in an otherwise quiet position; a winning preparatory move can be quiet. Check the opponent's forcing replies after every proposed positional move. A bounded search that finds no tactic reports only that none was found within its budget, not that none exists.
 
 Order investigation with forcing moves first while keeping quiet alternatives reachable. Do not automatically select the highest forcing-priority score. A positional candidate may also threaten something; the categories can overlap. For the first causal learning assessment, retain every legal candidate under a declared supported bound and fail explicitly on unsupported positions. Candidate-limited search is a separate measured condition with omission accounting.
 
-## Mapping into the actual code
+## Code and learning boundaries
 
-| Existing path | Current responsibility | Smallest proposed use/change |
-|---|---|---|
-| [delta-forcing-candidates.mjs](../../../.codebase/src/search-and-feedback/delta-forcing-candidates.mjs) | Tags checks, captures, new attacks and board deltas; bounded shortlist with quiet reserve | Reuse for investigation tags. Its numeric priority is a handcrafted ordering, not learned value. Promotion tagging, urgent defensive coverage and role-aware quiet candidates would need separate checks before adoption. |
-| [relational-chess-cue-v3.mjs](../../../.codebase/src/chess-input/relational-chess-cue-v3.mjs) | Candidate-relative board geometry, legal actions, history and declared task context | Begin with the existing representation. Add bounded, label-blind relation facts only if a preregistered comparison identifies a missing distinction. No `goodMove`, teacher score or `worstPiece` answer token. |
-| [mapped-puzzle-brain.mjs](../../../.codebase/src/puzzle-learning/mapped-puzzle-brain.mjs) | Frozen-memory action assessment, verified replay and local updates | Record unaided all-legal ranking before feedback. Its search adapter returns neutral leaf value zero, so it cannot currently support meaningful learned positional leaf evaluation. |
-| [monte-carlo-puzzle-search.mjs](../../../.codebase/src/search-and-feedback/monte-carlo-puzzle-search.mjs) | Separate history-preserving hypothetical search with fixed bounds | Preserve the existing search for supported tasks. It currently validates bounded forced-mate objectives; generic positional play is not supported by changing a task string. |
-| [consequence-value-readout.mjs](../../../.codebase/src/neural-learning/consequence-value-readout.mjs) | Experimental fixed reference-relative MBON contrast | Preserve the [failed unfamiliar-board result](../../../archive/early-development/research/reports/consequence-value-feasibility-v1-2026-10-10/README.md). This is an uncalibrated valence prototype, not an accepted general position evaluator. |
-| [verified-sequence-feedback.mjs](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/.codebase/src/search-and-feedback/verified-sequence-feedback.mjs) and [feedback quality gate](../puzzle-learning/feedback-quality-gate.md) | Certificate-bound feedback and earlier-choice evidence | Reuse declared proof/receipt contracts; independently recheck each exact history/action/criterion. Unknown produces no event. Earlier quiet-move credit needs an explicit temporal mechanism and audited linkage, not only prose. |
+| Use | Existing path and limit |
+| --- | --- |
+| Order possible moves | [Forcing candidate finder](../../../.codebase/src/search-and-feedback/delta-forcing-candidates.mjs) supplies handcrafted search order. Check its quiet reserve and defensive coverage before adopting it. |
+| Show the board | [Relational encoder](../../../.codebase/src/chess-input/relational-chess-cue-v3.mjs) provides board geometry, actions and history. The [bound-ray encoder](../../../.codebase/src/chess-input/bound-ray-relational-cue.mjs) serves the existing one-reply capture task. |
+| Record the model’s choice | [Puzzle assessment](../../../.codebase/src/puzzle-learning/mapped-puzzle-brain.mjs) records frozen-memory rankings. Its search adapter returns zero for unexplored positions. The [value pilot](../../../archive/early-development/research/reports/consequence-value-feasibility-v1-2026-10-10/README.md) did not establish a general position score. |
+| Investigate replies | [Puzzle search](../../../.codebase/src/search-and-feedback/monte-carlo-puzzle-search.mjs) preserves board history and applies fixed budgets to its supported mate task. |
+| Teach a checked consequence | Follow the [feedback quality rule](../puzzle-learning/feedback-quality-gate.md) and independently replay the proof. A quiet move that pays off later needs a checked link between that move and its feedback. [Original sequence helper](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/.codebase/src/search-and-feedback/verified-sequence-feedback.mjs) |
 
-The [bound-ray encoder](../../../.codebase/src/chess-input/bound-ray-relational-cue.mjs) currently requires a capture in its one-reply task. It is not a drop-in quiet-position encoder. Preserve its original failed experiments; do not broaden frozen task contracts in place.
-
-## What belongs in code versus learned memory
-
-Code can calculate public observations: a bishop's ray is blocked by a friendly pawn, a legal move removes that blocker, or two pieces geometrically attack the same square. Neither attacked-square counts nor raw mobility are complete tactical-safety tests: pins, recaptures, obligations and future replies matter.
-
-The learner must acquire the significance of these observations through the existing declared physiological memory. Do not reward `mobilityAfter > mobilityBefore` or use `score = mobility + coordination - weaknesses` as the primary learned evaluator. Those are possible separately declared handcrafted baselines. Such a score would encode our preferences and can reward abandoning a defender or exposing the king. The teacher supplies certified experiences, not neural parameter deltas.
-
-There is no single reliable `worstPiece(board)` based only on legal-move count. A nearly immobile piece may perform essential defense; a highly mobile piece may contribute nothing useful. Start by teaching a specific obstruction/consequence relationship. Contextual piece usefulness and plan selection are later learned capabilities, not arbitrary assigned prices.
-
-Conceptual decision contract, not executable code or implemented API:
-
-```text
-legal actions -> frozen-memory unaided ranking
-             -> bounded investigation of forcing and quiet alternatives
-             -> choices evaluated against the opponent's replies
-
-training only:
-exact experience -> independently checked consequence certificate
-                 -> declared bounded neural teaching pathway
-                 -> local persistent adaptation + atomic pending receipt
-```
-
-Teacher explanations can name the principle for the research record. Existing neural receivers do not learn the meaning of that prose automatically. Keep teacher knowledge unavailable during unaided evaluation, and measure engineered search separately with matched computation.
+Code can show public facts such as a blocked bishop or two pieces attacking one square. Teach the consequence of removing a blocker through the declared feedback pathway. A hand-built mobility score belongs in a separate comparison. It could reward moving a piece that protects the king. Keep proof and teacher judgments out of the model’s unaided ranking.
 
 ## Source evidence
 
@@ -84,9 +58,9 @@ Access date: 2026-10-11. Coverage: retrieved HTML text and publisher PDF text; n
 
 These excerpts support instructional principles. Conditional interpretation, feature selection, proof-family construction and the curriculum/control design are researcher/assistant hypotheses; the sources do not provide a fly plasticity mechanism, candidate-count setting or proof of grandmaster mental algorithms.
 
-## Check the opponent?s plan
+## Read the opponent’s best reply
 
-Researcher clarification: selective calculation must investigate the opponent's moves and plans, not only rank one's own candidates. The researcher supplied a quotation attributed to Carlsen as motivation; its attribution is not verified or used as external evidence. This extends the contract above without changing code, frozen experiments or the accepted learner.
+The researcher wanted the search to consider the opponent’s moves and plans before committing. A quotation attributed to Carlsen supplied motivation; its attribution remains unverified. This extends the contract above without changing code, frozen experiments or the accepted learner.
 
 Final commitment follows adversarial investigation. An initial preferred move is a hypothesis, not confidence that the move is sound. For every investigated candidate, apply it on the history-preserving hypothetical board, then select replies from the opponent's perspective: forcing counterplay, defenses that neutralize our threat, and quiet moves that remove support, restrict our pieces or prepare a pawn break. Repeat candidate selection after each actual simulated move for the side now on turn. Do not simulate an illegal pass or flip the turn field to manufacture a reply position.
 

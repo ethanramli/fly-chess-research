@@ -1,18 +1,20 @@
 # Volume 2, The Classroom, chapters 3 and 5: Does quieter activity help feedback rank a safe capture first?
 
-The software is built. Get the researcher’s approval before each graph run. Compare the current circuit with lower background activity and rescaled input on three development boards. Continue to 12 open boards only if the three-board test meets the declared rule below. The sealed games remain closed. [Scale check](../../../research/reports/fly-connections-memory-v1-2026-11-07/calibration-replay-2026-11-14/README.md) · [Original protocol and decisions](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/design/neural-learning/three-board-feedback-test-2026-11-14.md)
+**Approval:** Software is built. Each graph run needs the researcher’s approval.
+
+On three boards, see whether correct feedback moves a safe capture closer to first place than swapped feedback does. A safe capture is one the opponent cannot legally take back. Compare the current circuit with a quieter one. After approval, [run the six comparisons](#run-only-after-approval), [check their records](#record-and-check) and apply the [cutoffs](#cutoffs-for-changing-both-settings-together) before advancing to 12 open boards. Keep sealed games closed. [Calibration report](../../../research/reports/fly-connections-memory-v1-2026-11-07/calibration-replay-2026-11-14/README.md) · [Original protocol](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/design/neural-learning/three-board-feedback-test-2026-11-14.md)
 
 ## What changes
 
-Both circuits use the six-type attraction-minus-avoidance score, local inhibition and the same learning rule on 6,046 Kenyon-cell connections. The [earlier probe](../../../.codebase/scripts/neural-learning/probe-wide-learning-v2.mjs) preserves that rule.
+Lower the circuit's background activity and rescale the signal that carries each move into memory. Keep the same learning rule on all 6,046 connections. Both circuits still rank moves by subtracting three groups' avoidance activity from three groups' attraction activity. [Earlier probe](../../../.codebase/scripts/neural-learning/probe-wide-learning-v2.mjs)
 
 | Setting | Current circuit | Lower background and rescaled activity |
 | --- | --- | --- |
 | Background drive | 0.01 per neuron | 0 |
-| Kenyon-cell activity used by the rule | `max(0, rate) / 1.5` | `min(1, max(0, rate) / 0.014047)` |
-| Dopamine signal | Mean nonnegative rate divided by 1.5 by cell type, then the fixed 10-entry matrix | Same |
+| Move signal into memory (Kenyon-cell activity) | `max(0, rate) / 1.5` | `min(1, max(0, rate) / 0.014047)` |
+| Teaching signal from dopamine cells | Mean nonnegative rate for each cell type divided by 1.5, then mapped to the output groups by the fixed 10-entry matrix | Same |
 
-The scale was fixed from activity alone. The comparison tests the combined effect of the lower background drive and the changed rate scale.
+The calibration chose the smallest scale that kept at least 99% of each move pair's weighted activity difference before teaching. That set the scale to 0.014047. The test changes the background drive and rate scale together. [How the scale was chosen](../../../research/reports/fly-connections-memory-v1-2026-11-07/calibration-replay-2026-11-14/README.md)
 
 ## Boards and feedback
 
@@ -24,40 +26,67 @@ Use three boards from the pinned JSONL packet. Give two verified safe captures f
 | `SjmcbcGu:16` | f2e3 twice | c3d5 twice |
 | `5XRGyGSj:13` | g8g7 twice | c6d4 twice |
 
-Give each board fresh memory in every condition, for 18 starts. Repeat the four lessons six times, with 24 lessons and 12 pulses of each label. True feedback sends 0.75 current to each PAM07 and PAM02 dopamine cell after a safe capture, or to each PPL101 and PPL103 cell after an unsafe capture. Swapped feedback reverses those labels on the same moves. Learning-off delivers true labels with changes disabled.
+Start every board with fresh memory in each condition, for 18 starts. Repeat its four lessons six times, for 24 lessons and 12 pulses of each label.
+
+| Condition | What the circuit receives |
+| --- | --- |
+| Correct | Safe moves activate the reward cells (PAM07 and PAM02). Unsafe moves activate the punishment cells (PPL101 and PPL103). Each cell in the chosen groups gets 0.75 current. |
+| Swapped | The same moves get the opposite pulses. |
+| Learning off | The same correct pulses arrive. Memory stays fixed. |
 
 ## Record and check
 
-Save every legal move score before feedback and after each pass. Recompute the best safe capture and the strongest rival at each checkpoint. For every lesson record the move, pulse, mean activity for the five dopamine cell types, signals for the six output types, changed connections and counts at limits 0.2 and 1.8. Use `check_scale.mjs`'s per-connection weighting. Compare each lesson's activity with all legal moves before teaching and the other lessons in its pass. Record surviving differences, the share of active values at the cap, and which capped cells were also active in the rival at the start of the pass.
+Any failed check makes the test inconclusive. The checks first establish that both circuits saw the intended lessons and started from the right scores. They then check that teaching preserves enough signal to tell the moves apart.
 
-1. Learning-off scores must be bit-identical at all seven checkpoints and connections stay fixed.
-2. Require `0.5 × |learning signal| ≤ 1` in every lesson. With saturation 1.5 the configured maximum step is 0.65.
-3. Require at least 99% of move differences to survive every cap comparison during lessons.
-4. Require the current circuit's starting scores on `Q04sIPQ5:13` to match the [saved baseline](../../../research/reports/fly-connections-memory-v1-2026-11-07/calibration-replay-2026-11-14/replay-files/valence-baseline/probe.json), including f6e4 0.0038446924882009625 and b8d7 0.003851270070299506.
-5. The six manifests must complete. Check board order, all 24 moves and labels, seven checkpoints and every legal score against the pinned packet. Require identical starting scores within each circuit. Recompute each gap from the scores and verified safe captures.
+<details>
+<summary>Required records and exact checks</summary>
+
+| When | What to save or recompute |
+| --- | --- |
+| Before feedback and after each pass | Every legal score, best safe capture and strongest rival. |
+| Every lesson | Move, pulse, mean activity from five dopamine types, signals from six output types, changed connections and counts at 0.2 and 1.8. |
+| Every activity comparison | Surviving differences against all legal moves before teaching and the other lessons in the pass. Use the per-connection weighting from `check_scale.mjs`. |
+| Capped activity | Share of active values at the cap and which capped cells were also active for the rival at the start of the pass. |
+
+| Check | Required result |
+| --- | --- |
+| Complete runs | Six completed manifests. Check board order, all 24 moves and labels, seven checkpoints and every legal score against the pinned packet. |
+| Equal starts | Starting scores match within each circuit. The current circuit matches the [saved baseline](../../../research/reports/fly-connections-memory-v1-2026-11-07/calibration-replay-2026-11-14/replay-files/valence-baseline/probe.json) on `Q04sIPQ5:13`, including f6e4 0.0038446924882009625 and b8d7 0.003851270070299506. |
+| Learning stays off | Connections stay fixed and scores match bit for bit at all seven checkpoints. |
+| Safe update size | Every lesson meets `0.5 × \|learning signal\| ≤ 1`. At saturation 1.5 the largest configured step is 0.65. |
+| Moves remain distinguishable | At least 99% of each move pair's difference survives capping during lessons. |
+
+Recompute each gap from the saved scores and verified safe captures.
+
+</details>
 
 ## Cutoffs for changing both settings together
 
 This comparison can decide whether the quieter, rescaled condition should advance. To tell which of the two changes helped would require a different comparison.
 
-The gap is the strongest rival's score minus the best safe capture's score. Closure after 24 lessons is `(starting gap − final gap) / starting gap`. A 100% closure ties the rival. The true-feedback advantage subtracts swapped closure from true closure. A board is eligible in a circuit when its initial gap is at least 100 times the tie tolerance, `1e-9 + 1e-7 × largest |score|`. Report raw scores, gap as a share of score range, rank and closure.
+The gap is how far the best safe capture trails its strongest rival. **Closure** is the share of that gap recovered after 24 lessons: `(starting gap − final gap) / starting gap`. At 100% the two moves tie. To count a board, its starting gap must be at least 100 times the tie tolerance, `1e-9 + 1e-7 × largest |score|`.
 
-Apply the first rule that matches:
+**Advantage** is true-feedback closure minus swapped-feedback closure. If true feedback closes 40% and swapped feedback closes 10%, the advantage is 30 points. Apply the decision rows in order. Show scores, gap as a share of the score range, rank and closure.
 
-1. **Inconclusive** if any check fails or fewer than two boards are eligible in both circuits.
-2. **Expand to 12 boards** if at least two boards eligible in both circuits meet all three cutoffs. In the new circuit true closure reaches 20%, its advantage over swapped reaches 20 points, and that advantage exceeds the current circuit's by at least 10 points.
-3. **Drop** if the new circuit's advantage is below 5 points on every board eligible for it.
-4. **Inconclusive** otherwise.
+| Outcome | Rule |
+| --- | --- |
+| Inconclusive, failed check | A required check failed. |
+| Inconclusive, too few shared boards | Fewer than two boards are eligible in both circuits. |
+| Expand to 12 boards | At least two boards eligible in both circuits meet three thresholds. In the quieter circuit, true feedback closes at least 20% of the gap and beats swapped feedback by at least 20 points. That advantage must exceed the current circuit’s by at least 10 points. |
+| Stop pursuing the quieter circuit | Its advantage is below 5 points on every board eligible for it. |
+| Inconclusive, between thresholds | The comparison meets both prerequisites and neither the expansion nor stopping rule. |
 
-Values within 1e-9 count as equal to a cutoff. The boundary example 0.19999999999994725 counts as 20%. Exactly five points does not drop. Expansion uses the first 12 in file order of the 13 unused development boards, with predeclared gates and an absent-pulse control.
+Values within 1e-9 count as equal to a cutoff. For example, 0.19999999999994725 counts as 20%. Exactly five points does not trigger stopping. For expansion, use the first 12 of the 13 unused development boards in file order. Declare the cutoffs and add a condition that gives the same lessons without sending teaching pulses.
 
-## Commands after approval
+## Run only after approval
 
 The [probe](../../../.codebase/scripts/neural-learning/probe-wide-learning-v3.mjs) checks the pinned packet, graph and configuration and refuses an existing output folder. The [shared rules](../../../.codebase/src/neural-learning/three-board-feedback-v1.mjs) hold the update, cap and verdict logic. Its [24 fixture tests](../../../.codebase/tests/neural-learning/three-board-feedback-v1.test.mjs) exercise the loop, exact cutoffs and incomplete runs.
+
+Run both circuits serially with correct, swapped and off feedback and save each in its own folder. Verify the manifests before running the decision script. Expansion requires a separate approval.
 
 ```sh
 node --max-old-space-size=512 .codebase/scripts/neural-learning/probe-wide-learning-v3.mjs --config runs/replay-calibration-inputs/calibration-config.json --circuit current --condition correct --out runs/three-board-feedback-2026-11-14/current-correct
 node .codebase/scripts/neural-learning/apply-three-board-rules-v1.mjs --runs runs/three-board-feedback-2026-11-14 --baseline research/reports/fly-connections-memory-v1-2026-11-07/calibration-replay-2026-11-14/replay-files/valence-baseline/probe.json --packet runs/replay-calibration-inputs/boards.jsonl --out runs/three-board-feedback-2026-11-14/decision.json
 ```
 
-Run each circuit with correct, swapped and off into its own folder before applying the rules. Keep runs serial. The plan estimates 814 passes per run, 4,884 in total, about 280 MiB per run and two hours serially. This retained runner uses a 512 MiB heap and has no duty pacing. Save the manifest with process ID, arguments, input hashes, dates and chapter. [Current status](../../current-status.md)
+The plan estimates 814 passes per run, 4,884 in total, about 280 MiB per run and two hours serially. This retained runner uses a 512 MiB heap and has no duty pacing. Save the manifest with process ID, arguments, input hashes, dates and chapter. [Current status](../../current-status.md)

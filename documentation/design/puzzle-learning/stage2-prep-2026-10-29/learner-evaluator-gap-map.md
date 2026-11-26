@@ -4,7 +4,7 @@ Replace engine scores with checked move outcomes in the Stage 2 learner. The sof
 
 ## Result and next step
 
-The map found missing evaluator exports, Stockfish-only branches, and unresolved encoder and sentinel bindings. Confirm the Stage 1 outcome-only registration first, then implement the ordered work list and run its offline checks.
+Two functions called by the Stage 2 factory are missing. `deriveStage2AcceptanceObservations` would collect the records needed to score each run. `evaluateStage2ReplicasAcceptance` would combine the per-run scores into a decision. The checkpoint selector exists separately. Confirm the Stage 1 registration before wiring in the evaluator and checking the four conditions offline.
 
 ## Supporting audit details
 

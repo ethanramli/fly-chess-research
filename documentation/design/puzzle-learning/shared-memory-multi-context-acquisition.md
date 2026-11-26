@@ -1,6 +1,6 @@
 # Shared-memory multi-context acquisition
 
-Teach several examples with one shared memory. Check each earlier choice after the later lessons. Advance to a dose comparison only if the earlier choices survive, restoring memory restores the choices and the changed boards meet the declared rule.
+Teach several examples with one shared memory. Check each earlier choice after the later lessons. Advance to a dose comparison only if the earlier choices survive, restoring memory restores the choices and the changed boards meet the declared rule. The runner presents one context at a time and gives the next context the memory left by the previous one.
 
 2026-10-07. Separate orchestration extension; no biological rule changes or graph outcome yet.
 

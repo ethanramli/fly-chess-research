@@ -1,43 +1,21 @@
-# Local event timing candidate
+# Volume 2, The Classroom: Does cue order set the direction of a local update?
 
-Keep this numerical rule disconnected from the learner. The same sustained rate must produce the same gain change when reported at different sampling intervals. A separate response component handles that rate. It still needs a [signed feedback-path and integration check](dopamine-response-components.md) before graph use.
+Use the numerical checks for discrete events. Confirm that putting the cue before or after the teaching signal changes the direction expected by the candidate rule. Keep it disconnected from the graph until the [rate-based component](dopamine-response-components.md) has checked a real signed feedback path.
 
-2026-10-09. Disconnected numerical engineering hypothesis. This implements neither a fly training run nor a validated biochemical receptor model. [Source/mapping evidence and historical cue coverage](../../../archive/early-development/research/reports/plasticity-timing-candidate-2026-10-09/README.md).
+## Inputs and examples
 
-The result can decide whether the isolated equation reproduces the expected order of strengthening and weakening. The graph still needs a separately approved comparison.
+Kenyon cells carry input activity. Dopamine neurons carry a teaching signal. A trace measures how much earlier activity can still affect the connection. Software fixtures clear traces between independent event pairs. A later cue in the graph may still inherit a trace.
 
-## Contract
+The step takes connection strength, earlier traces `x` and `y`, new input and dopamine events `k` and `d`, and time since the last event. It returns a new state. For example, if the decayed input trace is 0.5 and a dopamine event is 0.4, the weakening signal is 0.2 with no new input event.
 
-The pure [step function](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/.codebase/src/neural-learning/timing-plasticity-candidate.mjs) receives gain g, bounded KC/DAN traces x/y, bounded local phasic events k/d, elapsed model time and explicit configuration. No board, move, outcome, target weight, engine score or reward label enters it. It returns a new state without changing its inputs. Deriving phasic events from raw neural activity remains unimplemented: passing each tonic rate sample as another event would be a different and sampling-dependent mechanism.
+## Update
 
-For one event, first decay preceding traces:
+1. Decay the traces with `x0 = x * exp(-elapsed/tauKC)` and `y0 = y * exp(-elapsed/tauDAN)`.
+2. Add each event with `x1 = x0 + (1-x0)*k` and `y1 = y0 + (1-y0)*d`.
+3. Weaken by `d*x1`, strengthen by `k*y0`, and use the existing bounded integrator with eligibility 1 and event size eta.
 
-`x0 = x * exp(-elapsed/tauKC); y0 = y * exp(-elapsed/tauDAN)`
+The scalar fixture uses tau=1, eta=0.5 and bounds 0.2/1.8. The proposed gamma2 map names 122 existing connections for a later comparison. Model steps have no seconds calibration. [Archived function](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/.codebase/src/neural-learning/timing-plasticity-candidate.mjs) · [Source and fixture evidence](../../../archive/early-development/research/reports/plasticity-timing-candidate-2026-10-09/README.md)
 
-Then form bounded traces and local drives:
+## Before using graph activity
 
-`x1 = x0 + (1-x0)*k; y1 = y0 + (1-y0)*d`
-
-`depression = d*x1; potentiation = k*y0`
-
-Pass these drives through the existing bounded bidirectional integrator with eligibility=1 and integration interval eta (an event-dose coefficient, not elapsed physiological time). Thus coincidence from empty traces depresses, KC-before-DAN depresses and DAN-before-KC potentiates. Previous DAN trace can still interact with later overlapping events. These equations and their saturating traces are assistant engineering choices, not equations transcribed from Handler or a measured receptor pathway. They are deliberately registered as a hypothesis.
-
-Handler 2019 supports the qualitative ordering in gamma2, with detailed receptor evidence chiefly from gamma4. The proposed map includes only 122 already mapped gamma-KC/MBON12 edges. No source establishes these exact gains, rate constants, saturation law or gamma2 receptor kinetics. Numerical test tau=1, eta=0.5, bounds 0.2/1.8 are software choices; no simulation-step-to-seconds conversion is asserted. This module does not certify the anatomical map or configure a graph adapter.
-
-## What the tests establish
-
-Four deterministic scalar test groups check isolated pairing direction, coincidence, single-event neutrality, delay attenuation, reversible bounds, quiet-trace decay, residual-credit interference, JSON state/config roundtrip and rejection without input mutation. Repeated scalar pairs reset traces explicitly between independent fixture episodes; that assumption is **not** biological retention or learned episode segmentation. Tests expose that a fresh DAN event changes an old gain while its KC trace remains. No permanent learning lock, external protected weight copy or rollback is implemented.
-
-Serializing both state and configuration reproduces the next scalar transition. A production graph checkpoint must additionally bind schema, source/config identity, edge order, raw activity/event-extraction state, current episode and pending receipts; this module alone does not supply that contract.
-
-## Remaining path to the requested solution
-
-1. Define local activity-to-event conversion and an explicit timing model before connection to the graph. The teacher may schedule a declared cue/reinforcement experience, but must not provide k/d as hand-selected plasticity drives.
-2. Check whether actual finite-duration neural activity produces the source-supported ordering. Endpoint samples alone cannot establish it. Keep informative feedback and matched controls for authorized graph work.
-3. Compare the old versus timing rule under old versus gamma2 input pools on the same mask. The pool analysis found direct-coverage failures in the existing cues, so simultaneous changes would confound the result.
-4. Test interleaved cue coexistence, finite-budget reversal and residual-trace interference while learning stays available. Add a source-supported stabilization process only if those failures require one. Slower adaptation alone is not retention, and this event-pair mechanism has no endogenous prediction-error stopping rule.
-5. Require useful all-legal choices and untouched counterfactual/family transfer. This scalar module is not evidence that those gates pass.
-
-The explicit no-training instruction remains in force. No prospective learner simulation or graph dynamics were run to implement this module. Frozen v4 sources/protocols remain preserved; no existing learner imports the new module.
-
-2026-10-09 integration correction: naive rate-sample events fail the [sampling counterexample and source follow-up](dopamine-response-components.md). Keep this module disconnected; a rate-compatible signal component is being investigated.
+Define when a sustained rate counts as an event. The old sample-by-sample rule changed the result when the sampling frequency changed. Compare input coverage separately from timing. A later event can change an earlier connection while a trace survives, so test retention as well as whether a new answer can be learned. Any new graph run requires approval.

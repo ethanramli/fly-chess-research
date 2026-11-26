@@ -4,7 +4,7 @@ Save the original game and the changed board as separate records. Check the exac
 
 ## Result and next step
 
-The runtime branch exists, but the current binder cannot reach it and the four-stratum data gate is unmet. Build the separate source/task panel binding, complete the independent audit, and keep the final split sealed.
+The collector can read a hypothetical board, but the production Stage 1 panel binder still requires its source game to reproduce it. Extend the binder to accept a source record and a separate task board. The independent preparation audit must then replay source and task histories, inspect every action proof and confirm disjoint families. Keep the final split sealed.
 
 ## Supporting audit details
 

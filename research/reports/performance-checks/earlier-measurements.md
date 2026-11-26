@@ -1,34 +1,50 @@
 # Earlier runtime measurements
 
-Caching repeated work cut one 32-candidate fixture from 46.93 s to 22.90 s. The saved comparisons below give the exact workload and conditions for each timing or memory measurement.
-[Main report](README.md) · [Operational timeline](../../../documentation/history.md)
+Caching repeated work cut one 32-candidate fixture from 46.93 s to 22.90 s. Saving state faster helped some workloads, but the longer comparison missed its 45% target. These timings apply to the named jobs. Wall time includes waiting. CPU time counts active work. RSS is process memory in RAM. [Main report](README.md)
 
-Go to [cache reuse](#2026-10-07-assessment-cache), [iteration latency](#2026-10-07-learning-iteration-latency), [audit memory](#2026-10-19-g0-audit-memory-guard) or [WebAssembly](#webassembly-and-runtime-measurements).
+| Workload | Before and after | What the comparison shows |
+| --- | --- | --- |
+| [Same 24 lessons](#timing-the-same-24-lessons) | 913.8016641 s to 282.1271928 s before setup and warmup | The elapsed reduction applies to those lessons. |
+| [One search fixture](#reusing-evaluations-in-search) | 129 to 65 graph presentations, 46.93 s to 22.90 s elapsed | Saving repeated evaluations reduced graph work. |
+| [One lesson cycle](#timing-one-complete-lesson) | 60,253.05 ms to 45,661.48 ms elapsed | The same fixture finished in less time. |
+| [Saving state during training](#saving-state-during-training) | Median save time in 240 roundtrips fell from 257.730 ms to 28.764 ms. The longer 1,050-presentation run measured a 42.2% pooled reduction. | Saving alone became much faster. The longer run missed the reduction target and had a known late search disturbance. |
+| [Watching live jobs](#progress-and-memory-watches) | Checkpoint counts, elapsed watches and samples of available memory | These record progress during jobs. Use the complete comparisons above to judge speed. |
 
-## Measurements recovered from the old status record
+## Timing the same 24 lessons
+
+These are full elapsed-time totals for the same 24 lessons. The first pair excludes setup and warmup; the second pair includes them. The percentages are reductions in elapsed seconds, not CPU-time reductions.
 
 - For the same 24 lessons, the baseline took 913.8016641 s and the candidate took 282.1271928 s, a 69.12599% reduction. With setup and warmup the same benchmark took 987.2199233 s and 327.6996793 s, a 66.80581% reduction. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/current-status-history-through-2026-10-30.md#L1036)
 
-## 2026-10-07 assessment cache
+## Reusing evaluations in search
+
+One matched full-graph benchmark on one 32-candidate fixture. Presentations are counts; wall and CPU values are seconds. Both rows test the same fixture, so this establishes local reuse-time behavior, not playing strength.
 
 - Matched full-graph benchmark on one 32-candidate fixture: the uncached run used 129 presentations, 46.93 s wall time, and 24.23 s CPU time. The cached run used 65 presentations, 22.90 s wall time, and 11.89 s CPU time. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-07-assessment-cache.md#L7)
 - It saves 32 presentations and 10.10 s across the assessment and search sequence, while preserving the same policy, traces, and verified-failure choice. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-07-assessment-cache.md#L11)
 
-## 2026-10-07 learning iteration latency
+## Timing one complete lesson
+
+One complete lesson cycle on a matched fixture. Wall and CPU values are milliseconds; the percentages compare the two cycle totals. This is one fixture, not a full curriculum.
 
 - The baseline cycle was 60,253.05 ms wall and 30,296 ms CPU. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-07-learning-iteration-latency.md#L5)
 - The cycle measured 45,661.48 ms wall and 23,640 ms CPU, a 24.2% wall and 22.0% CPU reduction on this one fixture. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-07-learning-iteration-latency.md#L7)
 
-## 2026-10-10 checkpoint sync repair
+## Timing the adopted WebAssembly code
 
-- Independent review clarification: the 19.13-40.18% range applies to adopted WASM only. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-10-checkpoint-sync-repair.md#L22)
+- Independent review clarification: the 19.13-40.18% range applies only to the adopted WebAssembly path. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-10-checkpoint-sync-repair.md#L22)
 
-## 2026-10-19 g0 audit memory guard
+## Checking memory before the reversal audit
 
 - Initial sandboxed process inspection was denied. The same Python status action succeeded with elevation. `plan audit` then found no competing graph work, all four pins matching and about 8.9 GiB free memory. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-19-g0-audit-memory-guard.md#L5)
 - Second, shuffle histories are not a stable nuisance baseline: retained shuffle results were 7/4/4 and reset 5/5/3 across the three pre-frozen seeds. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-19-g0-audit-memory-guard.md#L77)
 
-## 2026-10-19 training latency
+## Saving state during training
+
+Separate the cost of writing and reading state from the total time for a lesson. A faster save can still leave the full workload over its time limit.
+
+<details>
+<summary>Open the save and read comparisons, longer runs and diagnostic measurements</summary>
 
 - Candidate peak RSS 119.19 MiB. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-19-training-latency.md#L26)
 - Binary output with Brotli cut the time to publish the saved state by 74.38% in this component. Reading it back took 76.98 ms. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-19-training-latency.md#L30)
@@ -95,8 +111,29 @@ Go to [cache reuse](#2026-10-07-assessment-cache), [iteration latency](#2026-10-
 - The predeclared historical 69.1259927% plus/minus 5-point band fails. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-19-training-latency.md#L396)
 - Cold process reductions 56.75–58.47%. neural-forward-only reductions 9.96–16.93%. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-19-training-latency.md#L398)
 
-## WebAssembly and runtime measurements
+</details>
+
+## WebAssembly measurements
+
+These rows compare runtime fixtures or report runtime metadata. They do not measure learning or playing strength.
 
 - The first accumulate-by-row candidate used 112.67 MiB at peak. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/literature/source-solution-register.md#L287)
 - Warmed fixture medians fell 11.25–23.18%. Peak resident memory was 135.39 MiB for the candidate and 142.246 MiB for the loader-free HTTP application. The candidate and production regression passed 221/221 checks. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/literature/source-solution-register.md#L291)
 - The runtime comparison started from Node 22.23.2 and V8 12.4.254.21. The official portable Node 26.12.0 listed V8 14.6.202.34. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/literature/source-solution-register.md#L369)
+
+## Progress and memory watches
+
+These observations helped the team tell whether an old process was still advancing. They are progress and resource watches, not matched runtime comparisons or learner outcomes. Receipt counts and checkpoint pairs are progress units; GiB and MiB values are point-in-time memory samples; CPU seconds are watch samples. The source links give each exact timestamp and process identity. Use terminal run and audit records for completion.
+
+
+| Date and job | Context-only watch values | What this row establishes |
+| --- | --- | --- |
+| October 19, independent audit | Receipt counts of 1,000/14,161, 1,500/14,161, 2,000/14,161, 2,500/14,161, 3,000/14,161, 3,500/14,161, 5,000/14,161 and 5,500/14,161. One log writes 1500/14161. Free-memory samples included 7.7, 7.9, 8.0 and 5.8 GiB. | Progress and memory watch only; it does not compare runtime. [Audit watch](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-19-g0-audit-memory-guard.md#L29) |
+| October 21–22, curriculum progress | The run advanced through checkpoints 014868/014871, 021006/10501 and 025902/12949. The first pair identifies two checkpoint directories. The other pairs give a checkpoint and its receipt count. | Checkpoint progress only; it does not compare workloads. [Handoff receipts](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/handoffs/curriculum-reasoning-state-history-2026-10-23-before-state-cue-v2.md#L537) · [October 22 log](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-22-babysit-integration.md) |
+| October 21–22, curriculum memory | Process working-set samples included 149.3, 161.4, 168.3, 170.4, 173.7, 175.5, 176.8, 177.8, 178.2, 178.6, 180.3, 182.7, 183.8, 186.1, 188.1, 190.2, 191.4 and 194.4 MiB. Free-memory samples included 4523.9, 4576.6, 4631.1, 4657.1, 4692.9, 4808.6, 4898.1, 4969.4, 5636.9, 5638.3, 6223.4, 6226.7, 6481.8, 6566.1, 7696.1 and 8711.5 MiB. | Point-in-time memory context only; it does not establish a memory limit or speed result. [Handoff watches](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/handoffs/curriculum-reasoning-state-history-2026-10-23-before-state-cue-v2.md#L498) · [Run journal](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-21-curriculum-execution.md) |
+| October 21, source curator | Working-set samples included 71.4, 80.3, 81.4, 82.6, 93.4, 98.3 and 101.8 MiB. One running sample gave 632.45 CPU seconds with no published manifest. | An incomplete watch sample; it does not establish completed runtime or output. [Handoff watches](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/handoffs/curriculum-reasoning-state-history-2026-10-23-before-state-cue-v2.md#L523) · [Run journal](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-21-curriculum-execution.md#L89) |
+
+## Two lasting lessons from older timings
+
+- A resumed Adam invocation used 104.05 CPU seconds across 223.44 seconds of wall time. It averaged approximately 47% of one core and reached 172.05 MiB resident memory. Count only the observed resumed segment. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/archive/2026-10-06-root-readme-before-cleanup.md#L156)
+- A laptop sleep lasting 5,313.85 s stopped process CPU time at 3,519.7 s. The wall clock could count the 88.6 min sleep as part of a single forward pass. Record CPU and elapsed time separately when evaluating an interrupted run. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/journal/experiments/2026-10-30-audit-stall-after-laptop-sleep.md#L9)

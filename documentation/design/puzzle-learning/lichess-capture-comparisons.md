@@ -2,7 +2,7 @@
 
 Use a Lichess puzzle as a candidate board. Recover its game history and prove the consequences of all legal moves. Keep related boards in the same data split. Only certified rows with complete source and history records can enter a learner registration.
 
-22 October 2026. Training-data work, not a qualified receiver, trained chess model or reasoning result.
+The 22 October 2026 lesson audit checked all 44 training histories and their legal move outcomes. The next gates cover disjoint board families and whether the proposed receiver can deliver and record the same verified lesson across controls.
 
 ## Why the first audited corpus is insufficient
 

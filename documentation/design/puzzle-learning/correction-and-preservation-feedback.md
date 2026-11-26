@@ -4,7 +4,7 @@ Teach a move the model currently gets wrong and keep one it already gets right a
 
 2026-10-08. Prepared next condition after the complete bound-ray development comparison. This changes teacher experience selection, not the local learning rule or readout. Schedule artifacts exist; no graph result or new acceptance claim.
 
-## Evidence motivating selection
+## What the earlier screen showed
 
 The frozen 16-event pass leaves both encoders at 4/8 training choices. Relational-v3 informative validation loses one correct panel. Bound-ray informative repairs two validation choices and loses two others, remaining 2/4. Higher mean margin therefore does not establish useful retained improvement. Existing uniform teaching reviews every candidate regardless of whether the current decision needs correction or protection.
 
@@ -26,7 +26,7 @@ Use the pinned `correction-preservation-schedules-v2/schedules.json` and manifes
 
 Before execution, freeze and hash the runner, independent auditor, recovery checks, schedule, certificate identities, initial state, seed and resource bounds. Require exact event receipts, matched exposure, unchanged fixed-state hashes, pending-receipt recovery and an independent replay. Do not run this protocol until those checks are frozen and hash-pinned.
 
-## Required comparison before graph launch
+## Proposed comparison and approval before launch
 
 The original [v1 schedule](../../../archive/early-development/research/data/correction-preservation-schedules-v1/manifest.json) is preserved. Its comparison arm matches positive/negative counts but not action counts: a1a4 appears three times and e1e5 once. It should not be used to attribute effects to targeted context selection. The corrected [v2 schedule](../../../archive/early-development/research/data/correction-preservation-schedules-v2/manifest.json) keeps the selected tr-06/tr-03 lessons and uses a score-blind tr-05/tr-02 pair with identical move-by-outcome counts, order and number of contexts. Both artifacts recheck the frozen baseline provenance and event certificates. V2 remains schedule preparation only; a frozen protocol, archived runner, independent fresh-graph auditor and recovery validation are still required before launch.
 

@@ -36,9 +36,22 @@ Masks `0` and `63` must reproduce existing Rev and restore-shared receipts withi
 
 The separate engineered-memory unfamiliar-concept-combination route remains available for the primary reasoning aim without requiring biological repair. Neither the `64` masks nor perfect familiar recall supplies that reasoning evidence. Stronger proof work needs existing per-cell receipts, a fixed-feature readout feasibility analysis, or a certified reachable-state invariant; no such global theorem is established here.
 
+## What changed in the six connections
+
+All six connections were stronger after reversal than after the delay. Strength here is the model’s unitless gain. The table lists two training checkpoints, the delayed check and the check after the assigned answer changed. Only the six restored connections are shown. The [generated table](cell-table.txt) also gives the exact cell identities, edge indices, signs and retained contacts.
+
+| Connection slot | Training check 2 | Training check 3 | After delay | After reversal |
+| --- | ---: | ---: | ---: | ---: |
+| 87 | 0.200010984 | 0.200000062 | 0.241815032 | 0.819550051 |
+| 88 | 0.200014247 | 0.200000055 | 0.211331028 | 0.846728415 |
+| 111 | 0.200000009 | 0.200000000 | 0.213149141 | 0.883504709 |
+| 194 | 0.200014954 | 0.200000051 | 0.244217364 | 0.831901151 |
+| 591 | 0.200000005 | 0.200000000 | 0.236223416 | 0.880535803 |
+| 794 | 0.200000004 | 0.200000000 | 0.208967790 | 0.898293722 |
+
 ## Files
 
 - Plan and source scope: [memory-interference-diagnosis report](../memory-interference-diagnosis-2026-11-01/README.md) and [primary-source ledger](sources.md)
 - Code: [cell extraction](extract-cells.mjs), [certificate checker](check-certificate.mjs), [limit verifier](verify-limits.py)
-- Evidence: [cell table](cell-table.md), [cell evidence](cell-evidence.json), [proof certificate](proof-certificate.json), [independent check receipt](independent-check.json), [verification](verification.json)
+- Evidence: [generated cell table](cell-table.txt), [cell evidence](cell-evidence.json), [proof certificate](proof-certificate.json), [independent check receipt](independent-check.json), [verification](verification.json). The verification record gives the original Markdown path and checksum. [Original generated table](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/reports/interference-limits-2026-11-02/cell-table.md)
 - Raw results: `runs/memory-retention-2026-11-01/` is on this laptop only; the report reads its saved frames and result files without rerunning neural propagation.

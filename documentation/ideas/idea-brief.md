@@ -1,6 +1,6 @@
 # Idea brief: Strategic evaluation in a connectome-constrained model
 
-For the current question, read [the approved research goal](../design/research-goals/scientific-contribution.md). It asks whether the model can learn from consequences and use that learning on unfamiliar boards. This brief preserves the older score-sheet proposal from 2026-09-28. The direction changed on 2026-10-10.
+Historical proposal from 2026-09-28. It tested teaching a chess position score sheet. The question changed on 2026-10-10. The [approved restart plan](../design/research-goals/restart-plan-2026-10-30.md) now tests learning from verified consequences on unfamiliar boards.
 
 ## Historical central question
 

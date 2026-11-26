@@ -1,14 +1,14 @@
-# Gamma4 plasticity prototype
+# Volume 2, The Classroom: Does cue order change connection strength?
 
-Test a local rule that changes the strength of existing connections. Compare the choices after useful feedback, no feedback and shuffled feedback. Reserve the gamma4 candidate for this reduced comparison until matched tests establish that it can learn and change a choice. [Related results](../../../research/reports/puzzle-memory-diagnostics/README.md)
+Ran on 2026-09-30. Result: [gamma4 conditioning record](../../../archive/early-development/research/reports/gamma4-conditioning-2026-09-30/report.json).
 
-**Chapter/question:** Volume 2, *The Classroom*: does the mapped gamma4 candidate produce timing-dependent local association and reversal? **Status:** completed reduced simulation; it is not a biochemical fly model or chess learner.
+Change the order of the cue and the dopamine feedback. Compare how much the output cell responds to each cue. This tests the simulated rule in the gamma4 compartment of the learning circuit.
 
 ## Mechanism and conditions
 
 Map right-side gamma Kenyon cells, right PAM08 neurons and the MBON05 output neuron with its cell body on the left, receiving signals from the right. The pinned graph contains 1,056 eligible positive KC-to-MBON edges, 1,056 KCs and 22 PAM08 neurons. Graph hash: `4d63295f5e0d9b9ca7b4cf7802f975c2fc9fad87f29ee451305ccab5de02abe2`.
 
-For KC signal `c`, dopamine `d`, KC trace `e` and DAN trace `q`, use:
+`c` is current input-cell activity and `e` is the fading trace of earlier input activity. `d` is current dopamine activity and `q` is its fading trace. The first term strengthens the connection and the second weakens it.
 
 ```text
 gain += eta * [c*q*(maxGain-gain) - d*(e+c)*(gain-minGain)]

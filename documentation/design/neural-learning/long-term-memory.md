@@ -2,7 +2,7 @@
 
 Ran on 2026-11-01. Result: [Long-term memory report](../../../research/reports/long-term-memory/README.md).
 
-Give the same memory lookup to two players. Add the circuit’s score to one and test whether it keeps every taught answer after a delay and still changes the one answer whose outcome changes. All four score margins must stay positive for their taught answers.
+Give two players the same memory lookup. Add the circuit’s score to one of them. Test all four answers after a delay and again after teaching a changed answer. A positive gap means the taught answer scores above its rival. Require a positive gap for all four. The report records the single-seed outcome and limits on its use.
 
 ## Conditions and feedback
 

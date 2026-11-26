@@ -1,16 +1,16 @@
 # Long-term memory: causal diagnosis and mechanism decision
 
-2026-11-01. Active memory-only goal. The researcher's current instruction authorizes focused primary-source research, necessary implementation/checks and bounded serial memory experiments; it supersedes the proposal-only authority recorded in the earlier [scoping report](../long-term-memory/README.md). No outside AI provider is authorized to receive unpublished material. No chess training or accepted biological memory rule is claimed.
-
 ## Result
 
 The problem was interference: after reversal learning, one older association was lost. The observed change was tied to six strongly co-active synapses. Restoring their saved states recovered item 3, but harmed the reversed item, so it is not a biological repair. The common-rest explanation was insufficient, and the full memory goal remains unmet.
 
 ## What was tested
 
+The researcher authorized a bounded memory diagnosis on 2026-11-01. That authorization covered the saved comparison described below. [Earlier scope](../long-term-memory/README.md)
+
 The work tested saved observations and frozen state. It did not train chess or install a memory rule. It compared original scores with scores corrected using the current resting response, replayed 168 reversal observations, and ran 54 frozen-memory graph passes. The activity result used 2,016 edge observations. The first audit exceeded its 300-second bound; the v2 audit kept the same assertions and finished in 108.41 seconds at 245.18 MiB peak RSS.
 
-The two requested starting reports were read first. An authoritative process inspection found no live graph learner. The existing action status reports the recovery handle's PID as missing, while its complete manifest, six-seed/four-arm summary and completion artifact exist. Do not restart that experiment. The source's independent local-frame replay is being run through its registered `audit` action before the existing [27-pass frozen-memory diagnostic](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/reports/memory-retention-continuation-2026-11-01/readout-interference-diagnostic.md) is eligible.
+The recovery run had finished. Its complete manifest, six-seed/four-arm summary and completion artifact established the terminal state. The saved local-frame replay supported the [27-pass frozen-memory diagnostic](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/reports/memory-retention-continuation-2026-11-01/readout-interference-diagnostic.md).
 
 The completed development summary passes its original pooled R1-R5 marks. This does not establish joint success for every item: seed 4102 loses an unrelated old association after reversal. The original R5 reports `absentUnchanged: false` but does not include that field in its pass expression. Preserve that gate and expose this limitation; do not retroactively tighten it or treat absent-feedback stability as established.
 

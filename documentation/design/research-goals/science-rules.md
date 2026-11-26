@@ -1,5 +1,7 @@
 # Rules for FlyChess experiments
 
+Before designing a test, name its volume and chapter, what changes, the matched controls and what would count as success. Use [current status](../../current-status.md) for the active test and approvals.
+
 **Could a simple organism achieve reasoning?** The researcher confirmed the question on 2026-10-10. Start with puzzles on a laptop. Test whether a model built from the fruit fly's wiring learns from independently verified consequences, uses that learning on unfamiliar boards, and changes its choice when the consequence changes. General reasoning across domains and cognition in a living fly would require different evidence.
 
 Get one puzzle-and-feedback learning round working before optimizing latency, then scale. The longer-term playing target is 2000 Elo with an evaluation and style learned by the model. Position-strength calibration, snapshot tracking and pondering have accepted designs. Elo measures playing strength. A fair, predefined human comparison can support a performance claim. Transfer still needs a causal test. Both symbolic input encoders bypass the modeled eyes. Natural visual perception remains to be built. [Feedback direction](feedback-learning.md) · [Scientific contribution](scientific-contribution.md) · [Five-volume series](five-volume-series.md) · [Current status](../../current-status.md)

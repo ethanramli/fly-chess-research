@@ -1,6 +1,6 @@
 # Additional researcher dossiers — 2026-10-04
 
-All 14 new individual emails were sent on 2026-10-04 after Ethan renewed his instruction and the contacts and research were rechecked. Gmail Sent matched each recipient, subject and body. [Send log](sent-2026-10-04-expansion.md)
+Use these 14 dossiers to find research on how learned choices change or survive later practice. All 14 individualized emails were sent on 2026-10-04 under Ethan’s renewed instruction. Gmail Sent matched each recipient, subject and body. [Send log and exact records](sent-2026-10-04-expansion.md)
 
 The team first prepared 14 dossiers and local drafts, bringing the 56-person collection to **70 dossiers total**. Gmail work followed that preparation. The earlier 56 contacts keep their original direct or forwarding status.
 

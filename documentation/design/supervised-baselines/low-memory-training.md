@@ -22,7 +22,7 @@ For the subsequent request for an algorithmic breakthrough in CPU cost, see [the
 
 The audited upstream default uses batch size 256, two data workers, AdamW, and a GPU. Its sparse implementation already avoids dense adjacency gradients; merely proposing sparse storage would not be a new solution. Its gather fallback can still create large edge-chunk-by-batch intermediates. See the pinned [configuration](https://github.com/cesp99/fly-chess/blob/3c83567dfb6fa71cecc1556c75f17c8bb38fd5cf/configs/default.yaml) and [sparse backward implementation](https://github.com/cesp99/fly-chess/blob/3c83567dfb6fa71cecc1556c75f17c8bb38fd5cf/flychess/model/spmm.py).
 
-For N=134,209, T=8 and B=256, just one float32 N-by-B state at each step is about 1.02 GiB. Saving both states and nonlinear activations doubles that before gradients, optimizer state, temporary gathers, or data loading. By contrast, with one position, all T+1 states plus T activations cost about 8.7 MiB.
+For N=134,209, T=8 and B=256, just one float32 state at each step totals 134,209 × 8 × 256 × 4 bytes, about 1.02 GiB. Saving both states and nonlinear activations doubles that before gradients, optimizer state, temporary gathers, or data loading. By contrast, with one position, all T+1 states plus T activations cost about 8.7 MiB.
 
 Reducing the number of trainable parameters alone does not eliminate the cost of propagating activity through the graph. Low-rank adapters, local learning, or gradient-free perturbations need a measured compute case; they are not automatic fixes.
 

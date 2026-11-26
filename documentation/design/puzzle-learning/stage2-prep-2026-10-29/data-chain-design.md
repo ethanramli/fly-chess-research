@@ -4,7 +4,12 @@ Build four kinds of board about check and mate. Prove every move’s task outcom
 
 ## Result and next step
 
-No Stage 2 data chain has run. The open decisions are the overall threshold and non-mate Lichess themes. Resolve those decisions, then implement the missing verifier and run the audit before any registration.
+No Stage 2 data chain has run. Two decisions block the verifier and audit.
+
+- The researcher must choose the overall threshold. The existing Stage 1 value is a reference only.
+- Verify which Lichess themes can supply non-mate boards. Build separate templates for categories those themes do not cover.
+
+Finish the verifier and audit before registration.
 
 ## Supporting audit details
 

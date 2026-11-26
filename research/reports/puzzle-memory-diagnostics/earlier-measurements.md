@@ -1,6 +1,6 @@
 # Earlier memory and learning measurements
 
-Before their own lesson, unfamiliar probe boards gave 24/30 correct move signs under the alpha-lobe score. The simple comparison gave 9/30. The later records track when that apparent gain failed to carry over to new boards or survive other practice.
+Before their own lesson, unfamiliar probe boards gave 24/30 correct move signs under the alpha-lobe score. The simple comparison gave 9/30. The alpha lobe is a branch of the fly’s learning circuit. Its score assigned each move a positive or negative sign. The later records track when that apparent gain failed to carry over to new boards or survive other practice.
 [Main report](README.md) · [Operational timeline](../../../documentation/history.md)
 
 Open the [main finding and limits](README.md#result) before using these details. See the [teaching checks](#training-and-evaluation-records), [first associations](#acquisition-and-changes-to-a-learned-answer) and [proposed tests](#estimates-and-proposed-comparisons).
@@ -8,6 +8,9 @@ Open the [main finding and limits](README.md#result) before using these details.
 ## Training and evaluation records
 
 Use these measurements to check which learning and control comparisons actually changed the model’s choice.
+
+<details>
+<summary>Open the exact learning and control measurements</summary>
 
 ### Measurements recovered from the old status record
 - Alpha-only choices match the full readout (64/69 against 62/69 at first look), so the restrained pair adds nothing useful on training data. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/current-status-history-through-2026-10-30.md#L9)
@@ -59,9 +62,14 @@ Use these measurements to check which learning and control comparisons actually 
 ### Fix goal prompt 2026-10 24
 - Measured cause candidate: under `public-action-relative-cue-v1` the Stockfish value pulse's child-position cue (`state:` tokens) shares only 2.63 of 15.4 cells with the chosen move's own cue (`research/reports/stage1-learnability-diagnostics-2026-10-24/state-action-overlap.mjs`). [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/handoffs/fix-goal-prompt-2026-10-24.md#L88)
 
+</details>
+
 ## Acquisition and changes to a learned answer
 
 These early association checks show whether feedback put the correct cue first when the assigned answer changed.
+
+<details>
+<summary>Open the acquisition and reversal comparisons</summary>
 
 ### Gamma4 association tests
 - Acquisition sign test: 3 positive, 3 tied, p=0.125. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/design/neural-learning/gamma4-association-tests.md#L53)
@@ -77,9 +85,14 @@ These early association checks show whether feedback put the correct cue first w
 - Retargeting closes 15.4% of [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/handoffs/plasticity-repair.md#L7)
 - the strongest-competitor gap versus 10.3% for equal-dose fixed targeting. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/handoffs/plasticity-repair.md#L8)
 
+</details>
+
 ## Estimates and proposed comparisons
 
-Treat estimates and planned settings as design inputs. The source records identify the assumptions.
+These are proposed tests and memory estimates. The sections above contain observed results. A gate is a written rule that decides whether the next test can start. The older bound-ray input highlighted pieces aligned in one direction.
+
+<details>
+<summary>Open only the proposed settings and resource estimates</summary>
 
 ### Memory v3 review proposal 2026-11 04
 - One uniformly random choice per position would yield 4.81 positive events on average. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/design/neural-learning/memory-v3-review-proposal-2026-11-04.md#L44)
@@ -98,3 +111,5 @@ Treat estimates and planned settings as design inputs. The source records identi
 
 ### Next checkpoint
 - Measured so far: about 0.46 s per pass with 6 parallel workers, so the full run as designed would take about 17 h. [Source](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/documentation/next-checkpoint.md#L160)
+
+</details>
