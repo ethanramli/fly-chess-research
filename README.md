@@ -14,7 +14,7 @@ npm run fetch:graph
 npm run play
 ```
 
-Open the address printed by the server, usually `http://127.0.0.1:4173`. The demo uses the untrained model to score one move ahead. Run `npm test` to test the software. Research runs follow their approved plans and registrations. [Code guide](.codebase/README.md) · [Research instructions](AGENTS.md)
+Open the address printed by the server, usually `http://127.0.0.1:4173`. The demo uses the untrained model to score one move ahead. Run `npm test` to test the software. See the [check guide](.github/scripts/README.md) for repository validation. Research runs follow their approved plans and registrations. [Code guide](.codebase/README.md) · [Research instructions](AGENTS.md)
 
 ## Repository map
 
@@ -30,5 +30,3 @@ Open the address printed by the server, usually `http://127.0.0.1:4173`. The dem
 | [`.github/`](.github/) | [Repository checks](.github/scripts/README.md) and their [workflow](.github/workflows/checks.yml). |
 | [`.vscode/`](.vscode/) | Editor settings for large changes. |
 <!-- /directory-map -->
-
-`archive/` holds the work from before the restart.

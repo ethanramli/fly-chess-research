@@ -129,15 +129,19 @@ class NavigationRules(FixtureRepository):
 
 
 class NumberRetention(FixtureRepository):
+
+    def test_grouped_number_next_to_word_is_read_whole(self):
+        self.assertEqual(NUMBERS.NUMBER.findall("Recovery took4,776.95 seconds."), ["4,776.95"])
+
     def test_number_is_removed_or_retained(self):
-        self.write("research/report.md", "Measured accuracy was 0.71 (26%). Audited 2,000/14,161 records.\n")
+        self.write("research/report.md", "Measured accuracy was 0.71 (26%). Audited 2,000/14,161 records. Recovery took4,776.95 seconds.\n")
         self.git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.com", "-c", "commit.gpgsign=false", "commit", "-qm", "Baseline")
         self.write("research/report.md", "An unrelated accuracy was 0.712 (126%) on 2,001/14,161 records.\n")
         with patch.object(NUMBERS, "ROOT", self.root), patch(
             "sys.argv", ["check-numbers-kept.py", "--base", "HEAD"]
         ):
             self.assertEqual(NUMBERS.main(), 1)
-            self.write("documentation/history.md", "The earlier result was 0.71 and 26%. Audited 2,000/14,161 records.\n")
+            self.write("documentation/history.md", "The earlier result was 0.71 and 26%. Audited 2,000/14,161 records. Recovery took 4,776.95 seconds.\n")
             self.assertEqual(NUMBERS.main(), 0)
 
 

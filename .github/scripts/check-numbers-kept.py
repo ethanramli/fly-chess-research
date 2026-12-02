@@ -13,7 +13,11 @@ from pathlib import Path
 
 ROOTS = ("research/", "documentation/")
 INTEGER = r"(?:\d{1,3}(?:,\d{3})+|\d+)"
-NUMBER = re.compile(rf"(?<![\w.])(?:{INTEGER}(?:\.\d+)+%?|{INTEGER}%|{INTEGER}/{INTEGER})(?!\w|[.,]\d)")
+NUMBER = re.compile(
+    # Accept a grouped number attached to a word in old notes, but never match its tail.
+    r"(?<![\d.])(?<!\d,)(?:(?<!\w)|(?=\d{1,3},\d{3}))"
+    rf"(?:{INTEGER}(?:\.\d+)+%?|{INTEGER}%|{INTEGER}/{INTEGER})(?!\w|[.,]\d)"
+)
 
 
 def git(*args: str) -> str:
