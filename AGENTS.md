@@ -2,6 +2,19 @@
 
 FlyChess tests whether a computer model built from a fruit fly's wiring can learn from verified chess consequences and use the learning on unfamiliar boards. The approved restart plan governs the input and feedback rules. The five-volume series is **Can a Fly Play Chess?** The researcher defines reasoning as “being able to apply many unrelated concepts to solve an unfamiliar problem.” Name the volume and chapter before proposing research. [Restart plan](documentation/design/research-goals/restart-plan-2026-10-30.md) · [Chapter plans](research/literature/writings/README.md)
 
+## TEMPORARY: researcher away, 2026-12-05 to 2026-12-09 15:00
+
+Remove this section when the researcher returns on Wednesday 2026-12-09.
+
+The researcher said on 2026-12-05: “if you achieve it, fine. if you dont. dont stop, dont ask. find a way. research, find novel solutions, poke at random angles.”
+
+- **Goal.** Solve memory (Volume 2, chapters 3 and 5) all the way through chess. The researcher approved the whole queue: the final test on fresh seeds, the all-285-PN limit run, how many ideas fit, the pinned Stage A test, then Stage B chess. When something fails, diagnose it and try new angles. Do not stop to wait.
+- **Decide alone.** Do not ask the researcher anything. Write each experiment's rules before it runs, and judge in-scope work with the Science Review skill. If a result would change the research direction, record the decision and its reasons in [history](documentation/history.md) and keep going.
+- **Skills, always on.** Use Science Review for judgement, Problem Solving deep in thought (Solo) for every diagnosis or design, Please No More Slop for every document, Ponytail for any code, and README Maestro for gardening. Haiku agents write the code, at most 4 at once.
+- **Laptop.** It stays plugged in the whole time, and all 8 CPUs may be used. Hold the battery at 60% with `C:\Users\ethan\battery-watch\hold60.ps1` (restart it after a reboot). Watch battery health in `C:\Users\ethan\battery-watch\battery-log.csv`, which logs every 30 minutes, and in its daily battery reports. Lower the load if the laptop runs hot or charge behaves oddly. Launch long runs detached, with a manifest.
+- **Push checkpoints to GitHub.** The researcher said: “routinely push to github btw, thats another rule. i wil lbe able to check ur latest checkpoints from there. thast teh only sort of communication you will get from me.” Commit and push to `main` after each result and at least every few hours. Keep the [checkpoint report](research/reports/sparse-consolidating-memory/README.md) current, since `runs/` is not tracked. Run the checks before each push.
+- **Live state.** The memory results log is `runs/sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/capacity-results-2026-11-29.md`. The final-test queue is `final-test-queue.ps1` in the same folder.
+
 ## Repository rules
 
 | Rule | Check |

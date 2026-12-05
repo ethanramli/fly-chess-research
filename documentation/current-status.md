@@ -1,6 +1,6 @@
 # Current status
 
-**2026-11-25.** Graph work is paused while the researcher decides how to handle the Fly Connections Memory result and the proposed next tests.
+**2026-12-05.** Sparse consolidating memory (Volume 2, chapters 3 and 5). Taught one lesson at a time on the real KC-to-MBON wiring, with ideas drawn from the 223 input cells that make at least 200 Kenyon cell synapses, both tuning seeds pass every limit through the delay. The lowest of 50 ideas at the end is 0.950 and 0.958. The final test on fresh seeds 21 to 25 started at 18:49, with its rules fixed beforehand. The researcher is away until 2026-12-09 and approved the full queue through chess. [Checkpoint report](../research/reports/sparse-consolidating-memory/README.md) · [Plan](design/neural-learning/sparse-consolidating-memory.md#finding-35) · [History](history.md#frozen-label-replay)
 
 ## Last result
 
@@ -8,14 +8,15 @@ The planned capacity test for Volume 2, chapters 3 and 5, found connection setti
 
 ## Next step
 
-The researcher can approve the three-board feedback test. It compares verified and swapped feedback after lowering how strongly the circuit responds. The team checked that setting against saved activity. The feedback test itself has yet to run on the complete model. [Three-board plan](design/neural-learning/three-board-feedback-test-2026-11-14.md) · [Scale check](../research/reports/fly-connections-memory-v1-2026-11-07/calibration-replay-2026-11-14/README.md)
+The researcher can approve the six runs of the three-board feedback test. The test compares verified and swapped feedback after lowering how strongly the circuit responds. The learning-off dry run on November 27 matched the saved starting scores exactly, and scores stayed fixed with learning off. It used the laptop's copy of one inhibition file in place of the replay's copy. The arrays in that file are identical, and the exact starting scores show the swap changed nothing the test reads. The run took 3 minutes. [Three-board plan](design/neural-learning/three-board-feedback-test-2026-11-14.md) · [Dry run record](history.md#three-board-dry-run) · [Scale check](../research/reports/fly-connections-memory-v1-2026-11-07/calibration-replay-2026-11-14/README.md)
 
 The replay diary still needs a Stage 1 implementation. The researcher approved the design on November 18. The November 23 revert removed the Stage 1 code. Getting Stage 1 ready again requires a research decision. The design tests assisted retention in Volume 3. Each graph run requires separate approval. [Replay diary plan](design/neural-learning/replay-diary-memory-design-2026-11-17.md) · [Approval record](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/project/decision_log.md#L1891)
 
 ## Open decisions
 
+
 - Request independent review of the later three-board capacity search or retain it as a limited development result.
-- Approve the three-board feedback test before any launch.
+- Approve the six three-board feedback runs. The dry run passed.
 - Decide whether to rebuild the reverted Stage 1 replay diary implementation.
 
 [Past decisions and corrections](history.md)

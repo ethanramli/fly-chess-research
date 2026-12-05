@@ -38,5 +38,6 @@ For an example, go from the [engineered store plan](engineered-memory-test.md) t
 - [Learning on existing fly connections](fly-connections-memory.md) describes the first memory pipeline and its controls.
 - [Three-board feedback test](three-board-feedback-test-2026-11-14.md) compares ordinary and quiet, rescaled activity before any larger run.
 - [Replay diary](replay-diary-memory-design-2026-11-17.md) gives the approved memory design. The Stage 1 code was reverted.
+- [Sparse consolidating memory](sparse-consolidating-memory.md) changes only active connections and moves each change into slower stores, with test numbers fixed before the runs.
 
 [Current status](../../current-status.md) · [All design topics](../README.md) · [First memory reports](../../../research/reports/README.md)
