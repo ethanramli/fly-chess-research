@@ -2,9 +2,11 @@
 
 ## Result
 
-**2026-12-05 23:00: the scores below pass, but the learning rule fails test 3, so they do not count yet.** This page is the checkpoint the researcher reads on GitHub while away. It changes after each result.
+**2026-12-06 03:45: the old rule's scores below pass but fail test 3; the three-factor rule passes test 3 but not yet the end bar.** This page is the checkpoint the researcher reads on GitHub while away. It changes after each result.
 
-**Test 3 failure, found by the outside review.** Every update in the tested code multiplied the change by the output cell's slope, `1 − h²`. That slope depends on every other connection onto the same output cell, and it makes the rule an exact gradient step. The plan's test 3 forbids both. A new version (`bound84`) uses the plan's three-factor rule instead: a connection changes by step × dopamine × Kenyon cell activity, nothing else. A code test now checks this: moving every other connection leaves a connection's change the same under the new rule, and changes it under the old one. The new rule is running on tuning seeds 4 and 1 and on chess tuning boards. The results below used the old rule.
+**Test 3 failure, found by the outside review.** Every update in the tested code multiplied the change by the output cell's slope, `1 − h²`. That slope depends on every other connection onto the same output cell, and it makes the rule an exact gradient step. The plan's test 3 forbids both. A new version (`bound84`) uses the plan's three-factor rule instead: a connection changes by step × dopamine × Kenyon cell activity, nothing else. A code test now checks this: moving every other connection leaves a connection's change the same under the new rule, and changes it under the old one. The results below used the old rule.
+
+**New rule, 2026-12-06 03:45: fails the end bar.** On tuning seeds 1 and 4, every idea scored at least 0.954 right after its rest, and test 1 and the delay held (largest drops 0.013 and 0.022). At the end, 3 of 50 ideas fell below 0.90 on each seed (lowest 0.818 and 0.849). Every idea lost about 0.05, whatever its age, so the problem is crowding of shared Kenyon cells, not slow fading. Two fixes that keep the three-factor rule are running on the tuning seeds: twice the rest replay, and half the rest step. On chess tuning boards the new rule passes (weakest lesson 0.75 and 0.65, bar 0.60), and the chess test on fresh seeds 31 to 33 is running.
 
 **What was tested.** The memory learns 50 made-up "ideas", one lesson at a time. In each idea, a good board shows a fixed group of 6 input cells and a bad board shows another group of 6. The fly must pick the good board on boards it has never seen. Only the real FlyWire connections from Kenyon cells to output cells learn, with a local rule. During rest after each lesson, the memory replays old boards without being given the answers. A fast store holds the new lesson until the rest copies it into the slow store.
 
@@ -26,7 +28,7 @@
 5. The single-store comparison also has no replay, so it shows the full method beats a store without rest. It does not yet show that the second store itself is needed.
 3. Each idea gets 4,800 teaching boards, and each rest replays 10,000 boards per lesson learned so far.
 
-**Next, in order:** check the three-factor rule on tuning seeds; if it passes, rerun the final test on fresh seeds 41 to 45 with all comparisons; then all 285 input cells, how many ideas fit, the pinned Stage A, then chess. The waiting queues for those steps were stopped before they launched, because they used the old rule.
+**Next, in order:** find a three-factor setting that passes both smell tuning seeds; then rerun the final test on fresh seeds 41 to 45 with all comparisons; then all 285 input cells, how many ideas fit, the pinned Stage A, then chess. The waiting queues for those steps were stopped before they launched, because they used the old rule.
 
 The [plan](../../../documentation/design/neural-learning/sparse-consolidating-memory.md) fixed the original test numbers on 2026-11-27. Probe tables stay on the laptop in `runs/sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/capacity-results-2026-11-29.md`.
 

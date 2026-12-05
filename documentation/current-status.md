@@ -1,6 +1,6 @@
 # Current status
 
-**2026-12-05 23:00.** Sparse consolidating memory (Volume 2, chapters 3 and 5). Taught one lesson at a time on the real KC-to-MBON wiring, tuning seeds and fresh seeds 21 and 22 pass every score limit. An outside review then found that the learning rule fails test 3: it multiplies by the output cell's slope, a gradient step. Those scores do not count. A three-factor version is being checked on tuning seeds. The researcher is away until 2026-12-09. [Checkpoint report](../research/reports/sparse-consolidating-memory/README.md) · [Plan](design/neural-learning/sparse-consolidating-memory.md#finding-35) · [History](history.md#frozen-label-replay)
+**2026-12-06 03:45.** Sparse consolidating memory (Volume 2, chapters 3 and 5). Taught one lesson at a time on the real KC-to-MBON wiring, tuning seeds and fresh seeds 21 and 22 pass every score limit. An outside review then found that the learning rule fails test 3: it multiplies by the output cell's slope, a gradient step. Those scores do not count. The three-factor version holds test 1 and the delay but ends with 3 of 50 ideas below 0.90 on each tuning seed (lowest 0.818); two fixes are running. On chess tuning it passes, and the chess test is running. The researcher is away until 2026-12-09. [Checkpoint report](../research/reports/sparse-consolidating-memory/README.md) · [Plan](design/neural-learning/sparse-consolidating-memory.md#finding-35) · [History](history.md#frozen-label-replay)
 
 ## Last result
 
