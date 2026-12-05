@@ -1,6 +1,6 @@
 # Current status
 
-**2026-12-05.** Sparse consolidating memory (Volume 2, chapters 3 and 5). Taught one lesson at a time on the real KC-to-MBON wiring, with ideas drawn from the 223 input cells that make at least 200 Kenyon cell synapses, both tuning seeds pass every limit through the delay. The lowest of 50 ideas at the end is 0.950 and 0.958. The final test on fresh seeds 21 to 25 started at 18:49, with its rules fixed beforehand. The researcher is away until 2026-12-09 and approved the full queue through chess. [Checkpoint report](../research/reports/sparse-consolidating-memory/README.md) · [Plan](design/neural-learning/sparse-consolidating-memory.md#finding-35) · [History](history.md#frozen-label-replay)
+**2026-12-05 23:00.** Sparse consolidating memory (Volume 2, chapters 3 and 5). Taught one lesson at a time on the real KC-to-MBON wiring, tuning seeds and fresh seeds 21 and 22 pass every score limit. An outside review then found that the learning rule fails test 3: it multiplies by the output cell's slope, a gradient step. Those scores do not count. A three-factor version is being checked on tuning seeds. The researcher is away until 2026-12-09. [Checkpoint report](../research/reports/sparse-consolidating-memory/README.md) · [Plan](design/neural-learning/sparse-consolidating-memory.md#finding-35) · [History](history.md#frozen-label-replay)
 
 ## Last result
 

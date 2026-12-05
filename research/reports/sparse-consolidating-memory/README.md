@@ -2,7 +2,9 @@
 
 ## Result
 
-**2026-12-05, final test running.** This page is the checkpoint the researcher reads on GitHub while away. It changes after each result.
+**2026-12-05 23:00: the scores below pass, but the learning rule fails test 3, so they do not count yet.** This page is the checkpoint the researcher reads on GitHub while away. It changes after each result.
+
+**Test 3 failure, found by the outside review.** Every update in the tested code multiplied the change by the output cell's slope, `1 − h²`. That slope depends on every other connection onto the same output cell, and it makes the rule an exact gradient step. The plan's test 3 forbids both. A new version (`bound84`) uses the plan's three-factor rule instead: a connection changes by step × dopamine × Kenyon cell activity, nothing else. A code test now checks this: moving every other connection leaves a connection's change the same under the new rule, and changes it under the old one. The new rule is running on tuning seeds 4 and 1 and on chess tuning boards. The results below used the old rule.
 
 **What was tested.** The memory learns 50 made-up "ideas", one lesson at a time. In each idea, a good board shows a fixed group of 6 input cells and a bad board shows another group of 6. The fly must pick the good board on boards it has never seen. Only the real FlyWire connections from Kenyon cells to output cells learn, with a local rule. During rest after each lesson, the memory replays old boards without being given the answers. A fast store holds the new lesson until the rest copies it into the slow store.
 
@@ -15,14 +17,16 @@
 | 4 | 0.950 | 0.027 | 0.53 |
 | 1 | 0.958 | 0.021 | 0.47 |
 
-**Fresh test seeds 21 and 22, partway through:** test 1 largest drop 0.002 and 0.003; delay largest drop 0.003 and 0.004. Every idea scored at least 0.998 right after its rest.
+**Fresh test seeds 21 and 22, old rule:** test 1 largest drop 0.002 and 0.003; delay largest drop 0.003 and 0.004. Every idea scored at least 0.998 right after its rest. At the end, the lowest idea scored 0.958 and 0.965, and the largest test 2 drop was 0.020 and 0.034. Seeds 23 to 25 and the comparison runs are still running with the old rule.
 
 **Limits, stated first:**
 1. Ideas are drawn only from the 223 of 285 input cells that make at least 200 synapses onto Kenyon cells. With all 285 cells, one tuning seed fails (lowest idea 0.870). Cells with few Kenyon cell synapses barely reach the memory.
-2. The ideas are made up, not chess. Chess (Stage B) has not been run.
+2. The ideas are made up, not chess. Chess (Stage B) has not been run on test boards. The chess cell scaling first used test boards too; it is now fitted on tuning boards only, and chess tuning is being redone.
+4. Rest replays stored boards with labels the memory chose for itself right after each idea's rest. Those labels sit outside the synapses (about 246 MB per run). The researcher approved answer-free replay as a declared mechanism; the stored labels are part of that declaration.
+5. The single-store comparison also has no replay, so it shows the full method beats a store without rest. It does not yet show that the second store itself is needed.
 3. Each idea gets 4,800 teaching boards, and each rest replays 10,000 boards per lesson learned so far.
 
-**Next, in order:** finish seeds 21 to 25 and the four comparisons (learning off, swapped feedback, shuffled feedback, single store), run all 285 input cells, find how many ideas fit, run the pinned Stage A, then chess.
+**Next, in order:** check the three-factor rule on tuning seeds; if it passes, rerun the final test on fresh seeds 41 to 45 with all comparisons; then all 285 input cells, how many ideas fit, the pinned Stage A, then chess. The waiting queues for those steps were stopped before they launched, because they used the old rule.
 
 The [plan](../../../documentation/design/neural-learning/sparse-consolidating-memory.md) fixed the original test numbers on 2026-11-27. Probe tables stay on the laptop in `runs/sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/capacity-results-2026-11-29.md`.
 
