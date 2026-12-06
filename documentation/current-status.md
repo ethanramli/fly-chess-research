@@ -1,6 +1,6 @@
 # Current status
 
-**2026-12-06 06:40.** Sparse consolidating memory (Volume 2, chapters 3 and 5). The first learning rule passed every score limit but fails test 3 (it is a gradient step), so those scores do not count. The three-factor version holds test 1 and the delay but ends with 3 of 50 ideas below 0.90 on each tuning seed (lowest 0.818); it also fails the chess test on fresh seeds 31 to 33 (lowest lesson 0.45, bar 0.60). Likely cause: no limit on a weight. A soft weight limit is next. The researcher is away until 2026-12-09. [Checkpoint report](../research/reports/sparse-consolidating-memory/README.md) · [Plan](design/neural-learning/sparse-consolidating-memory.md#finding-35) · [History](history.md#frozen-label-replay)
+**2026-12-06 11:30.** Sparse consolidating memory (Volume 2, chapters 3 and 5). The first learning rule passed every score limit but fails test 3 (it is a gradient step), so those scores do not count. The three-factor version holds test 1 and the delay but ends with 3 of 50 ideas below 0.90 on each tuning seed (lowest 0.818); it also fails the chess test on fresh seeds 31 to 33 (lowest lesson 0.45, bar 0.60). A weight limit made it worse; a 25-idea run and an outside review are testing whether the rule has too little capacity. The researcher is away until 2026-12-09. [Checkpoint report](../research/reports/sparse-consolidating-memory/README.md) · [Plan](design/neural-learning/sparse-consolidating-memory.md#finding-35) · [History](history.md#frozen-label-replay)
 
 ## Last result
 
