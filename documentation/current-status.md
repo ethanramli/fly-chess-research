@@ -1,6 +1,6 @@
 # Current status
 
-**2026-12-06 11:30.** Sparse consolidating memory (Volume 2, chapters 3 and 5). The first learning rule passed every score limit but fails test 3 (it is a gradient step), so those scores do not count. The three-factor version holds test 1 and the delay but ends with 3 of 50 ideas below 0.90 on each tuning seed (lowest 0.818); it also fails the chess test on fresh seeds 31 to 33 (lowest lesson 0.45, bar 0.60). A weight limit made it worse; a 25-idea run and an outside review are testing whether the rule has too little capacity. The researcher is away until 2026-12-09. [Checkpoint report](../research/reports/sparse-consolidating-memory/README.md) · [Plan](design/neural-learning/sparse-consolidating-memory.md#finding-35) · [History](history.md#frozen-label-replay)
+**2026-12-06 13:35.** Sparse consolidating memory (Volume 2, chapters 3 and 5). The three-factor rule ends with 3 of 50 ideas below 0.90 on each tuning seed and fails the chess test. A weight limit, per-compartment dopamine and ranking replay all made it worse. In the same code, the old rule's output slope alone lifts the lowest idea from 0.82 to 0.96, but that slope is a gradient step under test 3. Runs now test cruder slope-free gates. The researcher is away until 2026-12-09. [Checkpoint report](../research/reports/sparse-consolidating-memory/README.md) · [Plan](design/neural-learning/sparse-consolidating-memory.md#finding-35) · [History](history.md#frozen-label-replay)
 
 ## Last result
 
@@ -14,7 +14,7 @@ The replay diary still needs a Stage 1 implementation. The researcher approved t
 
 ## Open decisions
 
-
+- Decide whether a dopamine cell may weaken its signal from its own compartment's output (fly MBON-to-DAN feedback) under test 3, and in what form.
 - Request independent review of the later three-board capacity search or retain it as a limited development result.
 - Approve the six three-board feedback runs. The dry run passed.
 - Decide whether to rebuild the reverted Stage 1 replay diary implementation.
