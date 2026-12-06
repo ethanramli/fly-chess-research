@@ -1,6 +1,6 @@
 # Current status
 
-**2026-12-06 16:30.** Sparse consolidating memory (Volume 2, chapters 3 and 5). The three-factor rule ends with 3 of 50 ideas below 0.90 on each tuning seed and fails the chess test. Three other fixes made it worse. In the same code, the old rule's output slope alone lifts the lowest idea from 0.82 to 0.96, but that slope is a gradient step under test 3. Slope-free dopamine gates also pass smell tuning (lowest 0.95). Fresh seeds 41 to 45 are running. The researcher is away until 2026-12-09. [Checkpoint report](../research/reports/sparse-consolidating-memory/README.md) · [Plan](design/neural-learning/sparse-consolidating-memory.md#finding-35) · [History](history.md#frozen-label-replay)
+**2026-12-07 04:15.** Sparse consolidating memory (Volume 2, chapters 3 and 5). The three-factor rule ends with 3 of 50 ideas below 0.90 on each tuning seed and fails the chess test. Three other fixes made it worse. In the same code, the old rule's output slope alone lifts the lowest idea from 0.82 to 0.96, but that slope is a gradient step under test 3. Slope-free dopamine gates also pass smell tuning (lowest 0.95). With the gate, the fresh chess test fails only test 1 (one lesson drops 0.15, limit 0.10). Smell seeds 41 to 45 are running. The researcher is away until 2026-12-09. [Checkpoint report](../research/reports/sparse-consolidating-memory/README.md) · [Plan](design/neural-learning/sparse-consolidating-memory.md#finding-35) · [History](history.md#frozen-label-replay)
 
 ## Last result
 
