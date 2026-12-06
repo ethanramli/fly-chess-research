@@ -14,7 +14,6 @@ The replay diary still needs a Stage 1 implementation. The researcher approved t
 
 ## Open decisions
 
-- Decide whether a dopamine cell may weaken its signal from its own compartment's output (fly MBON-to-DAN feedback) under test 3, and in what form.
 - Request independent review of the later three-board capacity search or retain it as a limited development result.
 - Approve the six three-board feedback runs. The dry run passed.
 - Decide whether to rebuild the reverted Stage 1 replay diary implementation.
