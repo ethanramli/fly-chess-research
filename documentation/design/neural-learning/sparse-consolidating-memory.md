@@ -200,6 +200,18 @@ The schedule is 10 lessons, then a delay of 10 times their training length using
 
 **How version 2 runs the controls.** Version 2 has no consolidation chain, so the single-store control is the same store with a leak of 0.0002 of its value per step. That is the first exchange rate tuned for the chain. In Stage A each pair holds one rewarded and one punished smell, so shuffled feedback gives reward or punishment with probability 0.5 on each trial. In Stage B each board's true outcome labels are permuted once across its legal moves at the start of the run, which keeps the true counts on every board.
 
+## Revision 2026-12-06: dopamine gain
+
+The researcher approved this revision on 2026-12-06 (`heyclaude.md`, commit 1e5b5a7), before any fresh test seed ran with it.
+
+**What changes in test 3.** A compartment's dopamine may depend on that compartment's own output, as fly MBON-to-DAN feedback allows (Li et al. 2020, eLife). With dopamine held fixed, each connection's change still depends only on its own values, its Kenyon cell's activity and its compartment's dopamine. The code still has no gradient step.
+
+**The exact mechanism.** For compartment `m` with output `h[m]` (tanh of its summed input), the dopamine on teaching, fast-store and replay changes is `(outcome − tanh(h · v)) × v[m] × (1 − |h[m]|)`. Delay pulses are not gated. Code: `bound86.py` with `DOP=lin DOPS=all`; chess `stageB86.py` with `DOP=lin`.
+
+**Which kind of feedback this is.** The feedback path is biological. The form `1 − |h[m]|` is an engineered choice: it was picked on tuning seeds 1 and 4 from three gates that all passed. It is not the output slope `1 − h[m]²`, which makes the change an exact gradient step. Runs that used the slope still fail test 3 and do not count.
+
+**Fresh validation.** Smells: seeds 41 to 45 with every control above plus a single store with the same rest replay, all limits unchanged. Chess: settings fixed after chess tuning with the gate, then fresh seeds, limits unchanged. If the gate fails, the slope rule may be used as a declared engineered component for Volume 3, reported apart from these results.
+
 ## Records
 
 Each run writes `manifest.json` first and last, with status, process ID, arguments, code and input pins, start and end times, volume and chapter. Each teaching event goes to `records.jsonl` with the board or pair, the chosen candidate, the unaided ranking before feedback, the outcome and its certificate hash. `summary.json` holds every score in the tables above.

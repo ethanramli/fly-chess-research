@@ -30,3 +30,5 @@ Open the address printed by the server, usually `http://127.0.0.1:4173`. The dem
 | [`.github/`](.github/) | [Repository checks](.github/scripts/README.md) and their [workflow](.github/workflows/checks.yml). |
 | [`.vscode/`](.vscode/) | Editor settings for large changes. |
 <!-- /directory-map -->
+
+The researcher leaves decisions for agents in [`heyclaude.md`](heyclaude.md).
