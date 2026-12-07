@@ -9,22 +9,22 @@ A script on the laptop rewrites this page and pushes it every 2 hours, and withi
 
 ## Last heartbeat
 
-2026-12-07 06:37, written by the heartbeat script.
+2026-12-07 08:40, written by the heartbeat script.
 
-- Experiment processes running: 9
+- Experiment processes running: 3
 - queue final-test: status finished, 25 runs launched, 21 finished (END line), 0 with error output
 - queue final86: status finished, 30 runs launched, 30 finished (END line), 0 with error output
 - queue stageB84: status running, 13 runs launched, 9 finished (END line), 0 with error output
 - queue stageB86: status finished, 15 runs launched, 15 finished (END line), 0 with error output
 
 Latest output lines:
-- diag86-shuffle-s45-rf92.out: seed 45 lesson 35: fast 0.486 after rest 0.525 |w| p50 0.1179 p99 0.5126 max 0.9492
-- diag86-shuffle-s44-rf91.out: seed 44 lesson 35: fast 0.617 after rest 0.693 |w| p50 0.1166 p99 0.5173 max 0.8676
-- diag86-shuffle-s45-rf91.out: seed 45 lesson 35: fast 0.393 after rest 0.358 |w| p50 0.1197 p99 0.5099 max 0.8907
-- diag86-chess-init0-s35.out: seed 35 lesson 4: fast 0.800 after rest 0.800 |w| p50 0.0035 p99 0.0889 max 0.4321
-- diag86-chess-init0-s34.out: seed 34 lesson 4: fast 0.800 after rest 0.800 |w| p50 0.0037 p99 0.0884 max 0.3254
-- Free memory: 6.8 GB
-- Battery: 70%
-- Last research commit: a9827a1 docs(memory): smell test with the gate fails shuffled-feedback control on two seeds
+- diag86-chess-lostd-s34.out: seed 34 lesson 5: fast 0.850 after rest 0.850 |w| p50 0.0037 p99 0.1012 max 0.3439
+- diag86-chess-lostd-s35.out: seed 35 lesson 5: fast 0.900 after rest 0.900 |w| p50 0.0043 p99 0.1083 max 0.3971
+- diag86-chess-lostd-s36.out: seed 36 lesson 5: fast 0.800 after rest 0.800 |w| p50 0.0039 p99 0.1056 max 0.3371
+- diag86-shuffle-s41-rf92.out: END seed 41: right after mean 0.491 min 0.105 <0.90: 49; end mean 0.491 min 0.055 <0.90: 48; test2 drop mean +0.010 max +0.088 >0.15: 0; untaught mean 0.483
+- diag86-shuffle-s43-rf91.out: END seed 43: right after mean 0.489 min 0.090 <0.90: 50; end mean 0.485 min 0.045 <0.90: 50; test2 drop mean +0.014 max +0.095 >0.15: 0; untaught mean 0.516
+- Free memory: 8.8 GB
+- Battery: 76%
+- Last research commit: 2952250 docs(memory): trace both gate-test failures to the control and the input code
 
 Verdicts and results: [current status](current-status.md).
