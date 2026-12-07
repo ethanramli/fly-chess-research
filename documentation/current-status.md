@@ -1,10 +1,10 @@
 # Current status
 
-**2026-12-07 08:45.** Sparse consolidating memory (Volume 2, chapters 3 and 5). The three-factor rule fails smell tuning and the chess test. A slope-free dopamine gate, fixed before fresh tests, fails one pinned test in each stage. Smells, seeds 41 to 45: learning, tests 1 and 2 and swapped feedback pass; shuffled feedback beats plasticity off by 0.075 and 0.118 on two seeds (limit 0.05). Chess, seeds 34 to 36: one lesson drops 0.15 (limit 0.10); the rest pass. Later checks: the shuffle excess looks like chance, and two chess boards lesson 1 loses share an input code with a later unsafe move. A single store with the same replay does as well as two stores. [Checkpoint report](../research/reports/sparse-consolidating-memory/README.md) · [Plan](design/neural-learning/sparse-consolidating-memory.md#finding-35) · [History](history.md#frozen-label-replay) · [Heartbeat](heartbeat.md)
+**2026-12-07 08:45.** Sparse consolidating memory (Volume 2, chapters 3 and 5). The three-factor rule fails smell tuning and the chess test. A slope-free dopamine gate, fixed before fresh tests, fails one pinned test in each stage. Smells, seeds 41 to 45: learning, tests 1 and 2 and swapped feedback pass; shuffled feedback beats plasticity off by 0.075 and 0.118 on two seeds (limit 0.05). Chess, seeds 34 to 36: one lesson drops 0.15 (limit 0.10); the rest pass. Later checks: the shuffle excess looks like chance; chess lesson 1 loses moves whose input code matches a later unsafe move. A single store with the same replay does as well as two stores. [Checkpoint report](../research/reports/sparse-consolidating-memory/README.md) · [Plan](design/neural-learning/sparse-consolidating-memory.md#finding-35) · [History](history.md#frozen-label-replay) · [Heartbeat](heartbeat.md)
 
 ## Last result
 
-The planned capacity test for Volume 2, chapters 3 and 5, found connection settings that ranked the safe capture first on one of three boards. The passing cutoff was two. A later search found settings on all three boards and awaits independent review. The report gives the scope of both searches and the feedback probes. Properties 1 through 3 remain open. The model has yet to demonstrate transfer to unfamiliar positions. [Fly Connections Memory report](../research/reports/fly-connections-memory-v1-2026-11-07/README.md)
+The planned capacity test for Volume 2, chapters 3 and 5, found connection settings that ranked the safe capture first on one of three boards. The passing cutoff was two. A later search found settings on all three boards and awaits independent review. Properties 1 through 3 remain open. The model has yet to demonstrate transfer to unfamiliar positions. [Fly Connections Memory report](../research/reports/fly-connections-memory-v1-2026-11-07/README.md)
 
 ## Next step
 
@@ -14,6 +14,7 @@ The replay diary still needs a Stage 1 implementation. The researcher approved t
 
 ## Open decisions
 
+- Memory gate: score shuffled feedback against 0.5, and allow a chess retest on new certified boards.
 - Request independent review of the later three-board capacity search or retain it as a limited development result.
 - Approve the six three-board feedback runs. The dry run passed.
 - Decide whether to rebuild the reverted Stage 1 replay diary implementation.
