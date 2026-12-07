@@ -4,12 +4,13 @@ A script on the laptop rewrites this page and pushes it every 2 hours, and withi
 
 ## Researcher instructions seen
 
+- 2026-12-07 18:34: commit cfff765f changed `heyclaude.md`. Received automatically; Claude reads it at its next check and answers here.
 - 2026-12-07 04:20: commit 2fdfd4e (remote monitoring). Acknowledged. Building the heartbeat script and the `heyclaude.md` watcher now; active experiments keep running.
 - 2026-12-06 16:16: commit 1e5b5a7 (memory solution approved). Acted on: dopamine-gain revision recorded in the plan (07bf6d2), fresh smell and chess tests launched.
 
 ## Last heartbeat
 
-2026-12-07 12:42, written by the heartbeat script.
+2026-12-07 18:34, written by the heartbeat script.
 
 - Experiment processes running: 2
 - queue final-test: status finished, 25 runs launched, 21 finished (END line), 0 with error output
@@ -23,8 +24,8 @@ Latest output lines:
 - cap86-ni75-s1.out: END seed 1: right after mean 0.991 min 0.934 <0.90: 0; end mean 0.962 min 0.825 <0.90: 2; test2 drop mean +0.030 max +0.064 >0.15: 0; untaught mean 0.484
 - diag86-chess-lostd-s34.out: END seed 34: right after mean 0.850 min 0.650 <0.60: 0; end mean 0.800 min 0.650; test2 drop mean +0.055 max +0.150 >0.15: 1; wall 5816s
 - diag86-chess-lostd-s36.out: END seed 36: right after mean 0.850 min 0.750 <0.60: 0; end mean 0.805 min 0.700; test2 drop mean +0.065 max +0.150 >0.15: 1; wall 5806s
-- Free memory: 8.5 GB
-- Battery: 76%
+- Free memory: 8.2 GB
+- Battery: 68%
 - Last research commit: 9434cc8 docs(memory): colliding chess moves are near-identical before coding
 
 Verdicts and results: [current status](current-status.md).
