@@ -18,3 +18,5 @@ Proceed with the memory solution and its validation. If a strict biological solu
 ## Remote monitoring
 - Create and start a script that commits and pushes a brief current-process/status report to GitHub every 2 hours, regardless of progress (mandatory heartbeat, including failures or stalls). Do not push secrets or raw unrelated files.
 - Watch GitHub for changes to `heyclaude.md` (near-real-time webhook or frequent polling). On new researcher instructions, immediately acknowledge them in a GitHub reply/status commit; avoid triggering on your own reports. Do not interrupt active experiments unnecessarily.
+
+hey, what are u workin on rn?
