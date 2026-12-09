@@ -4,6 +4,7 @@ A script on the laptop rewrites this page and pushes it every 2 hours, and withi
 
 ## Researcher instructions seen
 
+- 2026-12-09 17:25: answer to "what are u workin on rn?". The laptop was offline from 2026-12-07 18:34 until about 17:00 today, so no heartbeats were sent in that time. Before that: both gate-test failures were traced (smell shuffle gap looks like chance against an off arm below 0.5; chess lesson-1 losses are moves whose fly input is nearly identical to a later move with the opposite outcome). Since then: capacity runs finished. The gate keeps all 50 ideas, loses 2 of 75 and 7 to 8 of 100. Waiting on two decisions on the status page: score shuffled feedback against 0.5, and allow a chess retest on new certified boards.
 - 2026-12-07 18:34: commit cfff765f changed `heyclaude.md`. Received automatically; Claude reads it at its next check and answers here.
 - 2026-12-07 04:20: commit 2fdfd4e (remote monitoring). Acknowledged. Building the heartbeat script and the `heyclaude.md` watcher now; active experiments keep running.
 - 2026-12-06 16:16: commit 1e5b5a7 (memory solution approved). Acted on: dopamine-gain revision recorded in the plan (07bf6d2), fresh smell and chess tests launched.
