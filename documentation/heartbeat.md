@@ -1,6 +1,6 @@
 # Heartbeat
 
-A script on the laptop rewrites this page and pushes it every 2 hours, and within 5 minutes of any change to [`heyclaude.md`](../heyclaude.md). It reports the runs in progress, their last lines and any failures. The researcher asked for it on 2026-12-06 (`heyclaude.md`, commit 2fdfd4e). Results and verdicts stay in [current status](current-status.md).
+A script on the laptop rewrote this page every 2 hours while the researcher was away, and answered changes to the researcher's message file (`heyclaude.md`, now removed). The researcher asked for it on 2026-12-06 (commit 2fdfd4e). It was stopped on 2026-12-09 17:35 at the researcher's request. This page is kept as a record. Results and verdicts stay in [current status](current-status.md).
 
 ## Researcher instructions seen
 

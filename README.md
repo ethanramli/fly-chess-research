@@ -31,4 +31,4 @@ Open the address printed by the server, usually `http://127.0.0.1:4173`. The dem
 | [`.vscode/`](.vscode/) | Editor settings for large changes. |
 <!-- /directory-map -->
 
-The researcher leaves decisions for agents in [`heyclaude.md`](heyclaude.md). The [heartbeat](documentation/heartbeat.md) answers them and reports running work every 2 hours.
+The [heartbeat](documentation/heartbeat.md) page keeps the automatic status reports sent while the researcher was away (2026-12-07 to 2026-12-09).
