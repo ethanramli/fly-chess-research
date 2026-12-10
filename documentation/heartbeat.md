@@ -4,7 +4,7 @@ A temporary script on the laptop rewrites this page and pushes it at every even 
 
 ## What Claude is doing now
 
-Now (2026-12-11 02:40): tuning the input links without answers, before any lesson, cut losses at 100 ideas from 10 and 9 ideas (memory alone) to 2 and 4, end mean 0.942 to 0.959. That test saw all 100 ideas' boards in advance, so it only shows the mechanism works. Building the honest version next: the same rule runs during each lesson, on that lesson's boards and replayed older boards. Memory alone at 200 ideas is at lesson ~120 of 200.
+Now (2026-12-11 04:50): the memory alone holds between 50 and 100 ideas (at 200 ideas it loses 156 and 140). Running: the honest version of the answer-free input-link rule at 100 ideas, two seeds, done about 07:00 to 08:00; it passed test 1 (largest drop 0.002). A free reader of the Kenyon cells keeps 480 of 500 ideas, so the code holds more than the 31 output cells read. Next: if the honest rule beats the memory alone, run it at 200 ideas.
 
 Goal (set 2026-12-10): find where the memory stops working, and make it 100 times larger without weakening the science.
 
@@ -22,27 +22,27 @@ Finding 4 (19:12): letting the fly's input links to the Kenyon cells change, on 
 
 Running now (2 cores): free reader at 500 then 1,000 ideas (at 200 ideas it keeps 199 of 200); gamma-only plastic links at 100 ideas, then the real-memory test above.
 
-Note last edited: 2026-12-11 02:35.
+Note last edited: 2026-12-11 04:48.
 
 ## Automatic status
 
-2026-12-11 04:00, written by the even-hour script.
+2026-12-11 06:00, written by the even-hour script.
 
-- Experiment processes running: 4 (ceil_stream.py, bound90.py, bound90.py, ceil_pnkc.py)
+- Experiment processes running: 3 (bound90.py, bound90.py, ceil_pnkc.py)
 
 Latest output lines:
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b90-online-ni100-s4.out: seed 4 lesson 32: fast 1.000 after rest 1.000 |w| p50 0.0388 p99 0.5058 max 2.1284
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b90-online-ni100-s1.out: seed 1 lesson 32: fast 0.999 after rest 0.998 |w| p50 0.0401 p99 0.5262 max 1.1702
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/pnkc5-all200-e40.out: timing epoch 1: gen 0.598s/batch train 0.352s/batch (375 batches)
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b90-online-ni100-s4.out: seed 4 lesson 61: fast 0.999 after rest 0.987 |w| p50 0.0688 p99 0.6850 max 3.8412
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b90-online-ni100-s1.out: seed 1 lesson 61: fast 0.998 after rest 0.980 |w| p50 0.0669 p99 0.6761 max 2.1815
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/pnkc5-all200-e40.out: seed 1 pnkc gfix 0 gamma 0 rule grad ideas 200 bpi 1920 k 256 gmax 4.0 epoch 25: train 0.971 test mean 0.948 min 0.867 <0.90 10 <0.80 0 gain mean 0.882 sd 0.321
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/free2-chain.out: FREE2 DONE
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b89-200.out: B89-200 DONE
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b89-ctrl-ni200-s1.out: END seed 1: right after mean 0.996 min 0.982 <0.90: 0; end mean 0.852 min 0.653 <0.90: 156; test2 drop mean +0.126 max +0.249 >0.15: 6; untaught mean 0.484
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b89-ctrl-ni200-s4.out: END seed 4: right after mean 0.996 min 0.979 <0.90: 0; end mean 0.865 min 0.711 <0.90: 140; test2 drop mean +0.115 max +0.220 >0.15: 5; untaught mean 0.495
-- Free memory: 5.8 GB
+- Free memory: 6.0 GB
 - Battery: 101%
 
 Recent research commits:
-- b854ed3 2026-12-10 20:32 docs(memory): answer-free input-link rule result; real-memory test queued
-- de1ee71 2026-12-10 20:12 docs(memory): fix capacity study rules before memory runs
-- 5b71d1e 2026-12-10 20:00 chore(status): even-hour status 2026-12-10 20:00
-- 47c2515 2026-12-10 19:26 docs(memory): capacity limits study, first ceilings and plastic input links
-- 77d0658 2026-12-10 18:00 chore(status): even-hour status 2026-12-10 18:00
+- c1d45ba 2026-12-11 04:41 docs(memory): memory alone holds 50 to 100 ideas; input-link tuning cuts losses
+- 324546a 2026-12-11 04:00 chore(status): even-hour status 2026-12-11 04:00
+- b2f5cc2 2026-12-11 02:00 chore(status): even-hour status 2026-12-11 02:00
+- a43b67d 2026-12-11 00:00 chore(status): even-hour status 2026-12-11 00:00
+- 3f17578 2026-12-10 22:00 chore(status): even-hour status 2026-12-10 22:00
