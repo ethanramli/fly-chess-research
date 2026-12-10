@@ -4,7 +4,7 @@ A temporary script on the laptop rewrites this page and pushes it at every even 
 
 ## What Claude is doing now
 
-Now (2026-12-10 23:05): batched replay passed its check on both seeds (end mean 0.9855 and 0.9860 against 0.9845 and 0.9861 unbatched; every idea at 0.95 or above), and is 3 times faster. Running overnight: at 100 ideas, the memory alone and the memory with input links tuned without answers (seeds 1 and 4, done about 03:30); the gamma-cell-only input-link probe at 200 ideas; the free reader at 500 ideas with 3 times more boards. Next: cap the replays per rest so that run time grows with the lesson count, not its square; this is needed to test 200, 500 and more ideas.
+Now (2026-12-11 00:10): the replay cap passed its check on both seeds (end mean 0.9850 and 0.9849 against 0.9855 and 0.9860 uncapped; every idea at 0.95 or above). Run time now grows with the lesson count, not its square. Running: 200 ideas with the memory alone (seeds 1 and 4, done about 06:00); 100 ideas with and without input links tuned without answers (done about 03:30); the gamma-cell-only input-link probe at 200 ideas; the free reader at 500 ideas with 3 times more boards.
 
 Goal (set 2026-12-10): find where the memory stops working, and make it 100 times larger without weakening the science.
 
@@ -22,22 +22,22 @@ Finding 4 (19:12): letting the fly's input links to the Kenyon cells change, on 
 
 Running now (2 cores): free reader at 500 then 1,000 ideas (at 200 ideas it keeps 199 of 200); gamma-only plastic links at 100 ideas, then the real-memory test above.
 
-Note last edited: 2026-12-10 23:02.
+Note last edited: 2026-12-11 00:09.
 
 ## Automatic status
 
-2026-12-11 00:00, written by the even-hour script.
+2026-12-11 02:00, written by the even-hour script.
 
-- Experiment processes running: 8 (bound88.py, bound88.py, bound88.py, bound88.py, ceil_pnkc.py, bound89.py, bound89.py, ceil_stream.py)
+- Experiment processes running: 6 (bound88.py, bound88.py, ceil_stream.py, bound89.py, bound89.py, ceil_pnkc.py)
 
 Latest output lines:
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b89-cal-s4.out: seed 4 lesson 49: fast 1.000 after rest 0.999 |w| p50 0.0766 p99 0.5889 max 2.0112
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b88-ctrl-ni100-s1.out: seed 1 lesson 70: fast 0.998 after rest 0.979 |w| p50 0.0943 p99 0.6623 max 3.1083
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b88-expo15-ni100-s4.out: seed 4 lesson 52: fast 1.000 after rest 0.986 |w| p50 0.0503 p99 0.7149 max 3.0386
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b88-expo15-ni100-s1.out: seed 1 lesson 51: fast 0.998 after rest 0.997 |w| p50 0.0506 p99 0.7103 max 2.2670
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b89-cal-s1.out: seed 1 lesson 46: fast 1.000 after rest 1.000 |w| p50 0.0777 p99 0.5658 max 2.3388
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b88-ctrl-ni100-s4.out: seed 4 lesson 70: fast 0.998 after rest 0.977 |w| p50 0.0939 p99 0.6570 max 3.2800
-- Free memory: 1.4 GB
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b89-ctrl-ni200-s1.out: seed 1 lesson 90: fast 0.999 after rest 0.998 |w| p50 0.0819 p99 0.5705 max 3.5211
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b89-ctrl-ni200-s4.out: seed 4 lesson 97: fast 0.999 after rest 0.992 |w| p50 0.0809 p99 0.5658 max 3.3874
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b88-expo15-ni100-s1.out: seed 1 lesson 89: fast 1.000 after rest 0.982 |w| p50 0.0665 p99 0.7494 max 4.0313
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b88-expo15-ni100-s4.out: seed 4 lesson 90: fast 1.000 after rest 0.954 |w| p50 0.0687 p99 0.7853 max 5.5347
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b89-expo15-ni200-s4.out: (empty)
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b89-expo15-ni200-s1.out: (empty)
+- Free memory: 4.2 GB
 - Battery: 101%
 
 Recent research commits:
