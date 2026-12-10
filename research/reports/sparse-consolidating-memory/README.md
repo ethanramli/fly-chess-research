@@ -44,7 +44,9 @@
 
 **Test 5.** The science-review skill and an outside reviewer (three rounds) found no remaining claim stronger than the evidence. Round 1 found five real errors in this page, including one of mine: it said unknown moves were never taught, but shuffled feedback taught them 143 times. No pass or fail changed. Reviews are on the laptop beside the run files (`report86-review-sol*.md`, `report86-science-review.md`).
 
-**Next:** the researcher decides whether this memory goes forward to Volume 3 with the limits above, starting with the near look-alike moves.
+**What this does not finish.** Passing the five fixed tests does not meet the [memory requirements](../../../documentation/design/research-goals/memory-handoff-2026-11-07.md). This memory keeps a replay list outside its connections (limit 5), which the plan rules out. It holds about 50 lessons (limit 8); the researcher judged 50 too few for reasoning. Chess is untested on unseen boards (requirement 3). The lookup-only, raw-eye and exact-recall controls that an engineered aid must beat (requirement 4) were not run.
+
+**Next:** find a memory that closes these gaps, starting with replay that comes from the connections themselves instead of a stored list.
 
 ## Earlier checkpoints
 
