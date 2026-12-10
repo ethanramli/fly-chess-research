@@ -11,6 +11,8 @@ The researcher said: “The memory may help the fly remember. It must not supply
 3. **Generalization:** on unseen boards, the model ranks useful moves over all legal moves, not a selected candidate subset.
 4. **Controls:** learning-on must be separated from learning-off, shuffled feedback, fresh memory, simple learning, input similarity, and exact recall. An engineered store is a disclosed aid and must beat lookup-only and raw-eye controls.
 
+On 2026-12-10 the researcher placed property 3, and the lookup-only, raw-eye and exact-recall controls of property 4, in Volume 3 reasoning: "thats already in reasoning territory." The memory is judged on properties 1, 2 and the remaining controls of 4. [History](../../history.md#memory-finished)
+
 The model claim and biological claim stay separate. A result can support the tested computational model without showing that a living fly learns or reasons.
 
 ## Current design boundary

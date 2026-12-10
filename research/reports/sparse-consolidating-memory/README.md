@@ -44,9 +44,9 @@
 
 **Test 5.** The science-review skill and an outside reviewer (three rounds) found no remaining claim stronger than the evidence. Round 1 found five real errors in this page, including one of mine: it said unknown moves were never taught, but shuffled feedback taught them 143 times. No pass or fail changed. Reviews are on the laptop beside the run files (`report86-review-sol*.md`, `report86-science-review.md`).
 
-**What this does not finish.** Passing the five fixed tests does not meet the [memory requirements](../../../documentation/design/research-goals/memory-handoff-2026-11-07.md). This memory keeps a replay list outside its connections (limit 5), which the plan rules out. It holds about 50 lessons (limit 8); the researcher judged 50 too few for reasoning. Chess is untested on unseen boards (requirement 3). The lookup-only, raw-eye and exact-recall controls that an engineered aid must beat (requirement 4) were not run.
+**What this finishes.** On 2026-12-10 the researcher placed requirement 3 of the [memory requirements](../../../documentation/design/research-goals/memory-handoff-2026-11-07.md) (choosing well on unseen boards) in Volume 3: "thats already in reasoning territory." The lookup-only, raw-eye and exact-recall controls of requirement 4 go with it, because a lookup table scores 1.000 on taught boards and they only mean something on new boards. Against the other requirements this memory is finished, with the limits above: it learns from checked feedback (requirement 1), keeps every lesson up to its measured capacity of about 50 (requirement 2, limit 8), and passes the learning-off, shuffled, swapped and one-store controls (requirement 4). The replay list outside the connections (limit 5) was approved on 2026-12-03 as a declared mechanism.
 
-**Next:** find a memory that closes these gaps, starting with replay that comes from the connections themselves instead of a stored list.
+**Next:** Volume 3 uses this memory. If reasoning needs more than about 50 lessons, compare a higher-capacity memory with this one at that point.
 
 ## Earlier checkpoints
 
