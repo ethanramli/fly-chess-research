@@ -1,6 +1,6 @@
 # Current status
 
-**2026-12-10 19:20.** Volume 2, chapters 3 and 5. New goal from the researcher: find the limits of the memory and make it 100 times better without weakening the science. Capacity probes are running; plastic PN-to-Kenyon-cell links give the first lift. [Checkpoint report](../research/reports/sparse-consolidating-memory/README.md)
+**2026-12-11 04:20.** Volume 2, chapters 3 and 5, capacity study. The memory alone holds between 50 and 100 ideas (200 ideas: 156 and 140 lost). An answer-free tuning of the real input links cut losses at 100 ideas from about 10 to 2 to 4; its honest in-lesson version is running. [Checkpoint report](../research/reports/sparse-consolidating-memory/README.md)
 
 **2026-12-10 15:40.** The retests are finished: under the rules fixed on 2026-12-09 the memory met all five fixed tests on fresh seeds, for made-up smells (seeds 46 to 50, 50 lessons) and chess (seeds 37 to 39, 20 lessons), with limits first in the report (third test of the rule; 75 of 700 chess boards left out as exact look-alikes; chess test 2 at 0.133 against a limit of 0.15). Choosing well on unseen boards moved to Volume 3 ("thats already in reasoning territory"). It holds about 50 lessons. [Retest rules](design/neural-learning/sparse-consolidating-memory.md#revision-2026-12-09-retest-after-both-gate-tests-failed) · [History](history.md#memory-finished)
 
