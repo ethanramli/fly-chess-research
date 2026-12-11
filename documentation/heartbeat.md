@@ -26,19 +26,19 @@ Note last edited: 2026-12-11 04:48.
 
 ## Automatic status
 
-2026-12-11 06:00, written by the even-hour script.
+2026-12-11 08:00, written by the even-hour script.
 
 - Experiment processes running: 3 (bound90.py, bound90.py, ceil_pnkc.py)
 
 Latest output lines:
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b90-online-ni100-s4.out: seed 4 lesson 61: fast 0.999 after rest 0.987 |w| p50 0.0688 p99 0.6850 max 3.8412
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b90-online-ni100-s1.out: seed 1 lesson 61: fast 0.998 after rest 0.980 |w| p50 0.0669 p99 0.6761 max 2.1815
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/pnkc5-all200-e40.out: seed 1 pnkc gfix 0 gamma 0 rule grad ideas 200 bpi 1920 k 256 gmax 4.0 epoch 25: train 0.971 test mean 0.948 min 0.867 <0.90 10 <0.80 0 gain mean 0.882 sd 0.321
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b90-online-ni100-s4.out: ONLINE seed 4 lesson 80: gain mean 1.342 sd 1.113
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b90-online-ni100-s1.out: seed 1 lesson 71: fast 1.000 after rest 0.983 |w| p50 0.0713 p99 0.6731 max 2.4213
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/pnkc5-all200-e40.out: seed 1 pnkc gfix 0 gamma 0 rule grad ideas 200 bpi 1920 k 256 gmax 4.0 epoch 35: train 0.980 test mean 0.953 min 0.848 <0.90 7 <0.80 0 gain mean 0.852 sd 0.372 
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/pnkc6-chain.out: (empty)
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/free2-chain.out: FREE2 DONE
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b89-200.out: B89-200 DONE
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b89-ctrl-ni200-s1.out: END seed 1: right after mean 0.996 min 0.982 <0.90: 0; end mean 0.852 min 0.653 <0.90: 156; test2 drop mean +0.126 max +0.249 >0.15: 6; untaught mean 0.484
-- Free memory: 6.0 GB
-- Battery: 101%
+- Free memory: 7.6 GB
+- Battery: 94%
 
 Recent research commits:
 - c1d45ba 2026-12-11 04:41 docs(memory): memory alone holds 50 to 100 ideas; input-link tuning cuts losses
