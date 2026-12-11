@@ -26,19 +26,19 @@ Note last edited: 2026-12-11 04:48.
 
 ## Automatic status
 
-2026-12-11 08:00, written by the even-hour script.
+2026-12-11 10:00, written by the even-hour script.
 
-- Experiment processes running: 3 (bound90.py, bound90.py, ceil_pnkc.py)
+- Experiment processes running: 2 (bound90.py, bound90.py)
 
 Latest output lines:
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b90-online-ni100-s4.out: ONLINE seed 4 lesson 80: gain mean 1.342 sd 1.113
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b90-online-ni100-s1.out: seed 1 lesson 71: fast 1.000 after rest 0.983 |w| p50 0.0713 p99 0.6731 max 2.4213
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/pnkc5-all200-e40.out: seed 1 pnkc gfix 0 gamma 0 rule grad ideas 200 bpi 1920 k 256 gmax 4.0 epoch 35: train 0.980 test mean 0.953 min 0.848 <0.90 7 <0.80 0 gain mean 0.852 sd 0.372 
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b90-online-ni100-s1.out: seed 1 lesson 90: fast 1.000 after rest 0.975 |w| p50 0.0771 p99 0.6727 max 3.0161
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b90-online-ni100-s4.out: seed 4 lesson 96: fast 0.998 after rest 0.977 |w| p50 0.0776 p99 0.7169 max 6.3597
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/pnkc7-chain.out: (empty)
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/pnkc5-all200-e40.out: ten lowest test [0.875, 0.887, 0.895, 0.895, 0.902, 0.902, 0.906, 0.906, 0.91, 0.91]
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/pnkc6-chain.out: (empty)
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/free2-chain.out: FREE2 DONE
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b89-200.out: B89-200 DONE
-- Free memory: 7.6 GB
-- Battery: 94%
+- Free memory: 7.4 GB
+- Battery: 100%
 
 Recent research commits:
 - c1d45ba 2026-12-11 04:41 docs(memory): memory alone holds 50 to 100 ideas; input-link tuning cuts losses
