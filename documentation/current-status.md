@@ -1,6 +1,6 @@
 # Current status
 
-**2026-12-11 20:30.** Volume 2, chapters 3 and 5. Memory alone holds 50 to 100 ideas. Even with gradient-tuned input links (bound), 150 ideas lose none and 200 lose 4: the wiring reaches about 3 times, not 100. At 100 ideas, answer-free link tuning cut losses from 9 and 10 to 7 and 4; a label fix gave 6 and 9. A power cut stopped the combined test; it restarted at 19:59. [Checkpoint report](../research/reports/sparse-consolidating-memory/README.md)
+**2026-12-12 01:30.** Volume 2, chapters 3 and 5. Memory alone holds 50 to 100 ideas. With gradient-tuned input links (bound), 150 ideas lose none and 200 lose 4: the wiring reaches about 3 times, not 100. At 100 ideas, answer-free link tuning cut losses from 9 and 10 to 7 and 4; a label fix gave 6 and 9. With 512 active cells (bound), 100 ideas lose 3; 200 cannot be fitted. A 500-idea test with all fly-supported options is queued. [Checkpoint report](../research/reports/sparse-consolidating-memory/README.md)
 
 **2026-12-10 15:40.** The retests are finished: under the rules fixed on 2026-12-09 the memory met all five fixed tests on fresh seeds, for made-up smells (seeds 46 to 50, 50 lessons) and chess (seeds 37 to 39, 20 lessons), with limits first in the report. Choosing well on unseen boards moved to Volume 3 ("thats already in reasoning territory"). [Retest rules](design/neural-learning/sparse-consolidating-memory.md#revision-2026-12-09-retest-after-both-gate-tests-failed) · [History](history.md#memory-finished)
 
