@@ -4,7 +4,7 @@ A temporary script on the laptop rewrites this page and pushes it at every even 
 
 ## What Claude is doing now
 
-Now (2026-12-11 10:50): in-lesson input-link tuning at 100 ideas, seed 4: 7 of 100 ideas below 0.90 (memory alone 9). Small gain, does not hold 100. Diagnosis: late-taught ideas fail most, because the saved practice labels are the memory's own answers taken after the rest, when late ideas have already slipped to 0.90-0.96; later rests replay those wrong labels. Fix queued (bound91 LABW=fast): take the labels at the end of the lesson, when the memory is 0.997+ right. Still no true answers. Pass rule written first: fewer losses than memory alone on both seeds (9 and 10). Upper-bound probe: with every input link tuned using answers, 200 ideas leaves 4 below 0.90, so the real wiring's reach is between 100 and 200 ideas (2 to 4 times today's 50); 100 times is not reachable on the fly's real links. A 150-idea probe is running.
+Now (2026-12-11 13:55): two runs (1 core each) test a label fix at 100 ideas: the memory's replay answers come from its state at the end of each lesson, before the rest. Seed 4 is at lesson 75; seed 1 started at 13:51. Result: input links tuned with the answers (an upper bound, not the memory) hold 150 ideas on the real wiring, with none below 0.90; at 200 they lose 4. So on the real fly wiring the most any input-link rule can reach is about 3 to 4 times the current 50 ideas, not 100 times.
 
 Goal (set 2026-12-10): find where the memory stops working, and make it 100 times larger without weakening the science.
 
@@ -22,27 +22,27 @@ Finding 4 (19:12): letting the fly's input links to the Kenyon cells change, on 
 
 Running now (2 cores): free reader at 500 then 1,000 ideas (at 200 ideas it keeps 199 of 200); gamma-only plastic links at 100 ideas, then the real-memory test above.
 
-Note last edited: 2026-12-11 10:42.
+Note last edited: 2026-12-11 13:51.
 
 ## Automatic status
 
-2026-12-11 12:00, written by the even-hour script.
+2026-12-11 14:00, written by the even-hour script.
 
-- Experiment processes running: 2 (ceil_pnkc.py, bound91.py)
+- Experiment processes running: 2 (bound91.py, bound91.py)
 
 Latest output lines:
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b91-labfast-ni100-s4.out: seed 4 lesson 45: fast 0.999 after rest 0.994 |w| p50 0.0813 p99 0.6085 max 2.9606
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/pnkc7-all150-e40.out: seed 1 pnkc gfix 0 gamma 0 rule grad ideas 150 bpi 1920 k 256 gmax 4.0 epoch 20: train 0.979 test mean 0.959 min 0.801 <0.90 3 <0.80 0 gain mean 0.930 sd 0.242 
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b91-labfast-ni100-s1.out: seed 1 lesson 25: fast 1.000 after rest 1.000 |w| p50 0.0475 p99 0.4130 max 1.5445
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b91-labfast-ni100-s4.out: seed 4 lesson 93: fast 0.999 after rest 0.907 |w| p50 0.0862 p99 0.6082 max 3.6239
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/pnkc7-chain.out: PNKC7 DONE
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/pnkc7-all150-e40.out: ten lowest test [0.918, 0.922, 0.922, 0.922, 0.93, 0.934, 0.938, 0.938, 0.938, 0.941]
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b90-100.out: B90-100 DONE
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b90-online-ni100-s1.out: END seed 1: right after mean 0.989 min 0.954 <0.90: 0; end mean 0.948 min 0.851 <0.90: 4; test2 drop mean +0.037 max +0.087 >0.15: 0; untaught mean 0.501
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b91-labfast-ni100-s1.out: (empty)
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b91-chain.out: (empty)
-- Free memory: 6.6 GB
+- Free memory: 6.5 GB
 - Battery: 100%
 
 Recent research commits:
-- c1d45ba 2026-12-11 04:41 docs(memory): memory alone holds 50 to 100 ideas; input-link tuning cuts losses
-- 324546a 2026-12-11 04:00 chore(status): even-hour status 2026-12-11 04:00
-- b2f5cc2 2026-12-11 02:00 chore(status): even-hour status 2026-12-11 02:00
-- a43b67d 2026-12-11 00:00 chore(status): even-hour status 2026-12-11 00:00
-- 3f17578 2026-12-10 22:00 chore(status): even-hour status 2026-12-10 22:00
+- b6aa4a2 2026-12-11 12:11 docs(memory): wiring reaches 2 to 4 times; answer-free link tuning cuts losses at 100 ideas
+- ec7ac2b 2026-12-11 12:01 chore(status): even-hour status 2026-12-11 12:00
+- 3bb08d0 2026-12-11 10:00 chore(status): even-hour status 2026-12-11 10:00
+- 85deec6 2026-12-11 08:00 chore(status): even-hour status 2026-12-11 08:00
+- d758796 2026-12-11 06:00 chore(status): even-hour status 2026-12-11 06:00
