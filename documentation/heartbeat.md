@@ -4,7 +4,7 @@ A temporary script on the laptop rewrites this page and pushes it at every even 
 
 ## What Claude is doing now
 
-Now (2026-12-11 15:45): the label fix (replay answers taken from the memory at the end of each lesson, before the rest) finished at 100 ideas: 6 ideas below 0.90 on seed 4 and 9 on seed 1, against 9 and 10 for memory alone. That is a small gain, close to the run-to-run spread. In-lesson link tuning did better (7 and 4). Two runs (1 core each) now test both fixes together on seeds 4 and 1. Upper bound on the real wiring: about 150 ideas (3 times the current 50). Battery: held at 60% on cable power since 15:42.
+Now (2026-12-11 20:00): the cable power dropped at 17:52. The laptop ran on battery, went flat and restarted at 19:53, so the 18:00 status push could not reach GitHub (sent at 19:59) and both combined runs (seed 4 had reached lesson 81 of 100, seed 1 lesson 67) were lost. Both restarted at 19:59; they end around 04:00. A new guard now pauses the runs whenever the cable is out and resumes them when it is back, and it starts by itself after a reboot. Battery: charging from 1%; it will hold at 60%. Results so far at 100 ideas (ideas below 0.90, seeds 4 and 1): memory alone 9 and 10; in-lesson link tuning 7 and 4; label fix 6 and 9. Upper bound on the real wiring: about 150 ideas (3 times the current 50).
 
 Goal (set 2026-12-10): find where the memory stops working, and make it 100 times larger without weakening the science.
 
@@ -22,27 +22,27 @@ Finding 4 (19:12): letting the fly's input links to the Kenyon cells change, on 
 
 Running now (2 cores): free reader at 500 then 1,000 ideas (at 200 ideas it keeps 199 of 200); gamma-only plastic links at 100 ideas, then the real-memory test above.
 
-Note last edited: 2026-12-11 15:43.
+Note last edited: 2026-12-11 20:00.
 
 ## Automatic status
 
-2026-12-11 20:00, written by the even-hour script.
+2026-12-11 22:00, written by the even-hour script.
 
-- Experiment processes running: 2 (bound91.py, bound91.py)
+- Experiment processes running: 4 (bound91.py, bound91.py, ceil_pnkc_k512.py, ceil_pnkc.py)
 
 Latest output lines:
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s1.out: seed 1 lesson 2: fast 1.000 after rest 1.000 |w| p50 0.0067 p99 0.1179 max 0.1796
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s4.out: seed 4 lesson 2: fast 1.000 after rest 1.000 |w| p50 0.0065 p99 0.1068 max 0.1970
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo.out: (empty)
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s4-crashed.out: seed 4 lesson 81: fast 1.000 after rest 0.974 |w| p50 0.0760 p99 0.7246 max 4.0769
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s1-crashed.out: seed 1 lesson 67: fast 1.000 after rest 0.961 |w| p50 0.0698 p99 0.6755 max 2.8104
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b91-chain.out: B91 DONE
-- Free memory: 9.3 GB
-- Battery: 2%
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s1.out: ONLINE seed 1 lesson 30: gain mean 1.287 sd 0.883
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s4.out: seed 4 lesson 28: fast 1.000 after rest 0.996 |w| p50 0.0330 p99 0.4367 max 1.7837
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/probe-dahebb-ni100-s1.out: seed 1 pnkc gfix 0 gamma 0 rule dahebb ideas 100 bpi 1920 k 256 gmax 4.0 epoch 10: train 0.954 test mean 0.945 min 0.844 <0.90 13 <0.80 0 gain mean 1.393 sd 1.1
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b93-k512.out: (empty)
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/probe-k512-ni100-s1.out: seed 1 pnkc gfix 1 gamma 0 rule grad ideas 100 bpi 1920 k 512 gmax 4.0 epoch 10: train 0.960 test mean 0.947 min 0.809 <0.90 5 <0.80 0 gain mean 1.000 sd 0.000 
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/probe-dahebb.chain.out: (empty)
+- Free memory: 6.0 GB
+- Battery: 31%
 
 Recent research commits:
-- b6aa4a2 2026-12-11 12:11 docs(memory): wiring reaches 2 to 4 times; answer-free link tuning cuts losses at 100 ideas
-- ec7ac2b 2026-12-11 12:01 chore(status): even-hour status 2026-12-11 12:00
-- 3bb08d0 2026-12-11 10:00 chore(status): even-hour status 2026-12-11 10:00
-- 85deec6 2026-12-11 08:00 chore(status): even-hour status 2026-12-11 08:00
-- d758796 2026-12-11 06:00 chore(status): even-hour status 2026-12-11 06:00
+- affc621 2026-12-11 21:51 docs(memory): label fix gives 6 and 9 lost at 100 ideas; status after the power cut
+- bb4228f 2026-12-11 20:00 chore(status): even-hour status 2026-12-11 20:00
+- f35e8b5 2026-12-11 18:10 chore(status): even-hour status 2026-12-11 18:10
+- 27dd88f 2026-12-11 16:00 chore(status): even-hour status 2026-12-11 16:00
+- 9853a87 2026-12-11 14:00 chore(status): even-hour status 2026-12-11 14:00
