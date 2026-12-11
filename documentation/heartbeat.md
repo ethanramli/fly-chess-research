@@ -4,7 +4,7 @@ A temporary script on the laptop rewrites this page and pushes it at every even 
 
 ## What Claude is doing now
 
-Now (2026-12-11 04:50): the memory alone holds between 50 and 100 ideas (at 200 ideas it loses 156 and 140). Running: the honest version of the answer-free input-link rule at 100 ideas, two seeds, done about 07:00 to 08:00; it passed test 1 (largest drop 0.002). A free reader of the Kenyon cells keeps 480 of 500 ideas, so the code holds more than the 31 output cells read. Next: if the honest rule beats the memory alone, run it at 200 ideas.
+Now (2026-12-11 10:50): in-lesson input-link tuning at 100 ideas, seed 4: 7 of 100 ideas below 0.90 (memory alone 9). Small gain, does not hold 100. Diagnosis: late-taught ideas fail most, because the saved practice labels are the memory's own answers taken after the rest, when late ideas have already slipped to 0.90-0.96; later rests replay those wrong labels. Fix queued (bound91 LABW=fast): take the labels at the end of the lesson, when the memory is 0.997+ right. Still no true answers. Pass rule written first: fewer losses than memory alone on both seeds (9 and 10). Upper-bound probe: with every input link tuned using answers, 200 ideas leaves 4 below 0.90, so the real wiring's reach is between 100 and 200 ideas (2 to 4 times today's 50); 100 times is not reachable on the fly's real links. A 150-idea probe is running.
 
 Goal (set 2026-12-10): find where the memory stops working, and make it 100 times larger without weakening the science.
 
@@ -22,22 +22,22 @@ Finding 4 (19:12): letting the fly's input links to the Kenyon cells change, on 
 
 Running now (2 cores): free reader at 500 then 1,000 ideas (at 200 ideas it keeps 199 of 200); gamma-only plastic links at 100 ideas, then the real-memory test above.
 
-Note last edited: 2026-12-11 04:48.
+Note last edited: 2026-12-11 10:42.
 
 ## Automatic status
 
-2026-12-11 10:00, written by the even-hour script.
+2026-12-11 12:00, written by the even-hour script.
 
-- Experiment processes running: 2 (bound90.py, bound90.py)
+- Experiment processes running: 2 (ceil_pnkc.py, bound91.py)
 
 Latest output lines:
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b90-online-ni100-s1.out: seed 1 lesson 90: fast 1.000 after rest 0.975 |w| p50 0.0771 p99 0.6727 max 3.0161
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b90-online-ni100-s4.out: seed 4 lesson 96: fast 0.998 after rest 0.977 |w| p50 0.0776 p99 0.7169 max 6.3597
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/pnkc7-chain.out: (empty)
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/pnkc5-all200-e40.out: ten lowest test [0.875, 0.887, 0.895, 0.895, 0.902, 0.902, 0.906, 0.906, 0.91, 0.91]
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/pnkc6-chain.out: (empty)
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/free2-chain.out: FREE2 DONE
-- Free memory: 7.4 GB
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b91-labfast-ni100-s4.out: seed 4 lesson 45: fast 0.999 after rest 0.994 |w| p50 0.0813 p99 0.6085 max 2.9606
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/pnkc7-all150-e40.out: seed 1 pnkc gfix 0 gamma 0 rule grad ideas 150 bpi 1920 k 256 gmax 4.0 epoch 20: train 0.979 test mean 0.959 min 0.801 <0.90 3 <0.80 0 gain mean 0.930 sd 0.242 
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b90-100.out: B90-100 DONE
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b90-online-ni100-s1.out: END seed 1: right after mean 0.989 min 0.954 <0.90: 0; end mean 0.948 min 0.851 <0.90: 4; test2 drop mean +0.037 max +0.087 >0.15: 0; untaught mean 0.501
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b91-labfast-ni100-s1.out: (empty)
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b91-chain.out: (empty)
+- Free memory: 6.6 GB
 - Battery: 100%
 
 Recent research commits:
