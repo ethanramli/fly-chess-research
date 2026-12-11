@@ -26,19 +26,19 @@ Note last edited: 2026-12-11 15:43.
 
 ## Automatic status
 
-2026-12-11 16:00, written by the even-hour script.
+2026-12-11 18:10, written by the even-hour script.
 
 - Experiment processes running: 2 (bound91.py, bound91.py)
 
 Latest output lines:
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s1.out: ONLINE seed 1 lesson 20: gain mean 1.250 sd 0.731
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s4.out: seed 4 lesson 47: fast 0.999 after rest 0.991 |w| p50 0.0563 p99 0.6277 max 2.4855
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s4.out: seed 4 lesson 73: fast 1.000 after rest 0.979 |w| p50 0.0743 p99 0.7280 max 3.7175
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s1.out: seed 1 lesson 57: fast 0.999 after rest 0.995 |w| p50 0.0647 p99 0.6743 max 2.1585
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b91-chain.out: B91 DONE
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b91-labfast-ni100-s1.out: END seed 1: right after mean 0.985 min 0.922 <0.90: 0; end mean 0.944 min 0.853 <0.90: 9; test2 drop mean +0.047 max +0.087 >0.15: 0; untaught mean 0.485
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo.out: (empty)
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b91-labfast-ni100-s4.out: END seed 4: right after mean 0.985 min 0.907 <0.90: 0; end mean 0.945 min 0.814 <0.90: 6; test2 drop mean +0.046 max +0.105 >0.15: 0; untaught mean 0.481
-- Free memory: 7.2 GB
-- Battery: 60%
+- Free memory: 6.8 GB
+- Battery: 53%
 
 Recent research commits:
 - b6aa4a2 2026-12-11 12:11 docs(memory): wiring reaches 2 to 4 times; answer-free link tuning cuts losses at 100 ideas
