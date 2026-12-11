@@ -4,7 +4,7 @@ A temporary script on the laptop rewrites this page and pushes it at every even 
 
 ## What Claude is doing now
 
-Now (2026-12-11 22:00): two bound probes at 100 ideas run until about 22:50. (1) 512 active Kenyon cells (9.9%, the top of the 5 to 10% seen in flies) with fixed links: 5 of 100 below 0.90 at pass 10, against 16 with 256 cells after all 15 passes. If it ends at 8 or fewer, the real memory with 512 cells starts on seeds 4 and 1 by itself. (2) Dopamine-gated input-link rule: 13 at pass 10, the same as the plain rule, so no gain so far. The combined fix (link tuning plus label fix) runs on seeds 4 and 1, ends about 04:00. Report and status pushed (affc621).
+Now (2026-12-12 00:30): four runs share 2 cores. (1) Both fixes together (answer-free link tuning plus end-of-lesson labels), 100 ideas, seeds 4 and 1: lessons 45 to 60 of 100, test 1 passed. (2) Memory with 512 active Kenyon cells instead of 256 (fly range 5 to 10 percent; 512 is the top), 100 ideas, seeds 4 and 1: lessons 55 to 70, test 1 passed. (3) Upper-bound probe: 512 cells, fixed links, 200 ideas: 128 of 200 below 0.90 at pass 10 of 40, still learning. (4) Queued: dopamine-gated link tuning in the memory. Its upper-bound probe lost 0 of 100 ideas (plain answer-free rule: 5), so it may close the gap at 100 ideas. Results from about 04:00.
 
 Goal (set 2026-12-10): find where the memory stops working, and make it 100 times larger without weakening the science.
 
@@ -22,22 +22,25 @@ Finding 4 (19:12): letting the fly's input links to the Kenyon cells change, on 
 
 Running now (2 cores): free reader at 500 then 1,000 ideas (at 200 ideas it keeps 199 of 200); gamma-only plastic links at 100 ideas, then the real-memory test above.
 
-Note last edited: 2026-12-11 22:01.
+
+01:30 addition: the 512-cell ceiling test at 200 ideas stopped at pass 15 (training fit flat at 0.899, 133 of 200 below 0.90), so 512 cells with fixed links reach less than 200. The 150-idea version is running. Queued after the 512-cell memory runs: the most generous fly-supported ceiling test at 500 ideas (all input links plastic, 512 active cells). If even that cannot fit its own training boards, 100 times (5,000 ideas) is out of reach on the real wiring.
+
+Note last edited: 2026-12-12 01:27.
 
 ## Automatic status
 
-2026-12-12 00:00, written by the even-hour script.
+2026-12-12 02:00, written by the even-hour script.
 
-- Experiment processes running: 5 (bound91.py, bound91.py, bound93.py, bound93.py, ceil_pnkc_k512.py)
+- Experiment processes running: 4 (bound91.py, bound91.py, bound93.py, ceil_pnkc_k512.py)
 
 Latest output lines:
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b93-k512-ni100-s4.out: seed 4 lesson 66: fast 0.999 after rest 0.988 |w| p50 0.0728 p99 0.5360 max 1.9416
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s1.out: seed 1 lesson 47: fast 1.000 after rest 0.997 |w| p50 0.0569 p99 0.6243 max 1.7387
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b93-k512-ni100-s1.out: seed 1 lesson 54: fast 0.997 after rest 0.994 |w| p50 0.0680 p99 0.4881 max 1.2720
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s4.out: seed 4 lesson 42: fast 1.000 after rest 0.997 |w| p50 0.0523 p99 0.5967 max 2.1501
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/probe-k512-ni200-s1.out: seed 1 pnkc gfix 1 gamma 0 rule grad ideas 200 bpi 1920 k 512 gmax 4.0 epoch 10: train 0.896 test mean 0.879 min 0.660 <0.90 128 <0.80 14 gain mean 1.000 sd 0.0
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b94-gate.out: (empty)
-- Free memory: 4.8 GB
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b93-k512.out: b93 s4 EXIT 0
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b93-k512-ni100-s4.out: END seed 4: right after mean 0.988 min 0.925 <0.90: 0; end mean 0.950 min 0.833 <0.90: 6; test2 drop mean +0.037 max +0.061 >0.15: 0; untaught mean 0.490
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b93-k512-ni100-s1.out: seed 1 lesson 82: fast 0.996 after rest 0.982 |w| p50 0.0733 p99 0.5144 max 2.1576
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s1.out: seed 1 lesson 61: fast 0.999 after rest 0.982 |w| p50 0.0677 p99 0.6851 max 2.3417
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s4.out: seed 4 lesson 52: fast 1.000 after rest 0.992 |w| p50 0.0614 p99 0.6677 max 2.6397
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/probe-k512-ni150-s1.out: seed 1 pnkc gfix 1 gamma 0 rule grad ideas 150 bpi 1920 k 512 gmax 4.0 epoch 10: train 0.928 test mean 0.913 min 0.773 <0.90 49 <0.80 2 gain mean 1.000 sd 0.000
+- Free memory: 5.6 GB
 - Battery: 59%
 
 Recent research commits:
