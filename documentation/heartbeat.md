@@ -4,11 +4,11 @@ A temporary script on the laptop rewrites this page and pushes it at every even 
 
 ## What Claude is doing now
 
-Now (2026-12-11 20:00): the cable power dropped at 17:52. The laptop ran on battery, went flat and restarted at 19:53, so the 18:00 status push could not reach GitHub (sent at 19:59) and both combined runs (seed 4 had reached lesson 81 of 100, seed 1 lesson 67) were lost. Both restarted at 19:59; they end around 04:00. A new guard now pauses the runs whenever the cable is out and resumes them when it is back, and it starts by itself after a reboot. Battery: charging from 1%; it will hold at 60%. Results so far at 100 ideas (ideas below 0.90, seeds 4 and 1): memory alone 9 and 10; in-lesson link tuning 7 and 4; label fix 6 and 9. Upper bound on the real wiring: about 150 ideas (3 times the current 50).
+Now (2026-12-11 22:00): two bound probes at 100 ideas run until about 22:50. (1) 512 active Kenyon cells (9.9%, the top of the 5 to 10% seen in flies) with fixed links: 5 of 100 below 0.90 at pass 10, against 16 with 256 cells after all 15 passes. If it ends at 8 or fewer, the real memory with 512 cells starts on seeds 4 and 1 by itself. (2) Dopamine-gated input-link rule: 13 at pass 10, the same as the plain rule, so no gain so far. The combined fix (link tuning plus label fix) runs on seeds 4 and 1, ends about 04:00. Report and status pushed (affc621).
 
 Goal (set 2026-12-10): find where the memory stops working, and make it 100 times larger without weakening the science.
 
-Rules while you are away: at most 2 CPU cores (a guard pins every Python process to cores 0 and 1; you gave the whole laptop for tonight, so until 2026-12-11 06:00 the guard allows 7 of 8 cores, then returns to 2 by itself); the laptop runs on cable power (battery held, not charging past full, not draining).
+Rules while you are away: at most 2 CPU cores (a guard pins every Python process to cores 0 and 1). The laptop runs on cable power and holds the battery at 60%. If the cable power drops, the guard pauses the research runs until it returns (added after the power cut at 17:52 on 2026-12-11).
 
 Baseline: the memory keeps 50 smell ideas at 0.90 or more each (75: loses 2; 100: loses 7 to 8). 100 times = 5,000 ideas. Chess: 20 lessons of 20 taught boards; 100 times (40,000 boards) cannot be built on this laptop by 2026-12-16.
 
@@ -22,23 +22,23 @@ Finding 4 (19:12): letting the fly's input links to the Kenyon cells change, on 
 
 Running now (2 cores): free reader at 500 then 1,000 ideas (at 200 ideas it keeps 199 of 200); gamma-only plastic links at 100 ideas, then the real-memory test above.
 
-Note last edited: 2026-12-11 20:00.
+Note last edited: 2026-12-11 22:01.
 
 ## Automatic status
 
-2026-12-11 22:00, written by the even-hour script.
+2026-12-12 00:00, written by the even-hour script.
 
-- Experiment processes running: 4 (bound91.py, bound91.py, ceil_pnkc_k512.py, ceil_pnkc.py)
+- Experiment processes running: 5 (bound91.py, bound91.py, bound93.py, bound93.py, ceil_pnkc_k512.py)
 
 Latest output lines:
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s1.out: ONLINE seed 1 lesson 30: gain mean 1.287 sd 0.883
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s4.out: seed 4 lesson 28: fast 1.000 after rest 0.996 |w| p50 0.0330 p99 0.4367 max 1.7837
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/probe-dahebb-ni100-s1.out: seed 1 pnkc gfix 0 gamma 0 rule dahebb ideas 100 bpi 1920 k 256 gmax 4.0 epoch 10: train 0.954 test mean 0.945 min 0.844 <0.90 13 <0.80 0 gain mean 1.393 sd 1.1
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b93-k512.out: (empty)
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/probe-k512-ni100-s1.out: seed 1 pnkc gfix 1 gamma 0 rule grad ideas 100 bpi 1920 k 512 gmax 4.0 epoch 10: train 0.960 test mean 0.947 min 0.809 <0.90 5 <0.80 0 gain mean 1.000 sd 0.000 
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/probe-dahebb.chain.out: (empty)
-- Free memory: 6.0 GB
-- Battery: 31%
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b93-k512-ni100-s4.out: seed 4 lesson 66: fast 0.999 after rest 0.988 |w| p50 0.0728 p99 0.5360 max 1.9416
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s1.out: seed 1 lesson 47: fast 1.000 after rest 0.997 |w| p50 0.0569 p99 0.6243 max 1.7387
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b93-k512-ni100-s1.out: seed 1 lesson 54: fast 0.997 after rest 0.994 |w| p50 0.0680 p99 0.4881 max 1.2720
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s4.out: seed 4 lesson 42: fast 1.000 after rest 0.997 |w| p50 0.0523 p99 0.5967 max 2.1501
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/probe-k512-ni200-s1.out: seed 1 pnkc gfix 1 gamma 0 rule grad ideas 200 bpi 1920 k 512 gmax 4.0 epoch 10: train 0.896 test mean 0.879 min 0.660 <0.90 128 <0.80 14 gain mean 1.000 sd 0.0
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b94-gate.out: (empty)
+- Free memory: 4.8 GB
+- Battery: 59%
 
 Recent research commits:
 - affc621 2026-12-11 21:51 docs(memory): label fix gives 6 and 9 lost at 100 ideas; status after the power cut
