@@ -31,23 +31,23 @@ Note last edited: 2026-12-12 03:41.
 
 ## Automatic status
 
-2026-12-12 04:00, written by the even-hour script.
+2026-12-12 06:00, written by the even-hour script.
 
 - Experiment processes running: 5 (bound91.py, bound91.py, ceil_pnkc_k512.py, bound94.py, bound94.py)
 
 Latest output lines:
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b95-k512online-ni100-s4.out: seed 4 lesson 12: fast 1.000 after rest 1.000 |w| p50 0.0125 p99 0.1269 max 0.3638
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b95-k512online-ni100-s1.out: ONLINE seed 1 lesson 10: gain mean 1.181 sd 0.665
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s4.out: seed 4 lesson 62: fast 1.000 after rest 0.992 |w| p50 0.0681 p99 0.6763 max 3.0708
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s1.out: seed 1 lesson 78: fast 0.999 after rest 0.980 |w| p50 0.0732 p99 0.6930 max 3.7754
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s1.out: seed 1 lesson 88: fast 1.000 after rest 0.984 |w| p50 0.0741 p99 0.6721 max 3.6242
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s4.out: seed 4 lesson 70: fast 1.000 after rest 0.986 |w| p50 0.0730 p99 0.7230 max 3.5706
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b95-k512online-ni100-s4.out: seed 4 lesson 38: fast 0.999 after rest 0.998 |w| p50 0.0354 p99 0.4007 max 1.2790
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b95-k512online-ni100-s1.out: seed 1 lesson 30: fast 1.000 after rest 0.996 |w| p50 0.0287 p99 0.3632 max 1.2498
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/probe-gen500-s1.out: timing epoch 1: gen 1.205s/batch train 1.140s/batch (938 batches)
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b95-k512online.out: (empty)
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/probe-k512-150.chain.out: K512-150 EXIT 127
-- Free memory: 6.0 GB
+- Free memory: 5.1 GB
 - Battery: 59%
 
 Recent research commits:
+- 3cc50ea 2026-12-12 04:43 docs(memory): 512 active cells lose 6 and 5 of 100 ideas, fewest so far
+- 2b29fc2 2026-12-12 04:01 chore(status): even-hour status 2026-12-12 04:00
 - 6c10e47 2026-12-12 02:29 docs(memory): 512 active cells fit 100 ideas but not 200; gated rule matches the bound at 100
 - af9e324 2026-12-12 02:00 chore(status): even-hour status 2026-12-12 02:00
 - 46a5dc6 2026-12-12 00:01 chore(status): even-hour status 2026-12-12 00:00
-- a31cc9f 2026-12-11 22:01 chore(status): even-hour status 2026-12-11 22:00
-- affc621 2026-12-11 21:51 docs(memory): label fix gives 6 and 9 lost at 100 ideas; status after the power cut
