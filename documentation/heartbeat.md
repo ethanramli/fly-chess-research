@@ -25,27 +25,29 @@ Running now (2 cores): free reader at 500 then 1,000 ideas (at 200 ideas it keep
 
 01:30 addition: the 512-cell ceiling test at 200 ideas stopped at pass 15 (training fit flat at 0.899, 133 of 200 below 0.90), so 512 cells with fixed links reach less than 200. The 150-idea version is running. Queued after the 512-cell memory runs: the most generous fly-supported ceiling test at 500 ideas (all input links plastic, 512 active cells). If even that cannot fit its own training boards, 100 times (5,000 ideas) is out of reach on the real wiring.
 
-Note last edited: 2026-12-12 01:27.
+03:50 update: memory with 512 active cells (top of the fly's measured range) lost 6 and 5 of 100 ideas on seeds 4 and 1, against 9 and 10 with 256 cells. Fewest losses so far, but it still does not hold 100. Now running: 512 cells plus in-lesson link tuning (100 ideas, seeds 4 and 1), the combined label-and-tuning fix, and the 500-idea upper-bound test that decides whether 10 times is reachable on the real wiring. Stopped: the 512-cell fixed-link test at 150 ideas (39 of 150 still below 0.90 at pass 25), so with 512 cells and fixed links the reach is between 100 and 150.
+
+Note last edited: 2026-12-12 03:41.
 
 ## Automatic status
 
-2026-12-12 02:00, written by the even-hour script.
+2026-12-12 04:00, written by the even-hour script.
 
-- Experiment processes running: 4 (bound91.py, bound91.py, bound93.py, ceil_pnkc_k512.py)
+- Experiment processes running: 5 (bound91.py, bound91.py, ceil_pnkc_k512.py, bound94.py, bound94.py)
 
 Latest output lines:
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b93-k512.out: b93 s4 EXIT 0
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b93-k512-ni100-s4.out: END seed 4: right after mean 0.988 min 0.925 <0.90: 0; end mean 0.950 min 0.833 <0.90: 6; test2 drop mean +0.037 max +0.061 >0.15: 0; untaught mean 0.490
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b93-k512-ni100-s1.out: seed 1 lesson 82: fast 0.996 after rest 0.982 |w| p50 0.0733 p99 0.5144 max 2.1576
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s1.out: seed 1 lesson 61: fast 0.999 after rest 0.982 |w| p50 0.0677 p99 0.6851 max 2.3417
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s4.out: seed 4 lesson 52: fast 1.000 after rest 0.992 |w| p50 0.0614 p99 0.6677 max 2.6397
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/probe-k512-ni150-s1.out: seed 1 pnkc gfix 1 gamma 0 rule grad ideas 150 bpi 1920 k 512 gmax 4.0 epoch 10: train 0.928 test mean 0.913 min 0.773 <0.90 49 <0.80 2 gain mean 1.000 sd 0.000
-- Free memory: 5.6 GB
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b95-k512online-ni100-s4.out: seed 4 lesson 12: fast 1.000 after rest 1.000 |w| p50 0.0125 p99 0.1269 max 0.3638
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b95-k512online-ni100-s1.out: ONLINE seed 1 lesson 10: gain mean 1.181 sd 0.665
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s4.out: seed 4 lesson 62: fast 1.000 after rest 0.992 |w| p50 0.0681 p99 0.6763 max 3.0708
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s1.out: seed 1 lesson 78: fast 0.999 after rest 0.980 |w| p50 0.0732 p99 0.6930 max 3.7754
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b95-k512online.out: (empty)
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/probe-k512-150.chain.out: K512-150 EXIT 127
+- Free memory: 6.0 GB
 - Battery: 59%
 
 Recent research commits:
+- 6c10e47 2026-12-12 02:29 docs(memory): 512 active cells fit 100 ideas but not 200; gated rule matches the bound at 100
+- af9e324 2026-12-12 02:00 chore(status): even-hour status 2026-12-12 02:00
+- 46a5dc6 2026-12-12 00:01 chore(status): even-hour status 2026-12-12 00:00
+- a31cc9f 2026-12-11 22:01 chore(status): even-hour status 2026-12-11 22:00
 - affc621 2026-12-11 21:51 docs(memory): label fix gives 6 and 9 lost at 100 ideas; status after the power cut
-- bb4228f 2026-12-11 20:00 chore(status): even-hour status 2026-12-11 20:00
-- f35e8b5 2026-12-11 18:10 chore(status): even-hour status 2026-12-11 18:10
-- 27dd88f 2026-12-11 16:00 chore(status): even-hour status 2026-12-11 16:00
-- 9853a87 2026-12-11 14:00 chore(status): even-hour status 2026-12-11 14:00
