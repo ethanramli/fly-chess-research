@@ -26,19 +26,19 @@ Note last edited: 2026-12-11 15:43.
 
 ## Automatic status
 
-2026-12-11 18:10, written by the even-hour script.
+2026-12-11 20:00, written by the even-hour script.
 
 - Experiment processes running: 2 (bound91.py, bound91.py)
 
 Latest output lines:
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s4.out: seed 4 lesson 73: fast 1.000 after rest 0.979 |w| p50 0.0743 p99 0.7280 max 3.7175
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s1.out: seed 1 lesson 57: fast 0.999 after rest 0.995 |w| p50 0.0647 p99 0.6743 max 2.1585
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b91-chain.out: B91 DONE
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b91-labfast-ni100-s1.out: END seed 1: right after mean 0.985 min 0.922 <0.90: 0; end mean 0.944 min 0.853 <0.90: 9; test2 drop mean +0.047 max +0.087 >0.15: 0; untaught mean 0.485
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s1.out: seed 1 lesson 2: fast 1.000 after rest 1.000 |w| p50 0.0067 p99 0.1179 max 0.1796
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s4.out: seed 4 lesson 2: fast 1.000 after rest 1.000 |w| p50 0.0065 p99 0.1068 max 0.1970
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo.out: (empty)
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b91-labfast-ni100-s4.out: END seed 4: right after mean 0.985 min 0.907 <0.90: 0; end mean 0.945 min 0.814 <0.90: 6; test2 drop mean +0.046 max +0.105 >0.15: 0; untaught mean 0.481
-- Free memory: 6.8 GB
-- Battery: 53%
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s4-crashed.out: seed 4 lesson 81: fast 1.000 after rest 0.974 |w| p50 0.0760 p99 0.7246 max 4.0769
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s1-crashed.out: seed 1 lesson 67: fast 1.000 after rest 0.961 |w| p50 0.0698 p99 0.6755 max 2.8104
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b91-chain.out: B91 DONE
+- Free memory: 9.3 GB
+- Battery: 2%
 
 Recent research commits:
 - b6aa4a2 2026-12-11 12:11 docs(memory): wiring reaches 2 to 4 times; answer-free link tuning cuts losses at 100 ideas
