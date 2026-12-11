@@ -4,7 +4,7 @@ A temporary script on the laptop rewrites this page and pushes it at every even 
 
 ## What Claude is doing now
 
-Now (2026-12-11 13:55): two runs (1 core each) test a label fix at 100 ideas: the memory's replay answers come from its state at the end of each lesson, before the rest. Seed 4 is at lesson 75; seed 1 started at 13:51. Result: input links tuned with the answers (an upper bound, not the memory) hold 150 ideas on the real wiring, with none below 0.90; at 200 they lose 4. So on the real fly wiring the most any input-link rule can reach is about 3 to 4 times the current 50 ideas, not 100 times.
+Now (2026-12-11 15:45): the label fix (replay answers taken from the memory at the end of each lesson, before the rest) finished at 100 ideas: 6 ideas below 0.90 on seed 4 and 9 on seed 1, against 9 and 10 for memory alone. That is a small gain, close to the run-to-run spread. In-lesson link tuning did better (7 and 4). Two runs (1 core each) now test both fixes together on seeds 4 and 1. Upper bound on the real wiring: about 150 ideas (3 times the current 50). Battery: held at 60% on cable power since 15:42.
 
 Goal (set 2026-12-10): find where the memory stops working, and make it 100 times larger without weakening the science.
 
@@ -22,23 +22,23 @@ Finding 4 (19:12): letting the fly's input links to the Kenyon cells change, on 
 
 Running now (2 cores): free reader at 500 then 1,000 ideas (at 200 ideas it keeps 199 of 200); gamma-only plastic links at 100 ideas, then the real-memory test above.
 
-Note last edited: 2026-12-11 13:51.
+Note last edited: 2026-12-11 15:43.
 
 ## Automatic status
 
-2026-12-11 14:00, written by the even-hour script.
+2026-12-11 16:00, written by the even-hour script.
 
 - Experiment processes running: 2 (bound91.py, bound91.py)
 
 Latest output lines:
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b91-labfast-ni100-s1.out: seed 1 lesson 25: fast 1.000 after rest 1.000 |w| p50 0.0475 p99 0.4130 max 1.5445
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b91-labfast-ni100-s4.out: seed 4 lesson 93: fast 0.999 after rest 0.907 |w| p50 0.0862 p99 0.6082 max 3.6239
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/pnkc7-chain.out: PNKC7 DONE
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/pnkc7-all150-e40.out: ten lowest test [0.918, 0.922, 0.922, 0.922, 0.93, 0.934, 0.938, 0.938, 0.938, 0.941]
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b90-100.out: B90-100 DONE
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b90-online-ni100-s1.out: END seed 1: right after mean 0.989 min 0.954 <0.90: 0; end mean 0.948 min 0.851 <0.90: 4; test2 drop mean +0.037 max +0.087 >0.15: 0; untaught mean 0.501
-- Free memory: 6.5 GB
-- Battery: 100%
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s1.out: ONLINE seed 1 lesson 20: gain mean 1.250 sd 0.731
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s4.out: seed 4 lesson 47: fast 0.999 after rest 0.991 |w| p50 0.0563 p99 0.6277 max 2.4855
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b91-chain.out: B91 DONE
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b91-labfast-ni100-s1.out: END seed 1: right after mean 0.985 min 0.922 <0.90: 0; end mean 0.944 min 0.853 <0.90: 9; test2 drop mean +0.047 max +0.087 >0.15: 0; untaught mean 0.485
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo.out: (empty)
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b91-labfast-ni100-s4.out: END seed 4: right after mean 0.985 min 0.907 <0.90: 0; end mean 0.945 min 0.814 <0.90: 6; test2 drop mean +0.046 max +0.105 >0.15: 0; untaught mean 0.481
+- Free memory: 7.2 GB
+- Battery: 60%
 
 Recent research commits:
 - b6aa4a2 2026-12-11 12:11 docs(memory): wiring reaches 2 to 4 times; answer-free link tuning cuts losses at 100 ideas
