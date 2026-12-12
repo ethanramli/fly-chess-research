@@ -31,18 +31,18 @@ Note last edited: 2026-12-12 03:41.
 
 ## Automatic status
 
-2026-12-12 10:00, written by the even-hour script.
+2026-12-12 12:00, written by the even-hour script.
 
-- Experiment processes running: 5 (bound91.py, bound91.py, ceil_pnkc_k512.py, bound94.py, bound94.py)
+- Experiment processes running: 4 (bound91.py, ceil_pnkc_k512.py, bound94.py, bound94.py)
 
 Latest output lines:
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b95-k512online-ni100-s1.out: seed 1 lesson 48: fast 1.000 after rest 0.994 |w| p50 0.0414 p99 0.4569 max 1.9021
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b95-k512online-ni100-s4.out: ONLINE seed 4 lesson 60: gain mean 1.217 sd 1.347
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s1.out: ONLINE seed 1 lesson 100: gain mean 1.352 sd 1.141
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s4.out: ONLINE seed 4 lesson 80: gain mean 1.342 sd 1.113
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/probe-gen500-s1.out: seed 1 pnkc gfix 0 gamma 0 rule grad ideas 500 bpi 1920 k 512 gmax 4.0 epoch 5: train 0.814 test mean 0.804 min 0.512 <0.90 445 <0.80 214 gain mean 0.913 sd 0.1
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b95-k512online.out: (empty)
-- Free memory: 3.8 GB
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b95-k512online-ni100-s1.out: seed 1 lesson 56: fast 0.999 after rest 0.985 |w| p50 0.0466 p99 0.4844 max 2.2602
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b95-k512online-ni100-s4.out: seed 4 lesson 74: fast 1.000 after rest 0.986 |w| p50 0.0558 p99 0.5025 max 3.3824
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s4.out: seed 4 lesson 84: fast 0.999 after rest 0.980 |w| p50 0.0761 p99 0.7258 max 4.1412
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/probe-gen500-s1.out: seed 1 pnkc gfix 0 gamma 0 rule grad ideas 500 bpi 1920 k 512 gmax 4.0 epoch 10: train 0.842 test mean 0.831 min 0.574 <0.90 428 <0.80 150 gain mean 0.836 sd 0.
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo.out: b92 s1 EXIT 0
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s1.out: END seed 1: right after mean 0.990 min 0.956 <0.90: 0; end mean 0.950 min 0.864 <0.90: 3; test2 drop mean +0.041 max +0.095 >0.15: 0; untaught mean 0.490
+- Free memory: 4.6 GB
 - Battery: 59%
 
 Recent research commits:
