@@ -31,19 +31,19 @@ Note last edited: 2026-12-12 03:41.
 
 ## Automatic status
 
-2026-12-12 06:00, written by the even-hour script.
+2026-12-12 08:10, written by the even-hour script.
 
 - Experiment processes running: 5 (bound91.py, bound91.py, ceil_pnkc_k512.py, bound94.py, bound94.py)
 
 Latest output lines:
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s1.out: seed 1 lesson 88: fast 1.000 after rest 0.984 |w| p50 0.0741 p99 0.6721 max 3.6242
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s4.out: seed 4 lesson 70: fast 1.000 after rest 0.986 |w| p50 0.0730 p99 0.7230 max 3.5706
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b95-k512online-ni100-s4.out: seed 4 lesson 38: fast 0.999 after rest 0.998 |w| p50 0.0354 p99 0.4007 max 1.2790
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b95-k512online-ni100-s1.out: seed 1 lesson 30: fast 1.000 after rest 0.996 |w| p50 0.0287 p99 0.3632 max 1.2498
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/probe-gen500-s1.out: timing epoch 1: gen 1.205s/batch train 1.140s/batch (938 batches)
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b95-k512online-ni100-s1.out: seed 1 lesson 38: fast 1.000 after rest 0.997 |w| p50 0.0350 p99 0.4187 max 1.6910
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b95-k512online-ni100-s4.out: seed 4 lesson 47: fast 1.000 after rest 0.991 |w| p50 0.0412 p99 0.4498 max 1.8744
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s1.out: seed 1 lesson 92: fast 1.000 after rest 0.971 |w| p50 0.0750 p99 0.6674 max 3.7682
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/probe-gen500-s1.out: seed 1 pnkc gfix 0 gamma 0 rule grad ideas 500 bpi 1920 k 512 gmax 4.0 epoch 5: train 0.814 test mean 0.804 min 0.512 <0.90 445 <0.80 214 gain mean 0.913 sd 0.1
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s4.out: seed 4 lesson 73: fast 1.000 after rest 0.979 |w| p50 0.0743 p99 0.7280 max 3.7175
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b95-k512online.out: (empty)
 - Free memory: 5.1 GB
-- Battery: 59%
+- Battery: 58%
 
 Recent research commits:
 - 3cc50ea 2026-12-12 04:43 docs(memory): 512 active cells lose 6 and 5 of 100 ideas, fewest so far
