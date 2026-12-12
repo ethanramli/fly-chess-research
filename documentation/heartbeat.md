@@ -4,7 +4,7 @@ A temporary script on the laptop rewrites this page and pushes it at every even 
 
 ## What Claude is doing now
 
-Now (2026-12-12 00:30): four runs share 2 cores. (1) Both fixes together (answer-free link tuning plus end-of-lesson labels), 100 ideas, seeds 4 and 1: lessons 45 to 60 of 100, test 1 passed. (2) Memory with 512 active Kenyon cells instead of 256 (fly range 5 to 10 percent; 512 is the top), 100 ideas, seeds 4 and 1: lessons 55 to 70, test 1 passed. (3) Upper-bound probe: 512 cells, fixed links, 200 ideas: 128 of 200 below 0.90 at pass 10 of 40, still learning. (4) Queued: dopamine-gated link tuning in the memory. Its upper-bound probe lost 0 of 100 ideas (plain answer-free rule: 5), so it may close the gap at 100 ideas. Results from about 04:00.
+Now (2026-12-12 20:25): a script (python actions/memory/capacity_queue.py) runs the remaining tests by rules written before them; its state is in the queue section below. Best so far at 100 ideas: answer-free link tuning plus end-of-lesson labels lose 2 and 3 ideas (memory alone 9 and 10); 512 active cells with tuning lose 2 on seed 4 (seed 1 at lesson 80). The 500-idea limit probe still loses 388 of 500 after 20 passes, so 100 times (5,000 ideas) is out of reach on the fly's real wiring; the measured reach is about 3 times (150 ideas).
 
 Goal (set 2026-12-10): find where the memory stops working, and make it 100 times larger without weakening the science.
 
@@ -30,7 +30,7 @@ Running now (2 cores): free reader at 500 then 1,000 ideas (at 200 ideas it keep
 2026-12-12 13:00: new idea queued. Real mushroom-body compartments differ in speed: some keep old memories, some keep only the latest (Aso & Rubin 2016). The new version gives each output cell's slow-store a fixed rest rate by lobe (alpha/beta 0.25, alpha'/beta' 0.5, gamma 1). Rules are written before the run; it starts when the 512-cell runs end (about 17:00).
 
 <!-- queue -->
-2026-12-12 19:54 capacity queue, stage: waiting for gate and lobe
+2026-12-12 21:59 capacity queue, stage: waiting for gate and lobe
 alone: s4 lost 9, s1 lost 10
 tuning: s4 lost 7, s1 lost 4
 label: s4 lost 6, s1 lost 9
@@ -43,22 +43,22 @@ stack: s4 not finished, s1 not finished
 jobs running: b94-gate-ni100-s1, b94-gate-ni100-s4, b95-k512online-ni100-s1, b96-lobe-ni100-s4
 <!-- /queue -->
 
-Note last edited: 2026-12-12 19:54.
+Note last edited: 2026-12-12 21:59.
 
 ## Automatic status
 
-2026-12-12 20:00, written by the even-hour script.
+2026-12-12 22:00, written by the even-hour script.
 
 - Experiment processes running: 6 (ceil_pnkc_k512.py, bound94.py, bound96.py, bound94.py, bound94.py, capacity_queue.py)
 
 Latest output lines:
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b94-gate-ni100-s4.out: ONLINE seed 4 lesson 20: gain mean 1.256 sd 0.731 gate mean 0.256
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b94-gate-ni100-s1.out: seed 1 lesson 33: fast 1.000 after rest 0.998 |w| p50 0.0410 p99 0.5218 max 1.8705
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b96-lobe-ni100-s4.out: seed 4 lesson 64: fast 0.999 after rest 0.977 |w| p50 0.0787 p99 0.6058 max 3.4881
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b94-gate-ni100-s1.out: seed 1 lesson 43: fast 1.000 after rest 0.996 |w| p50 0.0526 p99 0.6139 max 1.9636
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b96-lobe-ni100-s4.out: seed 4 lesson 72: fast 0.998 after rest 0.984 |w| p50 0.0805 p99 0.6139 max 3.6024
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b94-gate-ni100-s4.out: seed 4 lesson 23: fast 1.000 after rest 1.000 |w| p50 0.0271 p99 0.3664 max 0.8934
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b95-k512online-ni100-s1.out: seed 1 lesson 81: fast 1.000 after rest 0.972 |w| p50 0.0579 p99 0.5135 max 2.8981
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/probe-gen500-s1.out: seed 1 pnkc gfix 0 gamma 0 rule grad ideas 500 bpi 1920 k 512 gmax 4.0 epoch 20: train 0.869 test mean 0.853 min 0.570 <0.90 388 <0.80 85 gain mean 0.715 sd 0.3
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b95-k512online-ni100-s1.out: ONLINE seed 1 lesson 80: gain mean 1.208 sd 1.365
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo.out: B92 DONE
-- Free memory: 4.4 GB
+- Free memory: 2.6 GB
 - Battery: 59%
 
 Recent research commits:
