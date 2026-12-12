@@ -33,18 +33,18 @@ Note last edited: 2026-12-12 12:59.
 
 ## Automatic status
 
-2026-12-12 14:00, written by the even-hour script.
+2026-12-12 16:00, written by the even-hour script.
 
 - Experiment processes running: 4 (bound91.py, ceil_pnkc_k512.py, bound94.py, bound94.py)
 
 Latest output lines:
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b95-k512online-ni100-s4.out: seed 4 lesson 84: fast 0.997 after rest 0.985 |w| p50 0.0589 p99 0.5094 max 3.4190
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b95-k512online-ni100-s1.out: seed 1 lesson 61: fast 0.999 after rest 0.990 |w| p50 0.0495 p99 0.5015 max 2.4743
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s4.out: seed 4 lesson 88: fast 0.999 after rest 0.972 |w| p50 0.0773 p99 0.7258 max 4.1768
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b95-k512online-ni100-s4.out: ONLINE seed 4 lesson 100: gain mean 1.204 sd 1.373
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b95-k512online-ni100-s1.out: seed 1 lesson 70: fast 1.000 after rest 0.992 |w| p50 0.0537 p99 0.5201 max 2.6877
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s4.out: seed 4 lesson 95: fast 1.000 after rest 0.971 |w| p50 0.0768 p99 0.7271 max 4.1911
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/probe-gen500-s1.out: seed 1 pnkc gfix 0 gamma 0 rule grad ideas 500 bpi 1920 k 512 gmax 4.0 epoch 15: train 0.860 test mean 0.844 min 0.559 <0.90 407 <0.80 110 gain mean 0.770 sd 0.
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/queue-1257.out: (empty)
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/probe-gen500-s1.out: seed 1 pnkc gfix 0 gamma 0 rule grad ideas 500 bpi 1920 k 512 gmax 4.0 epoch 10: train 0.842 test mean 0.831 min 0.574 <0.90 428 <0.80 150 gain mean 0.836 sd 0.
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo.out: b92 s1 EXIT 0
-- Free memory: 5.3 GB
+- Free memory: 5.8 GB
 - Battery: 59%
 
 Recent research commits:
