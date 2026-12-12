@@ -30,7 +30,7 @@ Running now (2 cores): free reader at 500 then 1,000 ideas (at 200 ideas it keep
 2026-12-12 13:00: new idea queued. Real mushroom-body compartments differ in speed: some keep old memories, some keep only the latest (Aso & Rubin 2016). The new version gives each output cell's slow-store a fixed rest rate by lobe (alpha/beta 0.25, alpha'/beta' 0.5, gamma 1). Rules are written before the run; it starts when the 512-cell runs end (about 17:00).
 
 <!-- queue -->
-2026-12-13 01:58 capacity queue, stage: waiting for gate and lobe
+2026-12-13 03:59 capacity queue, stage: waiting for gate and lobe
 alone: s4 lost 9, s1 lost 10
 tuning: s4 lost 7, s1 lost 4
 label: s4 lost 6, s1 lost 9
@@ -38,27 +38,27 @@ combo: s4 lost 2, s1 lost 3
 k512: s4 lost 6, s1 lost 5
 k512tune: s4 lost 2, s1 not finished
 gate: s4 not finished, s1 not finished
-lobe: s4 not finished, s1 not finished
+lobe: s4 lost 7, s1 not finished
 stack: s4 not finished, s1 not finished
-jobs running: b94-gate-ni100-s1, b94-gate-ni100-s4, b95-k512online-ni100-s1, b96-lobe-ni100-s4
+jobs running: b94-gate-ni100-s1, b94-gate-ni100-s4, b95-k512online-ni100-s1, b96-lobe-ni100-s1
 <!-- /queue -->
 
-Note last edited: 2026-12-13 01:58.
+Note last edited: 2026-12-13 03:59.
 
 ## Automatic status
 
-2026-12-13 02:00, written by the even-hour script.
+2026-12-13 04:00, written by the even-hour script.
 
-- Experiment processes running: 6 (ceil_pnkc_k512.py, bound94.py, bound96.py, bound94.py, bound94.py, capacity_queue.py)
+- Experiment processes running: 6 (ceil_pnkc_k512.py, bound94.py, bound94.py, bound94.py, capacity_queue.py, bound96.py)
 
 Latest output lines:
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b96-lobe-ni100-s4.out: seed 4 lesson 95: fast 1.000 after rest 0.977 |w| p50 0.0767 p99 0.5646 max 3.6023
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b94-gate-ni100-s1.out: seed 1 lesson 67: fast 1.000 after rest 0.967 |w| p50 0.0704 p99 0.6859 max 2.1722
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b94-gate-ni100-s4.out: seed 4 lesson 37: fast 0.999 after rest 0.993 |w| p50 0.0438 p99 0.5621 max 1.8376
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b95-k512online-ni100-s1.out: seed 1 lesson 86: fast 1.000 after rest 0.985 |w| p50 0.0590 p99 0.5089 max 2.9560
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/probe-gen500-s1.out: seed 1 pnkc gfix 0 gamma 0 rule grad ideas 500 bpi 1920 k 512 gmax 4.0 epoch 20: train 0.869 test mean 0.853 min 0.570 <0.90 388 <0.80 85 gain mean 0.715 sd 0.3
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo.out: B92 DONE
-- Free memory: 3.0 GB
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b96-lobe-ni100-s1.out: seed 1 lesson 41: fast 0.997 after rest 0.982 |w| p50 0.0602 p99 0.5362 max 1.9999
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b95-k512online-ni100-s1.out: seed 1 lesson 91: fast 1.000 after rest 0.986 |w| p50 0.0608 p99 0.4997 max 2.9942
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b94-gate-ni100-s1.out: seed 1 lesson 81: fast 1.000 after rest 0.986 |w| p50 0.0745 p99 0.6676 max 2.2852
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b94-gate-ni100-s4.out: seed 4 lesson 46: fast 1.000 after rest 0.989 |w| p50 0.0541 p99 0.6325 max 2.5784
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/probe-gen500-s1.out: seed 1 pnkc gfix 0 gamma 0 rule grad ideas 500 bpi 1920 k 512 gmax 4.0 epoch 25: train 0.873 test mean 0.857 min 0.621 <0.90 385 <0.80 78 gain mean 0.669 sd 0.3
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b96-lobe-s4.chain.out: B96-S4 DONE
+- Free memory: 3.3 GB
 - Battery: 59%
 
 Recent research commits:
