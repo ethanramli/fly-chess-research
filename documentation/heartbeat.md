@@ -29,27 +29,41 @@ Running now (2 cores): free reader at 500 then 1,000 ideas (at 200 ideas it keep
 
 2026-12-12 13:00: new idea queued. Real mushroom-body compartments differ in speed: some keep old memories, some keep only the latest (Aso & Rubin 2016). The new version gives each output cell's slow-store a fixed rest rate by lobe (alpha/beta 0.25, alpha'/beta' 0.5, gamma 1). Rules are written before the run; it starts when the 512-cell runs end (about 17:00).
 
-Note last edited: 2026-12-12 12:59.
+<!-- queue -->
+2026-12-12 17:57 capacity queue, stage: waiting for gate and lobe
+alone: s4 lost 9, s1 lost 10
+tuning: s4 lost 7, s1 lost 4
+label: s4 lost 6, s1 lost 9
+combo: s4 lost 2, s1 lost 3
+k512: s4 lost 6, s1 lost 5
+k512tune: s4 lost 2, s1 not finished
+gate: s4 not finished, s1 not finished
+lobe: s4 not finished, s1 not finished
+stack: s4 not finished, s1 not finished
+jobs running: b94-gate-ni100-s1, b94-gate-ni100-s4, b95-k512online-ni100-s1, b96-lobe-ni100-s4
+<!-- /queue -->
+
+Note last edited: 2026-12-12 17:57.
 
 ## Automatic status
 
-2026-12-12 16:00, written by the even-hour script.
+2026-12-12 18:00, written by the even-hour script.
 
-- Experiment processes running: 4 (bound91.py, ceil_pnkc_k512.py, bound94.py, bound94.py)
+- Experiment processes running: 6 (ceil_pnkc_k512.py, bound94.py, bound96.py, bound94.py, bound94.py, capacity_queue.py)
 
 Latest output lines:
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b95-k512online-ni100-s4.out: ONLINE seed 4 lesson 100: gain mean 1.204 sd 1.373
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b95-k512online-ni100-s1.out: seed 1 lesson 70: fast 1.000 after rest 0.992 |w| p50 0.0537 p99 0.5201 max 2.6877
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s4.out: seed 4 lesson 95: fast 1.000 after rest 0.971 |w| p50 0.0768 p99 0.7271 max 4.1911
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/probe-gen500-s1.out: seed 1 pnkc gfix 0 gamma 0 rule grad ideas 500 bpi 1920 k 512 gmax 4.0 epoch 15: train 0.860 test mean 0.844 min 0.559 <0.90 407 <0.80 110 gain mean 0.770 sd 0.
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/queue-1257.out: (empty)
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo.out: b92 s1 EXIT 0
-- Free memory: 5.8 GB
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b94-gate-ni100-s4.out: seed 4 lesson 11: fast 1.000 after rest 1.000 |w| p50 0.0134 p99 0.1749 max 0.4786
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b94-gate-ni100-s1.out: TEST1 seed 1 : drop mean +0.000 max +0.002 >0.10: 0
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b96-lobe-ni100-s4.out: seed 4 lesson 55: fast 1.000 after rest 0.995 |w| p50 0.0733 p99 0.5987 max 3.2659
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b95-k512online-ni100-s1.out: seed 1 lesson 77: fast 1.000 after rest 0.982 |w| p50 0.0559 p99 0.5209 max 2.8252
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo.out: B92 DONE
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b92-combo-ni100-s4.out: END seed 4: right after mean 0.989 min 0.937 <0.90: 0; end mean 0.950 min 0.861 <0.90: 2; test2 drop mean +0.039 max +0.081 >0.15: 0; untaught mean 0.487
+- Free memory: 5.3 GB
 - Battery: 59%
 
 Recent research commits:
-- 3cc50ea 2026-12-12 04:43 docs(memory): 512 active cells lose 6 and 5 of 100 ideas, fewest so far
-- 2b29fc2 2026-12-12 04:01 chore(status): even-hour status 2026-12-12 04:00
-- 6c10e47 2026-12-12 02:29 docs(memory): 512 active cells fit 100 ideas but not 200; gated rule matches the bound at 100
-- af9e324 2026-12-12 02:00 chore(status): even-hour status 2026-12-12 02:00
-- 46a5dc6 2026-12-12 00:01 chore(status): even-hour status 2026-12-12 00:00
+- 61340ad 2026-12-12 17:34 docs(memory): link tuning plus end-of-lesson labels lose 2 and 3 of 100 ideas
+- 4a71b3f 2026-12-12 16:00 chore(status): even-hour status 2026-12-12 16:00
+- ce88123 2026-12-12 14:00 chore(status): even-hour status 2026-12-12 14:00
+- 19f9c40 2026-12-12 12:01 chore(status): even-hour status 2026-12-12 12:00
+- 9ad005f 2026-12-12 10:01 chore(status): even-hour status 2026-12-12 10:00
