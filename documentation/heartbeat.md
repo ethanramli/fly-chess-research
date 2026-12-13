@@ -30,7 +30,7 @@ Running now (2 cores): free reader at 500 then 1,000 ideas (at 200 ideas it keep
 2026-12-12 13:00: new idea queued. Real mushroom-body compartments differ in speed: some keep old memories, some keep only the latest (Aso & Rubin 2016). The new version gives each output cell's slow-store a fixed rest rate by lobe (alpha/beta 0.25, alpha'/beta' 0.5, gamma 1). Rules are written before the run; it starts when the 512-cell runs end (about 17:00).
 
 <!-- queue -->
-2026-12-13 21:57 capacity queue, stage: stack runs
+2026-12-13 23:55 capacity queue, stage: stack runs
 alone: s4 lost 9, s1 lost 10
 tuning: s4 lost 7, s1 lost 4
 label: s4 lost 6, s1 lost 9
@@ -43,27 +43,27 @@ stack: s4 not finished, s1 not finished
 jobs running: b97-stack-ni100-s1, b97-stack-ni100-s4
 <!-- /queue -->
 
-Note last edited: 2026-12-13 21:57.
+Note last edited: 2026-12-13 23:55.
 
 ## Automatic status
 
-2026-12-13 22:00, written by the even-hour script.
+2026-12-14 00:00, written by the even-hour script.
 
-- Experiment processes running: 4 (capacity_queue.py, bound96.py, bound96.py, bound96.py)
+- Experiment processes running: 3 (capacity_queue.py, bound96.py, bound96.py)
 
 Latest output lines:
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b99-ntr960-ni50-s55.out: seed 55 lesson 47: fast 0.988 after rest 0.981 |w| p50 0.1205 p99 0.7225 max 1.9733
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b97-stack-ni100-s1.out: seed 1 lesson 64: fast 0.999 after rest 0.988 |w| p50 0.0504 p99 0.5014 max 2.6120
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b97-stack-ni100-s4.out: seed 4 lesson 66: fast 0.999 after rest 0.989 |w| p50 0.0520 p99 0.4977 max 3.3478
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b97-stack-ni100-s4.out: seed 4 lesson 83: fast 1.000 after rest 0.980 |w| p50 0.0582 p99 0.5014 max 3.4374
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b97-stack-ni100-s1.out: seed 1 lesson 81: fast 1.000 after rest 0.970 |w| p50 0.0579 p99 0.5150 max 2.9106
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b99-ntr960-ni50-s55.out: END seed 55: right after mean 0.990 min 0.942 <0.90: 0; end mean 0.964 min 0.911 <0.90: 0; test2 drop mean +0.025 max +0.052 >0.15: 0; untaught mean 0.553
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b99-ntr960-ni50-s53.out: END seed 53: right after mean 0.991 min 0.941 <0.90: 0; end mean 0.972 min 0.909 <0.90: 0; test2 drop mean +0.018 max +0.033 >0.15: 0; untaught mean 0.468
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b99-ntr960-ni50-s54.out: END seed 54: right after mean 0.988 min 0.933 <0.90: 0; end mean 0.967 min 0.904 <0.90: 0; test2 drop mean +0.023 max +0.078 >0.15: 0; untaught mean 0.500
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b99-ntr960-ni50-s52.out: END seed 52: right after mean 0.989 min 0.944 <0.90: 0; end mean 0.965 min 0.922 <0.90: 0; test2 drop mean +0.028 max +0.068 >0.15: 0; untaught mean 0.481
-- Free memory: 4.1 GB
+- Free memory: 5.1 GB
 - Battery: 59%
 
 Recent research commits:
+- 542627f 2026-12-13 22:09 docs(memory): 960 boards per lesson pass four of five final seeds
+- 6031e1d 2026-12-13 22:01 chore(status): even-hour status 2026-12-13 22:00
 - a994e5b 2026-12-13 20:14 docs(memory): state the capacity answer so far, limits first
 - ace3bf9 2026-12-13 20:00 chore(status): even-hour status 2026-12-13 20:00
 - 7469659 2026-12-13 19:40 docs(memory): 512 cells make the dopamine-gated input rule worse at 150 ideas
-- 37661e6 2026-12-13 18:00 chore(status): even-hour status 2026-12-13 18:00
-- b28fc61 2026-12-13 16:52 docs(memory): 1,600 boards per lesson pass five fresh seeds; 500-idea bound final
