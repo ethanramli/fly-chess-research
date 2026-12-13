@@ -30,7 +30,7 @@ Running now (2 cores): free reader at 500 then 1,000 ideas (at 200 ideas it keep
 2026-12-12 13:00: new idea queued. Real mushroom-body compartments differ in speed: some keep old memories, some keep only the latest (Aso & Rubin 2016). The new version gives each output cell's slow-store a fixed rest rate by lobe (alpha/beta 0.25, alpha'/beta' 0.5, gamma 1). Rules are written before the run; it starts when the 512-cell runs end (about 17:00).
 
 <!-- queue -->
-2026-12-13 15:54 capacity queue, stage: stack runs
+2026-12-13 17:57 capacity queue, stage: stack runs
 alone: s4 lost 9, s1 lost 10
 tuning: s4 lost 7, s1 lost 4
 label: s4 lost 6, s1 lost 9
@@ -43,27 +43,27 @@ stack: s4 not finished, s1 not finished
 jobs running: b97-stack-ni100-s1, b97-stack-ni100-s4
 <!-- /queue -->
 
-Note last edited: 2026-12-13 15:54.
+Note last edited: 2026-12-13 17:57.
 
 ## Automatic status
 
-2026-12-13 16:00, written by the even-hour script.
+2026-12-13 18:00, written by the even-hour script.
 
-- Experiment processes running: 5 (ceil_pnkc_k512.py, capacity_queue.py, bound96.py, bound96.py, bound96.py)
+- Experiment processes running: 5 (capacity_queue.py, bound96.py, bound96.py, ceil_pnkc_k512.py, bound96.py)
 
 Latest output lines:
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b99-ntr1600-ni50-s53.out: seed 53 lesson 31: fast 0.999 after rest 0.993 |w| p50 0.0678 p99 0.4787 max 1.2234
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/probe-dahebb-ni150-s1.out: ten lowest test [0.797, 0.809, 0.828, 0.836, 0.836, 0.844, 0.844, 0.848, 0.848, 0.848]
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b97-stack-ni100-s4.out: seed 4 lesson 45: fast 0.998 after rest 0.991 |w| p50 0.0400 p99 0.4404 max 1.7252
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b97-stack-ni100-s1.out: seed 1 lesson 43: fast 1.000 after rest 0.996 |w| p50 0.0379 p99 0.4369 max 1.8215
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b99-ntr1600-ni50-s52.out: END seed 52: right after mean 0.992 min 0.972 <0.90: 0; end mean 0.974 min 0.942 <0.90: 0; test2 drop mean +0.022 max +0.053 >0.15: 0; untaught mean 0.465
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/probe-dahebb-ni200-s1.out: ten lowest test [0.633, 0.723, 0.727, 0.754, 0.754, 0.758, 0.77, 0.773, 0.773, 0.781]
-- Free memory: 5.5 GB
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/probe-dahebb-k512-ni150-s1.out: seed 1 pnkc gfix 0 gamma 0 rule dahebb down 0 realdown 0 ideas 150 bpi 1920 k 512 gmax 4.0 epoch 10: train 0.880 test mean 0.866 min 0.652 <0.90 105 <0.80 16 ga
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b99-ntr960-ni50-s4.out: seed 4 lesson 48: fast 0.978 after rest 0.962 |w| p50 0.1259 p99 0.7454 max 2.1956
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b97-stack-ni100-s4.out: seed 4 lesson 55: fast 1.000 after rest 0.986 |w| p50 0.0456 p99 0.4870 max 2.8280
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b97-stack-ni100-s1.out: seed 1 lesson 53: fast 0.999 after rest 0.997 |w| p50 0.0443 p99 0.4785 max 2.0716
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b99-ntr960-ni50-s1.out: END seed 1: right after mean 0.990 min 0.952 <0.90: 0; end mean 0.967 min 0.931 <0.90: 0; test2 drop mean +0.023 max +0.042 >0.15: 0; untaught mean 0.524
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b99-ntr1600-ni50-s53.out: END seed 53: right after mean 0.994 min 0.971 <0.90: 0; end mean 0.979 min 0.948 <0.90: 0; test2 drop mean +0.016 max +0.032 >0.15: 0; untaught mean 0.472
+- Free memory: 5.4 GB
 - Battery: 59%
 
 Recent research commits:
-- 8a1d578 2026-12-13 11:50 docs(memory): boards per lesson and read-out bounds, morning results
-- 6e283d9 2026-12-13 10:00 chore(status): even-hour status 2026-12-13 10:00
-- 164dad2 2026-12-13 08:01 chore(status): even-hour status 2026-12-13 08:00
-- e2285aa 2026-12-13 07:11 docs(memory): gated rule no better at 100 ideas; boards-per-lesson limit starts
-- 3351065 2026-12-13 06:00 chore(status): even-hour status 2026-12-13 06:00
+- b28fc61 2026-12-13 16:52 docs(memory): 1,600 boards per lesson pass five fresh seeds; 500-idea bound final
+- 60854d7 2026-12-13 16:02 docs(memory): fly-evidence input rule reaches 100 to 150 ideas
+- aacdb34 2026-12-13 16:01 chore(status): even-hour status 2026-12-13 16:00
+- 39bc525 2026-12-13 14:00 chore(status): even-hour status 2026-12-13 14:00
+- 02a3723 2026-12-13 12:00 chore(status): even-hour status 2026-12-13 12:00
