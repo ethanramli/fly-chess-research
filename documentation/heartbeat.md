@@ -4,7 +4,7 @@ A temporary script on the laptop rewrites this page and pushes it at every even 
 
 ## What Claude is doing now
 
-Now (2026-12-13 07:15): capacity (ideas held) reaches about 3 times on the fly's real wiring, so 100 times is out of reach on that axis. Best real memory at 100 ideas: link tuning plus end-of-lesson labels, 2 and 3 lost. The gated rule was no better (4 lost on seed 1), so it is out. New axis: boards needed per lesson. Today 4,800; runs at 480 and 48 (100 times fewer) started at 07:07, 50 ideas, seed 1. A fly learns an odour in about 12 pairings, so 48 is still a fair target. The queue script runs the capacity tests (state below).
+Now (2026-12-13 09:55): (1) Boards per lesson, 50 ideas, seed 1: 4,800 boards lose 0 ideas, 480 lose 3, 48 lose 37 (25 are already below 0.90 right after their lesson, so learning fails, not only keeping). Running: 1,600 boards, and 48 boards shown 5 times each. (2) Read-out ceiling at 100 ideas: a free reader on the 31 MBON outputs has 11 below 0.90 at pass 10 (the fixed sum: 27 at pass 10, 16 at pass 15); a reader built from the real MBON-to-target wiring had 21 at pass 5. (3) Combined test (512 cells, end-of-lesson labels, answer-free tuning) running on seeds 4 and 1 at 100 ideas. Lobe rest rates were dropped: 13 lost on seed 1 against 10 alone.
 
 Goal (set 2026-12-10): find where the memory stops working, and make it 100 times larger without weakening the science.
 
@@ -30,34 +30,34 @@ Running now (2 cores): free reader at 500 then 1,000 ideas (at 200 ideas it keep
 2026-12-12 13:00: new idea queued. Real mushroom-body compartments differ in speed: some keep old memories, some keep only the latest (Aso & Rubin 2016). The new version gives each output cell's slow-store a fixed rest rate by lobe (alpha/beta 0.25, alpha'/beta' 0.5, gamma 1). Rules are written before the run; it starts when the 512-cell runs end (about 17:00).
 
 <!-- queue -->
-2026-12-13 07:56 capacity queue, stage: waiting for gate and lobe
+2026-12-13 09:54 capacity queue, stage: stack runs
 alone: s4 lost 9, s1 lost 10
 tuning: s4 lost 7, s1 lost 4
 label: s4 lost 6, s1 lost 9
 combo: s4 lost 2, s1 lost 3
 k512: s4 lost 6, s1 lost 5
-k512tune: s4 lost 2, s1 not finished
+k512tune: s4 lost 2, s1 lost 4
 gate: s4 not finished, s1 lost 4
-lobe: s4 lost 7, s1 not finished
+lobe: s4 lost 7, s1 lost 13
 stack: s4 not finished, s1 not finished
-jobs running: b95-k512online-ni100-s1, b96-lobe-ni100-s1
+jobs running: b97-stack-ni100-s1, b97-stack-ni100-s4
 <!-- /queue -->
 
-Note last edited: 2026-12-13 07:56.
+Note last edited: 2026-12-13 09:54.
 
 ## Automatic status
 
-2026-12-13 08:00, written by the even-hour script.
+2026-12-13 10:00, written by the even-hour script.
 
-- Experiment processes running: 8 (ceil_pnkc_k512.py, bound94.py, bound96.py, capacity_queue.py, bound96.py, bound96.py, ceil_pnkc_k512.py, ceil_pnkc_k512.py)
+- Experiment processes running: 8 (ceil_pnkc_k512.py, capacity_queue.py, ceil_pnkc_k512.py, ceil_pnkc_k512.py, bound96.py, bound96.py, bound96.py, bound96.py)
 
 Latest output lines:
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b99-ntr48-ni50-s1.out: seed 1 lesson 25: fast 0.875 after rest 0.944 |w| p50 0.0389 p99 0.1862 max 0.3314
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b96-lobe-ni100-s1.out: seed 1 lesson 94: fast 1.000 after rest 0.980 |w| p50 0.0775 p99 0.5338 max 3.0746
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b99-ntr480-ni50-s1.out: seed 1 lesson 41: fast 0.947 after rest 0.929 |w| p50 0.1033 p99 0.5854 max 1.9160
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b101-realdown-ni100-s1.out: realdown matched 31 columns: [np.str_('MBON01'), np.str_('MBON02'), np.str_('MBON03'), np.str_('MBON04'), np.str_('MBON05'), np.str_('MBON06'), np.str_('MBON07'
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b100-down64-ni100-s1.out: timing epoch 1: gen 1.485s/batch train 2.400s/batch (188 batches)
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b95-k512online-ni100-s1.out: ONLINE seed 1 lesson 100: gain mean 1.206 sd 1.370
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b99-ntr48-e5-ni50-s1.out: seed 1 lesson 8: fast 0.981 after rest 0.996 |w| p50 0.0130 p99 0.0895 max 0.2148
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b97-stack-ni100-s4.out: seed 4 lesson 10: fast 1.000 after rest 0.999 |w| p50 0.0105 p99 0.1008 max 0.2775
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b99-ntr1600-ni50-s1.out: seed 1 lesson 34: fast 0.999 after rest 0.998 |w| p50 0.0785 p99 0.5331 max 2.0774
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b97-stack-ni100-s1.out: seed 1 lesson 11: fast 1.000 after rest 1.000 |w| p50 0.0128 p99 0.1227 max 0.4694
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b99-ntr.out: B99 DONE
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b99-ntr48-ni50-s1.out: END seed 1: right after mean 0.857 min 0.482 <0.90: 25; end mean 0.811 min 0.501 <0.90: 37; test2 drop mean +0.063 max +0.138 >0.15: 0; untaught mean 0.545
 - Free memory: 5.9 GB
 - Battery: 59%
 
