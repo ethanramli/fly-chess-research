@@ -30,7 +30,7 @@ Running now (2 cores): free reader at 500 then 1,000 ideas (at 200 ideas it keep
 2026-12-12 13:00: new idea queued. Real mushroom-body compartments differ in speed: some keep old memories, some keep only the latest (Aso & Rubin 2016). The new version gives each output cell's slow-store a fixed rest rate by lobe (alpha/beta 0.25, alpha'/beta' 0.5, gamma 1). Rules are written before the run; it starts when the 512-cell runs end (about 17:00).
 
 <!-- queue -->
-2026-12-14 03:55 capacity queue, stage: best stack: ni75
+2026-12-14 05:57 capacity queue, stage: best stack: ni75
 alone: s4 lost 9, s1 lost 10
 tuning: s4 lost 7, s1 lost 4
 label: s4 lost 6, s1 lost 9
@@ -43,22 +43,22 @@ stack: s4 lost 1, s1 lost 4
 jobs running: b98-stack-ni75-s1, b98-stack-ni75-s4
 <!-- /queue -->
 
-Note last edited: 2026-12-14 03:55.
+Note last edited: 2026-12-14 05:57.
 
 ## Automatic status
 
-2026-12-14 04:00, written by the even-hour script.
+2026-12-14 06:00, written by the even-hour script.
 
 - Experiment processes running: 3 (capacity_queue.py, bound96.py, bound96.py)
 
 Latest output lines:
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-stack-ni75-s4.out: seed 4 lesson 46: fast 1.000 after rest 0.986 |w| p50 0.0415 p99 0.4570 max 2.0101
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-stack-ni75-s1.out: seed 1 lesson 46: fast 1.000 after rest 0.997 |w| p50 0.0420 p99 0.4401 max 1.8055
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-stack-ni75-s4.out: seed 4 lesson 68: fast 0.998 after rest 0.982 |w| p50 0.0541 p99 0.5028 max 2.9826
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-stack-ni75-s1.out: seed 1 lesson 68: fast 1.000 after rest 0.993 |w| p50 0.0538 p99 0.4711 max 2.5354
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b97-stack-ni100-s1.out: END seed 1: right after mean 0.991 min 0.945 <0.90: 0; end mean 0.951 min 0.876 <0.90: 4; test2 drop mean +0.040 max +0.077 >0.15: 0; untaught mean 0.488
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b97-stack-ni100-s4.out: END seed 4: right after mean 0.990 min 0.949 <0.90: 0; end mean 0.955 min 0.898 <0.90: 1; test2 drop mean +0.038 max +0.056 >0.15: 0; untaught mean 0.492
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b99-ntr960-ni50-s55.out: END seed 55: right after mean 0.990 min 0.942 <0.90: 0; end mean 0.964 min 0.911 <0.90: 0; test2 drop mean +0.025 max +0.052 >0.15: 0; untaught mean 0.553
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b99-ntr960-ni50-s53.out: END seed 53: right after mean 0.991 min 0.941 <0.90: 0; end mean 0.972 min 0.909 <0.90: 0; test2 drop mean +0.018 max +0.033 >0.15: 0; untaught mean 0.468
-- Free memory: 5.0 GB
+- Free memory: 4.9 GB
 - Battery: 59%
 
 Recent research commits:
