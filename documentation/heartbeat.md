@@ -30,7 +30,7 @@ Running now (2 cores): free reader at 500 then 1,000 ideas (at 200 ideas it keep
 2026-12-12 13:00: new idea queued. Real mushroom-body compartments differ in speed: some keep old memories, some keep only the latest (Aso & Rubin 2016). The new version gives each output cell's slow-store a fixed rest rate by lobe (alpha/beta 0.25, alpha'/beta' 0.5, gamma 1). Rules are written before the run; it starts when the 512-cell runs end (about 17:00).
 
 <!-- queue -->
-2026-12-13 11:55 capacity queue, stage: stack runs
+2026-12-13 13:56 capacity queue, stage: stack runs
 alone: s4 lost 9, s1 lost 10
 tuning: s4 lost 7, s1 lost 4
 label: s4 lost 6, s1 lost 9
@@ -43,22 +43,22 @@ stack: s4 not finished, s1 not finished
 jobs running: b97-stack-ni100-s1, b97-stack-ni100-s4
 <!-- /queue -->
 
-Note last edited: 2026-12-13 11:55.
+Note last edited: 2026-12-13 13:56.
 
 ## Automatic status
 
-2026-12-13 12:00, written by the even-hour script.
+2026-12-13 14:00, written by the even-hour script.
 
-- Experiment processes running: 7 (ceil_pnkc_k512.py, capacity_queue.py, bound96.py, bound96.py, ceil_pnkc.py, bound96.py, ceil_pnkc_k512.py)
+- Experiment processes running: 6 (ceil_pnkc_k512.py, capacity_queue.py, bound96.py, bound96.py, ceil_pnkc.py, bound96.py)
 
 Latest output lines:
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b99-ntr1600-ni50-s4.out: seed 4 lesson 41: fast 0.993 after rest 0.991 |w| p50 0.0965 p99 0.6140 max 2.3467
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b97-stack-ni100-s1.out: seed 1 lesson 22: fast 1.000 after rest 1.000 |w| p50 0.0238 p99 0.2742 max 0.6888
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b97-stack-ni100-s4.out: seed 4 lesson 21: fast 1.000 after rest 1.000 |w| p50 0.0217 p99 0.2322 max 0.5921
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b101-realdown-ni100-s4.out: realdown matched 31 columns: [np.str_('MBON01'), np.str_('MBON02'), np.str_('MBON03'), np.str_('MBON04'), np.str_('MBON05'), np.str_('MBON06'), np.str_('MBON07'
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b101-realdown-ni100-s1.out: ten lowest test [0.832, 0.844, 0.844, 0.859, 0.879, 0.891, 0.898, 0.898, 0.906, 0.906]
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/probe-dahebb-ni200-s1.out: timing epoch 1: gen 2.079s/batch train 0.861s/batch (375 batches)
-- Free memory: 6.1 GB
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b99-ntr1600-ni50-s51.out: seed 51 lesson 47: fast 0.993 after rest 0.978 |w| p50 0.1116 p99 0.7283 max 2.7206
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b97-stack-ni100-s4.out: seed 4 lesson 35: fast 1.000 after rest 1.000 |w| p50 0.0331 p99 0.3827 max 1.0056
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/probe-dahebb-ni200-s1.out: seed 1 pnkc gfix 0 gamma 0 rule dahebb ideas 200 bpi 1920 k 256 gmax 4.0 epoch 10: train 0.880 test mean 0.869 min 0.656 <0.90 138 <0.80 17 gain mean 1.433 sd 1
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b97-stack-ni100-s1.out: seed 1 lesson 33: fast 1.000 after rest 0.999 |w| p50 0.0316 p99 0.3792 max 1.4377
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b101-realdown-ni100-s4.out: ten lowest test [0.859, 0.863, 0.871, 0.875, 0.875, 0.887, 0.887, 0.887, 0.898, 0.898]
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b99-ntr1600-ni50-s55.out: END seed 55: right after mean 0.993 min 0.962 <0.90: 0; end mean 0.975 min 0.935 <0.90: 0; test2 drop mean +0.018 max +0.042 >0.15: 0; untaught mean 0.536
+- Free memory: 6.3 GB
 - Battery: 59%
 
 Recent research commits:
