@@ -118,6 +118,31 @@ class CycleTest(Base):
         self.assertIn("WOULD START b98-stack-ni75-s1 ", log)
         self.assertFalse(any("ni100" in x and "b98" in x for x in self.starts()))
 
+    def _ni75_finals(self, lost_s53):
+        make_out(self.d, "b94-gate-ni100-s4", lost=5)
+        make_out(self.d, "b94-gate-ni100-s1", lost=2)
+        make_out(self.d, "b96-lobe-ni100-s4", lost=9)
+        make_out(self.d, "b96-lobe-ni100-s1", lost=3)
+        make_out(self.d, "b97-stack-ni100-s4", lost=1)
+        make_out(self.d, "b97-stack-ni100-s1", lost=0)
+        make_out(self.d, "b98-stack-ni75-s4", lost=0)
+        make_out(self.d, "b98-stack-ni75-s1", lost=0)
+        for s in (51, 52, 53, 54, 55):
+            make_out(self.d, f"b98-final-stack-ni75-s{s}", lost=lost_s53 if s == 53 else 0)
+        cq.cycle()
+        return self.log_text()
+
+    def test_d_clean_ni75_finals_start_ni87(self):
+        log = self._ni75_finals(lost_s53=0)
+        self.assertIn("DECIDE ni87 for stack", log)
+        self.assertIn("WOULD START b98-stack-ni87-s4 ", log)
+        self.assertIn("WOULD START b98-stack-ni87-s1 ", log)
+
+    def test_e_failed_ni75_final_stops(self):
+        log = self._ni75_finals(lost_s53=1)
+        self.assertIn("DECIDE stop", log)
+        self.assertNotIn("ni87", log)
+
 
 class ProbeTest(Base):
     def test_flat_train_values_stop_probe(self):

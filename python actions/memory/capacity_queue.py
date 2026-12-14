@@ -458,7 +458,17 @@ def cycle():
                 if done_both(r75):
                     if ok_both(r75) and lost_zero(r75):
                         stage = f"best {best}: finals ni75"
-                        done = finals(best, 75)
+                        if finals(best, 75):
+                            f75 = [parse(f"b98-final-{best}-ni75-s{s}") for s in FINAL_SEEDS]
+                            if all(ok(r) and r["lost"] == 0 for r in f75):
+                                log_once(f"DECIDE ni87 for {best} (all five ni75 finals lost 0)")
+                                stage = f"best {best}: ni87"
+                                for s in SEEDS:
+                                    start(f"b98-{best}-ni87-s{s}", env, s, 87)
+                                done = all(parse(f"b98-{best}-ni87-s{s}") is not None for s in SEEDS)
+                            else:
+                                log_once(f"DECIDE stop: ni75 finals lost {[r['lost'] for r in f75]}")
+                                done = True
                     else:
                         done = True
     if done:
