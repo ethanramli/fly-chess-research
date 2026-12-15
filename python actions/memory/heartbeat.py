@@ -61,7 +61,12 @@ def log(msg):
     sys.stderr.flush()
 
 
+GIT = shutil.which("git") or r"C:\Users\ethan\Tools\mingit\cmd\git.exe"  # git on PATH vanished 2026-12-14
+
+
 def run(args, timeout=240):
+    if args[0] == "git":
+        args = [GIT, *args[1:]]
     return subprocess.run(args, capture_output=True, text=True, encoding="utf-8",
                           errors="replace", timeout=timeout)
 
