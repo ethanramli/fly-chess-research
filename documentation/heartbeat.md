@@ -30,7 +30,7 @@ Running now (2 cores): free reader at 500 then 1,000 ideas (at 200 ideas it keep
 2026-12-12 13:00: new idea queued. Real mushroom-body compartments differ in speed: some keep old memories, some keep only the latest (Aso & Rubin 2016). The new version gives each output cell's slow-store a fixed rest rate by lobe (alpha/beta 0.25, alpha'/beta' 0.5, gamma 1). Rules are written before the run; it starts when the 512-cell runs end (about 17:00).
 
 <!-- queue -->
-2026-12-15 15:58 capacity queue, stage: best stack: finals ni87
+2026-12-15 18:06 capacity queue, stage: best stack: finals ni87
 alone: s4 lost 9, s1 lost 10
 tuning: s4 lost 7, s1 lost 4
 label: s4 lost 6, s1 lost 9
@@ -43,23 +43,23 @@ stack: s4 lost 1, s1 lost 4
 jobs running: b98-final-stack-ni87-s51, b98-final-stack-ni87-s52
 <!-- /queue -->
 
-Note last edited: 2026-12-15 15:58.
+Note last edited: 2026-12-15 18:06.
 
 ## Automatic status
 
-2026-12-15 16:00, written by the even-hour script.
+2026-12-15 18:10, written by the even-hour script.
 
 - Experiment processes running: 3 (capacity_queue.py, bound96.py, bound96.py)
 
 Latest output lines:
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-final-stack-ni87-s52.out: seed 52 lesson 41: fast 1.000 after rest 0.997 |w| p50 0.0351 p99 0.4516 max 2.6318
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-final-stack-ni87-s51.out: seed 51 lesson 41: fast 0.999 after rest 0.998 |w| p50 0.0362 p99 0.4248 max 1.4445
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-final-stack-ni87-s52.out: seed 52 lesson 65: fast 1.000 after rest 0.990 |w| p50 0.0501 p99 0.5024 max 2.9408
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-final-stack-ni87-s51.out: seed 51 lesson 65: fast 1.000 after rest 0.993 |w| p50 0.0513 p99 0.4859 max 1.7953
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-stack-ni87-s4.out: END seed 4: right after mean 0.993 min 0.972 <0.90: 0; end mean 0.965 min 0.928 <0.90: 0; test2 drop mean +0.031 max +0.059 >0.15: 0; untaught mean 0.504
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-stack-ni87-s1.out: END seed 1: right after mean 0.993 min 0.964 <0.90: 0; end mean 0.964 min 0.914 <0.90: 0; test2 drop mean +0.031 max +0.068 >0.15: 0; untaught mean 0.480
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b102-ndis11-ni100-s1.out: END seed 1: right after mean 1.000 min 0.996 <0.90: 0; end mean 0.999 min 0.994 <0.90: 0; test2 drop mean +0.001 max +0.002 >0.15: 0; untaught mean 0.447
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-final-stack-ni75-s55.out: END seed 55: right after mean 0.995 min 0.981 <0.90: 0; end mean 0.975 min 0.943 <0.90: 0; test2 drop mean +0.022 max +0.040 >0.15: 0; untaught mean 0.473
-- Free memory: 3.9 GB
-- Battery: 57%
+- Free memory: 5.3 GB
+- Battery: 56%
 
 Recent research commits:
 - bdb48b4 2026-12-15 15:34 docs(status): memory status reaches 87 ideas and the 100-times bound
