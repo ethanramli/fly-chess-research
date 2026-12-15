@@ -67,8 +67,12 @@ GIT = shutil.which("git") or r"C:\Users\ethan\Tools\mingit\cmd\git.exe"  # git o
 def run(args, timeout=240):
     if args[0] == "git":
         args = [GIT, *args[1:]]
-    return subprocess.run(args, capture_output=True, text=True, encoding="utf-8",
-                          errors="replace", timeout=timeout)
+    try:
+        return subprocess.run(args, capture_output=True, text=True, encoding="utf-8",
+                              errors="replace", timeout=timeout)
+    except subprocess.TimeoutExpired:
+        # 2026-12-15 22:04: a slow pull raised here and skipped the 22:00 push; let callers retry.
+        return subprocess.CompletedProcess(args, 124, "", f"unable to access: timed out after {timeout} s")
 
 
 def git(*args):
