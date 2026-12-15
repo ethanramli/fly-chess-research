@@ -4,7 +4,7 @@ A temporary script on the laptop rewrites this page and pushes it at every even 
 
 ## What Claude is doing now
 
-Now (2026-12-14 17:35): 1,024 active cells hold no more than 512 (48 vs 47 of 150 ideas below 0.90), so the 31 read-out neuron types are the wall, not noise in the cell code. Running: 75-idea finals seeds 53 and 54 (lesson ~52 of 75, seed 55 next), memory at 11 distractors seed 4 (lesson ~40 of 100); memory-alone control and seed 1 queued. Closing plan logged: study ends when these finish or 2026-12-16 08:00.
+Now (2026-12-15 12:55): all five 75-idea final runs lose 0, so the best memory holds 75 ideas (1.5 times the 50-idea memory). 87 ideas on seeds 4 and 1 end about 14:00. At 11 distractors both the best memory and the memory alone hold 100, so that size cannot show a gain. Pushes failed 00:00 to 12:00 because Git was deleted from the laptop at 22:15 on 2026-12-14; a portable Git now does the pushes (12:39 push worked).
 
 Goal (set 2026-12-10): find where the memory stops working, and make it 100 times larger without weakening the science.
 
@@ -30,7 +30,7 @@ Running now (2 cores): free reader at 500 then 1,000 ideas (at 200 ideas it keep
 2026-12-12 13:00: new idea queued. Real mushroom-body compartments differ in speed: some keep old memories, some keep only the latest (Aso & Rubin 2016). The new version gives each output cell's slow-store a fixed rest rate by lobe (alpha/beta 0.25, alpha'/beta' 0.5, gamma 1). Rules are written before the run; it starts when the 512-cell runs end (about 17:00).
 
 <!-- queue -->
-2026-12-15 12:37 capacity queue, stage: best stack: ni87
+2026-12-15 13:55 capacity queue, stage: best stack: finals ni87
 alone: s4 lost 9, s1 lost 10
 tuning: s4 lost 7, s1 lost 4
 label: s4 lost 6, s1 lost 9
@@ -40,30 +40,30 @@ k512tune: s4 lost 2, s1 lost 4
 gate: s4 not finished, s1 lost 4
 lobe: s4 lost 7, s1 lost 13
 stack: s4 lost 1, s1 lost 4
-jobs running: b98-stack-ni87-s1, b98-stack-ni87-s4
+jobs running: b98-final-stack-ni87-s51, b98-final-stack-ni87-s52
 <!-- /queue -->
 
-Note last edited: 2026-12-15 12:37.
+Note last edited: 2026-12-15 13:55.
 
 ## Automatic status
 
-2026-12-15 12:38, written by the even-hour script.
+2026-12-15 14:00, written by the even-hour script.
 
 - Experiment processes running: 3 (capacity_queue.py, bound96.py, bound96.py)
 
 Latest output lines:
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-stack-ni87-s1.out: seed 1 lesson 80: fast 1.000 after rest 0.986 |w| p50 0.0563 p99 0.4852 max 2.8304
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-stack-ni87-s4.out: ONLINE seed 4 lesson 80: gain mean 1.207 sd 1.364
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-final-stack-ni87-s52.out: seed 52 lesson 3: fast 1.000 after rest 1.000 |w| p50 0.0059 p99 0.0716 max 0.1486
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-final-stack-ni87-s51.out: seed 51 lesson 3: fast 1.000 after rest 1.000 |w| p50 0.0054 p99 0.0622 max 0.1194
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-stack-ni87-s4.out: END seed 4: right after mean 0.993 min 0.972 <0.90: 0; end mean 0.965 min 0.928 <0.90: 0; test2 drop mean +0.031 max +0.059 >0.15: 0; untaught mean 0.504
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-stack-ni87-s1.out: END seed 1: right after mean 0.993 min 0.964 <0.90: 0; end mean 0.964 min 0.914 <0.90: 0; test2 drop mean +0.031 max +0.068 >0.15: 0; untaught mean 0.480
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b102-ndis11-ni100-s1.out: END seed 1: right after mean 1.000 min 0.996 <0.90: 0; end mean 0.999 min 0.994 <0.90: 0; test2 drop mean +0.001 max +0.002 >0.15: 0; untaught mean 0.447
 - sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-final-stack-ni75-s55.out: END seed 55: right after mean 0.995 min 0.981 <0.90: 0; end mean 0.975 min 0.943 <0.90: 0; test2 drop mean +0.022 max +0.040 >0.15: 0; untaught mean 0.473
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b102-ndis11-ni100-s4.out: END seed 4: right after mean 1.000 min 0.996 <0.90: 0; end mean 0.999 min 0.992 <0.90: 0; test2 drop mean +0.001 max +0.005 >0.15: 0; untaught mean 0.485
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-final-stack-ni75-s53.out: END seed 53: right after mean 0.994 min 0.975 <0.90: 0; end mean 0.972 min 0.920 <0.90: 0; test2 drop mean +0.020 max +0.036 >0.15: 0; untaught mean 0.519
-- Free memory: 3.5 GB
+- Free memory: 2.6 GB
 - Battery: 57%
 
 Recent research commits:
-- 2777dbc 2026-12-14 17:30 docs(memory): 1,024 active cells hold no more than 512
-- 44004b8 2026-12-14 16:00 chore(status): even-hour status 2026-12-14 16:00
-- 3dd8712 2026-12-14 15:49 docs(history): judge 100 times as a ratio at the same board noise
-- 858e191 2026-12-14 15:27 docs(memory): with 11 distractors the bound holds 150 to 300 ideas
-- c7c2aa5 2026-12-14 14:05 docs(memory): the 150-idea bound repeats on a second seed
+- 9563d18 2026-12-15 13:58 docs(memory): best memory holds 87 ideas on two seeds; finals at 87 start
+- 8c517e2 2026-12-15 12:46 docs(memory): keep each 75-idea final's lowest score
+- 26c8719 2026-12-15 12:42 docs(memory): all five 75-idea finals hold; pushes use portable git
+- 2b3bced 2026-12-15 12:39 chore(status): even-hour status 2026-12-15 12:38
+- bcde7b9 2026-12-14 20:00 chore(status): even-hour status 2026-12-14 20:00
