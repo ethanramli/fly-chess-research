@@ -138,6 +138,22 @@ class CycleTest(Base):
         self.assertIn("WOULD START b98-stack-ni87-s4 ", log)
         self.assertIn("WOULD START b98-stack-ni87-s1 ", log)
 
+    def test_d2_clean_ni87_starts_ni87_finals(self):
+        make_out(self.d, "b98-stack-ni87-s4", lost=0)
+        make_out(self.d, "b98-stack-ni87-s1", lost=0)
+        log = self._ni75_finals(lost_s53=0)
+        self.assertIn("DECIDE finals ni87 for stack", log)
+        self.assertIn("WOULD START b98-final-stack-ni87-s51 ", log)
+        self.assertIn("WOULD START b98-final-stack-ni87-s52 ", log)
+        self.assertNotIn("QUEUE DONE", log)
+
+    def test_d3_lost_ni87_stops(self):
+        make_out(self.d, "b98-stack-ni87-s4", lost=1)
+        make_out(self.d, "b98-stack-ni87-s1", lost=0)
+        log = self._ni75_finals(lost_s53=0)
+        self.assertIn("DECIDE stop: ni87", log)
+        self.assertNotIn("b98-final-stack-ni87", log)
+
     def test_e_failed_ni75_final_stops(self):
         log = self._ni75_finals(lost_s53=1)
         self.assertIn("DECIDE stop", log)
