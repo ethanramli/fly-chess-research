@@ -30,7 +30,7 @@ Running now (2 cores): free reader at 500 then 1,000 ideas (at 200 ideas it keep
 2026-12-12 13:00: new idea queued. Real mushroom-body compartments differ in speed: some keep old memories, some keep only the latest (Aso & Rubin 2016). The new version gives each output cell's slow-store a fixed rest rate by lobe (alpha/beta 0.25, alpha'/beta' 0.5, gamma 1). Rules are written before the run; it starts when the 512-cell runs end (about 17:00).
 
 <!-- queue -->
-2026-12-16 09:54 capacity queue, stage: best stack: finals ni87
+2026-12-16 11:54 capacity queue, stage: best stack: finals ni87
 alone: s4 lost 9, s1 lost 10
 tuning: s4 lost 7, s1 lost 4
 label: s4 lost 6, s1 lost 9
@@ -43,27 +43,27 @@ stack: s4 lost 1, s1 lost 4
 jobs running: b98-final-stack-ni87-s53, b98-final-stack-ni87-s54
 <!-- /queue -->
 
-Note last edited: 2026-12-16 09:54.
+Note last edited: 2026-12-16 11:54.
 
 ## Automatic status
 
-2026-12-16 10:00, written by the even-hour script.
+2026-12-16 12:00, written by the even-hour script.
 
 - Experiment processes running: 10 (capacity_queue.py, wifi_watch.py, bound96.py, bound96.py, cpu_window.py, bound96.py, bound96.py, bound96.py, bound96.py, bound96.py)
 
 Latest output lines:
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-final-stack-ni87-s54.out: seed 54 lesson 63: fast 0.999 after rest 0.986 |w| p50 0.0504 p99 0.5104 max 1.9813
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-final-stack-ni81-s52.out: seed 52 lesson 61: fast 0.995 after rest 0.981 |w| p50 0.0479 p99 0.4899 max 2.9954
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-final-stack-ni81-s55.out: seed 55 lesson 61: fast 1.000 after rest 0.984 |w| p50 0.0471 p99 0.4851 max 2.2225
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-final-stack-ni81-s53.out: seed 53 lesson 64: fast 1.000 after rest 0.994 |w| p50 0.0500 p99 0.5114 max 2.5972
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-final-stack-ni81-s51.out: seed 51 lesson 64: fast 0.999 after rest 0.986 |w| p50 0.0498 p99 0.4990 max 1.9634
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-final-stack-ni81-s54.out: seed 54 lesson 63: fast 1.000 after rest 0.991 |w| p50 0.0493 p99 0.5141 max 2.3205
-- Free memory: 5.6 GB
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-final-stack-ni87-s54.out: seed 54 lesson 66: fast 1.000 after rest 0.989 |w| p50 0.0511 p99 0.5139 max 1.9619
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-final-stack-ni81-s53.out: seed 53 lesson 68: fast 1.000 after rest 0.989 |w| p50 0.0518 p99 0.5103 max 2.6460
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-final-stack-ni81-s52.out: seed 52 lesson 65: fast 1.000 after rest 0.979 |w| p50 0.0499 p99 0.4849 max 3.0046
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-final-stack-ni81-s55.out: seed 55 lesson 65: fast 1.000 after rest 0.988 |w| p50 0.0492 p99 0.4950 max 2.4957
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-final-stack-ni81-s51.out: seed 51 lesson 67: fast 1.000 after rest 0.990 |w| p50 0.0513 p99 0.5067 max 1.9413
+- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-final-stack-ni87-s53.out: seed 53 lesson 65: fast 0.998 after rest 0.972 |w| p50 0.0480 p99 0.4864 max 2.1232
+- Free memory: 4.0 GB
 - Battery: 56%
 
 Recent research commits:
-- 38e50df 2026-12-16 08:34 docs(memory): answer bullet names the 75-idea result
-- dc4e976 2026-12-16 00:37 docs(memory): the 75-idea gain is at most 1.5 times
-- 1a4423c 2026-12-16 00:01 chore(status): even-hour status 2026-12-16 00:00
-- 0346ed4 2026-12-15 22:25 fix(heartbeat): a stalled git pull no longer skips the push
-- 7dc1f80 2026-12-15 22:18 chore(status): even-hour status 2026-12-15 22:12
+- de3c61a 2026-12-16 08:34 docs(memory): answer bullet names the 75-idea result
+- 1702cdc 2026-12-16 10:02 chore(status): even-hour status 2026-12-16 10:00
+- fbdf7a9 2026-12-16 08:01 chore(status): even-hour status 2026-12-16 08:00
+- 50ea3b3 2026-12-16 06:01 chore(status): even-hour status 2026-12-16 06:00
+- 576c8b0 2026-12-16 04:01 chore(status): even-hour status 2026-12-16 04:00
