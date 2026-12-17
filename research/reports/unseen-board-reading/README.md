@@ -69,11 +69,13 @@ The simulated wiring gives every neuron a small constant push and a smooth respo
 
 More training games help the inputs that already carry the signal. With a quarter, half and all of the training games, the 8 by 8 piece list scored 0.820, 0.884 and 0.924. The eyes scored 0.738, 0.762 and 0.817, and the landing-square Kenyon cells 0.690, 0.700 and 0.743. The Kenyon-cell reader also fits its own training boards poorly (0.779), so it is limited by what the code holds, not by overfitting. [Output](probes/curve_probe.log)
 
+Making the code sparse after the fact did not recover the signal. Keeping only each board's top 5% or 10% of Kenyon cells (scaled by each cell's spread) scored 0.626 to 0.661, 0.08 to 0.12 below the full code, and these readers fit every training board. A random sparse expansion of the eyes (each of 5,177 units sums 7 photoreceptors, then the same top 5% or 10%) scored 0.745 and 0.758, no better than the Kenyon cells and below the eyes read directly (0.817). With about 2,300 training captures a sparse code gives a linear reader too many ways to fit noise. [Output](probes/sparse_probe.log)
+
 ## What this means
 
 The current input makes every reader learn "attacked" separately for each square. A capture on a square the reader rarely saw attacked in training gives it little to go on. Fixing the view on the landing square makes the same idea look the same on every square, so it carries to new games.
 
-The fly's wiring keeps part of that gain, and the memory's sparse code keeps less. Because the Kenyon cells add up their inputs rather than detect combinations, a threshold or inhibition step that makes them sparse is the first change to test in the wiring. A memory that stores the sparse code cannot reach the landing-square result on new boards unless the code keeps more of the signal.
+The fly's wiring keeps part of that gain, and the memory's sparse code keeps less. Making the Kenyon cells sparse after the fact did not help (next section), so the loss is not fixed by a simple threshold. A memory that stores the sparse code cannot reach the landing-square result on new boards unless the code keeps more of the signal.
 
 Real flies do turn to fixate an object. A landing-square view would still be an engineered aid, and the researcher allowed such aids on 2026-11-01 if they are declared and tested with component controls.
 
