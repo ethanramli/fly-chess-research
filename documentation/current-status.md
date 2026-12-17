@@ -12,7 +12,7 @@ Volume 2 memory is finished with its limits: about 50 ideas for the memory alone
 
 ## Next step
 
-Write the Phase A rules of the [transfer and combination protocol](design/research-goals/transfer-and-combination-protocol-2026-11-03.md): the landing-square view as a declared aid, with fixed-view and no-wiring controls, on a fresh pool of games. The researcher approves the design before any run counts.
+The researcher chooses the Phase A board view: keep Eyes v2, add a declared landing-square view, or change the wiring first. A reader on Kenyon cells never beat the same reader on the eyes, so the rule "beat a simple raw-eye learner by 6 of 60 pairs" is predicted to fail as things stand. [Proposal](design/research-goals/phase-a-input-view-proposal.md)
 
 ## Open decisions
 
