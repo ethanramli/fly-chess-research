@@ -1,0 +1,30 @@
+[    0.0s] loaded 760 boards, 27764 key rows, 398 games
+[    2.5s] eyes.json: 5543 photoreceptor indices, 2582 safe/unsafe items
+[    2.6s] 2582 scoreable capture candidates
+[    4.7s] features built: kc_centred (2582, 5177), eyes (2582, 5543), onehot (2582, 1152)
+[    4.7s] random done
+[    4.7s] material_logit done (lam fixed 1e-3, as in unseen_probe.py)
+kc_centred chosen lams per outer fold: [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001]
+[  230.8s] kc_centred done
+kc_centred_caps chosen lams per outer fold: [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001]
+[  441.2s] kc_centred_caps done
+eyes_raw chosen lams per outer fold: [0.001, 0.1, 0.001, 0.1, 0.1, 0.1, 0.001, 0.1, 0.1, 0.1]
+[  573.6s] eyes_raw done
+eyes_centred chosen lams per outer fold: [0.001, 0.1, 0.1, 0.001, 0.1, 0.1, 0.1, 0.001, 0.001, 0.1]
+[  694.6s] eyes_centred done
+onehot chosen lams per outer fold: [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+[  703.7s] onehot done
+
+random: mean pick-safe rate 0.4322, boards 760 (expected); 95% bootstrap CI [0.4208, 0.4434]
+material_logit: mean pick-safe rate 0.6092, boards 760; 95% bootstrap CI [0.5750, 0.6434]
+kc_centred: mean pick-safe rate 0.6934, boards 760; 95% bootstrap CI [0.6618, 0.7250]
+kc_centred_caps: mean pick-safe rate 0.7039, boards 760; 95% bootstrap CI [0.6711, 0.7342]
+eyes_raw: mean pick-safe rate 0.6987, boards 760; 95% bootstrap CI [0.6671, 0.7303]
+eyes_centred: mean pick-safe rate 0.7013, boards 760; 95% bootstrap CI [0.6711, 0.7329]
+onehot: mean pick-safe rate 0.7013, boards 760; 95% bootstrap CI [0.6697, 0.7316]
+
+paired kc_centred minus eyes_raw: mean -0.0053, 95% CI [-0.0316, +0.0224]
+paired kc_centred minus eyes_centred: mean -0.0079, 95% CI [-0.0342, +0.0171]
+paired kc_centred_caps minus eyes_centred: mean +0.0026, 95% CI [-0.0211, +0.0276]
+paired kc_centred minus onehot: mean -0.0079, 95% CI [-0.0355, +0.0211]
+[  703.9s] all done

@@ -1,0 +1,35 @@
+[    0.0s] loaded 760 boards, 398 games
+[    0.0s] concepts.json: 2582 items
+[    0.2s] 2582 scoreable capture candidates (expected 2582)
+[    0.2s] feature shapes: onehot (2582, 1152), gaze (2582, 2706), gaze_near (2582, 306), rays (2582, 214), gaze+rays (2582, 2920)
+[    0.2s] gaze nonzero features in data: 1681 of 2706
+attacked agreement (ignoring pins vs concepts.json): 98.84% over 2582 items; mine=True 1560, concepts=True 1530, mine=True&concepts=False 30, mine=False&concepts=True 0
+  safe: agreement 97.15% over 1052 items
+  unsafe: agreement 100.00% over 1530 items
+
+onehot chosen lams per outer fold: [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+[    8.8s] onehot done
+gaze chosen lams per outer fold: [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.1]
+[   28.5s] gaze done
+gaze_near chosen lams per outer fold: [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001]
+[   30.4s] gaze_near done
+rays chosen lams per outer fold: [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001]
+[   31.8s] rays done
+gaze+rays chosen lams per outer fold: [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001]
+[   51.9s] gaze+rays done
+
+random: mean pick-safe rate 0.4322, boards 760 (expected); 95% bootstrap CI [0.4208, 0.4434]
+onehot: mean pick-safe rate 0.7013, boards 760; 95% bootstrap CI [0.6697, 0.7316]; out-of-fold AUC (safe label, 2582 items) 0.8176
+gaze: mean pick-safe rate 0.8553, boards 760; 95% bootstrap CI [0.8303, 0.8803]; out-of-fold AUC (safe label, 2582 items) 0.9193
+gaze_near: mean pick-safe rate 0.9447, boards 760; 95% bootstrap CI [0.9276, 0.9605]; out-of-fold AUC (safe label, 2582 items) 0.9653
+rays: mean pick-safe rate 0.9434, boards 760; 95% bootstrap CI [0.9263, 0.9592]; out-of-fold AUC (safe label, 2582 items) 0.9695
+gaze+rays: mean pick-safe rate 0.9276, boards 760; 95% bootstrap CI [0.9092, 0.9461]; out-of-fold AUC (safe label, 2582 items) 0.9614
+
+paired gaze minus onehot: mean +0.1539, 95% CI [+0.1211, +0.1882]
+paired gaze_near minus onehot: mean +0.2434, 95% CI [+0.2118, +0.2763]
+paired rays minus gaze: mean +0.0882, 95% CI [+0.0605, +0.1145]
+
+G1 unsafe capture attacked by >=1 non-slider: boards 634, gaze pick-safe 0.8691 (551/634), onehot pick-safe 0.6972
+G2 unsafe captures all attacked only by sliders (B,R,Q): boards 126, gaze pick-safe 0.7857 (99/126), onehot pick-safe 0.7222
+unsafe items by attacker class: nonslider 1123, slider_only 407, unattacked 0; safe items 1052
+[   52.0s] all done

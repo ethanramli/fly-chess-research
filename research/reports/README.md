@@ -5,6 +5,7 @@ Start with [Fly Connections Memory](fly-connections-memory-v1-2026-11-07/README.
 <!-- directory-map -->
 ## Feedback and memory
 
+- [Unseen board reading](unseen-board-reading/README.md) tests whether a reader picks safe captures on boards from new games, and how the view of the board changes that.
 - [Sparse consolidating memory](sparse-consolidating-memory/README.md) tests a memory in the fly's own connections that keeps old lessons while it learns new ones.
 - [Fly Connections Memory](fly-connections-memory-v1-2026-11-07/README.md) records the own-connections capacity test, feedback probes and scale check.
 - [Engineered memory test](engineered-memory-test/README.md) compares eight versions of storing feedback outside the fly's own connections.

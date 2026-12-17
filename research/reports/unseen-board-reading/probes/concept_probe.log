@@ -1,0 +1,49 @@
+[    0.0s] loaded 760 boards, 27764 key rows, 398 games
+[    2.4s] eyes.json: 5543 photoreceptor indices, 2582 safe/unsafe items
+[    2.5s] concepts.json: 2582 items
+[    2.5s] 2582 scoreable capture candidates
+[    3.8s] features: kc_centred_caps (2582, 5177), eyes_centred (2582, 5543), onehot (2582, 1152)
+=== (a) oracle rules, no learning ===
+R1 not attacked: pick-safe 1.0000 CI [1.0000, 1.0000]; label accuracy over 2582 items 1.0000
+R2 not attacked or gain>=0: pick-safe 0.7961 CI [0.7645, 0.8237]; label accuracy over 2582 items 0.8462
+R3 not attacked, else capturedValue-moverValue+(cheapest if defended): pick-safe 1.0000 CI [1.0000, 1.0000]; label accuracy over 2582 items 0.8133
+random (expected) pick-safe 0.4322
+
+=== (b) concept decoders, out-of-fold ===
+kc_centred_caps | concept attacked: OOF AUC 0.8209, accuracy 0.7421, lam per outer fold [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001]
+[  213.2s] kc_centred_caps attacked done
+kc_centred_caps | concept gain>=0: OOF AUC 0.7433, accuracy 0.7324, lam per outer fold [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001]
+[  434.8s] kc_centred_caps gain>=0 done
+eyes_centred | concept attacked: OOF AUC 0.8362, accuracy 0.7637, lam per outer fold [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+[  542.4s] eyes_centred attacked done
+eyes_centred | concept gain>=0: OOF AUC 0.8109, accuracy 0.7781, lam per outer fold [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+[  653.9s] eyes_centred gain>=0 done
+onehot | concept attacked: OOF AUC 0.8176, accuracy 0.7703, lam per outer fold [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+[  662.5s] onehot attacked done
+onehot | concept gain>=0: OOF AUC 0.9062, accuracy 0.8265, lam per outer fold [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+[  670.2s] onehot gain>=0 done
+
+=== (c) composed picker ===
+[  879.5s] kc_centred_caps direct done, lam per outer fold [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001]
+[  998.0s] eyes_centred direct done, lam per outer fold [0.001, 0.1, 0.1, 0.001, 0.1, 0.1, 0.1, 0.001, 0.001, 0.1]
+[ 1006.2s] onehot direct done, lam per outer fold [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+
+=== (d) direct reader (safe label, lam by pick rate) ===
+direct kc_centred_caps: pick-safe 0.7039 CI [0.6711, 0.7342]
+direct eyes_centred: pick-safe 0.7013 CI [0.6711, 0.7329]
+direct onehot: pick-safe 0.7013 CI [0.6697, 0.7316]
+
+composed kc_centred_caps (pG learned): pick-safe 0.6711 CI [0.6368, 0.7053]
+composed kc_centred_caps (true G): pick-safe 0.5645 CI [0.5302, 0.6000]
+composed eyes_centred (pG learned): pick-safe 0.6803 CI [0.6474, 0.7132]
+composed eyes_centred (true G): pick-safe 0.5632 CI [0.5276, 0.5987]
+composed onehot (pG learned): pick-safe 0.6461 CI [0.6132, 0.6803]
+composed onehot (true G): pick-safe 0.5632 CI [0.5289, 0.6000]
+
+paired composed minus direct kc_centred_caps: mean -0.0329, 95% CI [-0.0579, -0.0079]
+paired composed(true G) minus direct kc_centred_caps: mean -0.1395, 95% CI [-0.1750, -0.1039]
+paired composed minus direct eyes_centred: mean -0.0211, 95% CI [-0.0474, +0.0053]
+paired composed(true G) minus direct eyes_centred: mean -0.1382, 95% CI [-0.1763, -0.1013]
+paired composed minus direct onehot: mean -0.0553, 95% CI [-0.0842, -0.0263]
+paired composed(true G) minus direct onehot: mean -0.1382, 95% CI [-0.1750, -0.1026]
+[ 1006.4s] all done

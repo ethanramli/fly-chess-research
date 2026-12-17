@@ -1,18 +1,18 @@
 # Current status
 
-**2026-12-15 15:35.** Volume 2, chapters 3 and 5. 100 times is out of reach on the real wiring. The best fly-supported version holds 75 ideas on all five fresh seeds, against 50 for the memory alone (1.5 times); at 87 ideas it loses none on seeds 4 and 1, and five fresh-seed runs at 87 end about 2026-12-16 16:00. Trained upper bounds reach 100 to 150 ideas for fly-supported changes and 150 to 200 for any input-link change. [Checkpoint report](../research/reports/sparse-consolidating-memory/README.md)
+**2026-12-17 23:30.** Volume 3, chapters 4 and 5. Exploratory probes on 760 boards from unseen games: a trained linear reader picks a safe capture on about 70% of boards from Kenyon cells, eyes or a plain piece list alike (random 43%). Shifting the board so the landing square always sits in the same place lifts the piece list to 92% and the eyes to 82%; Kenyon cells gain only 4 points (74%). Next: write Phase A rules with this view as a declared aid, for the researcher to approve. [Report](../research/reports/unseen-board-reading/README.md)
+
+**2026-12-16 20:12.** Volume 2, chapters 3 and 5. 100 times is out of reach on the real wiring. The best fly-supported version holds 81 ideas on all five fresh seeds, against 50 for the memory alone (at most 1.6 times); at 87 ideas two of four final runs lose one idea, so 87 fails. The study stopped. [Checkpoint report](../research/reports/sparse-consolidating-memory/README.md)
 
 **2026-12-10 15:40.** The retests are finished: under the rules fixed on 2026-12-09 the memory met all five fixed tests on fresh seeds, for made-up smells (seeds 46 to 50, 50 lessons) and chess (seeds 37 to 39, 20 lessons), with limits first in the report. Choosing well on unseen boards moved to Volume 3 ("thats already in reasoning territory"). [Retest rules](design/neural-learning/sparse-consolidating-memory.md#revision-2026-12-09-retest-after-both-gate-tests-failed) · [History](history.md#memory-finished)
 
 ## Last result
 
-The planned capacity test for Volume 2, chapters 3 and 5, found connection settings that ranked the safe capture first on one of three boards. The passing cutoff was two. A later search found settings on all three boards and awaits independent review. Properties 1 through 3 remain open. The model has yet to demonstrate transfer to unfamiliar positions. [Fly Connections Memory report](../research/reports/fly-connections-memory-v1-2026-11-07/README.md)
+Volume 2 memory is finished with its limits: about 50 ideas for the memory alone and 81 with fly-supported changes. Choosing well on boards from unseen games is a Volume 3 question. The first probes show the input view, not the memory, limits it. [Unseen board reading](../research/reports/unseen-board-reading/README.md)
 
 ## Next step
 
-The test compares verified and swapped feedback after lowering how strongly the circuit responds. The learning-off dry run on November 27 matched the saved starting scores exactly, and scores stayed fixed with learning off. It used the laptop's copy of one inhibition file in place of the replay's copy. The arrays in that file are identical, and the exact starting scores show the swap changed nothing the test reads. [Three-board plan](design/neural-learning/three-board-feedback-test-2026-11-14.md) · [Dry run record](history.md#three-board-dry-run) · [Scale check](../research/reports/fly-connections-memory-v1-2026-11-07/calibration-replay-2026-11-14/README.md)
-
-The replay diary still needs a Stage 1 implementation. The researcher approved the design on November 18. The November 23 revert removed the Stage 1 code. Getting Stage 1 ready again requires a research decision. The design tests assisted retention in Volume 3. Each graph run requires separate approval. [Replay diary plan](design/neural-learning/replay-diary-memory-design-2026-11-17.md) · [Approval record](https://github.com/ethanramli/fly-chess-research/blob/before-cleanup-2026-11-24/research/project/decision_log.md#L1891)
+Write the Phase A rules of the [transfer and combination protocol](design/research-goals/transfer-and-combination-protocol-2026-11-03.md): the landing-square view as a declared aid, with fixed-view and no-wiring controls, on a fresh pool of games. The researcher approves the design before any run counts.
 
 ## Open decisions
 

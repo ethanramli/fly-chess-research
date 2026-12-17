@@ -1,0 +1,35 @@
+[    0.0s] loaded 760 boards, 398 games
+[    0.0s] concepts.json: 2582 items
+[    0.2s] 2582 scoreable capture candidates (expected 2582)
+[    0.3s] feature shapes: onehot (2582, 1152), gaze (2582, 2706), gaze_near (2582, 306), rays (2582, 214), gaze+rays (2582, 2920)
+[    0.3s] gaze nonzero features in data: 1681 of 2706
+[    0.3s] reader protocol loaded from gaze_probe.py
+[    0.3s] original KC rows (2582, 5177)
+[    0.4s] gaze KC rows (2582, 5177), blank row loaded
+[    2.7s] gaze8 window one-hot (2582, 774), gaze eyes dense (2582, 5395)
+[    3.5s] gaze_kc_topk25: 25..25 ones per row
+onehot chosen lams per outer fold: [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+[   12.4s] onehot done
+gaze8_onehot chosen lams per outer fold: [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001]
+[   18.4s] gaze8_onehot done
+gaze_eyes_centred chosen lams per outer fold: [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+[  104.6s] gaze_eyes_centred done
+gaze_kc_centred_caps chosen lams per outer fold: [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001]
+[  330.3s] gaze_kc_centred_caps done
+kc_centred_caps chosen lams per outer fold: [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001]
+[  539.2s] kc_centred_caps done
+gaze_kc_topk25 chosen lams per outer fold: [0.1, 0.001, 0.1, 0.1, 0.1, 0.1, 0.1, 0.001, 0.001, 0.1]
+[  601.3s] gaze_kc_topk25 done
+
+random: mean pick-safe rate 0.4322, boards 760 (expected); 95% bootstrap CI [0.4208, 0.4434]
+onehot: mean pick-safe rate 0.7013, boards 760; 95% bootstrap CI [0.6697, 0.7316]; out-of-fold AUC (safe label, 2582 items) 0.8176
+gaze8_onehot: mean pick-safe rate 0.9237, boards 760; 95% bootstrap CI [0.9053, 0.9421]; out-of-fold AUC (safe label, 2582 items) 0.9541
+gaze_eyes_centred: mean pick-safe rate 0.8171, boards 760; 95% bootstrap CI [0.7895, 0.8434]; out-of-fold AUC (safe label, 2582 items) 0.8917
+gaze_kc_centred_caps: mean pick-safe rate 0.7434, boards 760; 95% bootstrap CI [0.7132, 0.7750]; out-of-fold AUC (safe label, 2582 items) 0.8466
+kc_centred_caps: mean pick-safe rate 0.7039, boards 760; 95% bootstrap CI [0.6711, 0.7342]; out-of-fold AUC (safe label, 2582 items) 0.8209
+gaze_kc_topk25: mean pick-safe rate 0.6013, boards 760; 95% bootstrap CI [0.5671, 0.6355]; out-of-fold AUC (safe label, 2582 items) 0.6845
+
+paired gaze_kc_centred_caps minus kc_centred_caps: mean +0.0395, 95% CI [+0.0066, +0.0737]
+paired gaze_kc_centred_caps minus gaze_eyes_centred: mean -0.0737, 95% CI [-0.1013, -0.0447]
+paired gaze_eyes_centred minus gaze8_onehot: mean -0.1066, 95% CI [-0.1355, -0.0789]
+[  601.4s] all done
