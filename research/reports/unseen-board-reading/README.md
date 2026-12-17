@@ -63,11 +63,17 @@ Between the 8 by 8 piece list and the Kenyon cells, the signal drops in two plac
 
 Reading the concept in parts did not help. "Landing square attacked" was read with an area under the curve of 0.82 from Kenyon cells, and "captured piece worth at least the capturing piece" with 0.74. Combining the two read-outs picked safe on 0.671 of boards, 0.033 below reading "safe" directly (−0.058 to −0.008).
 
+## Why the wiring keeps little
+
+The simulated wiring gives every neuron a small constant push and a smooth response, so all 5,177 Kenyon cells are active on every board and none is silent. On 10 sampled boards the board changed their activity by only 2% to 5% of its resting level. Showing two boards at once gave close to the sum of the two separate responses: the error was 1% to 21% of the response, with a median of 3%. Doubling one board's input did not double the response (error 3% to 47%), so the response saturates as the input grows. In this state each Kenyon cell mainly adds up its inputs. It does not respond only when two inputs arrive together, which a reader needs to tell "a bishop on this line with nothing in between" from "a bishop on this line behind a pawn". Real Kenyon cells fire sparsely and need several inputs at once to fire, so the model's cells behave unlike the real ones here. [Check script](probes/linearity.mjs) · [Output](probes/linearity.log)
+
+More training games help the inputs that already carry the signal. With a quarter, half and all of the training games, the 8 by 8 piece list scored 0.820, 0.884 and 0.924. The eyes scored 0.738, 0.762 and 0.817, and the landing-square Kenyon cells 0.690, 0.700 and 0.743. The Kenyon-cell reader also fits its own training boards poorly (0.779), so it is limited by what the code holds, not by overfitting. [Output](probes/curve_probe.log)
+
 ## What this means
 
 The current input makes every reader learn "attacked" separately for each square. A capture on a square the reader rarely saw attacked in training gives it little to go on. Fixing the view on the landing square makes the same idea look the same on every square, so it carries to new games.
 
-The fly's wiring keeps part of that gain, and the memory's sparse code keeps less. A memory that stores the sparse code cannot reach the landing-square result on new boards unless the code keeps more of the signal.
+The fly's wiring keeps part of that gain, and the memory's sparse code keeps less. Because the Kenyon cells add up their inputs rather than detect combinations, a threshold or inhibition step that makes them sparse is the first change to test in the wiring. A memory that stores the sparse code cannot reach the landing-square result on new boards unless the code keeps more of the signal.
 
 Real flies do turn to fixate an object. A landing-square view would still be an engineered aid, and the researcher allowed such aids on 2026-11-01 if they are declared and tested with component controls.
 

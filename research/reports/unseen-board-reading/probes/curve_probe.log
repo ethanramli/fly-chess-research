@@ -1,0 +1,38 @@
+[    0.0s] loaded 760 boards, 398 games
+[    0.1s] 2582 scoreable capture candidates
+[    2.9s] feature sets built: gaze8_onehot (2582, 774), gaze_eyes_centred (2582, 5395), gaze_kc_centred_caps (2582, 5177), kc_centred_caps (2582, 5177)
+[    3.3s] gaze8_onehot f=0.25 done: pick-safe 0.8197
+[    4.0s] gaze8_onehot f=0.5 done: pick-safe 0.8842
+[    5.4s] gaze8_onehot f=1.0 done: pick-safe 0.9237
+[    9.1s] gaze_eyes_centred f=0.25 done: pick-safe 0.7382
+[   15.0s] gaze_eyes_centred f=0.5 done: pick-safe 0.7618
+[   25.4s] gaze_eyes_centred f=1.0 done: pick-safe 0.8171
+[   44.8s] gaze_kc_centred_caps f=0.25 done: pick-safe 0.6895
+[   79.1s] gaze_kc_centred_caps f=0.5 done: pick-safe 0.7000
+[  143.9s] gaze_kc_centred_caps f=1.0 done: pick-safe 0.7434
+[  161.6s] kc_centred_caps f=0.25 done: pick-safe 0.6645
+[  193.5s] kc_centred_caps f=0.5 done: pick-safe 0.7000
+[  254.6s] kc_centred_caps f=1.0 done: pick-safe 0.7039
+[  353.8s] gaze_kc_pca f=1.0 done: pick-safe 0.7553
+
+reader: logistic, lam per set {'gaze8_onehot': 0.001, 'gaze_eyes_centred': 0.1, 'gaze_kc_centred_caps': 0.001, 'kc_centred_caps': 0.001, 'gaze_kc_pca': 0.001}; 10 outer folds grouped by game; bootstrap 2000 resamples of boards, RandomState(7)
+PCA: gaze_kc_pca = PCA(300) of gaze_kc_centred_caps fit on training rows of each fold
+
+feature set                f  train games/fold  train cands/fold  pick-safe               95% CI  train-fold pick-safe
+----------------------------------------------------------------------------------------------------------------------
+gaze8_onehot            0.25              90.0             596.0     0.8197     [0.7908, 0.8474]                     -
+gaze8_onehot            0.50             179.2            1172.4     0.8842     [0.8605, 0.9066]                     -
+gaze8_onehot            1.00             358.2            2323.8     0.9237     [0.9053, 0.9421]                1.0000
+gaze_eyes_centred       0.25              90.0             596.0     0.7382     [0.7066, 0.7697]                     -
+gaze_eyes_centred       0.50             179.2            1172.4     0.7618     [0.7316, 0.7908]                     -
+gaze_eyes_centred       1.00             358.2            2323.8     0.8171     [0.7895, 0.8434]                0.9263
+gaze_kc_centred_caps    0.25              90.0             596.0     0.6895     [0.6539, 0.7224]                     -
+gaze_kc_centred_caps    0.50             179.2            1172.4     0.7000     [0.6671, 0.7316]                     -
+gaze_kc_centred_caps    1.00             358.2            2323.8     0.7434     [0.7132, 0.7750]                0.7789
+kc_centred_caps         0.25              90.0             596.0     0.6645     [0.6316, 0.6974]                     -
+kc_centred_caps         0.50             179.2            1172.4     0.7000     [0.6671, 0.7316]                     -
+kc_centred_caps         1.00             358.2            2323.8     0.7039     [0.6711, 0.7342]                0.7474
+gaze_kc_pca             1.00             358.2            2323.8     0.7553     [0.7250, 0.7868]                0.8303
+
+check at f=1.0 vs gaze_kc_probe.out (same lam, same folds, should match): gaze8_onehot 0.9237, gaze_eyes_centred 0.8171, gaze_kc_centred_caps 0.7434, kc_centred_caps 0.7039
+[  353.8s] all done
