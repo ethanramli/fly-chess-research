@@ -38,6 +38,7 @@ Open a date range for its decisions. For operation logs without a decision, see 
 
 - 2026-12-19. Volume 3, chapters 4 and 5. The researcher asked to track how the model reaches a decision because guessing, recall and learned relationships can produce the same correct answer. The [reasoning plan](design/research-goals/reasoning-plan.md) puts a reproducible replay first and adds controlled interventions alongside the existing behavioral tests. The Phase A view remains open. This decision authorizes planning only.
 - 2026-12-19 15:50. The researcher is away and handed approval to Claude for this goal; contact is through GitHub only. Each run now gets written rules, a Science Review check and a recorded approval before launch. The [first replay](../research/reports/first-replay/README.md) was approved this way: it rebuilds lessons 1 and 2 of the seed-37 December run with separate code before any new teaching run.
+- 2026-12-19 16:00. Claude chose the [Phase A board view](design/research-goals/phase-a-input-view-proposal.md#decision): the landing-square view with a 15 by 15 window for every arm, Eyes v2 kept as a reference arm. Reason: the 8 by 8 window hid every recapturing piece on 1.4% of unsafe training captures, and the larger window hides none.
 
 ## November 2026
 

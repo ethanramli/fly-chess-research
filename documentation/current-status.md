@@ -18,7 +18,7 @@ Run the [first replay](../research/reports/first-replay/README.md): record lesso
 
 ## Open decisions
 
-- Choose the [Phase A board view](design/research-goals/phase-a-input-view-proposal.md). The required lead over the raw-eye learner remains 6 of 60 pairs with a positive lower bound.
+- Phase A board view: decided 2026-12-19, the [landing-square view with a 15 by 15 window](design/research-goals/phase-a-input-view-proposal.md#decision). The required lead over the raw-eye learner remains 6 of 60 pairs with a positive lower bound.
 - Request independent review of the later three-board capacity search or retain it as a limited development result.
 - Approve the six three-board feedback runs. The dry run passed.
 - Decide whether to rebuild the reverted Stage 1 replay diary implementation.

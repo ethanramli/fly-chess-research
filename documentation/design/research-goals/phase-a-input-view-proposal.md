@@ -1,6 +1,6 @@
 # Proposal: the board view for Phase A
 
-Volume 3 (*Can a Fly Play Chess?*, reasoning), chapters 4 and 5. **Status: proposal of 2026-12-17, waiting for the researcher. Nothing here has run as a counted test.**
+Volume 3 (*Can a Fly Play Chess?*, reasoning), chapters 4 and 5. **Status: decided 2026-12-19 by Claude, who holds approval while the researcher is away: option 2 with a 15 by 15 window. Nothing here has run as a counted test.**
 
 ## Decision needed
 
@@ -30,6 +30,10 @@ Option 2 is recommended because it removes the problem the probes can measure (t
 - Squares that fall outside the shifted board are blank. The move's origin keeps its mark if it is in view.
 - The input collision check runs on the new view before any set is sealed, as for Eyes v2.
 - Extra comparison arm: the same fly with Eyes v2, so the report shows what the view adds.
+
+## Decision
+
+Option 2, with a 15 by 15 window centred on the landing square. An 8 by 8 window hides every piece that can capture back on 21 of 1,530 unsafe training captures (1.4%); the 15 by 15 window hides none ([check](../../../research/reports/unseen-board-reading/README.md#what-the-window-hides)). Eyes v2 stays as the reference arm. Option 3 follows if Phase A fails only on the simple-learner rule.
 
 ## What happens after the choice
 
