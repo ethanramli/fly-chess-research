@@ -1,10 +1,43 @@
 # Does the fly's wiring beat Phase A's control wirings when a learner is taught by the fly's feedback?
 
-Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4, process. **Status 2026-12-19 23:10:** rules self-approved; control caches being built.
+Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4, process. **Status 2026-12-20 00:40:** done. Reading **Fly ahead**: taught by the fly's own feedback, the same learner transfers from the fly's Kenyon cells 0.17–0.18 better than from either control wiring.
 
 ## Result
 
-Not run yet.
+The reading is **Fly ahead**. With the same 79,908 teaching events and the same dense learner (step 1e-3), the fly's Kenyon cells lead both control wirings by more than Phase A's margin of 0.10:
+
+| Wiring | Pair accuracy [95%] | Fly's lead [95%] |
+| --- | --- | --- |
+| Fly | 0.749 [0.708, 0.789] | |
+| Eyes straight to Kenyon cells | 0.569 [0.524, 0.613] | +0.180 [+0.132, +0.229] |
+| Shuffled wiring | 0.578 [0.532, 0.623] | +0.171 [+0.126, +0.215] |
+
+145 games, paired game bootstrap. Both control caches have the source folders' row counts (27,764 and 29,098).
+
+All learners, all pairs and equal-count pairs (82 pairs, 65 games):
+
+| Wiring | Learner | Step | All pairs | Equal-count pairs |
+| --- | --- | --- | --- | --- |
+| Fly | dense | 1e-4 | 0.706 | 0.864 |
+| Fly | dense | 1e-3 | 0.749 | 0.879 |
+| Fly | dense | 1e-2 | 0.708 | 0.710 |
+| Fly | centred | 1e-4 / 1e-3 / 1e-2 | 0.553 / 0.703 / 0.683 | 0.559 / 0.613 / 0.590 |
+| Eyes straight | dense | 1e-4 | 0.632 | 0.274 |
+| Eyes straight | dense | 1e-3 | 0.569 | 0.274 |
+| Eyes straight | dense | 1e-2 | 0.706 | 0.441 |
+| Eyes straight | centred | 1e-4 / 1e-3 / 1e-2 | 0.703 / 0.728 / 0.716 | 0.336 / 0.641 / 0.833 |
+| Shuffled | dense | 1e-4 | 0.584 | 0.251 |
+| Shuffled | dense | 1e-3 | 0.578 | 0.426 |
+| Shuffled | dense | 1e-2 | 0.613 | 0.426 |
+| Shuffled | centred | 1e-4 / 1e-3 / 1e-2 | 0.680 / 0.677 / 0.693 | 0.374 / 0.441 / 0.441 |
+
+Confidence limits for every row are in `summary.json`.
+
+- **The fly's wiring carries the lesson to new boards; random wirings mostly do not.** Under the dense learner, both controls stay at or below 0.44 on equal-count pairs at every step size, while the fly reaches 0.71–0.88. This is the opposite of the [control-wiring readout](../control-wiring-readout/README.md), where a reader trained on twin pairs did slightly better on the controls. A control wiring keeps more of the edit, but learning from ordinary boards does not find it there. Through the fly's wiring, learning from ordinary boards does find it.
+- **Settings matter for the controls.** The centred learner lifts eyes-straight to 0.728 overall, and to 0.833 on equal-count pairs at step 1e-2. Phase A runs every comparator with the fly's own rule, so the matched comparison is the one above. The memory version must therefore be fixed on the fly's development data before any control arm runs, and the report must show the controls under that version only.
+- **Not yet Phase A.** These are stand-in learners replaying the fly's events. In Phase A every arm makes its own choices, the pairs include new kinds, and three runs with different seeds must each pass.
+
+Outputs: `runs/control-wiring-transfer-2026-12-19/summary.json`, `records.jsonl`, the control caches, the learner outputs and `manifest.json` (untracked).
 
 ## Versions
 
@@ -41,5 +74,13 @@ The equal-count pairs and the other step sizes are reported beside the reading a
 - **Not Phase A:** development pairs, one seed, a stand-in learner. The reading chooses the next build; it makes no Phase A claim.
 
 Verdict: ready to run.
+
+## Science Review (focused, of the result)
+
+- **Reading applied as written:** both leads at step 1e-3 are 0.17 or more, with lower limits of 0.126 and above.
+- **Selection:** step 1e-3 and the dense form were the fly's best in the transfer check, so the comparison favours the fly by design. At the dense learner's other step sizes the fly still leads both controls overall, except at 1e-2, where the fly (0.708) and eyes-straight (0.706) tie. On equal-count pairs it leads at every dense setting. The centred learner narrows the gap. Fixing the memory version on fly-only development evidence before any control arm runs is the safeguard, and the rules for the next version must say so.
+- **Scope:** one draw per control wiring and one seed of teaching events. A Phase A comparator uses the version's own choices, not the fly's.
+
+Verdict: the result stands as stated. It supports building the dense memory version and its matched arms.
 
 [Reports](../README.md)
