@@ -38,3 +38,11 @@ def test_swap_of_the_differing_cells_reverses_and_sham_does_nothing(tmp_path, mo
     assert abs(r["real_delta"] + 2 * r["base"]) < 1e-9  # the boards trade places
     assert r["sham_delta"] == 0.0
     assert not set(res["sham"]) & {0, 1, 2}
+
+
+def test_discovery_split_is_fixed_and_disjoint():
+    import discover_cells as dc
+    games = [f"game{i}" for i in range(200)]
+    first = [dc.discovery(g) for g in games]
+    assert first == [dc.discovery(g) for g in games]
+    assert 60 < sum(first) < 140

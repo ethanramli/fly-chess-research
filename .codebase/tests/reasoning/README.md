@@ -8,6 +8,6 @@ The [twin-pair scorer tests](test_score_twin_pairs.py) build tiny training and t
 
 The [raw-input learner test](test_raw_learner.py) teaches a synthetic feature through recorded events and checks that both twin pairs are then scored correctly.
 
-The [swap test](test_intervene_kc.py) builds twins that differ only in three cells: swapping those cells makes the boards trade places, a sham swap changes nothing, and restoration is exact.
+The [swap test](test_intervene_kc.py) builds twins that differ only in three cells: swapping those cells makes the boards trade places, a sham swap changes nothing, and restoration is exact. It also checks that the discovery split of games is fixed.
 
 [Software tests](../README.md)

@@ -11,6 +11,7 @@ Use these to record one run's chess choices and rebuild them with separate code.
 | [Twin-pair scorer](score_twin_pairs.py) | Score each twin pair's move on both boards with a frozen store saved by `stageB86.py` (`SAVEW`), check the rebuilt codes against the saved ones, and compare two arms by a game bootstrap. Serves the [Phase A pilot](../../../research/reports/phase-a-pilot/README.md). |
 | [Gaze eye dump](dump_gaze_eyes.mjs) | Write the gaze-view eye input of every row of a board folder, without the simulation. |
 | [Raw-input learner](raw_learner.py) | A Phase A comparator: online logistic regression on the gaze eye input, replaying the fly's own teaching events once each, then scoring twin pairs. |
+| [Cell discovery](discover_cells.py) | Choose the swap's Kenyon cells from discovery games only (a fixed hash splits the games) and list the confirmation pairs the swap may use. |
 | [Kenyon-cell swap](intervene_kc.py) | Swap a frozen set of Kenyon cells in the move's row between the safe and unsafe twin, rebuild both codes and rescore with a frozen store; compare with a sham swap matched by activity decile, and check exact restoration. |
 | [Stage readout](stage_readout.py) | Read the stage trace folders (train and test): visibility, relevance, logistic and class-mean readers, shuffled control, count reader, game bootstrap, and branch per view. |
 

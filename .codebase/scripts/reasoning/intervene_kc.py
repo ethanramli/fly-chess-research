@@ -54,11 +54,13 @@ def run(a):
     fit = [b for b in bt if fam[b] != 'test']
     mu, sd = st.fit_stats(Xt, bt, fit)
     mean_act = np.mean([np.asarray(Xt[[i for i, _ in bt[b]]], np.float64).mean(0) for b in fit], 0)
-    cells = np.array(json.loads(Path(a.cells).read_text())['cells'], dtype=int)
+    chosen = json.loads(Path(a.cells).read_text())
+    cells = np.array(chosen['cells'], dtype=int)
+    keep = set(chosen['confirmation_pairs']) if 'confirmation_pairs' in chosen else None  # discovery games stay out
     sham = sham_cells(cells, mean_act, np.random.default_rng(a.sham_seed))
 
     X, boards, _ = st.load(a.twins)
-    pairs = json.loads((Path(a.twins) / 'pairs-index.json').read_text(encoding='utf8'))
+    pairs = [p for p in json.loads((Path(a.twins) / 'pairs-index.json').read_text(encoding='utf8')) if keep is None or p['pair'] in keep]
     rows, restore_ok = [], True
     for p in pairs:
         g_rows, b_rows = [i for i, _ in boards[p['good']]], [i for i, _ in boards[p['bad']]]
