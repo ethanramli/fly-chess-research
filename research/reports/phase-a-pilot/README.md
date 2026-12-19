@@ -12,6 +12,7 @@ Not run yet.
 | --- | --- | --- | --- |
 | Rules | 2026-12-19 | Arms, measures, cutoffs and branches below. | Self-approved by Claude (researcher away) after a focused Science Review (below). |
 | Shared pairs | 2026-12-19 17:50 | Uses the relationship trace's rebuilt development pairs (at most 3 per game, legal boards only) instead of every pair from all 300 games. Changed before any data. | Self-approved by Claude. |
+| Shuffled arm | 2026-12-19 20:12 | With feedback off, `stageB86.py` never changes the store, so the no-feedback store equals the untrained one (largest weight change 0). A shuffled-feedback landing arm (`FB=shuffle`: each board's outcomes permuted across its moves once) was added before any pair was scored. It is reported beside the branches and does not change them. | Self-approved by Claude. |
 
 ## Question
 
@@ -29,6 +30,7 @@ All arms use the Stage B retest settings (`retest86b-manifest.json` env), seed 3
 | Fly, landing view, no feedback | same | off |
 | Fly, Eyes v2 | Eyes v2 | checked feedback |
 | Plasticity off | landing view | none: the first saved store, before any lesson |
+| Fly, landing view, shuffled feedback (added 20:12, reported only) | landing view | outcomes permuted within each board |
 
 The Eyes v2 arm also reruns the retest seed 37. Its lesson scores must match the saved retest output exactly; otherwise the run is a pipeline fault.
 
