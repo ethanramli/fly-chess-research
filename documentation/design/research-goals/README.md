@@ -2,6 +2,7 @@
 
 This folder holds the research question, the approved restart plan, and plans for tests that have not run. Results belong in [experiment reports](../../../research/reports/README.md); these pages link to those reports instead of duplicating their findings. Read the [memory handoff](memory-handoff-2026-11-07.md) before memory work.
 
+- [Start Volume 3 here](reasoning-plan.md). The reasoning plan gives the next thread its first replay, the tests for what drives a decision and the route to combining three chess ideas.
 - [Science rules](science-rules.md) govern each experiment.
 - [Restart plan](restart-plan-2026-10-30.md): approved 2026-10-30; includes the neuron-reader revision and the 2026-11-03 peer-review decisions.
 - [Three proposals awaiting approval, 2026-11-03](approval-proposals-2026-11-03.md): the game source and split, the two fly simulations (Eye test v2 and the MBON05 memory test) with commands, times and memory limits, and the memory formula with its sources. Not approved; nothing has run.

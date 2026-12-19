@@ -2,7 +2,7 @@
 
 Past decisions, mistakes and changes in direction, newest first. Experiment results live in the [reports](../research/reports/README.md). The [status page](current-status.md) records what is open now. Each entry records what was known on its date. Approvals apply to the named study and action.
 
-[November 2026](#november-2026) · [October 2026](#october-2026) · [September 2026](#september-2026)
+[December 2026](#december-2026) · [November 2026](#november-2026) · [October 2026](#october-2026) · [September 2026](#september-2026)
 
 | Topic | Decision |
 | --- | --- |
@@ -33,6 +33,10 @@ Open a date range for its decisions. For operation logs without a decision, see 
 - **Runs.** RSS is the memory a process occupies in RAM, PID is the process number, and EPERM is an operating-system refusal. An audit replays saved inputs and compares the recorded steps. A prefix is the part of a run replayed before resuming. A post-gate check happens after the original decision cutoff has been applied.
 
 </details>
+
+## December 2026
+
+- 2026-12-19. Volume 3, chapters 4 and 5. The researcher asked to track how the model reaches a decision because guessing, recall and learned relationships can produce the same correct answer. The [reasoning plan](design/research-goals/reasoning-plan.md) puts a reproducible replay first and adds controlled interventions alongside the existing behavioral tests. The Phase A view remains open. This decision authorizes planning only.
 
 ## November 2026
 

@@ -1,6 +1,8 @@
 # Current status
 
-**2026-12-17 23:30.** Volume 3, chapters 4 and 5. Exploratory probes on 760 boards from unseen games: a trained linear reader picks a safe capture on about 70% of boards from Kenyon cells, eyes or a plain piece list alike (random 43%). Shifting the board so the landing square always sits in the same place lifts the piece list to 92% and the eyes to 82%; Kenyon cells gain only 4 points (74%). Next: write Phase A rules with this view as a declared aid, for the researcher to approve. [Report](../research/reports/unseen-board-reading/README.md)
+**2026-12-19. Volume 3, chapters 4 and 5.** Start with the [reasoning plan](design/research-goals/reasoning-plan.md). The first task is to specify how to replay one chess decision. No new run is approved.
+
+**2026-12-17 23:30.** On 760 boards from unseen games, an outside trained reader picked a safe capture about 70% of the time from Kenyon cells, eyes or a piece list (random 43%). Centering on the landing square lifted the piece list to 92%, the eyes to 82% and Kenyon cells by 4 points to 74%. These exploratory probes leave open how the model itself would choose. [Report](../research/reports/unseen-board-reading/README.md)
 
 **2026-12-16 20:12.** Volume 2, chapters 3 and 5. 100 times is out of reach on the real wiring. The best fly-supported version holds 81 ideas on all five fresh seeds, against 50 for the memory alone (at most 1.6 times); at 87 ideas two of four final runs lose one idea, so 87 fails. The study stopped. [Checkpoint report](../research/reports/sparse-consolidating-memory/README.md)
 
@@ -8,14 +10,15 @@
 
 ## Last result
 
-Volume 2 memory is finished with its limits: about 50 ideas for the memory alone and 81 with fly-supported changes. Choosing well on boards from unseen games is a Volume 3 question. The first probes show the input view, not the memory, limits it. [Unseen board reading](../research/reports/unseen-board-reading/README.md)
+The memory retained answers on taught chess boards. We still need to establish what learning changes on unfamiliar boards and which signals drive the choice.
 
 ## Next step
 
-The researcher chooses the Phase A board view: keep Eyes v2, add a declared landing-square view, or change the wiring first. A reader on Kenyon cells never beat the same reader on the eyes, so the rule "beat a simple raw-eye learner by 6 of 60 pairs" is predicted to fail as things stand. [Proposal](design/research-goals/phase-a-input-view-proposal.md)
+Check which December retest artifacts are recoverable. Bring the [first replay proposal](design/research-goals/reasoning-plan.md#first-replay) to the researcher before launch. Keep the locked sets sealed.
 
 ## Open decisions
 
+- Choose the [Phase A board view](design/research-goals/phase-a-input-view-proposal.md). The required lead over the raw-eye learner remains 6 of 60 pairs with a positive lower bound.
 - Request independent review of the later three-board capacity search or retain it as a limited development result.
 - Approve the six three-board feedback runs. The dry run passed.
 - Decide whether to rebuild the reverted Stage 1 replay diary implementation.
