@@ -10,5 +10,6 @@ These modules prepare verified puzzle experiences, deliver them under a register
 | [Condition matrix](lichess-curriculum-matrix.mjs) and [stage audit](lichess-curriculum-stage-audit.mjs) | Match the controls' schedules and replay the recorded lineages. |
 | [Plasticity assay coordinator](plasticity-mechanism-assay.mjs) | Apply the planned controls, validate each receipt, enforce budgets and resume from the last saved state. |
 | [Candidate observation](record-neuron-candidates.mjs) | Read eye-driven activity and verify that the board and learning state stayed fixed. |
+| [Twin pairs](twin-pair-generator-v1.mjs), [twin search](twin-pair-search-v1.mjs) and [twin kinds](twin-kind-v1.mjs) | Build certified twin boards where one capture is safe on one board and unsafe on the other, and sort each pair into the familiar kind or one of the five new Phase A kinds. |
 
 Use the [runners](../../scripts/puzzle-learning/README.md) and the exact registration for software entry points. [Source guide](../README.md) · [Checks](../../tests/puzzle-learning/README.md)

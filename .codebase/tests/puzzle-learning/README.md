@@ -15,3 +15,4 @@ These checks cover how the model receives a puzzle, records feedback and saves e
 Run `npm test` from the repository root. Software checks do not establish biological validation or useful learning.
 
 - [record-neuron-candidates.test.mjs](record-neuron-candidates.test.mjs): actual Eyes/rate-model plumbing on a 17-cell fixture, order invariance, complete declared state preservation and failed-set completion handling.
+- [twin-kind-v1.test.mjs](twin-kind-v1.test.mjs): sorts hand-built twin pairs into the familiar kind and each of the five new kinds, with the stated precedence.
