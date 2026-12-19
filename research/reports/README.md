@@ -10,6 +10,7 @@ Start with [Fly Connections Memory](fly-connections-memory-v1-2026-11-07/README.
 - [Kenyon shrink](kenyon-shrink/README.md) asks which part of the simulation shrinks a one-square edit between the eye and the Kenyon cells.
 - [Control-wiring readout](control-wiring-readout/README.md) asks whether Phase A's control wirings carry the recapture difference better than the fly's real wiring.
 - [Phase A pilot](phase-a-pilot/README.md) asks whether the trained memory scores a capture higher on the safe twin than on the unsafe one, on development games.
+- [Transfer check](transfer-check/README.md) asks whether simple learners taught by the fly's own feedback prefer the safe twin, from the eye or from the Kenyon cells.
 - [Recapture cell swap](recapture-cell-swap/README.md) asks whether the trained memory uses the Kenyon cells that tell safe and unsafe twins apart.
 - [Unseen board reading](unseen-board-reading/README.md) tests whether a reader picks safe captures on boards from new games, and how the view of the board changes that.
 - [Sparse consolidating memory](sparse-consolidating-memory/README.md) tests a memory in the fly's own connections that keeps old lessons while it learns new ones.

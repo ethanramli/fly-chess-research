@@ -6,6 +6,8 @@ from pathlib import Path
 import numpy as np
 
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "reasoning" / "raw_learner.py"
+sys.path.insert(0, str(SCRIPT.parent))
+import raw_learner as rl  # noqa: E402
 
 
 def write_eyes(path, X):
@@ -36,3 +38,9 @@ def test_learns_the_taught_feature_and_scores_pairs(tmp_path):
     res = json.loads(out.read_text())
     assert res["events"] == 200 and res["games"] == 2
     assert res["pair_accuracy"] == 1.0
+
+
+def test_board_centring_subtracts_each_boards_own_mean():
+    X = np.array([[0, 0], [1, 2], [3, 4], [10, 10]], np.float32)
+    get = rl.board_centred(X, ['blank', 'b1|a', 'b1|b', 'b2|a'])
+    assert get(1).tolist() == [-1.0, -1.0] and get(2).tolist() == [1.0, 1.0] and get(3).tolist() == [0.0, 0.0]

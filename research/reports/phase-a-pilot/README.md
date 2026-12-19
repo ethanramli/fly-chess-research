@@ -1,10 +1,29 @@
 # Does the trained memory prefer the safe twin?
 
-Volume 3 (*Can a Fly Play Chess?*, reasoning), chapters 4 and 5, Phase A preparation. **Status 2026-12-19 17:25:** rules self-approved and the scorer is built. The arms start once the landing-view training cache is merged; the twin boards follow the rebuilt development pairs.
+Volume 3 (*Can a Fly Play Chess?*, reasoning), chapters 4 and 5, Phase A preparation. **Status 2026-12-19 23:00:** done. Branch **No learning**: the trained memory prefers the safe twin no more often than the untrained one, and below chance.
 
 ## Result
 
-Not run yet.
+The branch is **No learning**. With the landing view, the trained memory picks the safe twin in 0.420 of pairs, against 0.423 without feedback. Its lead is −0.003 [−0.067, +0.059]. None of the inconclusive conditions holds: there are 145 development games with pairs, the scorer rebuilt all 400 taught boards' codes exactly, and the Eyes v2 rerun matched the retest line for line. The prediction (0.60–0.70) was wrong.
+
+| Arm | Pair accuracy | Pairs with tied scores | Safe share, twin boards | Safe share, taught boards |
+| --- | --- | --- | --- | --- |
+| Fly, landing view | 0.420 | 52 of 428 | 0.083 | 0.743 |
+| No feedback | 0.423 | 52 of 428 | 0.066 | 0.075 |
+| Plasticity off | 0.423 | 52 of 428 | 0.066 | 0.075 |
+| Fly, Eyes v2 | 0.402 | 130 of 428 | 0.121 | 0.815 |
+| Shuffled feedback (reported only) | 0.441 | 52 of 428 | 0.043 | 0.050 |
+
+Count reader: 0.784 per game. Leads of the landing arm, game bootstrap: over no feedback −0.003 [−0.067, +0.059]; over plasticity off the same, since the two stores are identical; over Eyes v2 +0.017 [−0.046, +0.083]; over shuffled feedback −0.022 [−0.083, +0.039].
+
+- **The memory learns its taught boards and nothing carries over.** On its own taught boards, feedback lifts the safe share of the top-scoring moves from 0.075 to 0.743 (Eyes v2: 0.815). On the twin boards, from unseen games, it moves from 0.066 to 0.083.
+- **Below chance comes from ties and the board's own centring.** In 52 pairs (12%) the move gets the same score on both boards, and ties count as wrong. On the rest the memory is at chance. The untrained memory shows the same below-chance score, so it is not learned.
+- **Eyes v2 ties more often** (30% of pairs). A likely reason, not tested here: in Eyes v2 the edited square looks the same in every move's input, so centring over the board's moves removes most of it.
+- **Rival explanations:** the code check rules out a mismatch between the scorer's codes and the trained memory's codes. The counting shortcut is moot, because the memory is not even at the count reader's level.
+
+Next step, from the branch table: diagnose the first wrong step. The [relationship trace](../relationship-trace/README.md) and the [Kenyon shrink](../kenyon-shrink/README.md) check had already found that the real wiring blurs a one-square edit and that the 256-cell code then often ties. The [transfer check](../transfer-check/README.md) asks whether a simple learner given the same feedback can transfer from the eye or from the Kenyon cells.
+
+Outputs: `runs/phase-a-pilot-2026-12-19/score-*.json`, `compare-landing-vs-*.json` and `manifest.json` (untracked).
 
 ## Versions
 
@@ -63,6 +82,14 @@ The cutoffs mirror Phase A's per-run bar (44 of 60 = 0.733) and margin (6 of 60 
 - **Rival 3: leakage.** Development and training games come from disjoint split buckets. No training board shares a game with a twin pair.
 - **Rival 4: a lucky checkpoint.** Only the final store is scored. Choosing among saved stores happens later, on development data only.
 - **Limit.** One seed. A go result is repeated on seeds 38 and 39 before any comparator work is trusted.
+
+## Science Review (focused, of the result)
+
+- **Branch read correctly:** the lead's lower limit (−0.067) is at or below 0, so the branch is No learning. The inconclusive checks all pass.
+- **Not a pipeline fault:** the same scorer finds the learned effect on the taught boards (0.075 to 0.743), so it can see learning where learning exists.
+- **What it supports:** "on development twin pairs, the Stage B memory trained with checked feedback does not prefer the safe twin; it learns its taught boards without transfer." It is one seed, which is enough for a null this flat, because more seeds cannot raise the safe-twin rate above the untrained memory's.
+
+Verdict: the result stands as stated.
 
 ## Files
 
