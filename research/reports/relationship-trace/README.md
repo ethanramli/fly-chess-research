@@ -1,10 +1,48 @@
 # Where does the recapture difference survive?
 
-Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4, process. **Status 2026-12-19 17:10:** rules self-approved. The first pair runs were stopped because 14–29% of their boards were illegal; the fixed generator is rebuilding the pairs.
+Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4, process. **Status 2026-12-19 21:00:** done. Both views land on the branch "Lost in the cut", but a piece-count reader beats every stage, so the stages may carry the count rather than the relationship.
 
 ## Result
 
-Not run yet.
+Both views land on the pre-set branch **Lost in the cut**. The recapture difference reads about as well from Kenyon cells as from the eye, then drops by 0.21–0.24 when the code is cut to 256 cells. Both readers show the drop, and its lower limits are well above 0.
+
+The shortcut caveat applies. The count reader ("the board with fewer opponent pieces is safe") scores 0.886, higher than every stage. Under the review below, this result says the stages carry at most what the piece count carries. It does not show that they carry the relationship itself.
+
+Data: 428 development pairs from 145 games; 339 training pairs from 113 games. Every pair had an irrelevant twin. The run is not inconclusive: both minimums are met and the shuffled-orientation reader stays near 0.5.
+
+| View | Stage | Visible | Relevance ratio (median) | Linear reader [95%] | Class-mean reader | Shuffled orientation |
+| --- | --- | --- | --- | --- | --- | --- |
+| Eyes v2 | Eye | 1.000 | 0.74 | 0.869 [0.834, 0.902] | 0.815 | 0.502 |
+| Eyes v2 | Kenyon cells | 1.000 | 0.58 | 0.860 [0.826, 0.892] | 0.738 | 0.522 |
+| Eyes v2 | Sparse code | 1.000 | 0.73 | 0.645 [0.601, 0.688] | 0.563 | 0.502 |
+| Gaze | Eye | 0.911 | 0.76 | 0.850 [0.816, 0.883] | 0.813 | 0.464 |
+| Gaze | Kenyon cells | 0.911 | 0.68 | 0.822 [0.784, 0.859] | 0.745 | 0.457 |
+| Gaze | Sparse code | 0.911 | 0.81 | 0.584 [0.538, 0.630] | 0.591 | 0.453 |
+
+Count reader: 0.886 [0.863, 0.907].
+
+Stage losses, with paired game resamples:
+
+| View | Comparison | Linear reader drop [95%] | Class-mean drop [95%] |
+| --- | --- | --- | --- |
+| Eyes v2 | Eye to Kenyon cells | 0.009 [−0.026, 0.044] | 0.077 [0.040, 0.113] |
+| Eyes v2 | Kenyon cells to sparse code | 0.215 [0.167, 0.265] | 0.175 [0.120, 0.230] |
+| Gaze | Eye to Kenyon cells | 0.028 [0.000, 0.058] | 0.068 [0.033, 0.103] |
+| Gaze | Kenyon cells to sparse code | 0.238 [0.185, 0.292] | 0.154 [0.107, 0.201] |
+
+- **Eye to Kenyon cells:** only the class-mean reader shows a drop. The review below counts a loss only when both readers agree, so the wiring does not meet the "Lost in the wiring" rule.
+- **The cut:** of the 5,177 Kenyon cells, 1,914 (Eyes v2) and 1,949 (gaze) never entered any training board's top 256. They carry nothing at the sparse stage.
+- **Gaze against Eyes v2:** gaze reads no better at any stage. At the sparse code it reads worse (linear reader −0.061 [−0.120, −0.002]). In 8.9% of gaze pairs, the edited square lies outside the window, so the two boards look the same.
+- **Relevance ratio:** below 1 at every stage. At the median, an irrelevant edit at the same distance moves each stage more than the relevant edit does. The stages respond to change in general more than to this relationship.
+- **Predictions:** "gaze reads better than Eyes v2" was wrong. "Kenyon cells read no better than the eye" and "the sparse code reads worst" were right.
+
+What this means for the next steps:
+
+- **The trained memory reads the sparse code.** A linear reader that sees all training pairs gets 0.58–0.65 at that stage, so a pilot pass (0.733) through this code is unlikely unless the memory's own per-board scaling keeps more than the approximation here.
+- **The cut is the first stage that loses the difference.** A wider code is the natural next model version, and it needs matched controls. The count reader should be added beside it, because a wider code might only pass the count through better.
+- **What the result cannot say:** it cannot say the fly uses or ignores the difference. That needs the intervention stage.
+
+Outputs: `runs/relationship-trace-2026-12-19/readout.json` and `readout.out` (untracked).
 
 ## Versions
 
@@ -23,7 +61,7 @@ A twin pair holds two boards that differ in one square. On one board the capture
 ## Data
 
 - **Test pairs:** twin pairs from the 300 development games (`games-development-1-300`, task capture, recapture edits, at most 3 per game, from two consecutive generator runs: two hours, then 90 minutes starting after the first run's last game), built by `generate-twin-pairs.mjs`. The unit is the game.
-- **Legal boards only:** the first pair runs placed edits that left the side not to move in check, on 22 of 160 development and 30 of 103 training safe boards. Such a board cannot occur in a game. `applyEdit` now rejects them, and the pairs were rebuilt; the discarded files stay in the run folder.
+- **Legal boards only:** the first pair runs placed edits that left the side not to move in check, on 22 of 160 development and 30 of 103 training safe boards (14–29%). Such a board cannot occur in a game. `applyEdit` now rejects them, and the pairs were rebuilt; the discarded files stay in the run folder.
 - **Training pairs:** twin pairs from 300 training games (`games-train-1201-1500`, at most 3 per game). Readers are fitted on these only.
 - **Irrelevant twin:** for each test pair, a one-square edit of the safe board that leaves the move legal and the recapture certificate unchanged (same attackers, pins and values). Its square sits at the same distance from the landing square as the relevant edit when one exists.
 - No locked set is built, opened or read.
@@ -76,5 +114,15 @@ Predictions from the [unseen-board probes](../unseen-board-reading/README.md), w
 - **Strongest sentence this design can support:** "On development twin pairs, the recapture difference is linearly readable at stage X and not after stage Y, under view V." It cannot say the fly uses the difference; that needs the intervention stage.
 
 Verdict: ready to run.
+
+## Science Review (focused, of the result)
+
+- **Branch read correctly:** the rule needs a drop of 0.05 or more with a paired lower limit above 0. Kenyon cells to sparse code meets it in both views and under both readers. Eye to Kenyon cells meets it only under the class-mean reader, so it does not count.
+- **Shortcut not ruled out:** the count reader beats every stage. The supported sentence is "the stages carry a signal that a linear reader can use at 0.82–0.87 before the cut and 0.58–0.65 after it". It does not say which feature that signal is.
+- **What the loss is:** the sparse stage keeps only which 256 cells are on, so the drop comes from turning graded activity into a yes/no code over few cells. The stage is an approximation of the memory's per-board scaling. The pilot scores the memory on its own codes, which tests whether the real code loses the difference too.
+- **Leakage:** shuffled-orientation readers sit at 0.45–0.52, so the reader is not finding the answer through pair construction.
+- **Generalisation:** development games only, one generator, recapture edits only. No locked set was used.
+
+Verdict: the result stands as stated, with the count caveat in the first paragraph.
 
 [Reports](../README.md)
