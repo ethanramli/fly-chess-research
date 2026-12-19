@@ -1,6 +1,6 @@
 # Phase A comparators
 
-**2026-12-19 · Volume 3, Reasoning · Chapter 5, Evidence.** Draft. These are the learners the fly must beat in Phase A. It is written while the [Phase A pilot](../../../research/reports/phase-a-pilot/README.md) runs, so the comparators are ready if the pilot reaches its go branch. Nothing here is approved to run yet.
+**2026-12-19 · Volume 3, Reasoning · Chapter 5, Evidence.** Draft; the two wiring controls are built in [graph-controls.mjs](../../../.codebase/src/runtime/graph-controls.mjs). These are the learners the fly must beat in Phase A. It is written while the [Phase A pilot](../../../research/reports/phase-a-pilot/README.md) runs, so the comparators are ready if the pilot reaches its go branch. Nothing here is approved to run yet.
 
 ## Why each comparator is there
 
@@ -20,13 +20,13 @@ The first three come from `stageB86.py` settings that already exist. The last th
 
 ## Shuffled wiring
 
-Permute the target of every connection across the whole graph with a fixed seed. Each cell keeps its number of outgoing and incoming connections, and each connection keeps its sign and synapse count. Count and report self-connections and repeated connections that the shuffle creates. The eyes and the 5,177 Kenyon cells keep their positions in the cell list, so the memory reads the same columns.
+Permute the target of every connection across the whole graph with a fixed seed. Each cell keeps its number of outgoing and incoming connections, and each connection keeps its sign and synapse count. A move that would connect a cell to itself or give a cell the same sender twice is redrawn, so the shuffled graph has neither; the number of redraws is reported. The eyes and the 5,177 Kenyon cells keep their positions in the cell list, so the memory reads the same columns.
 
 Before any comparison, build three development rewires (seeds 1, 2 and 3) and check that at least one development reader recovers the recapture difference above chance on each. This follows the [prospective protocol](elife-prospective-protocol-2026-11-02.md), which asks that rewires carry some signal. A rewire whose Kenyon cells stay silent would make the comparison unfair to it.
 
 ## Eyes straight to Kenyon cells
 
-Replace the path from the eye to the Kenyon cells with direct connections. Each Kenyon cell gets as many input connections as it has in the real graph, drawn at random from the 2,048 eye inputs, all excitatory, with synapse counts drawn from its own real input counts. Every other connection is removed. The simulation settings stay fixed (`steps: 8`, `seed: 47`).
+Replace every connection into a Kenyon cell with a direct one from the eye. Each Kenyon cell gets as many input connections as it has in the real graph, drawn at random from the excitatory eye-input cells, with synapse counts drawn from its own real input counts. About a quarter of the eye cells' outputs are inhibitory, and a cell keeps one sign, so those cells are left out. All other connections stay, but nothing from the optic lobe reaches the Kenyon cells. The simulation settings stay fixed (`steps: 8`, `seed: 47`).
 
 ## Matching
 
@@ -35,6 +35,5 @@ Every comparator uses the gaze view, the same training boards, the same exclusio
 ## Open questions before approval
 
 - How many synapse-count draws the eyes-to-Kenyon graph needs for its activity to stay in the same range as the real Kenyon cells. Measure on training boards and report.
-- Whether repeated connections in the shuffled graph should be merged. Merging changes the synapse counts; keeping them keeps the totals. The draft keeps them.
 
 [Research goals](README.md)
