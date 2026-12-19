@@ -33,18 +33,18 @@ Note last edited: 2026-12-16 20:10.
 
 ## Automatic status
 
-2026-12-20 02:00, written by the even-hour script.
+2026-12-20 04:00, written by the even-hour script.
 
 - Experiment processes running: 4 (run.py, stage_b87_dense.py, stage_b87_dense.py, stage_b87_dense.py)
 
 Latest output lines:
-- dense-memory-2026-12-20/arm-tune-eta1.0-single0.out: LOST1 ['mpb6xwXp:28', 'sLCN4ZSe:14', 'sLCN4ZSe:24', 'xttM4oSy:11', 'xttM4oSy:30', '5MApZf0t:21', '5MApZf0t:31', 'b04o0Ckd:31', 'hqk8eASx:27', 'kuchORdY:16', 'zB
-- dense-memory-2026-12-20/arm-tune-eta0.1-single0.out: DELAY seed 37 : 400000 steps, first 10 drop from right after mean +0.015 max +0.150
-- dense-memory-2026-12-20/arm-tune-eta0.3-single0.out: DELAY seed 37 : 400000 steps, first 10 drop from right after mean +0.080 max +0.250
+- dense-memory-2026-12-20/arm-tune-eta1.0-single0.out: seed 37 lesson 19: fast 0.200 after rest 0.050 |w| p50 0.0031 p99 0.0420 max 0.2337
+- dense-memory-2026-12-20/arm-tune-eta0.3-single0.out: seed 37 lesson 19: fast 0.400 after rest 0.250 |w| p50 0.0025 p99 0.0372 max 0.1217
+- dense-memory-2026-12-20/arm-tune-eta0.1-single0.out: seed 37 lesson 19: fast 0.200 after rest 0.100 |w| p50 0.0025 p99 0.0341 max 0.1665
 - dense-memory-2026-12-20/arm-tune-eta0.3-single1.out: SAVEW C:\Users\ethan\Documents\fly-chess-research\runs\dense-memory-2026-12-20\arms\tune-eta0.3-single1\savew-s37.npz
 - dense-memory-2026-12-20/arm-tune-eta0.1-single1.out: SAVEW C:\Users\ethan\Documents\fly-chess-research\runs\dense-memory-2026-12-20\arms\tune-eta0.1-single1\savew-s37.npz
 - dense-memory-2026-12-20/run.out: (empty)
-- Free memory: 3.8 GB
+- Free memory: 3.3 GB
 - Battery: 59%
 
 Recent research commits:
@@ -53,22 +53,3 @@ Recent research commits:
 - 057ae08 2026-12-20 00:18 chore(heartbeat): status 2026-12-20 00:18
 - 7067a27 2026-12-20 00:00 chore(status): even-hour status 2026-12-20 00:00
 - fda4162 2026-12-19 23:18 docs(reasoning): control wirings read the twin difference far better at the 256-cell code
-
-## Last heartbeat
-
-2026-12-20 02:18, written by the heartbeat script.
-
-- Experiment processes running: 0
-- No queue manifests changed in the last 48 hours.
-
-Latest output lines:
-- b98-final-stack-ni87-s55.out: seed 55 lesson 8: fast 0.999 after rest 1.000 |w| p50 0.0104 p99 0.0913 max 0.3325
-- b98-final-stack-ni87-s53.out: END seed 53: right after mean 0.993 min 0.967 <0.90: 0; end mean 0.962 min 0.914 <0.90: 0; test2 drop mean +0.029 max +0.066 >0.15: 0; untaught mean 0.508
-- b98-final-stack-ni87-s54.out: END seed 54: right after mean 0.991 min 0.952 <0.90: 0; end mean 0.959 min 0.888 <0.90: 1; test2 drop mean +0.033 max +0.068 >0.15: 0; untaught mean 0.448
-- b98-final-stack-ni81-s54.out: END seed 54: right after mean 0.993 min 0.976 <0.90: 0; end mean 0.966 min 0.925 <0.90: 0; test2 drop mean +0.029 max +0.054 >0.15: 0; untaught mean 0.473
-- b98-final-stack-ni81-s52.out: END seed 52: right after mean 0.993 min 0.969 <0.90: 0; end mean 0.965 min 0.924 <0.90: 0; test2 drop mean +0.031 max +0.061 >0.15: 0; untaught mean 0.517
-- Free memory: 3.7 GB
-- Battery: 59%
-- Last research commit: 62b024b feat(reasoning): dense Kenyon memory B87, split judge and dense-memory rules
-
-Verdicts and results: [current status](current-status.md).
