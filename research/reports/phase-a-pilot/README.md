@@ -1,6 +1,6 @@
 # Does the trained memory prefer the safe twin?
 
-Volume 3 (*Can a Fly Play Chess?*, reasoning), chapters 4 and 5, Phase A preparation. **Status 2026-12-19 17:35:** rules self-approved and the scorer is built. The arms start once the landing-view training cache is merged; the twin boards follow the rebuilt development pairs.
+Volume 3 (*Can a Fly Play Chess?*, reasoning), chapters 4 and 5, Phase A preparation. **Status 2026-12-19 17:25:** rules self-approved and the scorer is built. The arms start once the landing-view training cache is merged; the twin boards follow the rebuilt development pairs.
 
 ## Result
 
