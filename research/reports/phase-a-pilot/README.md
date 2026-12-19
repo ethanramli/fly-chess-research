@@ -11,6 +11,7 @@ Not run yet.
 | Version | Date | Change | Approval |
 | --- | --- | --- | --- |
 | Rules | 2026-12-19 | Arms, measures, cutoffs and branches below. | Self-approved by Claude (researcher away) after a focused Science Review (below). |
+| Shared pairs | 2026-12-19 17:50 | Uses the relationship trace's rebuilt development pairs (at most 3 per game, legal boards only) instead of every pair from all 300 games. Changed before any data. | Self-approved by Claude. |
 
 ## Question
 
@@ -33,7 +34,7 @@ The Eyes v2 arm also reruns the retest seed 37. Its lesson scores must match the
 
 ## Measures
 
-- **Twin pairs.** All capture twin pairs from the 300 development games (`games-development-1-300`). Each pair is built into two boards with every legal move, its certificate and the Kenyon-cell rows for the arm's view (`build-twin-boards.mjs`). The memory is frozen.
+- **Twin pairs.** The relationship trace's development pairs: capture twin pairs from `games-development-1-300`, at most 3 per game, from the games the generator reaches in two hours, with illegal boards rejected. Each pair is built into two boards with every legal move, its certificate and the Kenyon-cell rows for the arm's view (`build-twin-boards.mjs`). The memory is frozen.
 - **Pair score.** A pair is correct when the move scores strictly higher on the safe board. Ties count as wrong. Accuracy is averaged within a game, then across games.
 - **All-legal choice.** On each twin board with at least one safe and one unsafe move, the fraction of safe moves among the top-scoring moves. The same on the retest's own test boards.
 - **Count reader.** Picks the board with fewer opponent pieces. Reported beside every arm.
