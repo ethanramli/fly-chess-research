@@ -6,4 +6,6 @@ The [stage readout tests](test_stage_readout.py) build synthetic trace folders a
 
 The [twin-pair scorer tests](test_score_twin_pairs.py) build tiny training and twin folders and check pair scoring by game, the count reader, the first and last stores, a code check that catches one changed cell, and the bootstrap lead.
 
+The [raw-input learner test](test_raw_learner.py) teaches a synthetic feature through recorded events and checks that both twin pairs are then scored correctly.
+
 [Software tests](../README.md)

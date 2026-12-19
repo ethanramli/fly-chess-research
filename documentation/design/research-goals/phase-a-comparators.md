@@ -1,6 +1,6 @@
 # Phase A comparators
 
-**2026-12-19 · Volume 3, Reasoning · Chapter 5, Evidence.** Draft; the two wiring controls are built in [graph-controls.mjs](../../../.codebase/src/runtime/graph-controls.mjs). These are the learners the fly must beat in Phase A. It is written while the [Phase A pilot](../../../research/reports/phase-a-pilot/README.md) runs, so the comparators are ready if the pilot reaches its go branch. Nothing here is approved to run yet.
+**2026-12-19 · Volume 3, Reasoning · Chapter 5, Evidence.** Draft; the two wiring controls are built in [graph-controls.mjs](../../../.codebase/src/runtime/graph-controls.mjs) and the raw-input learner in [raw_learner.py](../../../.codebase/scripts/reasoning/raw_learner.py). These are the learners the fly must beat in Phase A. It is written while the [Phase A pilot](../../../research/reports/phase-a-pilot/README.md) runs, so the comparators are ready if the pilot reaches its go branch. Nothing here is approved to run yet.
 
 ## Why each comparator is there
 
