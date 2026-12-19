@@ -8,7 +8,8 @@ These scripts prepare and audit bounded Lichess puzzle data. They write candidat
 - [Audit CSV lessons](audit-lichess-csv-lessons.mjs): verify source-game prefixes, displayed history and legal-action certificates.
 - [Audit source candidates](audit-lichess-source-candidates.mjs): check pinned CSV membership, splits, piece limits and extraction identities.
 - [Curate puzzles](curate-lichess-puzzles.mjs): stream the unchanged archive and publish a bounded, seeded candidate sample.
-- [Generate twin pairs](generate-twin-pairs.mjs): build restart train or development twin pairs from an approved PGN file.
+- [Generate twin pairs](generate-twin-pairs.mjs): build restart train or development twin pairs from an approved PGN file. Task `quiet` builds Phase B quiet-move pairs with recapture edits only.
+- [Sort quiet pairs](sort-quiet-pairs.mjs): drop Phase B pairs with a pinned attacker and label the rest with their kind.
 - [Seal locked pairs](seal-locked-pairs.mjs): build one locked set (30 familiar and 6 of each new kind, one pair per game) and print only counts and a SHA256 code. Its wrapper [seal_locked_set.py](../../../python%20actions/chess-data/seal_locked_set.py) selects and fetches the locked games first. Run once per locked set, after the experiment is fixed.
 - [Find new-kind pairs](find-new-kind-pairs.mjs): build train or development twin pairs of the five new Phase A kinds (revealed, blocked, en passant, king-only and promotion-only recapture) with targeted edits. It refuses locked buckets.
 - [Verify old-game exclusion](verify-old-game-exclusion.mjs): check that restart game inputs exclude the old source set.

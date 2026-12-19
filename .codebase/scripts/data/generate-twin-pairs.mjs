@@ -10,7 +10,8 @@ import { findTwinPairs } from '../../src/puzzle-learning/twin-pair-search-v1.mjs
 
 const generatorPath = new URL('../../src/puzzle-learning/twin-pair-generator-v1.mjs', import.meta.url);
 const searchPath = new URL('../../src/puzzle-learning/twin-pair-search-v1.mjs', import.meta.url);
-const KINDS_BY_TASK = { capture: ['recapture'], landing: ['recapture', 'pin'], combined: ['recapture', 'pin', 'value'] };
+// quiet: Phase B, a non-capture non-king move judged by the landing-square checker, recapture edits only (no pin edits).
+const KINDS_BY_TASK = { capture: ['recapture'], landing: ['recapture', 'pin'], quiet: ['recapture'], combined: ['recapture', 'pin', 'value'] };
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const uciOf = move => move.from + move.to + (move.promotion ?? '');
 
@@ -77,11 +78,11 @@ function main() {
     for (const [index, entry] of entries.entries()) {
       if (gamePairs >= maxPerGame) break; // one pair per game keeps pairs from unrelated games, as the eye test requires
       const played = new Chess(entry.fen).moves({ verbose: true }).find(m => uciOf(m) === entry.uci);
-      const selected = args.task === 'landing'
+      const selected = args.task === 'landing' || args.task === 'quiet'
         ? Boolean(played && !played.captured && played.piece !== 'k')
         : played?.captured !== undefined;
       if (!selected) continue;
-      const result = findTwinPairs({ fen: entry.fen, move: entry.uci, task: args.task, kinds });
+      const result = findTwinPairs({ fen: entry.fen, move: entry.uci, task: args.task === 'quiet' ? 'landing' : args.task, kinds });
       movesTried += result.tried;
       for (const pair of result.pairs) {
         if (gamePairs++ >= maxPerGame) break;

@@ -18,3 +18,9 @@ test('quietKind refuses captures, king moves and safe bad boards', () => {
   assert.throws(() => quietKind(pair('4k3/8/8/8/8/1N6/8/4K3 w - - 0 1', 'e1e2')));
   assert.throws(() => quietKind(pair('4k3/8/8/8/8/1N6/8/4K3 w - - 0 1', 'b3d4')));
 });
+
+test('hasPinnedAttacker finds a pinned attacker of the landing square', async () => {
+  const { hasPinnedAttacker } = await import('../../src/puzzle-learning/quiet-kind-v1.mjs');
+  assert.equal(hasPinnedAttacker(pair('4k3/8/2n5/8/B7/1N6/8/4K3 w - - 0 1', 'b3d4')), true);
+  assert.equal(hasPinnedAttacker(pair('4k3/8/8/5n2/8/1N6/8/4K3 w - - 0 1', 'b3d4')), false);
+});

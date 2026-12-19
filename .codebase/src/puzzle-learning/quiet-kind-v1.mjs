@@ -5,6 +5,7 @@
 // pawn-only > knight-only > open-line > ordinary. Uses only chess.js on the FENs given in the pair.
 import { Chess } from 'chess.js';
 import { between } from './twin-kind-v1.mjs';
+import { certifyLandingSquare } from '../search-and-feedback/landing-square-certificate.mjs';
 
 export const QUIET_KINDS = Object.freeze(['ordinary', 'pawn-only', 'knight-only', 'open-line', 'unblocked', 'king-only']);
 export const QUIET_NEW_KINDS = Object.freeze(QUIET_KINDS.filter(kind => kind !== 'ordinary'));
@@ -31,4 +32,9 @@ export function quietKind(pair) {
     if (SLIDERS.includes(piece)) return 'open-line';
   }
   return 'ordinary';
+}
+
+// Phase B allows no pinned-piece cases: true when either board has a pinned opponent piece that attacks the landing square.
+export function hasPinnedAttacker(pair) {
+  return [pair.good.fen, pair.bad.fen].some(fen => certifyLandingSquare(new Chess(fen), pair.move).certificate.pinnedAttackers.length > 0);
 }
