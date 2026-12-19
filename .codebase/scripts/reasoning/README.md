@@ -14,6 +14,8 @@ Use these to record one run's chess choices and rebuild them with separate code.
 | [Cell discovery](discover_cells.py) | Choose the swap's Kenyon cells from discovery games only (a fixed hash splits the games) and list the confirmation pairs the swap may use. |
 | [Kenyon-cell swap](intervene_kc.py) | Swap a frozen set of Kenyon cells in the move's row between the safe and unsafe twin, rebuild both codes and rescore with a frozen store; compare with a sham swap matched by activity decile, and check exact restoration. |
 | [Stage readout](stage_readout.py) | Read the stage trace folders (train and test): visibility, relevance, logistic and class-mean readers, shuffled control, count reader, game bootstrap, and branch per view. |
+| [Equal-count readout](equal_count_readout.py) | Fit the same stage readers, then score only twin pairs whose boards hold equal opponent piece counts, where the count reader gives no help. |
+| [Code-width sweep](code_width_sweep.py) | Fit the stage readers on top-k Kenyon codes (k from 256 to 2048, graded and on/off), score all and equal-count pairs, and apply the fixed rule that picks the next memory version's code. |
 
 Both read laptop-only files under `runs/`. The checker's [tests](../../tests/reasoning/test_replay_check.py) build small synthetic records and run anywhere.
 

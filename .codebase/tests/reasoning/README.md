@@ -4,6 +4,10 @@ The [replay checker tests](test_replay_check.py) build a small synthetic record 
 
 The [stage readout tests](test_stage_readout.py) build synthetic trace folders and check the eye-visible, never-visible and count-reader cases. They run in about 25 seconds with `python -m pytest .codebase/tests/reasoning -q`.
 
+The [equal-count readout tests](test_equal_count_readout.py) reuse those folders, whose boards all hold equal piece counts, and check that a signal reads "beyond the count" and noise leaves the count open.
+
+The [code-width sweep tests](test_code_width_sweep.py) check the graded and on/off top-k codes on a small matrix, then run the sweep on those folders.
+
 The [twin-pair scorer tests](test_score_twin_pairs.py) build tiny training and twin folders and check pair scoring by game, the count reader, the first and last stores, a code check that catches one changed cell, and the bootstrap lead.
 
 The [raw-input learner test](test_raw_learner.py) teaches a synthetic feature through recorded events and checks that both twin pairs are then scored correctly.

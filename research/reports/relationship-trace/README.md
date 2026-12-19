@@ -1,12 +1,23 @@
 # Where does the recapture difference survive?
 
-Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4, process. **Status 2026-12-19 21:00:** done. Both views land on the branch "Lost in the cut", but a piece-count reader beats every stage, so the stages may carry the count rather than the relationship.
+Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4, process. **Status 2026-12-19 21:05:** done. Both views land on the branch "Lost in the cut". On pairs where a piece count cannot help, the eye and Kenyon cells still read the difference at 0.85–0.94, and the 256-cell code reads it at chance.
 
 ## Result
 
 Both views land on the pre-set branch **Lost in the cut**. The recapture difference reads about as well from Kenyon cells as from the eye, then drops by 0.21–0.24 when the code is cut to 256 cells. Both readers show the drop, and its lower limits are well above 0.
 
-The shortcut caveat applies. The count reader ("the board with fewer opponent pieces is safe") scores 0.886, higher than every stage. Under the review below, this result says the stages carry at most what the piece count carries. It does not show that they carry the relationship itself.
+The count reader ("the board with fewer opponent pieces is safe") scores 0.886, higher than every stage, so the main test alone cannot say whether the stages carry the relationship or only the count. The [equal-count check](#equal-count-check) settles this for one narrower set. On the 82 pairs whose two boards hold the same number of opponent pieces, the count reader scores 0.5. The eye and Kenyon cells still read those pairs at 0.85–0.94 in both views, which is **Beyond the count**. The sparse code reads them at 0.524, which is chance.
+
+| View | Stage | Equal-count pairs: linear reader [95%] | Class-mean reader | Shuffled orientation |
+| --- | --- | --- | --- | --- |
+| Eyes v2 | Eye | 0.927 [0.866, 0.976] | 0.744 | 0.566 |
+| Eyes v2 | Kenyon cells | 0.854 [0.768, 0.928] | 0.756 | 0.516 |
+| Eyes v2 | Sparse code | 0.524 [0.416, 0.633] | 0.512 | 0.507 |
+| Gaze | Eye | 0.902 [0.835, 0.963] | 0.890 | 0.451 |
+| Gaze | Kenyon cells | 0.939 [0.882, 0.988] | 0.695 | 0.480 |
+| Gaze | Sparse code | 0.524 [0.425, 0.628] | 0.512 | 0.476 |
+
+82 pairs from 65 games. The readers were fitted once, on all training pairs.
 
 Data: 428 development pairs from 145 games; 339 training pairs from 113 games. Every pair had an irrelevant twin. The run is not inconclusive: both minimums are met and the shuffled-orientation reader stays near 0.5.
 
@@ -39,10 +50,10 @@ Stage losses, with paired game resamples:
 What this means for the next steps:
 
 - **The trained memory reads the sparse code.** A linear reader that sees all training pairs gets 0.58–0.65 at that stage, so a pilot pass (0.733) through this code is unlikely unless the memory's own per-board scaling keeps more than the approximation here.
-- **The cut is the first stage that loses the difference.** A wider code is the natural next model version, and it needs matched controls. The count reader should be added beside it, because a wider code might only pass the count through better.
+- **The cut is the first stage that loses the difference.** On equal-count pairs it loses all of it. A wider or graded code is the natural next model version, and it needs matched controls. The equal-count pairs should be scored beside it, because a wider code might only pass the count through better.
 - **What the result cannot say:** it cannot say the fly uses or ignores the difference. That needs the intervention stage.
 
-Outputs: `runs/relationship-trace-2026-12-19/readout.json` and `readout.out` (untracked).
+Outputs: `runs/relationship-trace-2026-12-19/readout.json`, `readout.out`, `equal-count.json` and `equal-count.out` (untracked). The equal-count job's manifest entry was written at the end of the run because the start entry failed; its rules were on this page before the run.
 
 ## Versions
 
@@ -50,6 +61,8 @@ Outputs: `runs/relationship-trace-2026-12-19/readout.json` and `readout.out` (un
 | --- | --- | --- | --- |
 | Rules | 2026-12-19 | Stages, measures, controls, cutoffs and branches below. | Self-approved by Claude (researcher away) after a focused Science Review (below). |
 | Legal boards | 2026-12-19 | Pairs rebuilt after a generator fix: an edit may no longer leave the side not to move in check. Development pairs capped at 3 per game, like training pairs, so more games are covered. Fixed before any stage was measured. | Self-approved by Claude. |
+| Equal-count check | 2026-12-19 21:00 | Follow-up written after the main result and before its numbers were computed: the same readers scored only on pairs whose two boards hold the same number of opponent pieces. Rules under [Equal-count check](#equal-count-check). | Self-approved by Claude after a focused Science Review. |
+| Code-width sweep | 2026-12-19 21:05 | Follow-up to choose the next memory version's code, written before computing. Rules under [Code-width sweep](#code-width-sweep). | Self-approved by Claude after a focused Science Review. |
 | More games | 2026-12-19 18:05 | The first runs were on course for about 50 development games, below the 60 the rules need, so a second development run continues from the next game and training adds games 1501–1600. No pair had been measured. | Self-approved by Claude. |
 
 ## Question
@@ -115,11 +128,53 @@ Predictions from the [unseen-board probes](../unseen-board-reading/README.md), w
 
 Verdict: ready to run.
 
+## Equal-count check
+
+**Why:** the count reader beat every stage, so the main result cannot say whether the stages carry the relationship or only "an enemy piece appeared". On pairs where both boards hold the same number of opponent pieces, the count reader scores exactly 0.5 and gives no help.
+
+**Pairs:** the development pairs whose opponent non-king piece counts are equal: 82 of 428. In these pairs the edit swaps one opponent piece for another or adds a piece of the mover's own. This is a narrower set than the main test and is reported as such.
+
+**Readers:** the readers already fitted on all 339 training pairs, unchanged. No refit and no new penalty choice. Game-level bootstrap, 10,000 resamples, seed 20261219.
+
+**Reading, per view:**
+
+- **Beyond the count:** the linear reader's lower limit is above 0.50 at the eye and at the Kenyon cells.
+- **Count not ruled out:** either lower limit is at or below 0.50.
+- **Inconclusive:** fewer than 30 games in the subset.
+
+The sparse-code stage is reported but does not enter the reading. The check is descriptive. It does not change the main branch.
+
+**Focused Science Review:**
+
+- **Subset chosen after the result:** the subset is defined by a fixed board property (equal opponent piece counts) and was chosen before any of its numbers were computed. The rule matches the count reader's own definition. It is labelled as a follow-up.
+- **Different edits:** piece swaps and own blockers are harder and rarer than additions. A low score could reflect harder pairs, so "count not ruled out" is the only conclusion a low score allows.
+- **Power:** about 80 pairs give a bootstrap half-width near 0.10, which is enough to tell 0.75 from 0.5.
+
+Verdict: ready to run.
+
+## Code-width sweep
+
+**Why:** the cut is the first stage that loses the difference, and the memory reads an even coarser code: only which 256 cells are on. Before building a new memory version, this sweep asks which code keeps the difference. It is a design aid and makes no claim about learning.
+
+**Codes**, from the same traces and the same training-board scaling as the sparse stage: each board's top k cells for k = 256, 512, 1024 and 2048. Each width comes in two forms. **Graded** keeps the scaled activity of the kept cells. **On/off** sets the kept cells to 1. The rest are 0 in both forms.
+
+**Readers and pairs:** the same linear and class-mean readers, fitted on the 339 training pairs per code. They are scored on all 428 development pairs and on the 82 equal-count pairs, with the game bootstrap as above.
+
+**Choice rule, fixed before computing:** the next memory version takes the smallest k whose on/off code, in the gaze view, reads the equal-count pairs with a lower limit above 0.60 and all pairs within 0.05 of the Kenyon-cell reader. If no on/off width qualifies but a graded one does, the next version uses graded activity. If neither qualifies, the cut is not the only loss, and the diagnosis returns to the scaling.
+
+**Focused Science Review:**
+
+- **Selection:** eight codes are compared on development pairs, so the winner's score is optimistic. The sweep only picks a design. Any claim comes from the later Phase A run with matched controls on separate pairs.
+- **Reader, not memory:** a linear reader that sees all training pairs is an upper bound on what a memory with one store per lesson can do with the same code.
+- **Overlap cost:** wider codes overlap more across boards, which lowered capacity in Volume 2. The sweep reports the median share of kept cells shared by a pair's two boards, so the cost is visible next to the gain.
+
+Verdict: ready to run.
+
 ## Science Review (focused, of the result)
 
 - **Branch read correctly:** the rule needs a drop of 0.05 or more with a paired lower limit above 0. Kenyon cells to sparse code meets it in both views and under both readers. Eye to Kenyon cells meets it only under the class-mean reader, so it does not count.
-- **Shortcut not ruled out:** the count reader beats every stage. The supported sentence is "the stages carry a signal that a linear reader can use at 0.82–0.87 before the cut and 0.58–0.65 after it". It does not say which feature that signal is.
-- **What the loss is:** the sparse stage keeps only which 256 cells are on, so the drop comes from turning graded activity into a yes/no code over few cells. The stage is an approximation of the memory's per-board scaling. The pilot scores the memory on its own codes, which tests whether the real code loses the difference too.
+- **Shortcut:** the count reader beats every stage on the full set. The equal-count check rules the count out for piece swaps and own blockers, but not for additions and removals, which are most pairs. Supported sentence: "before the cut, a linear reader separates safe from unsafe twins at 0.82–0.87, and at 0.85–0.94 on pairs a count cannot separate; after the cut, 0.58–0.65 and chance." The check does not say which board feature the reader uses on those pairs.
+- **What the loss is:** the sparse stage keeps the scaled activity of each board's top 256 cells and sets the rest to 0, so the drop comes from keeping few cells. The memory itself goes further and uses only which 256 cells are on, and it scales cells over each board's own moves. The pilot scores the memory on its own codes, which tests whether the real code loses the difference too.
 - **Leakage:** shuffled-orientation readers sit at 0.45–0.52, so the reader is not finding the answer through pair construction.
 - **Generalisation:** development games only, one generator, recapture edits only. No locked set was used.
 
