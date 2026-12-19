@@ -33,37 +33,23 @@ Note last edited: 2026-12-16 20:10.
 
 ## Automatic status
 
-2026-12-19 16:00, written by the even-hour script.
+2026-12-19 18:00, written by the even-hour script.
 
-- Experiment processes running: unknown
+- Experiment processes running: 2 (gaze-queue.py, queue.py)
 
 Latest output lines:
-- none in the last 24 hours
-- Free memory: 4.4 GB
+- relationship-trace-2026-12-19/gaze-queue.out: shard 2: rows 2000 elapsed 1034s
+- phase-a-pilot-2026-12-19/queue.out: (empty)
+- relationship-trace-2026-12-19/gaze-cache-0.out: shard 0/3 done: 9255 rows in 1555s
+- relationship-trace-2026-12-19/pairs-train.out: (empty)
+- relationship-trace-2026-12-19/pairs-dev.out: (empty)
+- relationship-trace-2026-12-19/discarded-illegal-boards/pairs-train.out: (empty)
+- Free memory: 4.7 GB
 - Battery: 59%
 
 Recent research commits:
-- fc89738 2026-12-19 15:55 docs(reasoning): choose the 15x15 landing-square view for Phase A
-- b7bd5a1 2026-12-19 15:54 docs(reasoning): an 8x8 landing window hides the recapturer on 1.4% of unsafe captures
-- af1fa6c 2026-12-19 15:51 docs(reasoning): approve the first replay and restart the even-hour push
-- 47b94b2 2026-12-19 15:41 docs(reasoning): add the Volume 3 reasoning plan and point status at it
-- 164b7bd 2026-12-17 23:53 docs(reasoning): propose the Phase A board view for the researcher
-
-## Last heartbeat
-
-2026-12-19 16:10, written by the heartbeat script.
-
-- Experiment processes running: 0
-- No queue manifests changed in the last 48 hours.
-
-Latest output lines:
-- b98-final-stack-ni87-s55.out: seed 55 lesson 8: fast 0.999 after rest 1.000 |w| p50 0.0104 p99 0.0913 max 0.3325
-- b98-final-stack-ni87-s53.out: END seed 53: right after mean 0.993 min 0.967 <0.90: 0; end mean 0.962 min 0.914 <0.90: 0; test2 drop mean +0.029 max +0.066 >0.15: 0; untaught mean 0.508
-- b98-final-stack-ni87-s54.out: END seed 54: right after mean 0.991 min 0.952 <0.90: 0; end mean 0.959 min 0.888 <0.90: 1; test2 drop mean +0.033 max +0.068 >0.15: 0; untaught mean 0.448
-- b98-final-stack-ni81-s54.out: END seed 54: right after mean 0.993 min 0.976 <0.90: 0; end mean 0.966 min 0.925 <0.90: 0; test2 drop mean +0.029 max +0.054 >0.15: 0; untaught mean 0.473
-- b98-final-stack-ni81-s52.out: END seed 52: right after mean 0.993 min 0.969 <0.90: 0; end mean 0.965 min 0.924 <0.90: 0; test2 drop mean +0.031 max +0.061 >0.15: 0; untaught mean 0.517
-- Free memory: 4.4 GB
-- Battery: 59%
-- Last research commit: fc89738 docs(reasoning): choose the 15x15 landing-square view for Phase A
-
-Verdicts and results: [current status](current-status.md).
+- 0503cd1 2026-12-19 17:58 docs(reasoning): rules for the recapture cell swap
+- 8e09300 2026-12-19 17:57 feat(reasoning): choose swap cells on discovery games and swap on confirmation games
+- 028e88b 2026-12-19 17:56 feat(reasoning): add the Kenyon-cell swap intervention with a sham control
+- 73e48d6 2026-12-19 17:54 feat(data): add the locked-set sealing step
+- a75ccae 2026-12-19 17:47 docs(reasoning): the pilot uses the rebuilt development pairs
