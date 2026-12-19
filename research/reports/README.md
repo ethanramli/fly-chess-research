@@ -7,6 +7,7 @@ Start with [Fly Connections Memory](fly-connections-memory-v1-2026-11-07/README.
 
 - [First replay](first-replay/README.md) checks that one chess choice can be recorded and rebuilt exactly by separate code.
 - [Relationship trace](relationship-trace/README.md) asks where the recapture difference survives between the eye and the sparse code.
+- [Kenyon shrink](kenyon-shrink/README.md) asks which part of the simulation shrinks a one-square edit between the eye and the Kenyon cells.
 - [Phase A pilot](phase-a-pilot/README.md) asks whether the trained memory scores a capture higher on the safe twin than on the unsafe one, on development games.
 - [Recapture cell swap](recapture-cell-swap/README.md) asks whether the trained memory uses the Kenyon cells that tell safe and unsafe twins apart.
 - [Unseen board reading](unseen-board-reading/README.md) tests whether a reader picks safe captures on boards from new games, and how the view of the board changes that.
