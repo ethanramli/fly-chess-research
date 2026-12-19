@@ -6,7 +6,7 @@ Use these to record one run's chess choices and rebuild them with separate code.
 | --- | --- |
 | [Recorder](replay_record.py) | Re-run the first lessons of the pinned three-seed memory run and record every teaching draw, its scores, chances and generator state. |
 | [Move explorer](replay_explore.py) | Compare two candidate moves at one saved snapshot and trace the score gap to output cells, shared and unshared Kenyon cells, and slow versus lesson memory. |
-| [Stage trace](trace_stages.mjs) | For each twin pair, run the good, bad and optional irrelevant boards through Eyes v2 and the gaze view, then the Kenyon-cell pass; writes dense float32 rows to a fresh folder. |
+| [Stage trace](trace_stages.mjs) | For each twin pair, run the good, bad and optional irrelevant boards through Eyes v2 and the gaze view, then the Kenyon-cell pass, on the real wiring or a Phase A control wiring (`--control`); writes dense float32 rows to a fresh folder. |
 | [Replay checker](replay_check.py) | Rebuild each recorded draw from the raw board cache, wiring matrices and certificates without importing the recorder or the run code, then try six corrupted copies. |
 | [Twin-pair scorer](score_twin_pairs.py) | Score each twin pair's move on both boards with a frozen store saved by `stageB86.py` (`SAVEW`), check the rebuilt codes against the saved ones, and compare two arms by a game bootstrap. Serves the [Phase A pilot](../../../research/reports/phase-a-pilot/README.md). |
 | [Gaze eye dump](dump_gaze_eyes.mjs) | Write the gaze-view eye input of every row of a board folder, without the simulation. |
@@ -18,6 +18,7 @@ Use these to record one run's chess choices and rebuild them with separate code.
 | [Code-width sweep](code_width_sweep.py) | Fit the stage readers on top-k Kenyon codes (k from 256 to 2048, graded and on/off), score all and equal-count pairs, and apply the fixed rule that picks the next memory version's code. |
 | [Shrink grid](shrink_grid.mjs) | Run one twin pair per game through the gaze view and the Kenyon-cell pass under ten simulation settings (steps, input strength, normalisation). |
 | [Shrink measures](shrink_measure.py) | From the shrink grid, measure the twin-to-unrelated ratio, the 256-cell tie share and the active share per setting, and name the fixed branch. |
+| [Wiring readout comparison](compare_wiring_readout.py) | Fit the stage readers on a real and a control wiring's traces, score the same test pairs and report control minus real by paired game bootstrap. |
 
 Both read laptop-only files under `runs/`. The checker's [tests](../../tests/reasoning/test_replay_check.py) build small synthetic records and run anywhere.
 

@@ -1,5 +1,5 @@
 // Stage trace: for each twin pair, run good, bad and (optionally) an irrelevant board through Eyes v2 and the gaze view, then through the Kenyon-cell pass.
-// Usage: node .codebase/scripts/reasoning/trace_stages.mjs --pairs PAIRS.jsonl --out FRESH_DIR [--irrelevant] [--max-pairs N] [--seed 2026]
+// Usage: node .codebase/scripts/reasoning/trace_stages.mjs --pairs PAIRS.jsonl --out FRESH_DIR [--irrelevant] [--max-pairs N] [--seed 2026] [--control none|eyes-to-kenyon|shuffled]
 // Run from the repository root. Refuses an existing --out directory.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -13,6 +13,7 @@ import { SparseTrainer } from '../../src/supervised-baselines/trainer.mjs';
 import { createEyesV2, loadRetina } from '../../src/chess-input/eyes-v2.mjs';
 import { createEyesGaze } from '../../src/chess-input/eyes-gaze-v1.mjs';
 import { applyEdit } from '../../src/puzzle-learning/twin-pair-generator-v1.mjs';
+import { eyesToKenyon, shuffleWiring } from '../../src/runtime/graph-controls.mjs';
 import { certifyLandingSquare } from '../../src/search-and-feedback/landing-square-certificate.mjs';
 import { certifyCaptureRetention } from '../../src/search-and-feedback/capture-retention-certificate.mjs';
 
@@ -118,6 +119,7 @@ async function main() {
     options: {
       pairs: { type: 'string' }, out: { type: 'string' }, irrelevant: { type: 'boolean', default: false },
       'max-pairs': { type: 'string' }, seed: { type: 'string', default: '2026' },
+      control: { type: 'string', default: 'none' },
     },
   });
   if (!args.pairs || !args.out) throw Error('Missing --pairs or --out');
@@ -147,14 +149,20 @@ async function main() {
   }
   const kcIndices = [...new Set(kcs)].sort((a, b) => a - b);
   assert.equal(kcIndices.length, COLUMNS, 'Expected 5177 Kenyon cells');
-  const model = new SparseTrainer(graph, { steps: 8, inputDim: 1, outputs: 1, seed: 47 });
+  const retina = loadRetina(FULL);
+  // Phase A control wirings (seed 1), used by the control-wiring readout; 'none' is the real graph.
+  const eyeCells = [...new Set(retina.retina_idx)].sort((a, b) => a - b);
+  const wiring = args.control === 'none' ? graph
+    : args.control === 'eyes-to-kenyon' ? eyesToKenyon(graph, kcIndices, eyeCells, 1).graph
+    : args.control === 'shuffled' ? shuffleWiring(graph, 1).graph
+    : (() => { throw Error(`Unknown control ${args.control}`); })();
+  const model = new SparseTrainer(wiring, { steps: 8, inputDim: 1, outputs: 1, seed: 47 });
   const kcPass = stimulation => {
     guard('kc');
     model.forward([0], stimulation);
     return Float32Array.from(kcIndices, i => model.h[model.steps][i]);
   };
 
-  const retina = loadRetina(FULL);
   const eyeV2 = createEyesV2(retina);
   const gaze = createEyesGaze(retina);
   const neuronIndex = [...new Set(retina.retina_idx)].sort((a, b) => a - b);
@@ -239,7 +247,7 @@ async function main() {
   writeFileSync(`${args.out}/meta.json`, JSON.stringify({
     inputSha256: sha256(readFileSync(args.pairs)),
     scriptSha256: sha256(SCRIPT_BYTES),
-    arguments: { pairs: args.pairs, out: args.out, irrelevant: args.irrelevant, maxPairs: args['max-pairs'] ?? null, seed },
+    arguments: { pairs: args.pairs, out: args.out, irrelevant: args.irrelevant, maxPairs: args['max-pairs'] ?? null, seed, control: args.control },
     neuronCount: neuronIndex.length, kenyonCells: COLUMNS, counts,
   }, null, 2) + '\n');
   console.log(JSON.stringify(counts));

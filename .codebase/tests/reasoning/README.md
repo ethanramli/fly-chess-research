@@ -10,6 +10,8 @@ The [code-width sweep tests](test_code_width_sweep.py) check the graded and on/o
 
 The [shrink measure tests](test_shrink_measure.py) build synthetic grids: identical settings point to the wiring, and a wider twin gap at 32 steps is named.
 
+The [wiring readout comparison test](test_compare_wiring_readout.py) gives one synthetic wiring no signal and the other a clear one, and checks that the second reads better.
+
 The [twin-pair scorer tests](test_score_twin_pairs.py) build tiny training and twin folders and check pair scoring by game, the count reader, the first and last stores, a code check that catches one changed cell, and the bootstrap lead.
 
 The [raw-input learner test](test_raw_learner.py) teaches a synthetic feature through recorded events and checks that both twin pairs are then scored correctly.
