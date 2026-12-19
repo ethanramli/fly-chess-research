@@ -1,6 +1,6 @@
 # Current status
 
-**2026-12-19. Volume 3, chapters 4 and 5.** Start with the [reasoning plan](design/research-goals/reasoning-plan.md). The first task is to specify how to replay one chess decision. No new run is approved.
+**2026-12-19 15:50. Volume 3, chapters 4 and 5.** The researcher is away and Claude approves each run after writing its rules and checking them with Science Review. The [first replay](../research/reports/first-replay/README.md) is approved: rebuild lessons 1 and 2 of the seed-37 December run with separate code. The recorder and the checker are being built. Plan: [reasoning plan](design/research-goals/reasoning-plan.md).
 
 **2026-12-17 23:30.** On 760 boards from unseen games, an outside trained reader picked a safe capture about 70% of the time from Kenyon cells, eyes or a piece list (random 43%). Centering on the landing square lifted the piece list to 92%, the eyes to 82% and Kenyon cells by 4 points to 74%. These exploratory probes leave open how the model itself would choose. [Report](../research/reports/unseen-board-reading/README.md)
 
@@ -14,7 +14,7 @@ The memory retained answers on taught chess boards. We still need to establish w
 
 ## Next step
 
-Check which December retest artifacts are recoverable. Bring the [first replay proposal](design/research-goals/reasoning-plan.md#first-replay) to the researcher before launch. Keep the locked sets sealed.
+Run the [first replay](../research/reports/first-replay/README.md): record lessons 1 and 2 of seed 37, rebuild them with separate code, then try to break the recorder. Keep the locked sets sealed.
 
 ## Open decisions
 

@@ -1,4 +1,4 @@
-"""Temporary even-hour status push, 2026-12-10 to 2026-12-16.
+"""Temporary even-hour status push, 2026-12-10 to 2026-12-16, restarted 2026-12-19 with DAYS=103.
 
 The researcher is away until 2026-12-16 and said: "you will write a temporary python
 script in python actions to push to github every 2 hours with the status of the
@@ -7,7 +7,7 @@ a github push."
 
 Usage:
   python even_hour_push.py            one push now, then exit
-  python even_hour_push.py --install  register the Windows task "FlyChess even-hour push"
+  python even_hour_push.py --install  register the Windows task "FlyChess even-hour push" (DAYS, default 7)
   python even_hour_push.py --uninstall
   DRY=1 python even_hour_push.py      print the page, no commit or push
 """
@@ -46,7 +46,7 @@ def compose_page(note_text, note_mtime, auto_lines, stamp):
         "# Heartbeat",
         "",
         "A temporary script on the laptop rewrites this page and pushes it at every even hour "
-        "(00:00, 02:00, ... 22:00) from 2026-12-10 to 2026-12-16, while the researcher is away. "
+        "(00:00, 02:00, ... 22:00) while the researcher is away (2026-12-10 to 12-16, then from 2026-12-19). "
         "Claude writes the first section; the script writes the rest. Results and verdicts stay "
         "in [current status](current-status.md).",
         "",
@@ -185,7 +185,8 @@ def install():
         f"$a = New-ScheduledTaskAction -Execute '{pythonw}' -Argument '\"{script}\"' "
         f"-WorkingDirectory '{HERE}'; "
         f"$t = New-ScheduledTaskTrigger -Once -At '{when:%Y-%m-%dT%H:%M:%S}' "
-        "-RepetitionInterval (New-TimeSpan -Hours 2) -RepetitionDuration (New-TimeSpan -Days 7); "
+        "-RepetitionInterval (New-TimeSpan -Hours 2) "
+        f"-RepetitionDuration (New-TimeSpan -Days {os.environ.get('DAYS', '7')}); "
         "$s = New-ScheduledTaskSettingsSet -WakeToRun -StartWhenAvailable -AllowStartIfOnBatteries "
         "-DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 30) "
         "-MultipleInstances IgnoreNew; "
