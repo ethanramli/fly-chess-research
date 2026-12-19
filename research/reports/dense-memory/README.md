@@ -1,6 +1,6 @@
 # Does a memory that reads every Kenyon cell prefer the safe twin, and beat Phase A's comparators?
 
-Volume 3 (*Can a Fly Play Chess?*, reasoning), chapters 4 and 5, Phase A preparation. **Status 2026-12-20 00:50:** rules self-approved; tuning runs about to start.
+Volume 3 (*Can a Fly Play Chess?*, reasoning), chapters 4 and 5, Phase A preparation. **Status 2026-12-20 04:30:** tuning finished and chose `ETA` 0.3 with rest replays; the development arms are running.
 
 ## Result
 
@@ -35,6 +35,19 @@ The relationship trace's 428 development pairs (145 games) are split by game wit
 ## Stage 1: tuning (fly arm only)
 
 Seed 37, landing view, the pilot's settings, `CODE=dense`. Six runs: fast-store step `ETA` 0.1, 0.3 or 1.0, each with rest replays (`SINGLE=0`) or without (`SINGLE=1`). The chosen setting has the highest pair accuracy on discovery pairs. Ties go to the smaller step, then to rest replays. Taught-board safe share and retention (end against right after) are reported for each run.
+
+Tuning outcome, 2026-12-20 04:10. Discovery pairs are 68 games and 200 pairs. Taught-board safe share is the share of taught boards where the memory's top move is a safe capture. The no-feedback memory scores 0.080 on that share.
+
+| `ETA` | Rest replays | Discovery pair accuracy | Taught-board safe share right after | At the end |
+| --- | --- | --- | --- | --- |
+| 0.1 | yes | 0.397 | 0.105 | 0.098 |
+| 0.1 | no | 0.574 | 0.190 | 0.115 |
+| **0.3** | **yes** | **0.681** | 0.182 | 0.130 |
+| 0.3 | no | 0.505 | 0.270 | 0.095 |
+| 1.0 | yes | 0.588 | 0.170 | 0.100 |
+| 1.0 | no | 0.564 | 0.287 | 0.078 |
+
+The dense memory barely keeps its taught boards: every run ends between 0.078 and 0.130, against 0.743 for the 256-cell memory in the [pilot](../phase-a-pilot/README.md). Discovery accuracy is not a confirmation result; the branch is judged on confirmation pairs only.
 
 ## Stage 2: development arms, chosen setting
 
