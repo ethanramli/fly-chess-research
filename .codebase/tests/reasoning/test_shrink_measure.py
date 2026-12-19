@@ -32,3 +32,12 @@ def test_more_steps_that_widen_the_twin_gap_are_named(tmp_path):
     grid(tmp_path, {"s32-x1-row": 0.1})
     sm.main(["--grid", str(tmp_path), "--out", str(tmp_path / "o.json")])
     assert json.loads((tmp_path / "o.json").read_text())["branches"] == ["too few steps"]
+
+
+def test_a_control_folder_is_measured_without_branches(tmp_path):
+    rng = np.random.default_rng(1)
+    rows = rng.normal(size=(80, sm.KC)).astype(np.float32)
+    rows.tofile(tmp_path / "s8-x1-row.f32")
+    sm.main(["--grid", str(tmp_path), "--out", str(tmp_path / "o.json")])
+    r = json.loads((tmp_path / "o.json").read_text())
+    assert r["branches"] is None and "s8-x1-row" in r["settings"]

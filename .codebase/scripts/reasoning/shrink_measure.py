@@ -58,7 +58,7 @@ def main(argv=None):
     for f in sorted(Path(a.grid).glob("*.f32")):
         m[f.stem] = measure(np.fromfile(f, dtype="<f4").reshape(-1, KC))
         print(f"{f.stem:16} ratio {m[f.stem]['ratio']:.4f}  ties {m[f.stem]['tie_share']:.3f}  active {m[f.stem]['active_share']:.3f}")
-    result = {"settings": m, "branches": branches(m)}
+    result = {"settings": m, "branches": branches(m) if "s32-x1-row" in m else None}  # a control folder holds the pinned setting only
     out.write_text(json.dumps(result, indent=1), encoding="utf-8")
     print("branches:", result["branches"])
 

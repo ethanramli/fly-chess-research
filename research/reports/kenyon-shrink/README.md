@@ -36,6 +36,7 @@ Outputs: `runs/kenyon-shrink-2026-12-19/summary.json`, `grid.out`, `manifest.jso
 
 | Version | Date | Change | Approval |
 | --- | --- | --- | --- |
+| Wiring controls | 2026-12-19 22:55 | Follow-up written after the grid result and before any control row: the pinned setting on the two Phase A control wirings. Rules under [Wiring controls](#wiring-controls). | Self-approved by Claude after a focused Science Review. |
 | Rules | 2026-12-19 21:55 | Settings, measures and branches below, written before any grid row was computed. | Self-approved by Claude (researcher away) after a focused Science Review (below). |
 
 ## Question
@@ -94,6 +95,23 @@ Verdict: ready to run.
 - **What it supports:** "in this simulation, a one-square edit reaches the Kenyon cells about 50 times smaller than the difference between unrelated boards, whatever the steps, input strength or normalisation." It does not say a real fly's Kenyon cells behave this way. The simulation's weights are an explicit initialisation, not measured synapse strengths.
 
 Verdict: the result stands as stated.
+
+## Wiring controls
+
+**Why:** the grid left two explanations open: the eye encoding, and the real route from the eye to the Kenyon cells. The [Phase A comparators](../../../documentation/design/research-goals/phase-a-comparators.md) already define two rewired graphs that separate them:
+
+- **Eyes straight to Kenyon cells:** every input to a Kenyon cell is replaced by a direct connection from a random excitatory eye cell. The count of inputs and the synapse counts match the real cell. Nothing from the optic lobe reaches the Kenyon cells.
+- **Shuffled wiring:** every connection moves to a random receiving cell, keeping each cell's number of inputs and outputs, signs and synapse counts.
+
+Both use seed 1, the pinned setting (8 steps, input × 1, row normalisation) and the same 60 pairs and measures.
+
+**Reading, fixed before the run:**
+
+- **The real route blurs the edit:** the eyes-straight ratio is at least twice the real ratio (0.0207). Phase A's eyes-straight comparator would then likely beat the fly on twin pairs.
+- **Pooling blurs it either way:** the eyes-straight ratio is below twice the real ratio. Random direct pooling of eye cells loses the edit about as much, so the eye encoding and the pooling of many eye cells per Kenyon cell are the cause.
+- The shuffled-wiring ratio is reported beside them. It shows whether the connectome's structure matters at all.
+
+**Focused Science Review:** one random draw per control. A single draw could be unusual, but the twofold bar is wide and the ratio is a median over 60 pairs. The controls were built for Phase A before this question arose and are used unchanged. This is a diagnosis, so it makes no Phase A claim. Verdict: ready to run.
 
 ## Code
 
