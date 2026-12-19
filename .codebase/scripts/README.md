@@ -11,6 +11,7 @@ Scripts are executable tools for setup, software checks, demos, and research tas
 - [Diagnostics](diagnostics/README.md) — inspect saved records, mechanisms, and recovery behavior.
 - [Evaluation and performance](evaluation-and-performance/README.md) — evaluate outputs and measure runtime costs.
 - [Neural learning](neural-learning/README.md) — register, run, and audit learning and memory protocols.
+- [Reasoning](reasoning/README.md) — record a run's chess choices and rebuild them with separate code.
 - [Puzzle learning](puzzle-learning/README.md) — prepare, run, and audit puzzle-learning procedures.
 - [Runtime](runtime/README.md) — fetch graph data and inspect source identity or runtime support.
 - [Search and feedback](search-and-feedback/README.md) — search chess choices and construct or audit feedback.

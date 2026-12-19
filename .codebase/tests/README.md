@@ -8,6 +8,7 @@ This folder contains software checks grouped by the code they exercise, plus a s
 - [evaluation-and-performance/](evaluation-and-performance/): the FlyBench test for ratings, outcomes, UCI handling, and bounded synthetic-player integration.
 - [neural-learning/](neural-learning/README.md): checks for memory, readouts, learning components, and evidence-recording tools; passing checks do not establish useful learning.
 - [puzzle-learning/](puzzle-learning/README.md): checks for puzzle tasks, curricula, assessment, and feedback behavior.
+- [reasoning/](reasoning/README.md): checks for the replay checker on synthetic records.
 - [runtime/](runtime/README.md): checks for circuits, storage, checkpoints, source closure, and runtime pipelines.
 - [search-and-feedback/](search-and-feedback/README.md): checks for puzzle search, candidate review, certificates, and feedback.
 - [supervised-baselines/](supervised-baselines/README.md): checks for the supervised trainer.

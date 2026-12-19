@@ -68,8 +68,9 @@ def run(args, timeout=240):
     if args[0] == "git":
         args = [GIT, *args[1:]]
     try:
+        # pythonw has no console, so each git or powershell child would open a visible window.
         return subprocess.run(args, capture_output=True, text=True, encoding="utf-8",
-                              errors="replace", timeout=timeout)
+                              errors="replace", timeout=timeout, creationflags=subprocess.CREATE_NO_WINDOW)
     except subprocess.TimeoutExpired:
         # 2026-12-15 22:04: a slow pull raised here and skipped the 22:00 push; let callers retry.
         return subprocess.CompletedProcess(args, 124, "", f"unable to access: timed out after {timeout} s")
