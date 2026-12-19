@@ -36,7 +36,7 @@ Outputs: `runs/kenyon-shrink-2026-12-19/summary.json`, `grid.out`, `manifest.jso
 
 | Version | Date | Change | Approval |
 | --- | --- | --- | --- |
-| Wiring controls | 2026-12-19 22:55 | Follow-up written after the grid result and before any control row: the pinned setting on the two Phase A control wirings. Rules under [Wiring controls](#wiring-controls). | Self-approved by Claude after a focused Science Review. |
+| Wiring controls | 2026-12-19 22:45 | Follow-up written after the grid result and before any control row: the pinned setting on the two Phase A control wirings. Rules under [Wiring controls](#wiring-controls). | Self-approved by Claude after a focused Science Review. |
 | Rules | 2026-12-19 21:55 | Settings, measures and branches below, written before any grid row was computed. | Self-approved by Claude (researcher away) after a focused Science Review (below). |
 
 ## Question
