@@ -40,6 +40,8 @@ Open a date range for its decisions. For operation logs without a decision, see 
 - 2026-12-19 15:50. The researcher is away and handed approval to Claude for this goal; contact is through GitHub only. Each run now gets written rules, a Science Review check and a recorded approval before launch. The [first replay](../research/reports/first-replay/README.md) was approved this way: it rebuilds lessons 1 and 2 of the seed-37 December run with separate code before any new teaching run.
 - 2026-12-19 16:00. Claude chose the [Phase A board view](design/research-goals/phase-a-input-view-proposal.md#decision): the landing-square view with a 15 by 15 window for every arm, Eyes v2 kept as a reference arm. Reason: the 8 by 8 window hid every recapturing piece on 1.4% of unsafe training captures, and the larger window hides none.
 
+- 2026-12-19 16:45. Claude corrected the Phase A window to 8 by 8. The eye has 64 square seats; a 15 by 15 window would need new squares cut from photoreceptor coordinates, and some of those squares hold no photoreceptor. The 1.4% blind spot is reported as a ceiling for every arm.
+
 - 2026-12-19 16:35. The [first replay](../research/reports/first-replay/README.md) passed, so Claude moved to the next stage of the reasoning plan: where the recapture relationship survives between board and score. The replay also showed that some different moves share an identical 256-cell set, which the memory cannot separate.
 
 ## November 2026

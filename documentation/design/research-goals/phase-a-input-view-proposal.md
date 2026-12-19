@@ -1,6 +1,6 @@
 # Proposal: the board view for Phase A
 
-Volume 3 (*Can a Fly Play Chess?*, reasoning), chapters 4 and 5. **Status: decided 2026-12-19 by Claude, who holds approval while the researcher is away: option 2 with a 15 by 15 window. Nothing here has run as a counted test.**
+Volume 3 (*Can a Fly Play Chess?*, reasoning), chapters 4 and 5. **Status: decided 2026-12-19 by Claude, who holds approval while the researcher is away: option 2 with an 8 by 8 window (corrected the same day from 15 by 15, which the eye cannot show). Nothing here has run as a counted test.**
 
 ## Decision needed
 
@@ -33,7 +33,7 @@ Option 2 is recommended because it removes the problem the probes can measure (t
 
 ## Decision
 
-Option 2, with a 15 by 15 window centred on the landing square. An 8 by 8 window hides every piece that can capture back on 21 of 1,530 unsafe training captures (1.4%); the 15 by 15 window hides none ([check](../../../research/reports/unseen-board-reading/README.md#what-the-window-hides)). Eyes v2 stays as the reference arm. Option 3 follows if Phase A fails only on the simple-learner rule.
+Option 2, with an 8 by 8 window: the landing square sits at seat (3, 3) of the eye's 64 square seats, as in the probes. A 15 by 15 window was chosen first and then dropped the same day: the eye has 64 square seats, and splitting its photoreceptors by their own coordinates into 225 squares leaves some squares with none. The 8 by 8 window hides every piece that can capture back on 21 of 1,530 unsafe training captures (1.4%) ([check](../../../research/reports/unseen-board-reading/README.md#what-the-window-hides)). Every arm sees the same window, and the fixed-rule ceiling is scored on that window, so the hidden cases cap all arms equally and the cap is reported. Pair generation stays blind to the window. Eyes v2 stays as the reference arm. Option 3 follows if Phase A fails only on the simple-learner rule.
 
 ## What happens after the choice
 

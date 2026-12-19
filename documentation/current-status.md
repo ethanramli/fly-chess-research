@@ -12,11 +12,11 @@ The memory retained answers on taught chess boards. We still need to establish w
 
 ## Next step
 
-Trace where the recapture relationship survives between the board and the score on matched development positions, and prepare Phase A with the 15 by 15 landing-square view. Keep the locked sets sealed.
+Trace where the recapture relationship survives between the board and the score on matched development positions, and prepare Phase A with the 8 by 8 landing-square view. Keep the locked sets sealed.
 
 ## Open decisions
 
-- Phase A board view: decided 2026-12-19, the [landing-square view with a 15 by 15 window](design/research-goals/phase-a-input-view-proposal.md#decision). The required lead over the raw-eye learner remains 6 of 60 pairs with a positive lower bound.
+- Phase A board view: decided 2026-12-19, the [landing-square view with an 8 by 8 window](design/research-goals/phase-a-input-view-proposal.md#decision). The required lead over the raw-eye learner remains 6 of 60 pairs with a positive lower bound.
 - Request independent review of the later three-board capacity search or retain it as a limited development result.
 - Approve the six three-board feedback runs. The dry run passed.
 - Decide whether to rebuild the reverted Stage 1 replay diary implementation.

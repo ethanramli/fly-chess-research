@@ -93,7 +93,7 @@ Write the Phase A rules of the [transfer and combination protocol](../../../docu
 
 ## What the window hides
 
-Added 2026-12-19. The 8 by 8 window can leave out the piece that captures back. Of the 1,530 unsafe captures, 21 (1.4%) have every such piece outside the window and 38 (2.5%) have at least one outside. So no reader on this window can call those 21 captures unsafe from the board alone. A 15 by 15 window centred on the landing square hides nothing. ([check](probes/crop_check.mjs))
+Added 2026-12-19. The 8 by 8 window can leave out the piece that captures back. Of the 1,530 unsafe captures, 21 (1.4%) have every such piece outside the window and 38 (2.5%) have at least one outside. So no reader on this window can call those 21 captures unsafe from the board alone. A 15 by 15 window centred on the landing square hides nothing, but the eye has only 64 square seats, so Phase A uses the 8 by 8 window and reports this blind spot as a ceiling. ([check](probes/crop_check.mjs))
 
 ## Files
 
