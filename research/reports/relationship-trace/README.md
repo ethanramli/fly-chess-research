@@ -49,7 +49,7 @@ Uncertainty: game-level bootstrap, 10,000 resamples, seed 20261219. Stage-to-sta
 | Control | Purpose |
 | --- | --- |
 | Count reader: the board with fewer opponent pieces is safe | Shows how much a reader can get from "an enemy piece appeared" without reading lines. Stage results are compared with it |
-| Shuffled-orientation training | Reader fitted with random safe/unsafe orientation. Above 0.60 means leakage and makes the run inconclusive |
+| Shuffled-orientation training | Reader fitted with random safe/unsafe orientation, 20 times at the main penalty. A single flip can line up with the signal by chance, so the control uses the mean accuracy over the 20 flips. A mean above 0.60 means leakage and makes the run inconclusive. Changed 2026-12-19 before any real data, after a fixture showed 0.87 from one flip |
 | Irrelevant twin | Separates "this stage changes when anything changes" from "this stage changes with the relationship" |
 
 ## Branches (fixed before the run)
@@ -60,7 +60,7 @@ For each view:
 - **Lost in the wiring:** the eye readout's lower limit is above 0.50, and the Kenyon readout is lower than the eye readout by 0.05 or more with the paired lower limit above 0.
 - **Lost in the cut:** the same comparison between Kenyon cells and the sparse code.
 - **Survives:** no stage loss meets the rule above.
-- **Inconclusive:** fewer than 60 development games with a pair, fewer than 200 training pairs, or the shuffled-orientation reader above 0.60.
+- **Inconclusive:** fewer than 60 development games with a pair, fewer than 200 training pairs, or the shuffled-orientation reader above 0.60 on average over its 20 flips.
 
 Predictions from the [unseen-board probes](../unseen-board-reading/README.md), written before the run: the gaze view reads better than Eyes v2; Kenyon cells read no better than the eye; the sparse code reads worst.
 

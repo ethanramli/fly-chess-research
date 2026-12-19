@@ -3,7 +3,7 @@
 This folder contains software checks grouped by the code they exercise, plus a small set of data-integrity checks. Read the topic overview before relying on a test result; these checks establish only the behavior they cover. Return to the [code guide](../README.md) for project-wide navigation.
 
 <!-- directory-map -->
-- [chess-input/](chess-input/README.md): checks for board and move encodings, including Eyes and public cue variants.
+- [chess-input/](chess-input/README.md): checks for board and move encodings, including Eyes, the Phase A gaze view, and public cue variants.
 - [data/](data/README.md): checks data boundaries, including exclusion of older games.
 - [evaluation-and-performance/](evaluation-and-performance/): the FlyBench test for ratings, outcomes, UCI handling, and bounded synthetic-player integration.
 - [neural-learning/](neural-learning/README.md): checks for memory, readouts, learning components, and evidence-recording tools; passing checks do not establish useful learning.

@@ -12,5 +12,6 @@ Use these commands to build input packets, run registered memory tests or audit 
 | [Three-board probe](probe-wide-learning-v3.mjs) and [decision rules](apply-three-board-rules-v1.mjs) | Apply the [approved test design](../../../documentation/design/neural-learning/three-board-feedback-test-2026-11-14.md) after launch approval. |
 | [Packet builder](prepare-fly-connections-packet-v1.mjs) and [condition worker](fly-connections-memory-v1-worker.mjs) | Prepare and evaluate the own-connections comparison under its pinned configuration. |
 | [Brain viewer](brain_viewer.py) | Turn one saved memory snapshot into a single HTML page showing the cells, scores and lesson history behind each move. |
+| [Gaze cache builder](build-gaze-cache.mjs) | Rebuild a board folder's Kenyon-cell cache with the landing-square view, in shards, and report its input collisions. |
 
 Follow a report's recorded command and Git tag to reproduce retired versions. [Scripts](../README.md) · [Python actions](../../../python%20actions/README.md)
