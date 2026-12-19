@@ -1,6 +1,6 @@
 # Why does a one-square edit shrink on its way to the Kenyon cells?
 
-Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4, process. **Status 2026-12-19 22:45:** done. Branch **Wiring**: no change in steps, input strength or normalisation undoes the shrink.
+Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4, process. **Status 2026-12-19 22:45:** done. Branch **Wiring**: no change in steps, input strength or normalisation undoes the shrink. With the eye wired straight to the Kenyon cells, or the wiring shuffled, the edit survives about 7 times better.
 
 ## Result
 
@@ -30,7 +30,18 @@ What this means:
 - **A pass through the pinned code is capped.** On these 60 pairs, 28% tie at the pinned setting. If the memory's own codes tie as often, its best twin-pair score is about 0.72, below the pilot's Go cutoff of 0.733. The pilot scoring measures the memory's own tie share.
 - **Rival explanations ruled out:** too few steps, saturation, weak input and row averaging. Still open: the eye encoding, which already shrinks the edit to 12%, and the anatomy of the visual route into the Kenyon cells.
 
-Outputs: `runs/kenyon-shrink-2026-12-19/summary.json`, `grid.out`, `manifest.json` and the grid rows (untracked).
+**Wiring controls:** the reading is **The real route blurs the edit**. With the [Phase A control wirings](#wiring-controls) at the pinned setting, the edit survives at about the eye's level:
+
+| Wiring | Shrink ratio | Pairs with the same 256 cells |
+| --- | --- | --- |
+| Real connectome | 0.0207 | 0.283 |
+| Eyes straight to Kenyon cells | 0.1447 | 0.083 |
+| Shuffled wiring | 0.1287 | 0.083 |
+
+- **The blur comes from the structure of the real route** between eye and Kenyon cells, not from the eye encoding: a random direct projection from the same eye cells keeps the edit 7 times better. A shuffled graph, which keeps every cell's number of connections, keeps it 6 times better.
+- **Consequence for Phase A:** the fly must beat both of these wirings by 6 of 60 pairs. Through the real wiring, a one-square edit arrives about 7 times weaker and ties 3 times as often. Unless learning uses the real code far better than the same learning uses the control codes, Phase A fails on these comparators.
+
+Outputs: `runs/kenyon-shrink-2026-12-19/summary.json`, `control-eyes-to-kenyon.json`, `control-shuffled.json`, their `.out` logs, `manifest.json` and the grid rows (untracked).
 
 ## Versions
 
