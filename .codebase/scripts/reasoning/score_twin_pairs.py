@@ -92,6 +92,21 @@ def move_scores(W, v, idx):
     return np.tanh(W[idx].sum(1)) @ v
 
 
+def dense_stats(X, boards, fit):
+    # stage_b87_dense.py CODE=dense: mean and spread over every row of the fit boards, no per-board centring.
+    n, s1, s2 = 0, np.zeros(KC_N), np.zeros(KC_N)
+    for b in fit:
+        A = np.asarray(X[[i for i, _ in boards[b]]], np.float64)
+        n += len(A); s1 += A.sum(0); s2 += (A * A).sum(0)
+    mu = s1 / n
+    return mu, np.sqrt(np.maximum(s2 / n - mu * mu, 0)) + 1e-9
+
+
+def dense_scores(W, v, X, mv, mu, sd):
+    Z = ((np.asarray(X[[i for i, _ in mv]], np.float64) - mu) / sd).astype(np.float32)
+    return np.tanh(Z @ W) @ v
+
+
 def opponent_pieces(fen):
     placement, turn = fen.split()[:2]
     return sum(ch.isupper() if turn == 'b' else ch.islower() for ch in placement if ch.isalpha())
@@ -119,20 +134,28 @@ def score(a):
 
     Xt, bt, _ = load(a.train_data)
     fam = families(bt, a.test_n)
-    mu, sd = fit_stats(Xt, bt, [b for b in bt if fam[b] != 'test'])
-
-    # Code check: rebuild the saved codes of every taught board.
+    dense = 'code' in npz.files and str(npz['code']) == 'dense'
     flat, mv_board, mv_idx = list(npz['boards']), npz['mv_board'], npz['mv_idx']
-    mismatched = 0
-    for bi, b in enumerate(flat):
-        mine = np.sort(cells(Xt, bt[b], mu, sd), 1)
-        saved = np.sort(mv_idx[mv_board == bi], 1)
-        mismatched += int(mine.shape != saved.shape or not np.array_equal(mine, saved))
-    code_check = {'boards': len(flat), 'mismatched': mismatched, 'pass': mismatched == 0}
+    if dense:
+        # Code check: the saved scaling must equal the scaling rebuilt from the training boards.
+        mu, sd = dense_stats(Xt, bt, [b for b in bt if fam[b] != 'test'])
+        same = np.array_equal(mu, npz['mu']) and np.array_equal(sd, npz['sd'])
+        code_check = {'code': 'dense', 'scaling_equal': bool(same), 'pass': bool(same)}
+        scores_of = lambda X, mv: dense_scores(W, v, X, mv, mu, sd)
+    else:
+        mu, sd = fit_stats(Xt, bt, [b for b in bt if fam[b] != 'test'])
+        # Code check: rebuild the saved codes of every taught board.
+        mismatched = 0
+        for bi, b in enumerate(flat):
+            mine = np.sort(cells(Xt, bt[b], mu, sd), 1)
+            saved = np.sort(mv_idx[mv_board == bi], 1)
+            mismatched += int(mine.shape != saved.shape or not np.array_equal(mine, saved))
+        code_check = {'boards': len(flat), 'mismatched': mismatched, 'pass': mismatched == 0}
+        scores_of = lambda X, mv: move_scores(W, v, cells(X, mv, mu, sd))
 
     # All-legal choice on the run's own taught boards (test family).
     _, _, cert_t = load(a.train_data)
-    own = [top_safe_share(move_scores(W, v, cells(Xt, bt[b], mu, sd)), [cert_t.get((b, u)) for _, u in bt[b]])
+    own = [top_safe_share(scores_of(Xt, bt[b]), [cert_t.get((b, u)) for _, u in bt[b]])
            for b in flat]
     own = [x for x in own if x is not None]
 
@@ -145,7 +168,7 @@ def score(a):
             fen[o['id']] = o['fen']
     s, legal = {}, []
     for b, mv in boards.items():
-        s[b] = dict(zip([u for _, u in mv], move_scores(W, v, cells(X, mv, mu, sd))))
+        s[b] = dict(zip([u for _, u in mv], scores_of(X, mv)))
         share = top_safe_share(np.array(list(s[b].values())), [cert.get((b, u)) for _, u in mv])
         if share is not None:
             legal.append((b.split(':')[0], share))

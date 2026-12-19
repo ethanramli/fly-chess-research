@@ -8,7 +8,7 @@ Use these to record one run's chess choices and rebuild them with separate code.
 | [Move explorer](replay_explore.py) | Compare two candidate moves at one saved snapshot and trace the score gap to output cells, shared and unshared Kenyon cells, and slow versus lesson memory. |
 | [Stage trace](trace_stages.mjs) | For each twin pair, run the good, bad and optional irrelevant boards through Eyes v2 and the gaze view, then the Kenyon-cell pass, on the real wiring or a Phase A control wiring (`--control`); writes dense float32 rows to a fresh folder. |
 | [Replay checker](replay_check.py) | Rebuild each recorded draw from the raw board cache, wiring matrices and certificates without importing the recorder or the run code, then try six corrupted copies. |
-| [Twin-pair scorer](score_twin_pairs.py) | Score each twin pair's move on both boards with a frozen store saved by `stageB86.py` (`SAVEW`), check the rebuilt codes against the saved ones, and compare two arms by a game bootstrap. Serves the [Phase A pilot](../../../research/reports/phase-a-pilot/README.md). |
+| [Twin-pair scorer](score_twin_pairs.py) | Score each twin pair's move on both boards with a frozen store saved by `stageB86.py` or `stage_b87_dense.py` (`SAVEW`), check the rebuilt codes against the saved ones, and compare two arms by a game bootstrap. Serves the [Phase A pilot](../../../research/reports/phase-a-pilot/README.md). |
 | [Gaze eye dump](dump_gaze_eyes.mjs) | Write the gaze-view eye input of every row of a board folder, without the simulation. |
 | [Raw-input learner](raw_learner.py) | A Phase A comparator: online logistic regression on the gaze eye input, replaying the fly's own teaching events once each, then scoring twin pairs. |
 | [Cell discovery](discover_cells.py) | Choose the swap's Kenyon cells from discovery games only (a fixed hash splits the games) and list the confirmation pairs the swap may use. |
@@ -20,6 +20,7 @@ Use these to record one run's chess choices and rebuild them with separate code.
 | [Shrink measures](shrink_measure.py) | From the shrink grid, measure the twin-to-unrelated ratio, the 256-cell tie share and the active share per setting, and name the fixed branch. |
 | [Wiring readout comparison](compare_wiring_readout.py) | Fit the stage readers on a real and a control wiring's traces, score the same test pairs and report control minus real by paired game bootstrap. |
 | [Control cache builder](build_control_cache.mjs) | Rebuild a board folder's gaze-view Kenyon-cell cache under a Phase A control wiring, in shards, then merge them. |
+| [Dense memory, version B87](stage_b87_dense.py) | The Stage B memory with `CODE=dense`: each move read as graded activity over all Kenyon cells. `CODE=sparse` reproduces `stageB86.py` exactly. Needs the laptop's data and the shared memory helpers. |
 
 Both read laptop-only files under `runs/`. The checker's [tests](../../tests/reasoning/test_replay_check.py) build small synthetic records and run anywhere.
 
