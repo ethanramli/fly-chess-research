@@ -33,42 +33,23 @@ Note last edited: 2026-12-16 20:10.
 
 ## Automatic status
 
-2026-12-20 00:00, written by the even-hour script.
+2026-12-20 02:00, written by the even-hour script.
 
-- Experiment processes running: 1 (run.py)
+- Experiment processes running: 4 (run.py, stage_b87_dense.py, stage_b87_dense.py, stage_b87_dense.py)
 
 Latest output lines:
-- control-wiring-transfer-2026-12-19/shuffled-train-1.out: shard 1: rows 2000 elapsed 267s
-- control-wiring-transfer-2026-12-19/shuffled-train-0.out: shard 0: rows 2000 elapsed 260s
-- control-wiring-transfer-2026-12-19/eyes-to-kenyon-twins-2.out: shard 2: rows 9000 elapsed 1192s
-- control-wiring-transfer-2026-12-19/eyes-to-kenyon-twins-1.out: shard 1 done: 9699 rows
-- control-wiring-transfer-2026-12-19/eyes-to-kenyon-twins-0.out: shard 0 done: 9700 rows
-- control-wiring-transfer-2026-12-19/eyes-to-kenyon-train-2.out: shard 2 done: 9254 rows
-- Free memory: 3.6 GB
+- dense-memory-2026-12-20/arm-tune-eta1.0-single0.out: LOST1 ['mpb6xwXp:28', 'sLCN4ZSe:14', 'sLCN4ZSe:24', 'xttM4oSy:11', 'xttM4oSy:30', '5MApZf0t:21', '5MApZf0t:31', 'b04o0Ckd:31', 'hqk8eASx:27', 'kuchORdY:16', 'zB
+- dense-memory-2026-12-20/arm-tune-eta0.1-single0.out: DELAY seed 37 : 400000 steps, first 10 drop from right after mean +0.015 max +0.150
+- dense-memory-2026-12-20/arm-tune-eta0.3-single0.out: DELAY seed 37 : 400000 steps, first 10 drop from right after mean +0.080 max +0.250
+- dense-memory-2026-12-20/arm-tune-eta0.3-single1.out: SAVEW C:\Users\ethan\Documents\fly-chess-research\runs\dense-memory-2026-12-20\arms\tune-eta0.3-single1\savew-s37.npz
+- dense-memory-2026-12-20/arm-tune-eta0.1-single1.out: SAVEW C:\Users\ethan\Documents\fly-chess-research\runs\dense-memory-2026-12-20\arms\tune-eta0.1-single1\savew-s37.npz
+- dense-memory-2026-12-20/run.out: (empty)
+- Free memory: 3.8 GB
 - Battery: 59%
 
 Recent research commits:
+- 62b024b 2026-12-20 00:59 feat(reasoning): dense Kenyon memory B87, split judge and dense-memory rules
+- 896af33 2026-12-20 00:42 docs(reasoning): the fly's Kenyon cells beat both control wirings when taught by its feedback
+- 057ae08 2026-12-20 00:18 chore(heartbeat): status 2026-12-20 00:18
+- 7067a27 2026-12-20 00:00 chore(status): even-hour status 2026-12-20 00:00
 - fda4162 2026-12-19 23:18 docs(reasoning): control wirings read the twin difference far better at the 256-cell code
-- 78ae30c 2026-12-19 23:10 feat(reasoning): control-wiring transfer rules and control cache builder
-- 21d5daf 2026-12-19 23:07 docs(reasoning): transfer check finds the memory blocks transfer
-- df9af9a 2026-12-19 22:58 docs(reasoning): Phase A pilot lands on No learning; transfer check rules
-- 4d045da 2026-12-19 22:49 feat(reasoning): control-wiring readout rules; stage trace takes a control wiring
-
-## Last heartbeat
-
-2026-12-20 00:18, written by the heartbeat script.
-
-- Experiment processes running: 0
-- No queue manifests changed in the last 48 hours.
-
-Latest output lines:
-- b98-final-stack-ni87-s55.out: seed 55 lesson 8: fast 0.999 after rest 1.000 |w| p50 0.0104 p99 0.0913 max 0.3325
-- b98-final-stack-ni87-s53.out: END seed 53: right after mean 0.993 min 0.967 <0.90: 0; end mean 0.962 min 0.914 <0.90: 0; test2 drop mean +0.029 max +0.066 >0.15: 0; untaught mean 0.508
-- b98-final-stack-ni87-s54.out: END seed 54: right after mean 0.991 min 0.952 <0.90: 0; end mean 0.959 min 0.888 <0.90: 1; test2 drop mean +0.033 max +0.068 >0.15: 0; untaught mean 0.448
-- b98-final-stack-ni81-s54.out: END seed 54: right after mean 0.993 min 0.976 <0.90: 0; end mean 0.966 min 0.925 <0.90: 0; test2 drop mean +0.029 max +0.054 >0.15: 0; untaught mean 0.473
-- b98-final-stack-ni81-s52.out: END seed 52: right after mean 0.993 min 0.969 <0.90: 0; end mean 0.965 min 0.924 <0.90: 0; test2 drop mean +0.031 max +0.061 >0.15: 0; untaught mean 0.517
-- Free memory: 3.6 GB
-- Battery: 59%
-- Last research commit: fda4162 docs(reasoning): control wirings read the twin difference far better at the 256-cell code
-
-Verdicts and results: [current status](current-status.md).
