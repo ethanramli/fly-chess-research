@@ -8,6 +8,7 @@ Use these to record one run's chess choices and rebuild them with separate code.
 | [Move explorer](replay_explore.py) | Compare two candidate moves at one saved snapshot and trace the score gap to output cells, shared and unshared Kenyon cells, and slow versus lesson memory. |
 | [Stage trace](trace_stages.mjs) | For each twin pair, run the good, bad and optional irrelevant boards through Eyes v2 and the gaze view, then the Kenyon-cell pass; writes dense float32 rows to a fresh folder. |
 | [Replay checker](replay_check.py) | Rebuild each recorded draw from the raw board cache, wiring matrices and certificates without importing the recorder or the run code, then try six corrupted copies. |
+| [Twin-pair scorer](score_twin_pairs.py) | Score each twin pair's move on both boards with a frozen store saved by `stageB86.py` (`SAVEW`), check the rebuilt codes against the saved ones, and compare two arms by a game bootstrap. Serves the [Phase A pilot](../../../research/reports/phase-a-pilot/README.md). |
 | [Stage readout](stage_readout.py) | Read the stage trace folders (train and test): visibility, relevance, logistic and class-mean readers, shuffled control, count reader, game bootstrap, and branch per view. |
 
 Both read laptop-only files under `runs/`. The checker's [tests](../../tests/reasoning/test_replay_check.py) build small synthetic records and run anywhere.

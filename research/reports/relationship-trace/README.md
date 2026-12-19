@@ -1,6 +1,6 @@
 # Where does the recapture difference survive?
 
-Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4, process. **Status 2026-12-19 17:40:** rules self-approved. The first pair runs were stopped because 14–29% of their boards were illegal; the fixed generator is rebuilding the pairs.
+Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4, process. **Status 2026-12-19 17:10:** rules self-approved. The first pair runs were stopped because 14–29% of their boards were illegal; the fixed generator is rebuilding the pairs.
 
 ## Result
 

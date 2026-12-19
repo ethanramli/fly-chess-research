@@ -4,4 +4,6 @@ The [replay checker tests](test_replay_check.py) build a small synthetic record 
 
 The [stage readout tests](test_stage_readout.py) build synthetic trace folders and check the eye-visible, never-visible and count-reader cases. They run in about 25 seconds with `python -m pytest .codebase/tests/reasoning -q`.
 
+The [twin-pair scorer tests](test_score_twin_pairs.py) build tiny training and twin folders and check pair scoring by game, the count reader, the first and last stores, a code check that catches one changed cell, and the bootstrap lead.
+
 [Software tests](../README.md)
