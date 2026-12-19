@@ -13,5 +13,6 @@ Use these commands to build input packets, run registered memory tests or audit 
 | [Packet builder](prepare-fly-connections-packet-v1.mjs) and [condition worker](fly-connections-memory-v1-worker.mjs) | Prepare and evaluate the own-connections comparison under its pinned configuration. |
 | [Brain viewer](brain_viewer.py) | Turn one saved memory snapshot into a single HTML page showing the cells, scores and lesson history behind each move. |
 | [Gaze cache builder](build-gaze-cache.mjs) | Rebuild a board folder's Kenyon-cell cache with the landing-square view, in shards, and report its input collisions. |
+| [Twin board builder](build-twin-boards.mjs) | Turn a twin-pair file into a certified board folder with a Kenyon-cell cache (v2 or gaze view), in shards. |
 
 Follow a report's recorded command and Git tag to reproduce retired versions. [Scripts](../README.md) · [Python actions](../../../python%20actions/README.md)

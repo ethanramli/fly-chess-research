@@ -103,3 +103,10 @@ test('capture task rejects a quiet move and unknown tasks throw', () => {
   assert.deepEqual(makeTwinPair({ ...pin, task: 'capture' }), { accepted: false, reason: 'not a capture' });
   assert.throws(() => makeTwinPair({ ...pin, task: 'nonsense' }), /Unknown task/);
 });
+
+test('applyEdit rejects a board that leaves the side not to move in check', () => {
+  // The first development pair of 2026-12-19: a black rook on d1 checks the white king while black is to move.
+  const fen = 'rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3';
+  assert.throws(() => applyEdit(fen, { kind: 'recapture', square: 'd1', piece: { type: 'r', color: 'b' } }));
+  assert.ok(applyEdit(fen, { kind: 'recapture', square: 'd1', piece: null }));
+});

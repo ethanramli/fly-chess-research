@@ -44,6 +44,8 @@ Open a date range for its decisions. For operation logs without a decision, see 
 
 - 2026-12-19 16:35. The [first replay](../research/reports/first-replay/README.md) passed, so Claude moved to the next stage of the reasoning plan: where the recapture relationship survives between board and score. The replay also showed that some different moves share an identical 256-cell set, which the memory cannot separate.
 
+- 2026-12-19 17:40. The twin-pair generator built illegal boards. `applyEdit` checked a board with `validateFen`, which allows the side not to move to stand in check, so some edits put a checking piece next to the king. In the first relationship-trace pairs this hit 22 of 160 development and 30 of 103 training safe boards. Claude stopped those runs, made `applyEdit` reject such boards and rebuilt the pairs before any measurement. Twin pairs built before this date with `twin-pair-generator-v1.mjs` may contain such boards; reports that used them are not re-run here.
+
 ## November 2026
 
 <a id="date-2026-11-27"></a>

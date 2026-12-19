@@ -47,6 +47,9 @@ export function applyEdit(fen, edit) {
     else if (!board.put(edit.piece, edit.square)) throw Error('put failed');
     const next = board.fen();
     if (!validateFen(next).ok) throw Error('invalid');
+    // validateFen allows the side not to move to stand in check; such a board cannot occur in a game.
+    const [placement, turn] = next.split(' ');
+    if (new Chess(`${placement} ${turn === 'w' ? 'b' : 'w'} - - 0 1`).inCheck()) throw Error('opponent in check');
     return next;
   } catch {
     throw Error('Edit gives an invalid board');
