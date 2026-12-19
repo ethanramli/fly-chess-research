@@ -25,6 +25,7 @@ function main() {
     'old-train-ids': { type: 'string' },
     'max-games': { type: 'string', default: '100' }, 'max-seconds': { type: 'string', default: '3600' },
     'max-pairs-per-game': { type: 'string', default: 'Infinity' },
+    'skip-in-bucket': { type: 'string', default: '0' }, // continue after an earlier run: skip its gamesKept + skipped.unreadable
   } });
   const refuse = message => { console.error(message); process.exitCode = 2; };
   if (!['train', 'development'].includes(args.bucket)) {
@@ -50,7 +51,9 @@ function main() {
   const pairsPath = join(outPath, 'pairs.jsonl');
   writeFileSync(pairsPath, '');
   const started = performance.now();
-  const skipped = { noSite: 0, ineligible: 0, otherBucket: 0, unreadable: 0 };
+  const skipped = { noSite: 0, ineligible: 0, otherBucket: 0, unreadable: 0, earlierRun: 0 };
+  const skipInBucket = Number(args['skip-in-bucket']);
+  let inBucket = 0;
   let gamesRead = 0, gamesKept = 0, movesTried = 0, pairCount = 0, stoppedBy = 'end-of-file';
 
   for (const pgn of games) {
@@ -61,6 +64,7 @@ function main() {
     if (!id) { skipped.noSite++; continue; }
     if (!eligibleRestartGame(id, oldTrainIds)) { skipped.ineligible++; continue; }
     if (restartSplit(id) !== args.bucket) { skipped.otherBucket++; continue; }
+    if (inBucket++ < skipInBucket) { skipped.earlierRun++; continue; }
     let entries;
     try {
       entries = replayGame(pgn);
@@ -95,7 +99,7 @@ function main() {
     schema: 'twin-pairs-v1', task: args.task, bucket: args.bucket, gamesRead, gamesKept, skipped, movesTried,
     pairs: pairCount, inputSha256: sha256(gamesBytes), generatorSha256: sha256(readFileSync(generatorPath)),
     searchSha256: sha256(readFileSync(searchPath)), elapsedSeconds: Number(((performance.now() - started) / 1000).toFixed(3)),
-    stoppedBy, maxPairsPerGame: maxPerGame,
+    stoppedBy, maxPairsPerGame: maxPerGame, skipInBucket,
   };
   writeFileSync(join(outPath, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
 }

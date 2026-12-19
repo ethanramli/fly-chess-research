@@ -12,6 +12,7 @@ Not run yet.
 | --- | --- | --- | --- |
 | Rules | 2026-12-19 | Stages, measures, controls, cutoffs and branches below. | Self-approved by Claude (researcher away) after a focused Science Review (below). |
 | Legal boards | 2026-12-19 | Pairs rebuilt after a generator fix: an edit may no longer leave the side not to move in check. Development pairs capped at 3 per game, like training pairs, so more games are covered. Fixed before any stage was measured. | Self-approved by Claude. |
+| More games | 2026-12-19 18:05 | The first runs were on course for about 50 development games, below the 60 the rules need, so a second development run continues from the next game and training adds games 1501–1600. No pair had been measured. | Self-approved by Claude. |
 
 ## Question
 
@@ -21,7 +22,7 @@ A twin pair holds two boards that differ in one square. On one board the capture
 
 ## Data
 
-- **Test pairs:** twin pairs from the 300 development games (`games-development-1-300`, task capture, recapture edits, at most 3 per game), built by `generate-twin-pairs.mjs`. The unit is the game.
+- **Test pairs:** twin pairs from the 300 development games (`games-development-1-300`, task capture, recapture edits, at most 3 per game, from two consecutive generator runs: two hours, then 90 minutes starting after the first run's last game), built by `generate-twin-pairs.mjs`. The unit is the game.
 - **Legal boards only:** the first pair runs placed edits that left the side not to move in check, on 22 of 160 development and 30 of 103 training safe boards. Such a board cannot occur in a game. `applyEdit` now rejects them, and the pairs were rebuilt; the discarded files stay in the run folder.
 - **Training pairs:** twin pairs from 300 training games (`games-train-1201-1500`, at most 3 per game). Readers are fitted on these only.
 - **Irrelevant twin:** for each test pair, a one-square edit of the safe board that leaves the move legal and the recapture certificate unchanged (same attackers, pins and values). Its square sits at the same distance from the landing square as the relevant edit when one exists.
