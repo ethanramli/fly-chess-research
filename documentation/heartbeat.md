@@ -33,42 +33,23 @@ Note last edited: 2026-12-16 20:10.
 
 ## Automatic status
 
-2026-12-19 20:00, written by the even-hour script.
+2026-12-20 00:00, written by the even-hour script.
 
-- Experiment processes running: 5 (run_arm.py, stageB86.py, queue.py, run_arm.py, stageB86.py)
+- Experiment processes running: 1 (run.py)
 
 Latest output lines:
-- phase-a-pilot-2026-12-19/arm-landing.out: seed 37 lesson 13: fast 0.900 after rest 0.900 |w| p50 0.0082 p99 0.1810 max 0.5524
-- phase-a-pilot-2026-12-19/arm-v2.out: seed 37 lesson 18: fast 0.800 after rest 0.800 |w| p50 0.0088 p99 0.1959 max 0.5298
-- phase-a-pilot-2026-12-19/queue.out: 2026-12-19 19:33:24 start arm-landing pid 4672
-- relationship-trace-2026-12-19/trace-train.out: {"pairs":339,"boards":678,"written":678,"missingIrrelevant":0,"byRole":{"good":339,"bad":339},"seconds":240.425,"secondsPerBoard":0.35460914454277287}
-- relationship-trace-2026-12-19/concat-train.out: (empty)
-- phase-a-pilot-2026-12-19/queue-1806.out: 2026-12-19 19:11:43 blocked compare-v2
-- Free memory: 4.5 GB
+- control-wiring-transfer-2026-12-19/shuffled-train-1.out: shard 1: rows 2000 elapsed 267s
+- control-wiring-transfer-2026-12-19/shuffled-train-0.out: shard 0: rows 2000 elapsed 260s
+- control-wiring-transfer-2026-12-19/eyes-to-kenyon-twins-2.out: shard 2: rows 9000 elapsed 1192s
+- control-wiring-transfer-2026-12-19/eyes-to-kenyon-twins-1.out: shard 1 done: 9699 rows
+- control-wiring-transfer-2026-12-19/eyes-to-kenyon-twins-0.out: shard 0 done: 9700 rows
+- control-wiring-transfer-2026-12-19/eyes-to-kenyon-train-2.out: shard 2 done: 9254 rows
+- Free memory: 3.6 GB
 - Battery: 59%
 
 Recent research commits:
-- 4d0152d 2026-12-19 19:14 docs(status): pairs above the minimums; pilot arms running
-- 6f8b921 2026-12-19 18:29 feat(data): build and sort Phase B quiet-move twin pairs
-- 3657883 2026-12-19 18:28 feat(puzzle-learning): sort Phase B quiet-move pairs into the protocol's kinds
-- a29ee8f 2026-12-19 18:07 feat(data): let a twin-pair run continue after an earlier one
-- a9fed74 2026-12-19 17:58 docs(reasoning): rules for the recapture cell swap
-
-## Last heartbeat
-
-2026-12-19 22:16, written by the heartbeat script.
-
-- Experiment processes running: 0
-- No queue manifests changed in the last 48 hours.
-
-Latest output lines:
-- b98-final-stack-ni87-s55.out: seed 55 lesson 8: fast 0.999 after rest 1.000 |w| p50 0.0104 p99 0.0913 max 0.3325
-- b98-final-stack-ni87-s53.out: END seed 53: right after mean 0.993 min 0.967 <0.90: 0; end mean 0.962 min 0.914 <0.90: 0; test2 drop mean +0.029 max +0.066 >0.15: 0; untaught mean 0.508
-- b98-final-stack-ni87-s54.out: END seed 54: right after mean 0.991 min 0.952 <0.90: 0; end mean 0.959 min 0.888 <0.90: 1; test2 drop mean +0.033 max +0.068 >0.15: 0; untaught mean 0.448
-- b98-final-stack-ni81-s54.out: END seed 54: right after mean 0.993 min 0.976 <0.90: 0; end mean 0.966 min 0.925 <0.90: 0; test2 drop mean +0.029 max +0.054 >0.15: 0; untaught mean 0.473
-- b98-final-stack-ni81-s52.out: END seed 52: right after mean 0.993 min 0.969 <0.90: 0; end mean 0.965 min 0.924 <0.90: 0; test2 drop mean +0.031 max +0.061 >0.15: 0; untaught mean 0.517
-- Free memory: 3.5 GB
-- Battery: 59%
-- Last research commit: 7af2fd7 docs(reasoning): rules and tools for the Kenyon-shrink diagnosis
-
-Verdicts and results: [current status](current-status.md).
+- fda4162 2026-12-19 23:18 docs(reasoning): control wirings read the twin difference far better at the 256-cell code
+- 78ae30c 2026-12-19 23:10 feat(reasoning): control-wiring transfer rules and control cache builder
+- 21d5daf 2026-12-19 23:07 docs(reasoning): transfer check finds the memory blocks transfer
+- df9af9a 2026-12-19 22:58 docs(reasoning): Phase A pilot lands on No learning; transfer check rules
+- 4d045da 2026-12-19 22:49 feat(reasoning): control-wiring readout rules; stage trace takes a control wiring
