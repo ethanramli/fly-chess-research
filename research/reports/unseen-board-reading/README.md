@@ -91,6 +91,10 @@ Real flies do turn to fixate an object. A landing-square view would still be an 
 
 Write the Phase A rules of the [transfer and combination protocol](../../../documentation/design/research-goals/transfer-and-combination-protocol-2026-11-03.md) with the landing-square view as a declared aid, a fixed-view control and a no-wiring control, on a fresh pool of games. The researcher must approve that design before any run counts.
 
+## What the window hides
+
+Added 2026-12-19. The 8 by 8 window can leave out the piece that captures back. Of the 1,530 unsafe captures, 21 (1.4%) have every such piece outside the window and 38 (2.5%) have at least one outside. So no reader on this window can call those 21 captures unsafe from the board alone. A 15 by 15 window centred on the landing square hides nothing. ([check](probes/crop_check.mjs))
+
 ## Files
 
 The [probes folder](probes/) holds the scripts and their printed output (`.log`). The scripts read the board cache in `runs/restart-data-2026-12-09/boards-train-1201-1600/` and intermediate files (`eyes.json`, `concepts.json`, `gaze_eyes.json`, `gaze_kc.f32`) that exist only on the laptop; the `dump_*.mjs` and `gaze_kc.mjs` scripts rebuild them.
