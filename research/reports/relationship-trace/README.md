@@ -1,6 +1,6 @@
 # Where does the recapture difference survive?
 
-Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4, process. **Status 2026-12-19 21:05:** done. Both views land on the branch "Lost in the cut". On pairs where a piece count cannot help, the eye and Kenyon cells still read the difference at 0.85–0.94, and the 256-cell code reads it at chance.
+Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4, process. **Status 2026-12-19 21:50:** done. Both views land on the branch "Lost in the cut". On pairs where a piece count cannot help, the eye and Kenyon cells still read the difference at 0.85–0.94, and the 256-cell code reads it at chance. No wider code up to 2,048 cells qualifies: the wiring shrinks a one-square edit to about 0.2% of the difference between unrelated boards.
 
 ## Result
 
@@ -18,6 +18,28 @@ The count reader ("the board with fewer opponent pieces is safe") scores 0.886, 
 | Gaze | Sparse code | 0.524 [0.425, 0.628] | 0.512 | 0.476 |
 
 82 pairs from 65 games. The readers were fitted once, on all training pairs.
+
+The [code-width sweep](#code-width-sweep) found no code that qualifies under its fixed rule. Keeping more cells helps only a little, and on/off codes lose almost everything:
+
+| View | Code | All pairs [95%] | Equal-count pairs [95%] | Pairs with identical codes |
+| --- | --- | --- | --- | --- |
+| Gaze | Kenyon cells, all | 0.822 [0.784, 0.859] | 0.939 [0.882, 0.988] | 0.089 |
+| Gaze | Graded, 256 | 0.584 [0.538, 0.630] | 0.524 [0.425, 0.628] | |
+| Gaze | Graded, 1,024 | 0.692 [0.650, 0.732] | 0.695 [0.588, 0.793] | |
+| Gaze | Graded, 2,048 | 0.629 [0.586, 0.670] | 0.524 [0.421, 0.626] | |
+| Gaze | On/off, 256 | 0.451 [0.405, 0.498] | 0.195 [0.114, 0.278] | 0.290 |
+| Gaze | On/off, 1,024 | 0.519 [0.468, 0.569] | 0.244 [0.153, 0.338] | 0.203 |
+| Eyes v2 | Kenyon cells, all | 0.857 [0.823, 0.890] | 0.854 [0.768, 0.928] | 0.000 |
+| Eyes v2 | Graded, 1,024 | 0.724 [0.680, 0.768] | 0.756 [0.655, 0.849] | |
+| Eyes v2 | On/off, 256 | 0.472 [0.425, 0.520] | 0.366 [0.277, 0.457] | 0.252 |
+
+All 18 codes are in `code-width-sweep.json`.
+
+- **Below chance is a tie effect.** When both boards get the same on/off code, the reader gives the pair a score of 0 and it counts as wrong. On/off codes are identical for 20–29% of all pairs and 44–57% of equal-count pairs. The shuffled-orientation reader also falls to 0.35–0.42 on these codes, which confirms that ties, not a reversed signal, pull the scores down. The sweep's rule did not foresee ties. It still selects nothing, because no code reaches the rule's bar even if every tie were scored 0.5.
+- **The twin boards barely differ after the wiring.** Inside each kept set, the two boards share a median of 99% of cells (a median of 2–7 cells swap). Measured against the typical difference between unrelated boards, the twin edit is 10% at the eye and 0.16–0.27% at the Kenyon cells. Every Kenyon cell is active on every board, and most cells vary across boards by about 0.01% of their mean. A linear reader over all 5,177 cells can still find the small, consistent change. A code that keeps a few hundred cells mostly cannot.
+- **What this means for the pilot:** the pilot counts a pair as correct only when the safe board scores strictly higher. If the memory's own codes tie as often as the on/off-256 codes here (29% in the gaze view), its best possible score is about 0.71, below the Go cutoff of 0.733. The memory scales cells over each board's own moves, which removes much of the board-level part, so its tie share may differ. The pilot scoring reports it.
+
+Diagnostic outputs: the identical-code shares and the twin-to-unrelated distances were computed after the sweep, by direct commands on the same trace files. They are descriptive.
 
 Data: 428 development pairs from 145 games; 339 training pairs from 113 games. Every pair had an irrelevant twin. The run is not inconclusive: both minimums are met and the shuffled-orientation reader stays near 0.5.
 
@@ -50,10 +72,10 @@ Stage losses, with paired game resamples:
 What this means for the next steps:
 
 - **The trained memory reads the sparse code.** A linear reader that sees all training pairs gets 0.58–0.65 at that stage, so a pilot pass (0.733) through this code is unlikely unless the memory's own per-board scaling keeps more than the approximation here.
-- **The cut is the first stage that loses the difference.** On equal-count pairs it loses all of it. A wider or graded code is the natural next model version, and it needs matched controls. The equal-count pairs should be scored beside it, because a wider code might only pass the count through better.
+- **The cut is the first stage that loses the difference, but widening it is not enough.** No width up to 2,048 qualifies. The deeper cause is upstream: the wiring shrinks a one-square edit to a tiny, consistent change on top of a large board-wide response. Following the sweep's rule, the diagnosis returns to scaling, starting with the memory's own per-board centring (measured by the pilot scoring).
 - **What the result cannot say:** it cannot say the fly uses or ignores the difference. That needs the intervention stage.
 
-Outputs: `runs/relationship-trace-2026-12-19/readout.json`, `readout.out`, `equal-count.json` and `equal-count.out` (untracked). The equal-count job's manifest entry was written at the end of the run because the start entry failed; its rules were on this page before the run.
+Outputs: `runs/relationship-trace-2026-12-19/readout.json`, `readout.out`, `equal-count.json`, `equal-count.out`, `code-width-sweep.json` and `code-width-sweep.out` (untracked). The equal-count job's manifest entry was written at the end of the run because the start entry failed; its rules were on this page before the run.
 
 ## Versions
 
