@@ -1,6 +1,8 @@
 # Current status
 
-**2026-12-19 16:35. Volume 3, chapters 4 and 5.** The researcher is away and Claude approves each run after writing its rules and checking them with Science Review. The [first replay](../research/reports/first-replay/README.md) passed: the recorder matched all 8,000 saved teaching draws of lessons 1 and 2 exactly for seeds 37, 38 and 39, and separate code rebuilt every draw from raw files. Plan: [reasoning plan](design/research-goals/reasoning-plan.md).
+**2026-12-19 17:45. Volume 3, chapters 4 and 5.** The twin-pair generator was building illegal boards (the side not to move left in check; 14–29% of the first pairs). It is fixed, and the pairs for the [relationship trace](../research/reports/relationship-trace/README.md) and the [Phase A pilot](../research/reports/phase-a-pilot/README.md) are being rebuilt. A queue then runs the traces and the three pilot arms.
+
+**2026-12-19 16:35.** The researcher is away and Claude approves each run after writing its rules and checking them with Science Review. The [first replay](../research/reports/first-replay/README.md) passed: the recorder matched all 8,000 saved teaching draws of lessons 1 and 2 exactly for seeds 37, 38 and 39, and separate code rebuilt every draw from raw files. Plan: [reasoning plan](design/research-goals/reasoning-plan.md).
 
 **2026-12-17 23:30.** On 760 boards from unseen games, an outside trained reader picked a safe capture about 70% of the time from Kenyon cells, eyes or a piece list (random 43%). Centering on the landing square lifted the piece list to 92%, the eyes to 82% and Kenyon cells by 4 points to 74%. These exploratory probes leave open how the model itself would choose. [Report](../research/reports/unseen-board-reading/README.md)
 
@@ -12,7 +14,7 @@ The memory retained answers on taught chess boards. We still need to establish w
 
 ## Next step
 
-Trace where the recapture relationship survives between the board and the score on matched development positions, and prepare Phase A with the 8 by 8 landing-square view. Keep the locked sets sealed.
+Read the stage readout and the pilot scores against their fixed branches. On the pilot's go branch, build the remaining Phase A comparators and new-kind pairs; otherwise diagnose the first stage that loses the difference. Keep the locked sets sealed.
 
 ## Open decisions
 
