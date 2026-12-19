@@ -6,7 +6,8 @@ This folder holds the research question, the approved restart plan, and plans fo
 - [Science rules](science-rules.md) govern each experiment.
 - [Restart plan](restart-plan-2026-10-30.md): approved 2026-10-30; includes the neuron-reader revision and the 2026-11-03 peer-review decisions.
 - [Three proposals awaiting approval, 2026-11-03](approval-proposals-2026-11-03.md): the game source and split, the two fly simulations (Eye test v2 and the MBON05 memory test) with commands, times and memory limits, and the memory formula with its sources. Not approved; nothing has run.
-- [Phase A board view, proposal 2026-12-17](phase-a-input-view-proposal.md): how the eye should see each proposed move in Phase A; waits for the researcher.
+- [Phase A board view, proposal 2026-12-17](phase-a-input-view-proposal.md): how the eye should see each proposed move in Phase A; decided 2026-12-19 (landing-square view, 8 by 8 window).
+- [Phase A comparators](phase-a-comparators.md): the six learners the fly must beat in Phase A and how the three new ones are built; draft.
 - [Transfer and combination tests, 2026-11-03](transfer-and-combination-protocol-2026-11-03.md): complete tasks, comparison systems, pass scores and stopping rules for Phases B and C.
 
 - [Prospective eLife protocol, 2026-11-02](elife-prospective-protocol-2026-11-02.md): reasoning-first engineered-memory proposal, F03/F04 alternatives, controls, statistics and execution checklist; unapproved, no launch.
