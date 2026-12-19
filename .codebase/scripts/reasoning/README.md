@@ -19,6 +19,7 @@ Use these to record one run's chess choices and rebuild them with separate code.
 | [Shrink grid](shrink_grid.mjs) | Run one twin pair per game through the gaze view and the Kenyon-cell pass under ten simulation settings (steps, input strength, normalisation). |
 | [Shrink measures](shrink_measure.py) | From the shrink grid, measure the twin-to-unrelated ratio, the 256-cell tie share and the active share per setting, and name the fixed branch. |
 | [Wiring readout comparison](compare_wiring_readout.py) | Fit the stage readers on a real and a control wiring's traces, score the same test pairs and report control minus real by paired game bootstrap. |
+| [Control cache builder](build_control_cache.mjs) | Rebuild a board folder's gaze-view Kenyon-cell cache under a Phase A control wiring, in shards, then merge them. |
 
 Both read laptop-only files under `runs/`. The checker's [tests](../../tests/reasoning/test_replay_check.py) build small synthetic records and run anywhere.
 
