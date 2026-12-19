@@ -1,12 +1,12 @@
 # Current status
 
-**2026-12-19 17:45. Volume 3, chapters 4 and 5.** The twin-pair generator was building illegal boards (the side not to move left in check; 14–29% of the first pairs). It is fixed, and the pairs for the [relationship trace](../research/reports/relationship-trace/README.md) and the [Phase A pilot](../research/reports/phase-a-pilot/README.md) are being rebuilt. A queue then runs the traces and the three pilot arms.
+**2026-12-19 19:20. Volume 3, chapters 4 and 5.** The twin-pair generator was building illegal boards (the side not to move left in check; 14–29% of the first pairs). After the fix, the rebuilt pairs cover 67 development games and 207 training pairs, above the rules' minimums, and continuation runs add more. The Phase A pilot's Eyes v2 arm is reproducing the saved retest line for line; the landing-view arms follow. First results: the [relationship trace](../research/reports/relationship-trace/README.md) about 20:50, the [Phase A pilot](../research/reports/phase-a-pilot/README.md) about 22:30.
 
 **2026-12-19 16:35.** The researcher is away and Claude approves each run after writing its rules and checking them with Science Review. The [first replay](../research/reports/first-replay/README.md) passed: the recorder matched all 8,000 saved teaching draws of lessons 1 and 2 exactly for seeds 37, 38 and 39, and separate code rebuilt every draw from raw files. Plan: [reasoning plan](design/research-goals/reasoning-plan.md).
 
 **2026-12-17 23:30.** On 760 boards from unseen games, an outside trained reader picked a safe capture about 70% of the time from Kenyon cells, eyes or a piece list (random 43%). Centering on the landing square lifted the piece list to 92%, the eyes to 82% and Kenyon cells by 4 points to 74%. These exploratory probes leave open how the model itself would choose. [Report](../research/reports/unseen-board-reading/README.md)
 
-**2026-12-16 20:12.** Volume 2, chapters 3 and 5. 100 times is out of reach on the real wiring. The best fly-supported version holds 81 ideas on all five fresh seeds, against 50 for the memory alone (at most 1.6 times); at 87 ideas two of four final runs lose one idea, so 87 fails. The study stopped. [Checkpoint report](../research/reports/sparse-consolidating-memory/README.md)
+**2026-12-16 20:12.** Volume 2, chapters 3 and 5, stopped: the best fly-supported memory holds 81 ideas on five fresh seeds, against 50 for the memory alone. [Checkpoint report](../research/reports/sparse-consolidating-memory/README.md)
 
 ## Last result
 
