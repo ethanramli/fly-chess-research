@@ -1,10 +1,36 @@
 # Why does a one-square edit shrink on its way to the Kenyon cells?
 
-Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4, process. **Status 2026-12-19 21:55:** rules self-approved; waiting for a free CPU.
+Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4, process. **Status 2026-12-19 22:45:** done. Branch **Wiring**: no change in steps, input strength or normalisation undoes the shrink.
 
 ## Result
 
-Not run yet.
+The branch is **Wiring**. The pinned setting reproduces the trace: the twin edit is 2.1% of the difference between unrelated boards (the check required 0.9–3.6%). No setting comes near the twofold bar. More steps raise the ratio by at most 1.2 times, weaker or stronger input changes it by less than that, and one shared scale for all cells gives 1.4 times. At the eye the same ratio is 11–13%.
+
+| Steps | Input | Normalisation | Shrink ratio | Pairs with the same 256 cells | Kenyon cells active |
+| --- | --- | --- | --- | --- | --- |
+| 8 | × 0.25 | row | 0.0166 | 0.217 | 1.000 |
+| **8** | **× 1** | **row (pinned)** | **0.0207** | **0.283** | **1.000** |
+| 8 | × 4 | row | 0.0211 | 0.267 | 1.000 |
+| 16 | × 0.25 | row | 0.0252 | 0.150 | 1.000 |
+| 16 | × 1 | row | 0.0230 | 0.183 | 1.000 |
+| 16 | × 4 | row | 0.0205 | 0.200 | 1.000 |
+| 32 | × 0.25 | row | 0.0239 | 0.150 | 1.000 |
+| 32 | × 1 | row | 0.0222 | 0.183 | 1.000 |
+| 32 | × 4 | row | 0.0208 | 0.200 | 1.000 |
+| 8 | × 1 | global | 0.0296 | 0.267 | 1.000 |
+
+60 pairs, one per game. The grid ran in 335 seconds.
+
+- **The shrink is a property of the path from eye to Kenyon cells** in this simulation, not of its operating point. A one-square edit reaches the Kenyon cells as a change about 50 times smaller than the change between unrelated boards. At the eye it is about 8 times smaller.
+- **Every Kenyon cell is active on every board under every setting.** The simulation has no sparse Kenyon code of its own. The memory's 256-cell code is made afterwards, by picking each board's most unusual cells, and that choice is dominated by whole-board features.
+- **Ties stay common.** Even the best setting leaves 15% of pairs with identical 256-cell codes, so no memory reading those codes can separate those pairs.
+
+What this means:
+
+- **A pass through the pinned code is capped.** On these 60 pairs, 28% tie at the pinned setting. If the memory's own codes tie as often, its best twin-pair score is about 0.72, below the pilot's Go cutoff of 0.733. The pilot scoring measures the memory's own tie share.
+- **Rival explanations ruled out:** too few steps, saturation, weak input and row averaging. Still open: the eye encoding, which already shrinks the edit to 12%, and the anatomy of the visual route into the Kenyon cells.
+
+Outputs: `runs/kenyon-shrink-2026-12-19/summary.json`, `grid.out`, `manifest.json` and the grid rows (untracked).
 
 ## Versions
 
@@ -60,6 +86,14 @@ More than one branch can hold. **Inconclusive:** the pinned ratio falls outside 
 - **Same pairs as the trace:** these pairs come from the trace's test set and were seen there. The check is a diagnosis, so reuse is acceptable, and the pilot's scores do not use it.
 
 Verdict: ready to run.
+
+## Science Review (focused, of the result)
+
+- **Branch read correctly:** the highest ratio is 0.0296, 1.43 times the pinned 0.0207, below the twofold bar. The pinned ratio is inside the reproduction window.
+- **Sample:** 60 pairs, so ratios move by a few thousandths between settings. Changes of 1.1 to 1.4 times are within what this sample can show, and none of them is near 2.
+- **What it supports:** "in this simulation, a one-square edit reaches the Kenyon cells about 50 times smaller than the difference between unrelated boards, whatever the steps, input strength or normalisation." It does not say a real fly's Kenyon cells behave this way. The simulation's weights are an explicit initialisation, not measured synapse strengths.
+
+Verdict: the result stands as stated.
 
 ## Code
 
