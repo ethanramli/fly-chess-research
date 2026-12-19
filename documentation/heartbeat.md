@@ -1,6 +1,6 @@
 # Heartbeat
 
-A temporary script on the laptop rewrites this page and pushes it at every even hour (00:00, 02:00, ... 22:00) from 2026-12-10 to 2026-12-16, while the researcher is away. Claude writes the first section; the script writes the rest. Results and verdicts stay in [current status](current-status.md).
+A temporary script on the laptop rewrites this page and pushes it at every even hour (00:00, 02:00, ... 22:00) while the researcher is away (2026-12-10 to 12-16, then from 2026-12-19). Claude writes the first section; the script writes the rest. Results and verdicts stay in [current status](current-status.md).
 
 ## What Claude is doing now
 
@@ -16,7 +16,7 @@ Rules kept: cable power, battery held near 56%; 2 cores outside 22:00 to 04:00; 
 Full write-up: research/reports/sparse-consolidating-memory/README.md
 
 <!-- queue -->
-2026-12-16 19:59 capacity queue, stage: best stack: finals ni87
+2026-12-16 20:10 capacity queue, stage: best stack: finals ni87
 alone: s4 lost 9, s1 lost 10
 tuning: s4 lost 7, s1 lost 4
 label: s4 lost 6, s1 lost 9
@@ -26,30 +26,25 @@ k512tune: s4 lost 2, s1 lost 4
 gate: s4 not finished, s1 lost 4
 lobe: s4 lost 7, s1 lost 13
 stack: s4 lost 1, s1 lost 4
-jobs running: b98-final-stack-ni87-s53, b98-final-stack-ni87-s55
+jobs running: b98-final-stack-ni87-s55
 <!-- /queue -->
 
-Note last edited: 2026-12-16 19:59.
+Note last edited: 2026-12-16 20:10.
 
 ## Automatic status
 
-2026-12-16 20:00, written by the even-hour script.
+2026-12-19 16:00, written by the even-hour script.
 
-- Experiment processes running: 5 (capacity_queue.py, wifi_watch.py, bound96.py, cpu_window.py, bound96.py)
+- Experiment processes running: unknown
 
 Latest output lines:
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-final-stack-ni87-s53.out: seed 53 lesson 87: fast 0.999 after rest 0.967 |w| p50 0.0581 p99 0.4910 max 2.4033
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-final-stack-ni87-s55.out: seed 55 lesson 3: fast 1.000 after rest 1.000 |w| p50 0.0066 p99 0.0737 max 0.1313
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-final-stack-ni87-s54.out: END seed 54: right after mean 0.991 min 0.952 <0.90: 0; end mean 0.959 min 0.888 <0.90: 1; test2 drop mean +0.033 max +0.068 >0.15: 0; untaught mean 0.448
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-final-stack-ni81-s54.out: END seed 54: right after mean 0.993 min 0.976 <0.90: 0; end mean 0.966 min 0.925 <0.90: 0; test2 drop mean +0.029 max +0.054 >0.15: 0; untaught mean 0.473
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-final-stack-ni81-s52.out: END seed 52: right after mean 0.993 min 0.969 <0.90: 0; end mean 0.965 min 0.924 <0.90: 0; test2 drop mean +0.031 max +0.061 >0.15: 0; untaught mean 0.517
-- sparse-consolidating-memory-2026-11-28/reviews/problem-solving-v18/b98-final-stack-ni81-s55.out: END seed 55: right after mean 0.994 min 0.969 <0.90: 0; end mean 0.970 min 0.933 <0.90: 0; test2 drop mean +0.029 max +0.058 >0.15: 0; untaught mean 0.453
-- Free memory: 3.9 GB
-- Battery: 56%
+- none in the last 24 hours
+- Free memory: 4.4 GB
+- Battery: 59%
 
 Recent research commits:
-- 96018b0 2026-12-16 19:13 docs(memory): best memory holds 81 ideas, five of five finals
-- 923cfc5 2026-12-16 18:52 docs(memory): four of five 81-idea finals lose 0
-- a47c1ed 2026-12-16 18:31 docs(memory): second 81-idea final loses 0 (seed 51)
-- 063ed82 2026-12-16 18:02 chore(status): even-hour status 2026-12-16 18:00
-- 963c2a8 2026-12-16 17:52 docs(memory): first 81-idea final loses 0 (seed 53)
+- fc89738 2026-12-19 15:55 docs(reasoning): choose the 15x15 landing-square view for Phase A
+- b7bd5a1 2026-12-19 15:54 docs(reasoning): an 8x8 landing window hides the recapturer on 1.4% of unsafe captures
+- af1fa6c 2026-12-19 15:51 docs(reasoning): approve the first replay and restart the even-hour push
+- 47b94b2 2026-12-19 15:41 docs(reasoning): add the Volume 3 reasoning plan and point status at it
+- 164b7bd 2026-12-17 23:53 docs(reasoning): propose the Phase A board view for the researcher
