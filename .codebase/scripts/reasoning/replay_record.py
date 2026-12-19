@@ -101,7 +101,8 @@ def run_lessons(seed, n_lessons, out, record=True, reverse=False, snap=frozenset
                 if reverse:
                     H_rev = np.tanh(W[idx[b][::-1]].sum(1))[::-1]
                     rev_same = bool(np.array_equal(H, H_rev))
-                    H = H_rev
+                    # v2: a fresh copy, because float32 H @ v on a reversed view sums in another order (up to 2.4e-6 apart in v1).
+                    H = np.ascontiguousarray(H_rev)
                 s = H @ v
                 p = np.exp((s - s.max()) / T)
                 p /= p.sum()

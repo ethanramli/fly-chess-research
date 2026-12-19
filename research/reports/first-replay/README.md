@@ -1,16 +1,43 @@
 # Can we replay one chess choice?
 
-Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4, process, and chapter 5, evidence. **Status 2026-12-19:** rules written and self-approved under the researcher's away-mode grant; recorder and checker being built. No result yet.
+Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4, process, and chapter 5, evidence. **Status 2026-12-19:** passed on seed 37, lessons 1 and 2, and repeated on seeds 38 and 39.
 
 ## Result
 
-None yet. This page fixes the rules before the replay runs.
+One chess choice can be recorded and rebuilt exactly. The recorder re-ran the first two lessons of the accepted retest and matched all 8,000 saved teaching draws with no difference. A separate program rebuilt every draw from the raw cell cache, wiring matrices and certificates without the run's code. All five checks passed. The first reversed-order check failed in the eighth digit. The cause was a float32 detail in the recorder, not the model; after the fix it passed exactly.
+
+| Check | Result |
+| --- | --- |
+| A. Re-execution | 0 mismatches in 8,000 of 8,000 draws (move, row, top move, both scores, probability, outcomes, skips) |
+| B. Recording off and on | Memory hash and generator state equal at both lesson ends. Draws are not stored with recording off, but any different draw would change the memory hash |
+| C. Reversed order | v1 failed: picks, memory and generator equal on all 8,000 draws, but scores up to 2.4e-6 apart. v2 passed with no difference in any field (see below) |
+| D. Independent rebuild | Pass. Largest score gap 1.96e-6, probability 3.3e-7, memory 8e-10 against the four full snapshots. Cells equal for 1,457 moves; one move had a tie at the 256-cell cut and was accepted under the rule. 70 draws landed within 1e-4 of a boundary; check A settles those exactly |
+| E. Generator continuity | Pass on every consecutive pair within a pass |
+
+| Break case | Result |
+| --- | --- |
+| Sampled move below the top score | 5,198 of 8,000 draws, including the first lesson-1 draw (`f2f3`); all rebuilt |
+| Tie | 172 draws had two moves sharing the top score; all rebuilt. Both tied pairs (`d3e4`/`e2e4`, `d6e5`/`d7e5`) have identical 256-cell sets, though their raw cell values differ. The memory reads only which cells are in the set, so it cannot tell those moves apart at all (each pair sends a different piece to the same square) |
+| Unknown outcome | 31 skipped draws; memory unchanged in each, rebuilt |
+| Corrupted record | Each of the six copies (score, drawn move, cell, generator state, memory, outcome) failed, and each failure named its own check first |
+
+**Why v1 failed check C.** The reversed pass gave the same output-cell values bit for bit. The difference came only from the last step, score = outputs times values. In float32, that product on a reversed view of the array adds in a different order than on a fresh array. Copying the reversed result into stored order before scoring reproduces run A's scores exactly; the check on saved snapshot 4001 shows the same. So scoring does not depend on candidate order. Separately, a float32 score can move by about 5e-7 with memory layout alone, which the checker's 1e-4 limit absorbs.
+
+**Costs.** Two lessons (8,000 draws) take about 6 minutes on one CPU with full records, 5 minutes without. Each run peaks at about 806 MB, mostly the shared cell cache. A full record is 35 MB: 17 MB of compact draws per lesson and about 4 MB per full snapshot. A whole 20-lesson run would need about 350 MB as compact records, so full snapshots stay limited to selected draws.
+
+**Repetition.** Seeds 38 and 39 (same two lessons, same 40 boards, different random draws) also matched all 8,000 of their saved draws exactly. The independent rebuild passed for both, with the largest score gap 7.0e-6 (seed 38) and 2.1e-6 (seed 39).
+
+**Explorer.** The [move explorer](../../../.codebase/scripts/reasoning/replay_explore.py) compares two moves at a saved snapshot. At the first lesson-2 draw, the top move `c1a1` and the drawn move `c1c4` share 4 of their 256 cells. The 2.1-point score gap comes from slow memory (lesson memory is still zero there), led by output cells MBON05 and MBON09. That shows where a gap sits in the computation. It does not say which board feature caused it; that is the next stage's question.
+
+**Limits.** The rest phase between lessons is checked only through check A, not rebuilt independently. The recorder covers the full-feedback arm only.
 
 ## Versions
 
 | Version | Date | What changed | Result |
 | --- | --- | --- | --- |
 | Rules | 2026-12-19 | Wrote the replay rules, tolerances and pass, fail and inconclusive branches. | Self-approved after a focused Science Review (below). |
+| Recorder v1, checker v1 | 2026-12-19 | Recorder re-runs `stageB86.py` lessons and writes every draw; checker rebuilds them from raw files. | Checks A, B, D, E and all break cases passed; C failed by 2.4e-6. |
+| Recorder v2 | 2026-12-19 | Reversed scores are copied into stored order before the score product. | C passed with no difference. |
 
 ## Why this test comes first
 
@@ -66,7 +93,20 @@ Each legal move has 5,177 saved Kenyon-cell values. The code subtracts the board
 - **Fail:** any difference outside the table blocks interpretation. Find the first draw that differs, list explanations (data, order, float type, random state, code copy), run the smallest check that separates them, fix the recorder or checker as a new version, and rerun.
 - **Inconclusive:** a pinned file is missing or its hash differs. Then build a fresh development fixture, label it separately, and replay that.
 
-## Science Review (focused, 2026-12-19)
+## Science Review of the result (focused, 2026-12-19)
+
+Track: engineering. Rows at risk: method rigour, evidence trail.
+
+**Strongest supported sentence:** for the first two lessons of the accepted retest, seeds 37 to 39, the recorder reproduces every saved teaching draw exactly, and code that shares nothing with the run rebuilds every draw within 7e-6.
+
+1. **Checker edited after its first run.** The first checker run crashed because records hold only lesson boards, while scaling needs all fit boards. I changed it to read those rows from `keys.json`. That came after a crash, before any comparison, and adds data rather than loosening a test. Kept.
+2. **Independence is in code, not in understanding.** The checker's author read the rules page, which explains the computation. A shared misreading of that page would pass both programs, but check A ties the recorder to the saved run. So a shared misreading would also have to match the retest's own records. Accepted.
+3. **Same 40 boards in every seed.** The split fixes the lesson boards, so the repetition varies random draws and memory, not positions. Later stages use other boards.
+4. **Rest phase.** Still checked only through check A. Named as a limit.
+
+Verdict: pass, with the two limits above. The recorder can be used for the next stage.
+
+## Science Review of the rules (focused, 2026-12-19)
 
 Design review of these rules before running. Track: engineering. Rows at risk: method design and rigour.
 
