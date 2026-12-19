@@ -203,4 +203,5 @@ function main() {
   console.log(`done games ${gamesKept} pairs ${pairCount} ${JSON.stringify(counts)}`);
 }
 
-main();
+// Run only as a command, so the sealing step can import targetedEdits.
+if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) main();
