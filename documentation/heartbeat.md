@@ -33,18 +33,18 @@ Note last edited: 2026-12-16 20:10.
 
 ## Automatic status
 
-2026-12-20 10:00, written by the even-hour script.
+2026-12-20 12:00, written by the even-hour script.
 
-- Experiment processes running: 2 (stage_b87_dense.py, stage_b87_dense.py)
+- Experiment processes running: 1 (run.py)
 
 Latest output lines:
-- rival-checks-2026-12-20/arm-fly-s37-v2.out: seed 37 lesson 13: fast 0.100 after rest 0.000 |w| p50 0.0030 p99 0.0337 max 0.1286
-- rival-checks-2026-12-20/arm-fly-s38-gaze.out: seed 38 lesson 13: fast 0.350 after rest 0.150 |w| p50 0.0028 p99 0.0354 max 0.1275
-- rival-checks-2026-12-20/build-shuffled-g2-gaze-twins.out: (empty)
-- rival-checks-2026-12-20/build-shuffled-g2-gaze-train.out: shard 0 done: 27764 rows
-- rival-checks-2026-12-20/run.out: (empty)
-- threshold-check-2026-12-20/run-measure.out: return {"ratio": float(np.median(twin) / np.median(unrelated)), "tie_share": float(ties.mean()),
-- Free memory: 3.4 GB
+- rival-checks-2026-12-20/build-shuffled-g3-gaze-train.out: shard 0: rows 23000 elapsed 3172s
+- rival-checks-2026-12-20/build-shuffled-g3-gaze-twins.out: shard 0: rows 23000 elapsed 3170s
+- rival-checks-2026-12-20/build-shuffled-g2-gaze-twins.out: shard 0: rows 23000 elapsed 3166s
+- rival-checks-2026-12-20/run-resume.out: (empty)
+- rival-checks-2026-12-20/arm-fly-s37-v2.out: SAVEW C:\Users\ethan\Documents\fly-chess-research\runs\rival-checks-2026-12-20\arms\fly-s37-v2\savew-s37.npz
+- rival-checks-2026-12-20/arm-fly-s38-gaze.out: SAVEW C:\Users\ethan\Documents\fly-chess-research\runs\rival-checks-2026-12-20\arms\fly-s38-gaze\savew-s38.npz
+- Free memory: 3.2 GB
 - Battery: 59%
 
 Recent research commits:
@@ -53,22 +53,3 @@ Recent research commits:
 - 58a4422 2026-12-20 08:21 chore(heartbeat): status 2026-12-20 08:21
 - 5fe693b 2026-12-20 08:00 chore(status): even-hour status 2026-12-20 08:00
 - 20c9bb5 2026-12-20 06:20 chore(heartbeat): status 2026-12-20 06:20
-
-## Last heartbeat
-
-2026-12-20 10:22, written by the heartbeat script.
-
-- Experiment processes running: 0
-- No queue manifests changed in the last 48 hours.
-
-Latest output lines:
-- b98-final-stack-ni87-s55.out: seed 55 lesson 8: fast 0.999 after rest 1.000 |w| p50 0.0104 p99 0.0913 max 0.3325
-- b98-final-stack-ni87-s53.out: END seed 53: right after mean 0.993 min 0.967 <0.90: 0; end mean 0.962 min 0.914 <0.90: 0; test2 drop mean +0.029 max +0.066 >0.15: 0; untaught mean 0.508
-- b98-final-stack-ni87-s54.out: END seed 54: right after mean 0.991 min 0.952 <0.90: 0; end mean 0.959 min 0.888 <0.90: 1; test2 drop mean +0.033 max +0.068 >0.15: 0; untaught mean 0.448
-- b98-final-stack-ni81-s54.out: END seed 54: right after mean 0.993 min 0.976 <0.90: 0; end mean 0.966 min 0.925 <0.90: 0; test2 drop mean +0.029 max +0.054 >0.15: 0; untaught mean 0.473
-- b98-final-stack-ni81-s52.out: END seed 52: right after mean 0.993 min 0.969 <0.90: 0; end mean 0.965 min 0.924 <0.90: 0; test2 drop mean +0.031 max +0.061 >0.15: 0; untaught mean 0.517
-- Free memory: 3.3 GB
-- Battery: 59%
-- Last research commit: f56d404 docs(reasoning): threshold check finds no fly edge; rival checks for graph seed, memory seed and view
-
-Verdicts and results: [current status](current-status.md).
