@@ -33,42 +33,23 @@ Note last edited: 2026-12-16 20:10.
 
 ## Automatic status
 
-2026-12-20 14:00, written by the even-hour script.
+2026-12-20 16:00, written by the even-hour script.
 
-- Experiment processes running: 0
+- Experiment processes running: 2 (stage_b87_dense.py, resume.py)
 
 Latest output lines:
-- rival-checks-2026-12-20/ridge/s38--shuffled-g3.json.out: {"taught_moves": 14261, "events": 79937}
-- rival-checks-2026-12-20/ridge/s38--shuffled-g2.json.out: {"taught_moves": 14261, "events": 79937}
-- rival-checks-2026-12-20/ridge/s38--shuffled-g1.json.out: {"taught_moves": 14261, "events": 79937}
-- rival-checks-2026-12-20/ridge/s38--fly.json.out: {"taught_moves": 14261, "events": 79937}
-- rival-checks-2026-12-20/ridge/s37--shuffled-g3.json.out: {"taught_moves": 14146, "events": 79928}
-- rival-checks-2026-12-20/ridge/s37--shuffled-g2.json.out: {"taught_moves": 14146, "events": 79928}
-- Free memory: 3.4 GB
+- eyes-v2-arms-2026-12-20/arm-shuffled-wiring.out: LOST1 []
+- eyes-v2-arms-2026-12-20/arm-shuffle.out: seed 37 lesson 9: fast 0.050 after rest 0.000 |w| p50 0.0025 p99 0.0249 max 0.1007
+- eyes-v2-arms-2026-12-20/build-e2k-train.out: shard 0: rows 7000 elapsed 1337s
+- eyes-v2-arms-2026-12-20/arm-nofb.out: SAVEW C:\Users\ethan\Documents\fly-chess-research\runs\eyes-v2-arms-2026-12-20\arms\nofb\savew-s37.npz
+- rival-checks-2026-12-20/learn-s37-v2-shuffled-g1-1e-3.out: }
+- rival-checks-2026-12-20/learn-s37-v2-shuffled-g1-1e-2.out: }
+- Free memory: 3.6 GB
 - Battery: 59%
 
 Recent research commits:
+- 5edd0ac 2026-12-20 15:15 docs(reasoning): Eyes v2 arms rules v2 adds a piece-count split before scoring
+- 31c8577 2026-12-20 15:08 docs(reasoning): rival checks leave only the view; every Phase A arm now runs on Eyes v2
+- a1540ff 2026-12-20 14:24 chore(heartbeat): status 2026-12-20 14:24
+- 24e2a60 2026-12-20 14:00 chore(status): even-hour status 2026-12-20 14:00
 - 4562732 2026-12-20 12:55 feat(reasoning): ridge cross-check of the learner, rules written before it runs
-- fd33f39 2026-12-20 12:44 docs(reasoning): graph seed, memory seed and visual Kenyon cells give the fly no edge
-- f8344d5 2026-12-20 12:23 chore(heartbeat): status 2026-12-20 12:22
-- a87ddb5 2026-12-20 12:00 chore(status): even-hour status 2026-12-20 12:00
-- 386b109 2026-12-20 10:22 chore(heartbeat): status 2026-12-20 10:22
-
-## Last heartbeat
-
-2026-12-20 14:24, written by the heartbeat script.
-
-- Experiment processes running: 0
-- No queue manifests changed in the last 48 hours.
-
-Latest output lines:
-- b98-final-stack-ni87-s55.out: seed 55 lesson 8: fast 0.999 after rest 1.000 |w| p50 0.0104 p99 0.0913 max 0.3325
-- b98-final-stack-ni87-s53.out: END seed 53: right after mean 0.993 min 0.967 <0.90: 0; end mean 0.962 min 0.914 <0.90: 0; test2 drop mean +0.029 max +0.066 >0.15: 0; untaught mean 0.508
-- b98-final-stack-ni87-s54.out: END seed 54: right after mean 0.991 min 0.952 <0.90: 0; end mean 0.959 min 0.888 <0.90: 1; test2 drop mean +0.033 max +0.068 >0.15: 0; untaught mean 0.448
-- b98-final-stack-ni81-s54.out: END seed 54: right after mean 0.993 min 0.976 <0.90: 0; end mean 0.966 min 0.925 <0.90: 0; test2 drop mean +0.029 max +0.054 >0.15: 0; untaught mean 0.473
-- b98-final-stack-ni81-s52.out: END seed 52: right after mean 0.993 min 0.969 <0.90: 0; end mean 0.965 min 0.924 <0.90: 0; test2 drop mean +0.031 max +0.061 >0.15: 0; untaught mean 0.517
-- Free memory: 3.5 GB
-- Battery: 59%
-- Last research commit: 4562732 feat(reasoning): ridge cross-check of the learner, rules written before it runs
-
-Verdicts and results: [current status](current-status.md).
