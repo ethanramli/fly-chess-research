@@ -1,10 +1,31 @@
 # On fresh games, does the fly keep its lead on equal-count twin pairs?
 
-Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4. **Status 2026-12-21 01:30:** rules self-approved; pair generation started 01:24 (run folder `runs/equal-count-check-2026-12-21`).
+Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4. **Status 2026-12-21 03:50:** done. Branch **Fails**: the fly beats every control wiring, but its lead over the untaught memory has a lower limit of −0.006.
 
 ## Result
 
-Not run yet.
+Branch **Fails**, by the rule fixed before the run. Fresh development games 301 to 1200 gave 1,122 twin pairs, of which 180 from 73 games have equal opponent piece counts. Game-level means, with the fly's lead and its 95% range (10,000 resamples, seed 20261221):
+
+| Arm | Accuracy | Fly's lead | 95% range |
+| --- | --- | --- | --- |
+| Fly | 0.687 | | |
+| No feedback | 0.568 | +0.118 | −0.006 to +0.241 |
+| Plasticity off | 0.568 | +0.118 | −0.006 to +0.241 |
+| Shuffled wiring | 0.455 | +0.231 | +0.097 to +0.366 |
+| Eyes straight to Kenyon cells | 0.446 | +0.240 | +0.100 to +0.378 |
+| Raw-input learner | 0.509 | +0.177 | +0.046 to +0.308 |
+
+No pair was a tie. Every scorer check passed.
+
+- **Against the control wirings, the lead reproduces on fresh games.** The fly beats the shuffled wiring, eyes straight to the Kenyon cells and the raw-input learner by 0.18 to 0.24, with lower limits above 0. My prediction held for these three arms.
+- **Against its own untaught memory, the lead is not shown.** The fly's wiring with no feedback already scores 0.568. Teaching adds 0.118, and the range reaches −0.006. So the rule gives Fails. The unclaimed part is the one Phase A needs: that checked feedback, not the wiring alone, makes the difference.
+- **The controls are near chance, not below it.** On the old pairs they scored 0.31 to 0.34. Here they score 0.45 to 0.51, so the old gap was partly their error on a small subset.
+
+Strongest supported sentence: on fresh equal-count pairs, the fly's wiring with its memory prefers the safe twin more often than control wirings do (0.687 against 0.446 to 0.509). This check does not show that feedback causes the preference.
+
+Split by opponent material difference (unsafe minus safe twin), the fly scores 0.65 to 0.87 in every group. The control wirings drop to 0.24 to 0.32 where the unsafe twin holds a minor piece in place of a pawn (+2 and +4, 95 pairs), and score 0.58 to 0.68 where material is equal. Run: `runs/equal-count-check-2026-12-21` (`summary.json`, `records.jsonl`).
+
+This leaves Phase A stopped. Phase A is scored on all pairs, and its bar includes the no-feedback arm.
 
 ## Versions
 

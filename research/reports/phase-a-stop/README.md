@@ -44,7 +44,7 @@ Reported beside the branch, not a branch. On Eyes v2, split by the unsafe twin's
 | No feedback | 0.426 | 0.442 |
 | Raw-input learner | 0.157 | 0.507 |
 
-The controls win overall by preferring the board with fewer opponent pieces. On equal-count pairs they score below chance, and the fly scores above it. This subset was not a decision rule. It has 44 pairs from few games, and even the fly's 0.647 is below the 0.733 bar. A test built only from equal-count pairs, with its rules written first, would check whether the fly's wiring carries a recapture signal that the controls lack.
+The controls win overall by preferring the board with fewer opponent pieces. On equal-count pairs they score below chance, and the fly scores above it. This subset was not a decision rule. The [equal-count check](../equal-count-check/README.md) then tested it on 180 fresh pairs from 73 unused games, with rules written first. It gave **Fails**. The fly beat the three control wirings by 0.18 to 0.24, with lower limits above 0. Against its own untaught memory, it led by 0.118 (range −0.006 to +0.241). On fresh equal-count pairs the fly's wiring does carry something the controls lack. But this check does not show that feedback adds to it, which is what Phase A needs, and the fly's 0.687 is still below 0.733. The stop stands.
 
 ## Limits
 
