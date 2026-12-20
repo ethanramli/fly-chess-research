@@ -11,6 +11,7 @@ Not run yet.
 | Version | Date | Change |
 | --- | --- | --- |
 | 1 | 2026-12-20 | Rules written before the runs. |
+| 2 | 2026-12-20 15:14 | Added one also-reported measure, before any arm was scored. Branches unchanged. |
 
 ## Why this check
 
@@ -42,6 +43,8 @@ A new job starts only while at least 3.6 GiB of memory is available, so the run 
 | Ahead but short | Lower limit above 0 against every arm, but accuracy < 0.733 or a lead < 0.10 | Phase A still fails on its own bar in this view. Record it in the stop report as the one view where the fly leads the shuffled wiring. |
 | Not ahead | Against any arm, the lead's lower limit is at or below 0 | The view rival is ruled out. Write the stop report. |
 | Inconclusive | A scorer code check fails or an arm fails to run | Fix and rerun. |
+
+**Also reported (version 2), not a branch:** each arm's confirmation accuracy split by the unsafe twin's extra opponent pieces (0 or 1). On discovery pairs, the online learner on the shuffled wiring's Eyes v2 cells scores 0.342 on equal-count pairs and 0.329 on pairs where the unsafe twin has one more opponent piece. So a piece-count feature does not explain its below-chance score. In the landing-square view, the fly and the shuffled wiring score alike on both kinds (0.895 and 0.921 on equal count, 0.722 and 0.715 with one more piece). If an Eyes v2 memory arm on the shuffled wiring also scores below 0.5, the fly's lead over it comes from the comparator going wrong, and the report says so beside the branch.
 
 **Prediction, written before data:** the fly arm scores below 0.733. The learner on its events reached only 0.588 on discovery pairs, and the memory has scored below the learner every time so far.
 
