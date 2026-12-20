@@ -33,42 +33,23 @@ Note last edited: 2026-12-16 20:10.
 
 ## Automatic status
 
-2026-12-20 22:00, written by the even-hour script.
+2026-12-21 02:00, written by the even-hour script.
 
-- Experiment processes running: 2 (run.py, stage_b87_dense.py)
+- Experiment processes running: 2 (run.py, run.py)
 
 Latest output lines:
-- eyes-v2-arms-2026-12-20/arm-eyes-to-kenyon.out: seed 37 lesson 11: fast 0.600 after rest 0.550 |w| p50 0.0052 p99 0.0291 max 0.0804
-- eyes-v2-arms-2026-12-20/build-e2k-twins.out: shard 0 done: 29098 rows
-- eyes-v2-arms-2026-12-20/dump-twins.out: wrote 29098 rows of 5543 cells
-- eyes-v2-arms-2026-12-20/dump-train.out: wrote 27764 rows of 5543 cells
-- eyes-v2-arms-2026-12-20/arm-shuffle.out: SAVEW C:\Users\ethan\Documents\fly-chess-research\runs\eyes-v2-arms-2026-12-20\arms\shuffle\savew-s37.npz
-- eyes-v2-arms-2026-12-20/build-e2k-train.out: shard 0 done: 27764 rows
-- Free memory: 3.1 GB
+- equal-count-check-2026-12-21/pairs-901-1200.out: (empty)
+- equal-count-check-2026-12-21/pairs-601-900.out: (empty)
+- equal-count-check-2026-12-21/pairs-301-600.out: (empty)
+- equal-count-check-2026-12-21/run.out: (empty)
+- eyes-v2-arms-2026-12-20/judge.out: }
+- eyes-v2-arms-2026-12-20/raw-1e-2.out: }
+- Free memory: 5.2 GB
 - Battery: 59%
 
 Recent research commits:
-- 5edd0ac 2026-12-20 15:15 docs(reasoning): Eyes v2 arms rules v2 adds a piece-count split before scoring
-- 31c8577 2026-12-20 15:08 docs(reasoning): rival checks leave only the view; every Phase A arm now runs on Eyes v2
-- a1540ff 2026-12-20 14:24 chore(heartbeat): status 2026-12-20 14:24
-- 24e2a60 2026-12-20 14:00 chore(status): even-hour status 2026-12-20 14:00
-- 4562732 2026-12-20 12:55 feat(reasoning): ridge cross-check of the learner, rules written before it runs
-
-## Last heartbeat
-
-2026-12-21 00:33, written by the heartbeat script.
-
-- Experiment processes running: 0
-- No queue manifests changed in the last 48 hours.
-
-Latest output lines:
-- b98-final-stack-ni87-s55.out: seed 55 lesson 8: fast 0.999 after rest 1.000 |w| p50 0.0104 p99 0.0913 max 0.3325
-- b98-final-stack-ni87-s53.out: END seed 53: right after mean 0.993 min 0.967 <0.90: 0; end mean 0.962 min 0.914 <0.90: 0; test2 drop mean +0.029 max +0.066 >0.15: 0; untaught mean 0.508
-- b98-final-stack-ni87-s54.out: END seed 54: right after mean 0.991 min 0.952 <0.90: 0; end mean 0.959 min 0.888 <0.90: 1; test2 drop mean +0.033 max +0.068 >0.15: 0; untaught mean 0.448
-- b98-final-stack-ni81-s54.out: END seed 54: right after mean 0.993 min 0.976 <0.90: 0; end mean 0.966 min 0.925 <0.90: 0; test2 drop mean +0.029 max +0.054 >0.15: 0; untaught mean 0.473
-- b98-final-stack-ni81-s52.out: END seed 52: right after mean 0.993 min 0.969 <0.90: 0; end mean 0.965 min 0.924 <0.90: 0; test2 drop mean +0.031 max +0.061 >0.15: 0; untaught mean 0.517
-- Free memory: 1.8 GB
-- Battery: 59%
-- Last research commit: 5edd0ac docs(reasoning): Eyes v2 arms rules v2 adds a piece-count split before scoring
-
-Verdicts and results: [current status](current-status.md).
+- abd2457 2026-12-21 01:41 docs(reasoning): stop report names the Kenyon-response fix as tried
+- ef4d5c0 2026-12-21 01:28 docs(reasoning): rules for the equal-count check on fresh development games
+- 893ea76 2026-12-21 01:11 docs(reasoning): Eyes v2 arms not ahead; publish the Phase A stop report
+- f09cbb9 2026-12-21 00:33 chore(heartbeat): status 2026-12-21 00:33
+- 02ed56a 2026-12-20 22:30 chore(heartbeat): status 2026-12-20 22:29
