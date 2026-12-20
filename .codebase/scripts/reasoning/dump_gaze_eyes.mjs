@@ -1,14 +1,15 @@
-// Writes the gaze-view eye input (photoreceptor currents, no simulation) for every row of a board folder, in keys.json order.
+// Writes the eye input (photoreceptor currents, no simulation) for every row of a board folder, in keys.json order.
+// The view is the landing-square gaze unless --view v2.
 // Used by the raw-input learner, a Phase A comparator (documentation/design/research-goals/phase-a-comparators.md).
-// Usage (repo root): node .codebase/scripts/reasoning/dump_gaze_eyes.mjs --from BOARDS_DIR --out FILE.f32
+// Usage (repo root): node .codebase/scripts/reasoning/dump_gaze_eyes.mjs --from BOARDS_DIR --out FILE.f32 [--view gaze|v2]
 // BOARDS_DIR holds keys.json plus positions.jsonl (training boards) or boards.jsonl (twin boards). Row 0 ("blank") is all zeros.
 // FILE.f32 is float32, one row per key, columns in the order of FILE.f32.index.json (sorted photoreceptor cell indices).
 import { existsSync, openSync, readFileSync, writeFileSync, writeSync, closeSync } from 'node:fs';
 import { parseArgs } from 'node:util';
-import { loadRetina } from '../../src/chess-input/eyes-v2.mjs';
+import { createEyesV2, loadRetina } from '../../src/chess-input/eyes-v2.mjs';
 import { createEyesGaze } from '../../src/chess-input/eyes-gaze-v1.mjs';
 
-const { values: a } = parseArgs({ options: { from: { type: 'string' }, out: { type: 'string' } } });
+const { values: a } = parseArgs({ options: { from: { type: 'string' }, out: { type: 'string' }, view: { type: 'string', default: 'gaze' } } });
 if (!a.from || !a.out) throw Error('Required: --from BOARDS_DIR --out FILE.f32');
 if (existsSync(a.out)) throw Error(`Refusing: ${a.out} exists`);
 const keys = JSON.parse(readFileSync(`${a.from}/keys.json`, 'utf8')).rows;
@@ -18,7 +19,7 @@ if (existsSync(`${a.from}/positions.jsonl`)) for (const p of lines('positions.js
 else for (const b of lines('boards.jsonl')) fenOf.set(b.id, b.fen);
 
 const retina = loadRetina('.cache/full.npz');
-const eyes = createEyesGaze(retina);
+const eyes = a.view === 'gaze' ? createEyesGaze(retina) : a.view === 'v2' ? createEyesV2(retina) : (() => { throw Error(`Unknown view ${a.view}`); })();
 const cells = [...new Set(retina.retina_idx)].sort((x, y) => x - y);
 const column = new Map(cells.map((c, k) => [c, k]));
 const fd = openSync(a.out, 'w');

@@ -16,6 +16,7 @@ Start with [Fly Connections Memory](fly-connections-memory-v1-2026-11-07/README.
 - [Threshold check](threshold-check/README.md) asks whether a firing threshold lets the fly's wiring carry a one-square edit better than the control wirings.
 - [Rival checks](rival-checks/README.md) asks whether the fly's missing edge over the shuffled wiring is a quirk of one graph seed, one memory seed or one view.
 - [Visual Kenyon cells](visual-kenyon-cells/README.md) asks whether reading only the fly's 423 visual Kenyon cells gives the fly an edge over the control wirings.
+- [Eyes v2 arms](eyes-v2-arms/README.md) asks whether, on the whole-board view, the dense memory beats every Phase A comparator.
 - [Recapture cell swap](recapture-cell-swap/README.md) asks whether the trained memory uses the Kenyon cells that tell safe and unsafe twins apart.
 - [Unseen board reading](unseen-board-reading/README.md) tests whether a reader picks safe captures on boards from new games, and how the view of the board changes that.
 - [Sparse consolidating memory](sparse-consolidating-memory/README.md) tests a memory in the fly's own connections that keeps old lessons while it learns new ones.

@@ -1,10 +1,27 @@
 # Is the fly's missing edge over the shuffled wiring a quirk of one graph seed, one memory seed or one view?
 
-Volume 3 (*Can a Fly Play Chess?*, reasoning), chapters 4 and 5, process. **Status 2026-12-20 08:40:** rules self-approved; the runs started at 08:41.
+Volume 3 (*Can a Fly Play Chess?*, reasoning), chapters 4 and 5, process. **Status 2026-12-20 15:00:** done. Graph seed, memory seed and learner are ruled out. The view is **not**: on Eyes v2 the fly leads the shuffled wiring by 0.255, so every Phase A arm now runs on Eyes v2.
 
 ## Result
 
-Not run yet.
+Three rivals are ruled out and one is not. Discovery pairs (200 pairs, 68 games), best step per input:
+
+| Events | Fly | Shuffled seed 1 | Seed 2 | Seed 3 | Fly's leads |
+| --- | --- | --- | --- | --- | --- |
+| seed 37, gaze, online learner | 0.750 | 0.745 | 0.706 | 0.735 | +0.005, +0.044, +0.015 |
+| seed 38, gaze, online learner | 0.730 | 0.779 | 0.814 | 0.789 | −0.049, −0.083, −0.059 |
+| seed 37, gaze, ridge | 0.711 | 0.804 | 0.814 | 0.863 | −0.093, −0.103, −0.152 |
+| seed 38, gaze, ridge | 0.706 | 0.814 | 0.819 | 0.828 | −0.108, −0.113, −0.123 |
+| seed 37, **Eyes v2**, online learner | **0.588** | **0.333** | | | **+0.255** |
+
+- **Graph seed: ruled out.** Seeds 2 and 3 give the fly leads of 0.044 and 0.015.
+- **Memory seed: ruled out.** With the seed-38 fly memory's events, every shuffled seed beats the fly.
+- **Learner: ruled out.** Ridge regression puts the fly 0.09 to 0.15 behind every shuffled seed.
+- **View: not ruled out.** On Eyes v2 the fly leads by 0.255. That lead comes from the shuffled wiring scoring far below chance, not from the fly scoring well. The shuffled learner prefers the unsafe board in 132 of 200 pairs, with no ties and no identical twin rows. The fly itself reaches only 0.588 on Eyes v2, against 0.750 in the landing-square view.
+
+The fixed next step for the view applies: run every Phase A arm of the dense memory on Eyes v2 on development pairs.
+
+The run was interrupted three times, once for a console stop and twice to keep 3 GB of memory free. Each time, finished pieces were kept and unfinished caches were rebuilt from the start with the same builder; the manifest lists each event. Run: `runs/rival-checks-2026-12-20` (`summary.json`, `records.jsonl`, `ridge-summary.json`, `ridge-records.jsonl`).
 
 ## Versions
 
@@ -65,5 +82,14 @@ Every learner result so far comes from one online logistic learner (`raw_learner
 - **Limits:** the learner is a stand-in for any memory. The dense memory itself scored below it (0.681 against 0.750 on discovery pairs), so a memory-level lead is not expected where the learner shows none.
 
 Verdict: ready to run.
+
+## Result Science Review
+
+- **Claims settled:** the fly's missing edge in the landing-square view is not a quirk of graph seed 1, of the seed-37 memory or of the online learner. A second learner makes the gap wider.
+- **The Eyes v2 lead is open, not won.** A comparator far below chance is a warning sign: the shuffled code may carry a feature, such as the amount of ink, that the fly memory's events teach with the wrong sign for twins. The full Eyes v2 arms test it as Phase A would, including the 0.733 bar the fly would also need.
+- **Validity:** the seed-37 gaze numbers reproduce the earlier check exactly. Default builder and learner options reproduced earlier outputs before each change.
+- **Limits:** discovery pairs only, one Eyes v2 event set.
+
+Verdict: three rivals ruled out; the view goes to a full test.
 
 [Reports](../README.md)
