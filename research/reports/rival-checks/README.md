@@ -11,6 +11,7 @@ Not run yet.
 | Version | Date | Change |
 | --- | --- | --- |
 | 1 | 2026-12-20 | Rules written before the runs. |
+| 2 | 2026-12-20 12:53 | Added a fourth rival, the learner, with its rules, before any ridge fit was run. |
 
 ## Why this check
 
@@ -49,6 +50,12 @@ The fly's lead is its accuracy minus the shuffled wiring's, on the same events.
 | View | With Eyes v2 events, the fly leads shuffled seed 1 by less than 0.10 | Run every Phase A arm of the dense memory on Eyes v2 on development pairs. |
 
 If all three are ruled out, write the stop report: Phase A cannot pass on development evidence because the fly's Kenyon code is no more useful than a shuffled wiring's, under every memory version, code width, simulation setting and threshold tried. No locked pair is opened.
+
+## Learner cross-check (version 2, written before it ran)
+
+Every learner result so far comes from one online logistic learner (`raw_learner.py`). A fourth rival is that this learner happens to read the shuffled wiring well. `ridge_check.py` fits a different learner on the same events: ridge regression, solved in closed form on each distinct taught move. The target is the share of that move's events with positive feedback, the weight is the move's event count, and each cell is scaled by its mean and spread over the taught moves. The ridge strength is chosen per input on discovery pairs from 10, 100, 1,000 and 10,000. It reads all 5,177 cells of the fly and of shuffled graph seeds 1, 2 and 3, with the seed-37 and seed-38 gaze events, and is scored on discovery pairs.
+
+**Ruled out when** the fly leads every shuffled seed by less than 0.10 with both event sets. Otherwise this learner finds a fly edge the first did not, and the dense memory arms are rerun before any stop report.
 
 ## Focused Science Review
 
