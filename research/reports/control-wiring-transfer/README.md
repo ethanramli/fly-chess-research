@@ -4,6 +4,8 @@ Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4, process. **Status 2026
 
 ## Result
 
+Later evidence, 2026-12-20: the lead depends on the fixed step size. In the [dense memory](../dense-memory/README.md#first-wrong-step-outcome) check, with the dense memory's events and the step chosen per input on discovery pairs, the fly led the shuffled wiring by only 0.005.
+
 The reading is **Fly ahead**. With the same 79,908 teaching events and the same dense learner (step 1e-3), the fly's Kenyon cells lead both control wirings by more than Phase A's margin of 0.10:
 
 | Wiring | Pair accuracy [95%] | Fly's lead [95%] |

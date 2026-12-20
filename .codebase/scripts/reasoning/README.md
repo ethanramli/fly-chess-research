@@ -17,6 +17,7 @@ Use these to record one run's chess choices and rebuild them with separate code.
 | [Equal-count readout](equal_count_readout.py) | Fit the same stage readers, then score only twin pairs whose boards hold equal opponent piece counts, where the count reader gives no help. |
 | [Code-width sweep](code_width_sweep.py) | Fit the stage readers on top-k Kenyon codes (k from 256 to 2048, graded and on/off), score all and equal-count pairs, and apply the fixed rule that picks the next memory version's code. |
 | [Shrink grid](shrink_grid.mjs) | Run one twin pair per game through the gaze view and the Kenyon-cell pass under ten simulation settings (steps, input strength, normalisation). |
+| [Threshold grid](threshold_grid.mjs) | The shrink grid's pairs at the pinned setting under changed constant drives: none, shared values set to a target share of active Kenyon cells, and per-cell thresholds. Serves the [threshold check](../../../research/reports/threshold-check/README.md). |
 | [Shrink measures](shrink_measure.py) | From the shrink grid, measure the twin-to-unrelated ratio, the 256-cell tie share and the active share per setting, and name the fixed branch. |
 | [Wiring readout comparison](compare_wiring_readout.py) | Fit the stage readers on a real and a control wiring's traces, score the same test pairs and report control minus real by paired game bootstrap. |
 | [Control cache builder](build_control_cache.mjs) | Rebuild a board folder's gaze-view Kenyon-cell cache under a Phase A control wiring, in shards, then merge them. |
