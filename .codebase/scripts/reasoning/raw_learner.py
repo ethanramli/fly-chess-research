@@ -49,7 +49,7 @@ def train(ev, X, lr, row=None):
     used = np.unique(rows)
     U = np.array([row(r) for r in used])
     mu, sd = U.mean(0), U.std(0) + 1e-6
-    w, b = np.zeros(X.shape[1]), 0.0
+    w, b = np.zeros(U.shape[1]), 0.0
     for r, t in zip(rows, y):
         x = (row(r) - mu) / sd
         g = t - 1 / (1 + np.exp(-(x @ w + b)))
@@ -64,11 +64,15 @@ def main():
     p.add_argument('--twin-eyes', required=True); p.add_argument('--twins', required=True)
     p.add_argument('--lr', type=float, required=True); p.add_argument('--out', required=True)
     p.add_argument('--width', type=int); p.add_argument('--train-keys'); p.add_argument('--centre-board', action='store_true')
+    p.add_argument('--columns', help='JSON list of cache columns to read; default all')
     a = p.parse_args()
     if Path(a.out).exists():
         raise SystemExit(f'{a.out} exists')
     if a.centre_board and not a.train_keys:
         raise SystemExit('--centre-board needs --train-keys')
+    if a.centre_board and a.columns:
+        raise SystemExit('--columns does not combine with --centre-board')
+    cols = np.array(json.loads(Path(a.columns).read_text()), dtype=np.int64) if a.columns else slice(None)
     X = eyes(a.train_eyes, a.width)
     T = eyes(a.twin_eyes, a.width)
     keys = json.loads((Path(a.twins) / 'keys.json').read_text(encoding='utf8'))['rows']
@@ -76,7 +80,7 @@ def main():
         train_row = board_centred(X, json.loads((Path(a.train_keys) / 'keys.json').read_text(encoding='utf8'))['rows'])
         twin_row = board_centred(T, keys)
     else:
-        train_row, twin_row = None, (lambda r: np.asarray(T[r], np.float64))
+        train_row, twin_row = (lambda r: np.asarray(X[r][cols], np.float64)), (lambda r: np.asarray(T[r][cols], np.float64))
     w, b, mu, sd, n_events = train(np.load(a.events), X, a.lr, train_row)
     row_of = {k: i for i, k in enumerate(keys)}
     score = lambda board, move: float(((twin_row(row_of[f'{board}|{move}']) - mu) / sd) @ w + b)

@@ -16,7 +16,7 @@ The [split judge tests](test_judge_split.py) check the Go and Not-ahead branches
 
 The [twin-pair scorer tests](test_score_twin_pairs.py) build tiny training and twin folders and check pair scoring by game, the count reader, the first and last stores, a code check that catches one changed cell, and the bootstrap lead.
 
-The [raw-input learner test](test_raw_learner.py) teaches a synthetic feature through recorded events and checks that both twin pairs are then scored correctly.
+The [raw-input learner test](test_raw_learner.py) teaches a synthetic feature through recorded events and checks that both twin pairs are then scored correctly, that board centring subtracts each board's own mean, and that `--columns` reads only the listed features.
 
 The [swap test](test_intervene_kc.py) builds twins that differ only in three cells: swapping those cells makes the boards trade places, a sham swap changes nothing, and restoration is exact. It also checks that the discovery split of games is fixed.
 

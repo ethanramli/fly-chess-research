@@ -44,3 +44,25 @@ def test_board_centring_subtracts_each_boards_own_mean():
     X = np.array([[0, 0], [1, 2], [3, 4], [10, 10]], np.float32)
     get = rl.board_centred(X, ['blank', 'b1|a', 'b1|b', 'b2|a'])
     assert get(1).tolist() == [-1.0, -1.0] and get(2).tolist() == [1.0, 1.0] and get(3).tolist() == [0.0, 0.0]
+
+
+def test_columns_read_only_the_listed_features(tmp_path):
+    rng = np.random.default_rng(1)
+    # Feature 3 carries the answer; reading only feature 3 still learns it, reading only feature 1 cannot.
+    X = rng.normal(size=(201, 5)); y = rng.integers(0, 2, 201); X[:, 3] += 2 * y
+    write_eyes(tmp_path / "train.f32", X)
+    np.savez(tmp_path / "ev.npz", row=np.arange(1, 201), o_used=np.where(y[1:] == 1, 1, -1), skipped=np.zeros(200, int))
+    twins = tmp_path / "twins"; twins.mkdir()
+    (twins / "keys.json").write_text(json.dumps({"rows": ["blank", "g1:0-good|e2e4", "g1:0-bad|e2e4"]}))
+    T = np.zeros((3, 5)); T[1, 3] = 3; T[2, 3] = -3
+    write_eyes(tmp_path / "twins.f32", T)
+    (twins / "pairs-index.json").write_text(json.dumps([{"pair": 0, "game": "g1", "move": "e2e4", "good": "g1:0-good", "bad": "g1:0-bad"}]))
+    acc = {}
+    for c in (3, 1):
+        (tmp_path / f"cols{c}.json").write_text(json.dumps([c]))
+        out = tmp_path / f"out{c}.json"
+        subprocess.run([sys.executable, str(SCRIPT), "--events", str(tmp_path / "ev.npz"), "--train-eyes", str(tmp_path / "train.f32"),
+                        "--twin-eyes", str(tmp_path / "twins.f32"), "--twins", str(twins), "--lr", "0.05", "--out", str(out),
+                        "--columns", str(tmp_path / f"cols{c}.json")], check=True)
+        acc[c] = json.loads(out.read_text())["pair_accuracy"]
+    assert acc[3] == 1.0 and acc[1] == 0.0
