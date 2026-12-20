@@ -2,7 +2,8 @@
 // Same pairs and output layout as shrink_grid.mjs, at the pinned setting, with a changed constant drive (bias) on every cell.
 // SparseTrainer gives every cell a constant drive of +0.01 (PINNED_BIAS). One wiring per call.
 //   pinned: +0.01 on every cell, as in every earlier run. zero: no constant drive.
-//   active-T: one drive for all cells, found by bisection so that a share T of Kenyon cells is active on the calibration boards.
+//   active-T: one drive for all cells in [-10, +0.01], found by bisection so that at most a share T of Kenyon cells is active
+//   on the calibration boards.
 //   adaptive-C: cell j's drive is +0.01 minus C times its mean final activity on the calibration boards at the pinned drive.
 //
 // Usage: node threshold_grid.mjs --pairs PAIRS.jsonl --out DIR [--games 60] [--calib 20] [--control none|eyes-to-kenyon|shuffled]
@@ -87,10 +88,11 @@ async function main() {
     else if (kind === 'zero') bias.fill(0);
     else if (kind === 'adaptive') for (let j = 0; j < n; j++) bias[j] = PINNED_BIAS - level * mean[j];
     else {
-      // Bisection on one shared drive in [-0.01, +0.01]; more drive means more active Kenyon cells.
+      // Bisection on one shared drive in [-10, +0.01]; more drive means more active Kenyon cells.
       const activeAt = b => { bias.fill(b); return kcActive(); };
-      let lo = -PINNED_BIAS, hi = PINNED_BIAS;
-      for (let it = 0; it < 30; it++) { const b = (lo + hi) / 2; if (activeAt(b) > level) hi = b; else lo = b; }
+      let lo = -10, hi = PINNED_BIAS;
+      if (activeAt(lo) > level) throw Error(`${s}: target not reachable at drive ${lo}`);
+      for (let it = 0; it < 40; it++) { const b = (lo + hi) / 2; if (activeAt(b) > level) hi = b; else lo = b; }
       bias.fill(lo);
       log[s] = { drive: lo };
     }

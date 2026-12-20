@@ -1,7 +1,7 @@
 // Kenyon-cell cache of a board folder under a Phase A control wiring (rules: research/reports/control-wiring-transfer/README.md).
-// Rows follow the folder's keys.json; the gaze view and pinned simulation (steps 8, seed 47) are unchanged.
+// Rows follow the folder's keys.json; the pinned simulation (steps 8, seed 47) is unchanged. The view is gaze unless --view v2.
 // Usage (repo root):
-//   node .codebase/scripts/reasoning/build_control_cache.mjs --from BOARDS_DIR --out DIR --control eyes-to-kenyon|shuffled --shard i/n
+//   node .codebase/scripts/reasoning/build_control_cache.mjs --from BOARDS_DIR --out DIR --control eyes-to-kenyon|shuffled --shard i/n [--graph-seed 1] [--view gaze|v2]
 //   node .codebase/scripts/reasoning/build_control_cache.mjs --from BOARDS_DIR --out DIR --merge n
 // BOARDS_DIR holds keys.json plus positions.jsonl (training boards) or boards.jsonl (twin boards).
 import { createHash } from 'node:crypto';
@@ -11,13 +11,15 @@ import { parseArgs } from 'node:util';
 import os from 'node:os';
 import { loadGraph, readNpz } from '../../src/runtime/graph.mjs';
 import { SparseTrainer } from '../../src/supervised-baselines/trainer.mjs';
-import { loadRetina } from '../../src/chess-input/eyes-v2.mjs';
+import { createEyesV2, loadRetina } from '../../src/chess-input/eyes-v2.mjs';
 import { createEyesGaze } from '../../src/chess-input/eyes-gaze-v1.mjs';
 import { eyesToKenyon, shuffleWiring } from '../../src/runtime/graph-controls.mjs';
 
 const COLUMNS = 5177, FULL = '.cache/full.npz';
 const { values: a } = parseArgs({ options: { from: { type: 'string' }, out: { type: 'string' }, control: { type: 'string' },
-  shard: { type: 'string', default: '0/1' }, merge: { type: 'string' } } });
+  shard: { type: 'string', default: '0/1' }, merge: { type: 'string' }, 'graph-seed': { type: 'string', default: '1' }, view: { type: 'string', default: 'gaze' } } });
+const graphSeed = Number(a['graph-seed']);
+if (!Number.isSafeInteger(graphSeed) || graphSeed < 1) throw Error('Invalid --graph-seed');
 if (!a.from || !a.out) throw Error('Required: --from BOARDS_DIR --out DIR');
 const keys = JSON.parse(readFileSync(`${a.from}/keys.json`, 'utf8')).rows;
 mkdirSync(a.out, { recursive: true });
@@ -58,10 +60,10 @@ for await (const line of createInterface({ input: createReadStream('.cache/flywi
 const kc = [...kcSet].sort((x, y) => x - y);
 if (kc.length !== COLUMNS) throw Error(`Expected ${COLUMNS} Kenyon cells`);
 const retina = loadRetina(FULL);
-const eyes = createEyesGaze(retina);
+const eyes = a.view === 'gaze' ? createEyesGaze(retina) : a.view === 'v2' ? createEyesV2(retina) : (() => { throw Error(`Unknown view ${a.view}`); })();
 const eyeCells = [...new Set(retina.retina_idx)].sort((x, y) => x - y);
-const graph = a.control === 'eyes-to-kenyon' ? eyesToKenyon(real, kc, eyeCells, 1).graph
-  : a.control === 'shuffled' ? shuffleWiring(real, 1).graph
+const graph = a.control === 'eyes-to-kenyon' ? eyesToKenyon(real, kc, eyeCells, graphSeed).graph
+  : a.control === 'shuffled' ? shuffleWiring(real, graphSeed).graph
   : (() => { throw Error(`Unknown control ${a.control}`); })();
 const model = new SparseTrainer(graph, { steps: 8, inputDim: 1, outputs: 1, seed: 47 });
 const pass = stim => { model.forward([0], stim); return Float32Array.from(kc, i => model.h[model.steps][i]); };

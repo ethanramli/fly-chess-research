@@ -20,7 +20,7 @@ Use these to record one run's chess choices and rebuild them with separate code.
 | [Threshold grid](threshold_grid.mjs) | The shrink grid's pairs at the pinned setting under changed constant drives: none, shared values set to a target share of active Kenyon cells, and per-cell thresholds. Serves the [threshold check](../../../research/reports/threshold-check/README.md). |
 | [Shrink measures](shrink_measure.py) | From the shrink grid, measure the twin-to-unrelated ratio, the 256-cell tie share and the active share per setting, and name the fixed branch. |
 | [Wiring readout comparison](compare_wiring_readout.py) | Fit the stage readers on a real and a control wiring's traces, score the same test pairs and report control minus real by paired game bootstrap. |
-| [Control cache builder](build_control_cache.mjs) | Rebuild a board folder's gaze-view Kenyon-cell cache under a Phase A control wiring, in shards, then merge them. |
+| [Control cache builder](build_control_cache.mjs) | Rebuild a board folder's Kenyon-cell cache under a Phase A control wiring (gaze view unless `--view v2`, graph seed 1 unless `--graph-seed`), in shards, then merge them. |
 | [Dense memory, version B87](stage_b87_dense.py) | The Stage B memory with `CODE=dense`: each move read as graded activity over all Kenyon cells. `CODE=sparse` reproduces `stageB86.py` exactly. Needs the laptop's data and the shared memory helpers. |
 
 Both read laptop-only files under `runs/`. The checker's [tests](../../tests/reasoning/test_replay_check.py) build small synthetic records and run anywhere.
