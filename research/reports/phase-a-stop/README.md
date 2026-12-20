@@ -25,6 +25,7 @@ What does work: the memory learns its taught boards, and the fly's eye and Kenyo
 - **A pipeline fault.** The replay rebuilt choices exactly. The scorer rebuilt every taught board's code. The Eyes v2 rerun matched the retest line for line.
 - **The cut to 256 cells.** The dense memory reads every Kenyon cell and still ties the controls.
 - **Firing thresholds.** No setting gives the fly a larger twin difference than the controls.
+- **Changing how the Kenyon cells respond first** (option 3 of the [view proposal](../../../documentation/design/research-goals/phase-a-input-view-proposal.md)). The [threshold check](../threshold-check/README.md) covered the change that option named: per-cell thresholds and a fixed share of active cells (5% to 25%), the kind of sparseness the fly's inhibitory APL neuron enforces. At matched sparsity, the controls keep the edit 5 to 12 times better. Under adaptive thresholds only 229 of the fly's 5,177 Kenyon cells vary from board to board. The real wiring sends little board-specific visual signal to the Kenyon cells, which fits a mushroom body that mostly takes smell input. A response rule cannot add a signal the wiring does not deliver.
 - **An unlucky shuffled wiring.** Graph seeds 2 and 3 give leads of 0.044 and 0.015.
 - **An unlucky memory seed.** With seed-38 events, every shuffled seed beats the fly.
 - **The learner.** Ridge regression puts the fly 0.09 to 0.15 behind every shuffled seed.
