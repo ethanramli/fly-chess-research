@@ -53,3 +53,22 @@ Recent research commits:
 - f8344d5 2026-12-20 12:23 chore(heartbeat): status 2026-12-20 12:22
 - a87ddb5 2026-12-20 12:00 chore(status): even-hour status 2026-12-20 12:00
 - 386b109 2026-12-20 10:22 chore(heartbeat): status 2026-12-20 10:22
+
+## Last heartbeat
+
+2026-12-20 14:24, written by the heartbeat script.
+
+- Experiment processes running: 0
+- No queue manifests changed in the last 48 hours.
+
+Latest output lines:
+- b98-final-stack-ni87-s55.out: seed 55 lesson 8: fast 0.999 after rest 1.000 |w| p50 0.0104 p99 0.0913 max 0.3325
+- b98-final-stack-ni87-s53.out: END seed 53: right after mean 0.993 min 0.967 <0.90: 0; end mean 0.962 min 0.914 <0.90: 0; test2 drop mean +0.029 max +0.066 >0.15: 0; untaught mean 0.508
+- b98-final-stack-ni87-s54.out: END seed 54: right after mean 0.991 min 0.952 <0.90: 0; end mean 0.959 min 0.888 <0.90: 1; test2 drop mean +0.033 max +0.068 >0.15: 0; untaught mean 0.448
+- b98-final-stack-ni81-s54.out: END seed 54: right after mean 0.993 min 0.976 <0.90: 0; end mean 0.966 min 0.925 <0.90: 0; test2 drop mean +0.029 max +0.054 >0.15: 0; untaught mean 0.473
+- b98-final-stack-ni81-s52.out: END seed 52: right after mean 0.993 min 0.969 <0.90: 0; end mean 0.965 min 0.924 <0.90: 0; test2 drop mean +0.031 max +0.061 >0.15: 0; untaught mean 0.517
+- Free memory: 3.5 GB
+- Battery: 59%
+- Last research commit: 4562732 feat(reasoning): ridge cross-check of the learner, rules written before it runs
+
+Verdicts and results: [current status](current-status.md).
