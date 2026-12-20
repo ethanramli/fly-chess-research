@@ -18,6 +18,7 @@ Start with [Fly Connections Memory](fly-connections-memory-v1-2026-11-07/README.
 - [Visual Kenyon cells](visual-kenyon-cells/README.md) asks whether reading only the fly's 423 visual Kenyon cells gives the fly an edge over the control wirings.
 - [Eyes v2 arms](eyes-v2-arms/README.md) asks whether, on the whole-board view, the dense memory beats every Phase A comparator.
 - [Phase A stop report](phase-a-stop/README.md) records that no tried fix gives the fly's wiring a Phase A lead over control wirings.
+- [Equal-count check](equal-count-check/README.md) asks whether the fly keeps its equal-count lead on fresh development games.
 - [Recapture cell swap](recapture-cell-swap/README.md) asks whether the trained memory uses the Kenyon cells that tell safe and unsafe twins apart.
 - [Unseen board reading](unseen-board-reading/README.md) tests whether a reader picks safe captures on boards from new games, and how the view of the board changes that.
 - [Sparse consolidating memory](sparse-consolidating-memory/README.md) tests a memory in the fly's own connections that keeps old lessons while it learns new ones.
