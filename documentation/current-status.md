@@ -1,20 +1,16 @@
 # Current status
 
+**2026-12-21 01:15. Volume 3, chapters 4 and 5.** Phase A stopped. On Eyes v2, the fly scored 0.513 against 0.574 for the shuffled wiring ([Eyes v2 arms](../research/reports/eyes-v2-arms/README.md)). That leaves no view, memory version, threshold, seed or learner where the fly's wiring beats control wirings ([Phase A stop report](../research/reports/phase-a-stop/README.md)). The locked pairs stay unbuilt. Open lead: on pairs where both twins have the same opponent piece count, the fly scores 0.647 and the controls 0.31 to 0.34.
+
 **2026-12-20 15:07. Volume 3, chapters 4 and 5.** The [dense memory](../research/reports/dense-memory/README.md) learned and transferred (0.688 against 0.485 without feedback) but did no better than Phase A's control wirings (0.688 and 0.699). With identical teaching, a simple learner reads the fly's Kenyon cells no better than a shuffled wiring's (0.750 against 0.745). Neither firing thresholds ([threshold check](../research/reports/threshold-check/README.md)) nor other graph seeds, a second memory seed, a ridge learner or the fly's visual Kenyon cells alone gave the fly a 0.10 lead ([rival checks](../research/reports/rival-checks/README.md), [visual Kenyon cells](../research/reports/visual-kenyon-cells/README.md)). Only Eyes v2 did (0.588 against 0.333). Running: every Phase A arm on Eyes v2 ([Eyes v2 arms](../research/reports/eyes-v2-arms/README.md)). If it gives no Go, the Phase A stop report follows.
-
-**2026-12-19 16:35.** The researcher is away and Claude approves each run after writing its rules and checking them with Science Review. The [first replay](../research/reports/first-replay/README.md) passed: all 8,000 saved teaching draws of lessons 1 and 2 were rebuilt exactly, by the recorder and by separate code. Plan: [reasoning plan](design/research-goals/reasoning-plan.md).
-
-**2026-12-17 23:30.** On 760 boards from unseen games, an outside trained reader picked a safe capture about 70% of the time from Kenyon cells, eyes or a piece list (random 43%). Centering on the landing square lifted the piece list to 92%, the eyes to 82% and Kenyon cells by 4 points to 74%. [Report](../research/reports/unseen-board-reading/README.md)
-
-**2026-12-16 20:12.** Volume 2, chapters 3 and 5, stopped: the best fly-supported memory holds 81 ideas on five fresh seeds, against 50 for the memory alone. [Checkpoint report](../research/reports/sparse-consolidating-memory/README.md)
 
 ## Last result
 
-The memory retained answers on taught chess boards. We still need to establish what learning changes on unfamiliar boards and which signals drive the choice.
+Phase A stop report: on development pairs from unseen games, nothing tried gave the fly's real wiring an edge over a random wiring of the same size. The memory still learns its taught boards.
 
 ## Next step
 
-Read the stage readout and the pilot scores against their fixed branches. On the pilot's go branch, build the remaining Phase A comparators and new-kind pairs; otherwise diagnose the first stage that loses the difference. Keep the locked sets sealed.
+Test the equal-count lead as its own check, with rules written first: development pairs only, where both twins have the same opponent piece count. If the fly's lead over every control holds there, record it as a chapter 4 finding about what the wiring carries. It cannot reopen Phase A, whose bar stays on all pairs. Keep the locked sets sealed.
 
 ## Open decisions
 

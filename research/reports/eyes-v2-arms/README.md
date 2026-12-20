@@ -1,10 +1,26 @@
 # On Eyes v2, does the dense memory beat every Phase A comparator?
 
-Volume 3 (*Can a Fly Play Chess?*, reasoning), chapters 4 and 5, Phase A preparation. **Status 2026-12-20 15:05:** rules self-approved; the runs are starting.
+Volume 3 (*Can a Fly Play Chess?*, reasoning), chapters 4 and 5, Phase A preparation. **Status 2026-12-21 01:15:** finished. Branch: Not ahead. Next: the [Phase A stop report](../phase-a-stop/README.md).
 
 ## Result
 
-Not run yet.
+**Not ahead.** On the confirmation pairs (228 pairs, 77 games, 10,000 game-level resamples):
+
+| Arm | Accuracy | Fly's lead (95% range) |
+| --- | --- | --- |
+| Fly | 0.513 | |
+| No feedback | 0.422 | +0.091 (−0.000 to +0.182) |
+| Shuffled feedback | 0.426 | +0.087 (+0.013 to +0.160) |
+| Plasticity off | 0.422 | +0.091 (−0.000 to +0.182) |
+| Eyes straight to Kenyon cells | 0.519 | −0.006 (−0.100 to +0.084) |
+| Shuffled wiring | 0.574 | −0.061 (−0.156 to +0.030) |
+| Raw-input learner (step 1e-3) | 0.437 | +0.076 (−0.030 to +0.180) |
+
+The prediction held: the fly scored below 0.733. Discovery pairs gave the same order (fly 0.539, shuffled wiring 0.618).
+
+**Also reported (version 2).** Same piece count (44 pairs) and one more opponent piece (180 pairs): fly 0.647 and 0.476, shuffled wiring 0.343 and 0.629, eyes straight to Kenyon cells 0.314 and 0.569, no feedback 0.426 and 0.442, raw-input learner 0.157 and 0.507. No ties. As the rules said, the shuffled wiring scores below 0.5 on equal-count pairs, so part of the gap there comes from the comparator going wrong. Overall, the controls lead by preferring the board with fewer opponent pieces.
+
+Outputs: `runs/eyes-v2-arms-2026-12-20/summary.json` and `split.json` (not tracked).
 
 ## Versions
 
