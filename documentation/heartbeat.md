@@ -53,3 +53,22 @@ Recent research commits:
 - 70aa4c5 2026-12-21 02:00 chore(status): even-hour status 2026-12-21 02:00
 - abd2457 2026-12-21 01:41 docs(reasoning): stop report names the Kenyon-response fix as tried
 - ef4d5c0 2026-12-21 01:28 docs(reasoning): rules for the equal-count check on fresh development games
+
+## Last heartbeat
+
+2026-12-21 12:41, written by the heartbeat script.
+
+- Experiment processes running: 0
+- No queue manifests changed in the last 48 hours.
+
+Latest output lines:
+- b98-final-stack-ni87-s55.out: seed 55 lesson 8: fast 0.999 after rest 1.000 |w| p50 0.0104 p99 0.0913 max 0.3325
+- b98-final-stack-ni87-s53.out: END seed 53: right after mean 0.993 min 0.967 <0.90: 0; end mean 0.962 min 0.914 <0.90: 0; test2 drop mean +0.029 max +0.066 >0.15: 0; untaught mean 0.508
+- b98-final-stack-ni87-s54.out: END seed 54: right after mean 0.991 min 0.952 <0.90: 0; end mean 0.959 min 0.888 <0.90: 1; test2 drop mean +0.033 max +0.068 >0.15: 0; untaught mean 0.448
+- b98-final-stack-ni81-s54.out: END seed 54: right after mean 0.993 min 0.976 <0.90: 0; end mean 0.966 min 0.925 <0.90: 0; test2 drop mean +0.029 max +0.054 >0.15: 0; untaught mean 0.473
+- b98-final-stack-ni81-s52.out: END seed 52: right after mean 0.993 min 0.969 <0.90: 0; end mean 0.965 min 0.924 <0.90: 0; test2 drop mean +0.031 max +0.061 >0.15: 0; untaught mean 0.517
+- Free memory: 2.3 GB
+- Battery: 59%
+- Last research commit: b21b42a docs(reasoning): equal-count check fails on fresh games; stop report closed
+
+Verdicts and results: [current status](current-status.md).
