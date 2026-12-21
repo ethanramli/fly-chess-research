@@ -56,7 +56,7 @@ Recent research commits:
 
 ## Last heartbeat
 
-2026-12-21 18:46, written by the heartbeat script.
+2026-12-21 20:50, written by the heartbeat script.
 
 - Experiment processes running: 0
 - No queue manifests changed in the last 48 hours.
@@ -67,7 +67,7 @@ Latest output lines:
 - b98-final-stack-ni87-s54.out: END seed 54: right after mean 0.991 min 0.952 <0.90: 0; end mean 0.959 min 0.888 <0.90: 1; test2 drop mean +0.033 max +0.068 >0.15: 0; untaught mean 0.448
 - b98-final-stack-ni81-s54.out: END seed 54: right after mean 0.993 min 0.976 <0.90: 0; end mean 0.966 min 0.925 <0.90: 0; test2 drop mean +0.029 max +0.054 >0.15: 0; untaught mean 0.473
 - b98-final-stack-ni81-s52.out: END seed 52: right after mean 0.993 min 0.969 <0.90: 0; end mean 0.965 min 0.924 <0.90: 0; test2 drop mean +0.031 max +0.061 >0.15: 0; untaught mean 0.517
-- Free memory: 4.5 GB
+- Free memory: 3.4 GB
 - Battery: 59%
 - Last research commit: b21b42a docs(reasoning): equal-count check fails on fresh games; stop report closed
 
