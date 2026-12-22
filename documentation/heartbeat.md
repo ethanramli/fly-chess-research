@@ -33,50 +33,23 @@ Note last edited: 2026-12-16 20:10.
 
 ## Automatic status
 
-2026-12-22 18:04, written by the even-hour script.
+2026-12-22 22:26, written by the even-hour script.
 
-- Experiment processes running: 8 (code_screen.py, code_screen.py, fetch_restart_game_pgns.py, fetch_restart_game_pgns.py, solve.py, solve.py, code_screen.py, code_screen.py)
+- Experiment processes running: 5 (run.py, run.py, guard.py, stage_b88_fixes.py, stage_b88_fixes.py)
 
 Latest output lines:
-- lesson-swap-2026-12-22/eyes-to-kenyon-screen.out: arm scaled/real lesson 17 score 0.3500
-- lesson-swap-2026-12-22/fly-screen.out: fly done selfcheck 0.00e+00
-- lesson-swap-2026-12-22/shuffled-wiring.out: replay_max_abs_diff 0.000000 replay_ok True
-- lesson-swap-2026-12-22/shuffled-wiring-scaling.out: shuffled-wiring n_floor 10 floor_share median 0.0009 max_abs_z median 6.269 sat_mean 0.0070
-- lesson-swap-2026-12-22/eyes-to-kenyon-scaling.out: eyes-to-kenyon n_floor 2 floor_share median 0.0000 max_abs_z median 5.097 sat_mean 0.0101
-- lesson-swap-2026-12-22/fly-scaling.out: fly n_floor 2017 floor_share median 0.3443 max_abs_z median 2.991 sat_mean 0.0851
-- Free memory: 4.5 GB
-- Battery: 59%
+- phase-a-fixes-2026-12-22/fly-proj8.out: seed 37 lesson 1: fast 0.400 after rest 0.400 |w| p50 0.0050 p99 0.0533 max 0.3869
+- phase-a-fixes-2026-12-22/score-shuffled-wiring-proj2.out: }
+- power-guard-2026-12-22/guard.out: (empty)
+- phase-a-fixes-2026-12-22/shuffled-wiring-proj2.out: SAVEW C:\Users\ethan\Documents\fly-chess-research\runs\phase-a-fixes-2026-12-22\arms\shuffled-wiring-proj2\savew-s37.npz
+- phase-a-fixes-2026-12-22/score-eyes-to-kenyon-proj2.out: }
+- phase-a-fixes-2026-12-22/eyes-to-kenyon-proj2.out: SAVEW C:\Users\ethan\Documents\fly-chess-research\runs\phase-a-fixes-2026-12-22\arms\eyes-to-kenyon-proj2\savew-s37.npz
+- Free memory: 3.8 GB
+- Battery: 40%
 
 Recent research commits:
-- b0cc0b6 2026-12-22 17:30 docs(reasoning): lesson swap check 5 rules: code, wiring mask and exact reader
-- 7d6b9e2 2026-12-22 17:03 chore(heartbeat): status 2026-12-22 17:03
-- 5263804 2026-12-22 16:57 docs(reasoning): lesson swap adds a scaling check, written before its numbers
-- 1aa36a1 2026-12-22 16:18 docs(reasoning): lesson-swap rules for Phase A step 1; heartbeat reports current runs
-- c636f25 2026-12-22 16:02 chore(status): even-hour status 2026-12-22 16:00
-
-## Last heartbeat
-
-2026-12-22 21:05, written by the heartbeat script.
-
-- Experiment processes running: 2
-- run phase-a-fixes-2026-12-22: status running (started 2026-12-22 18:38:23)
-  last output: seed 37 lesson 4: fast 0.950 after rest 0.950 |w| p50 0.0057 p99 0.0239 max 0.0437
-- run fresh-dev-a-2026-12-22: status running (started 2026-12-22T18:11:06)
-  last output: (empty)
-- run lesson-swap-2026-12-22: status done (started 2026-12-22T16:15:11+07:00)
-  last output: {"lesson": 3, "centre": true, "rel": 1e-09, "n": 744, "moves": 760, "fit": 1.0, "score": 0.95, "eig_above": 743}
-- run equal-count-check-2026-12-21: status done (started 2026-12-21T01:24:45.227308+07:00)
-  last output: 2026-12-21 03:49:46 done: fails
-- No queue manifests changed in the last 48 hours.
-
-Latest output lines:
-- b98-final-stack-ni87-s55.out: seed 55 lesson 8: fast 0.999 after rest 1.000 |w| p50 0.0104 p99 0.0913 max 0.3325
-- b98-final-stack-ni87-s53.out: END seed 53: right after mean 0.993 min 0.967 <0.90: 0; end mean 0.962 min 0.914 <0.90: 0; test2 drop mean +0.029 max +0.066 >0.15: 0; untaught mean 0.508
-- b98-final-stack-ni87-s54.out: END seed 54: right after mean 0.991 min 0.952 <0.90: 0; end mean 0.959 min 0.888 <0.90: 1; test2 drop mean +0.033 max +0.068 >0.15: 0; untaught mean 0.448
-- b98-final-stack-ni81-s54.out: END seed 54: right after mean 0.993 min 0.976 <0.90: 0; end mean 0.966 min 0.925 <0.90: 0; test2 drop mean +0.029 max +0.054 >0.15: 0; untaught mean 0.473
-- b98-final-stack-ni81-s52.out: END seed 52: right after mean 0.993 min 0.969 <0.90: 0; end mean 0.965 min 0.924 <0.90: 0; test2 drop mean +0.031 max +0.061 >0.15: 0; untaught mean 0.517
-- Free memory: 6.3 GB
-- Battery: 22%
-- Last research commit: f12c043 feat(reasoning): Phase A fix screen code, engineered memory and rules
-
-Verdicts and results: [current status](current-status.md).
+- 315a29c 2026-12-22 21:32 docs(reasoning): lesson swap result: the fly's Kenyon codes block learning
+- d64610f 2026-12-22 21:05 chore(heartbeat): status 2026-12-22 21:05
+- f12c043 2026-12-22 19:05 feat(reasoning): Phase A fix screen code, engineered memory and rules
+- 4a3c284 2026-12-22 19:04 chore(heartbeat): status 2026-12-22 19:04
+- fafbcd8 2026-12-22 18:06 chore(status): even-hour status 2026-12-22 18:04
