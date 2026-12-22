@@ -7,7 +7,7 @@ to heyclaude.md pushes an acknowledgement. The researcher asked for this in
 heyclaude.md (commit 2fdfd4e). Start it detached with pythonw, for example:
   Start-Process pythonw -ArgumentList 'heartbeat.py' -WorkingDirectory 'C:\\Users\\ethan\\Documents\\fly-chess-research\\python actions\\memory'
 Env: POLL (seconds, default 300), BEAT (seconds, default 7200),
-UNTIL (default 2026-12-10T00:00), DRY=1 (print the page, no commit or push).
+UNTIL (default 2027-02-01T00:00), DRY=1 (print the page, no commit or push).
 Flag --once runs one cycle with a forced heartbeat, then exits.
 """
 
@@ -38,14 +38,14 @@ PAGE_PATH = os.path.join(CLONE, PAGE)
 HEYCLAUDE_PATH = os.path.join(CLONE, "heyclaude.md")
 ACK_HEADING = "## Researcher instructions seen"
 LAST_HEADING = "## Last heartbeat"
-PROC_RE = re.compile(r"bound\d+\.py|stage[AB]\d+\.py")
+PROC_RE = re.compile(r"bound\d+\.py|stage[AB]\d+\.py|stage_b87_dense\.py|lesson_swap\.py|score_twin_pairs\.py|raw_learner\.py|runs[\\/][^\\/]+[\\/]run\.py")
 ES_CONTINUOUS = 0x80000000
 ES_SYSTEM_REQUIRED = 0x00000001  # no ES_DISPLAY_REQUIRED: the screen may turn off
 
 DRY = os.environ.get("DRY") == "1"
 POLL = int(os.environ.get("POLL", "300"))
 BEAT = int(os.environ.get("BEAT", "7200"))
-UNTIL = dt.datetime.fromisoformat(os.environ.get("UNTIL", "2026-12-10T00:00"))
+UNTIL = dt.datetime.fromisoformat(os.environ.get("UNTIL", "2027-02-01T00:00"))
 
 
 def now():
@@ -179,6 +179,31 @@ def manifest_lines(cutoff):
     return lines
 
 
+def run_lines(cutoff):
+    paths = [p for p in glob.glob(os.path.join(RESEARCH, "runs", "*", "manifest.json"))
+             if os.path.getmtime(p) >= cutoff]
+    paths = sorted(paths, key=os.path.getmtime, reverse=True)[:6]
+    lines = []
+    for path in paths:
+        folder = os.path.dirname(path)
+        name = os.path.basename(folder)
+        try:
+            with open(path, encoding="utf-8-sig") as f:
+                manifest = json.load(f)
+        except Exception as exc:
+            lines.append(f"- run {name}: manifest unreadable ({type(exc).__name__})")
+            continue
+        text = f"- run {name}: status {manifest.get('status', 'unknown')}"
+        start = manifest.get("start") or manifest.get("started")
+        if start:
+            text += f" (started {start})"
+        lines.append(text)
+        logs = glob.glob(os.path.join(folder, "*.out")) + glob.glob(os.path.join(folder, "run.log"))
+        if logs:
+            lines.append(f"  last output: {last_line(max(logs, key=os.path.getmtime))}")
+    return lines
+
+
 def last_line(path):
     with open(path, "rb") as f:
         f.seek(0, os.SEEK_END)
@@ -202,6 +227,8 @@ def build_block():
     stamp = now()
     lines = [f"{stamp:%Y-%m-%d %H:%M}, written by the heartbeat script.", ""]
     lines.append(f"- Experiment processes running: {count_processes()}")
+    runs = run_lines(time.time() - 48 * 3600)
+    lines += runs or ["- No run manifests changed in the last 48 hours."]
     manifests = manifest_lines(time.time() - 48 * 3600)
     lines += manifests or ["- No queue manifests changed in the last 48 hours."]
     lines += ["", "Latest output lines:"]

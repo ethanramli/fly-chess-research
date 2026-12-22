@@ -1,0 +1,82 @@
+# Why does the fly's dense memory fail to learn its taught boards?
+
+Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4. **Status 2026-12-22 16:10:** rules written before any check ran. Phase A step 1.
+
+## Result
+
+Not run yet.
+
+## Versions
+
+| Version | Date | Change |
+| --- | --- | --- |
+| 1 | 2026-12-22 | Rules written before any check ran. |
+
+## Why this check
+
+The [dense memory](../dense-memory/README.md) on the fly's wiring picks the safe capture on only 0.130 of its 400 taught boards at the end of teaching. The same memory on the two control wirings keeps 0.875 (eyes straight to the Kenyon cells) and 0.940 (shuffled wiring). The [Phase A stop report](../phase-a-stop/README.md) never said why.
+
+The failure starts inside each lesson, before any rest. A lesson shows the memory 20 boards, 200 times each, and gives feedback on the move it chose. At the end of that teaching, the fly's memory picks the safe capture on 0.31 of the lesson's boards on average; the control memories pick it on 0.96 (eyes straight) and 0.98 (shuffled wiring). Rest then keeps what teaching built, so the fly ends low.
+
+Three causes could explain this.
+
+1. **Too few safe captures chosen.** The fly's memory chose a safe capture in 0.068 of its teaching events, the controls in 0.33 and 0.35. A memory that rarely tries the right move gets little reward to learn from.
+2. **The update rule.** Each update pushes the chosen move's output, and moves whose Kenyon activity looks alike get pushed too. If the fly's moves look alike, every push on an unsafe move also pushes down the safe one, and this rule needs very many steps to separate them. A different learner could still separate them from the same events.
+3. **Kenyon codes too alike to separate.** If the fly's Kenyon cells barely tell one move on a board from another, no learner can separate them, whatever the events.
+
+## What runs
+
+All three checks reuse saved records from the dense-memory run (`runs/dense-memory-2026-12-20`, seed 37, learning rate 0.3, with rest). No new teaching run is needed. Each check replays saved inputs, so it takes minutes.
+
+The three memories are the fly (`arms/tune-eta0.3-single0`), eyes straight to the Kenyon cells (`arms/eyes-to-kenyon`) and the shuffled wiring (`arms/shuffled-wiring`). Each has its saved slow-store weights before every lesson and its teaching events: the board shown and the move chosen, in order.
+
+### Check 1: swap the lessons
+
+This answers cause 1. Each memory relearns each lesson's teaching from its own slow store at the start of that lesson, but makes the moves another memory chose. Feedback is the verified outcome of the move made. This is a 3 by 3 grid: three memories, each with the move choices of each of the three memories.
+
+- **Measure:** for each lesson, the share of its 20 boards where the memory's top move after teaching is safe (ties count as the share of tied moves that are safe, as in the original code). Average over the 20 lessons.
+- **Replay check:** a memory given its own choices must reproduce its recorded per-lesson scores to within 0.001. If any lesson misses, the check is invalid and the code is fixed first.
+- **Lesson 11:** it starts from the weights saved after the delay phase, as in the original run.
+
+### Check 2: how alike are the moves on one board?
+
+This measures cause 3 directly. For each of the 400 taught boards, take each move's centred Kenyon activity, the same numbers the memory reads.
+
+- **Shared share:** the squared length of the board's average move, divided by the average squared length of its moves. A value of 1 means every move on the board looks the same; 0 means the moves share nothing.
+- **Safe-against-others cosine:** on boards with a safe capture, the cosine between the safe move and each other legal move, averaged.
+- Report the median and the middle 50% over boards, for each wiring.
+
+### Check 3: the same events, a different learner
+
+This tells cause 2 from cause 3. For each lesson, fit a logistic reader on that lesson's teaching events: each distinct board and move tried, labelled safe or not safe by its verified outcome. The reader sees only moves that were chosen, as the memory did. It reads the same centred Kenyon activity, with an L2 penalty of 1e-3, 500 full-batch gradient steps from zero. Then score the lesson's 20 boards by the reader's top move.
+
+- Run it on each memory's own events, and on the fly's events read from each wiring's Kenyon cells.
+- Same measure as check 1.
+
+## Reading the results
+
+| Reading | Check 1 | Check 3 | Then |
+| --- | --- | --- | --- |
+| **Choices** | The fly's memory with either control's choices reaches 0.70 or more, and both control memories with the fly's choices fall to 0.50 or less. | | Step 2 changes how the memory explores, without giving it answers. |
+| **Rule** | The fly's memory stays at 0.50 or less with both control's choices, and both control memories keep 0.70 or more with the fly's choices. | The reader on the fly's Kenyon cells reaches 0.70 or more with the fly's events. | Step 2 changes the update or removes shared activity before it. |
+| **Codes** | As for Rule. | The reader on the fly's Kenyon cells stays at 0.50 or less. | Step 2 tries code changes; step 4 tries another visual route. |
+| **Mixed** | Anything else. | | Report each effect size. Step 2 tests both choice and memory changes. |
+
+Why these cutoffs: the fly scores 0.31 and the controls 0.96 to 0.98 in their own runs. A change to 0.70 or more closes most of that gap; a result of 0.50 or less leaves most of it open. These are chosen values, not measured ones. A result between them reads as Mixed.
+
+Check 2 does not decide the reading alone. It explains the mechanism. If Rule or Codes holds, I predict the fly's shared share is higher than both controls' by more than the gap between the two controls.
+
+**Inconclusive:** the replay check fails, or a memory's saved weights or events do not match its recorded run.
+
+## Science Review before the run
+
+Focused review of the design (Volume 3, chapter 4; Phase A step 1).
+
+1. **The swap holds the slow store fixed to each memory's own path.** In a full swapped run, rest would also change. This check isolates learning within a lesson, which is where the failure starts. If the reading is Choices or Mixed, a full swapped run with rest follows before step 2 acts on it.
+2. **The fly's choices may never try the safe move on a board.** Then check 3's reader can only learn that board from its other moves. That is fair: the memory faced the same limit. I report how many of each lesson's boards had the safe move tried at least once.
+3. **Check 3 is a ceiling for one learner, not for all.** A logistic reader that fails does not prove that every learner fails. If the Codes reading holds, step 3 measures linear and nonlinear readers on all boards.
+4. **The memories' saved events may show the boards in different orders.** The swap replays the borrowed events exactly, board and move, so a memory sees the boards in the same order as the memory whose choices it borrows. All three wirings use the same boards and moves; only their Kenyon activity differs.
+
+No objection changes the design. The checks reuse development data already spent, so they inform diagnosis only.
+
+[Phase A stop report](../phase-a-stop/README.md) · [Dense memory](../dense-memory/README.md) · [Reports](../README.md)

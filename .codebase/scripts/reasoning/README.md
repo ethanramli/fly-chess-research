@@ -23,6 +23,7 @@ Use these to record one run's chess choices and rebuild them with separate code.
 | [Wiring readout comparison](compare_wiring_readout.py) | Fit the stage readers on a real and a control wiring's traces, score the same test pairs and report control minus real by paired game bootstrap. |
 | [Control cache builder](build_control_cache.mjs) | Rebuild a board folder's Kenyon-cell cache under a Phase A control wiring (gaze view unless `--view v2`, graph seed 1 unless `--graph-seed`), in shards, then merge them. |
 | [Dense memory, version B87](stage_b87_dense.py) | The Stage B memory with `CODE=dense`: each move read as graded activity over all Kenyon cells. `CODE=sparse` reproduces `stageB86.py` exactly. Needs the laptop's data and the shared memory helpers. |
+| [Lesson swap](lesson_swap.py) | Relearn each lesson of a saved dense memory from its own slow store using another memory's recorded moves, measure how alike a board's moves look in Kenyon cells, and fit a simple reader on each lesson's tried moves. Serves the [lesson swap](../../../research/reports/lesson-swap/README.md). |
 
 Both read laptop-only files under `runs/`. The checker's [tests](../../tests/reasoning/test_replay_check.py) build small synthetic records and run anywhere.
 
