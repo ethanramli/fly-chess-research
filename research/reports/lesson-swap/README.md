@@ -63,6 +63,31 @@ Added 2026-12-22 16:50, before any check 4 number was seen. The dense memory cen
 
 **Reading:** the fly has a scaling fault if its median floor share is above 0.5 while both controls' are below 0.1. Then step 2 first repairs the scaling (a spread floor taken from the fit boards, or a fit on every board's activity without outcomes) and reruns the fly and both controls. Otherwise check 4 rules this cause out and the checks above decide.
 
+### Check 5: which part of the fly's code blocks learning?
+
+Added 2026-12-22 17:20, after checks 1 to 4 had run on the fly and the eyes-to-Kenyon wiring. Those results pointed at the fly's code, not its choices, but the moves on a fly board were less alike than on a control board, not more. A raw look then showed that the fly's 2,017 floor cells barely change at all: they hold none of the raw variation between moves on a board, yet 38% of it after scaling. Scaling turns their rounding noise into a third of each move's code. A second suspect is the fixed wiring from Kenyon cells to output cells: if the fly's useful activity sits on cells wired to few output cells, each lesson moves the score very little.
+
+Every arm replays the fly's recorded moves and outcomes, lesson by lesson, from an empty store, with the same update rule. Only the code or the wiring mask changes:
+
+| Arm | Code | Mask |
+| --- | --- | --- |
+| Scaled, as in B87 | centred and divided by spread | real Kenyon-to-output wiring |
+| No floor cells | as B87, floor cells set to zero | real wiring |
+| Centred only | centred, not divided by spread | real wiring |
+| Scaled, full mask | as B87 | every Kenyon cell reaches every output cell |
+
+Each arm also runs on both control wirings' Kenyon cells with the same moves. The measure is check 1's, from an empty store. I also report, per move, how much one unit of update raises that move's own score.
+
+Check 3's reader took 500 small steps, so a low score could mean the reader stopped early. Check 5 adds a reader that is solved exactly: least squares on each lesson's tried moves, with a small penalty. It also reports how the code spreads across directions: the share held by the largest direction and by the top ten.
+
+- **Noise:** "No floor cells" or "Centred only" lifts the fly to 0.70 or more, and lifts it by at least 0.20 over "Scaled, as in B87". Step 2 repairs the scaling first.
+- **Wiring:** only "Scaled, full mask" does that. The fly's code puts its activity where the real wiring reads little. Step 2 keeps the real wiring and tries a code change that moves activity onto read cells, or step 4 a new readout.
+- **Slow learning:** no arm lifts the fly to 0.70, but the exact reader on the fly's scaled code scores 0.70 or more. The lesson is in the code, and the memory's update cannot reach it in 200 passes. Step 2 tries codes that spread activity more evenly, including removing activity shared by all boards.
+- **Neither:** no arm lifts the fly to 0.70 and the exact reader stays below 0.70. The code carries too little learnable difference between moves; step 3 measures the ceiling and step 4 tries a new visual route.
+- **Both:** report both and repair the scaling first, because it needs no change to the wiring.
+
+"Scaled, full mask" is a diagnosis arm only. It breaks the real wiring, so no later version uses it.
+
 ## Reading the results
 
 | Reading | Check 1 | Check 3 | Then |
