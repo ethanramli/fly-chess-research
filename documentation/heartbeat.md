@@ -33,37 +33,23 @@ Note last edited: 2026-12-16 20:10.
 
 ## Automatic status
 
-2026-12-22 16:00, written by the even-hour script.
+2026-12-22 18:04, written by the even-hour script.
 
-- Experiment processes running: unknown
+- Experiment processes running: 8 (code_screen.py, code_screen.py, fetch_restart_game_pgns.py, fetch_restart_game_pgns.py, solve.py, solve.py, code_screen.py, code_screen.py)
 
 Latest output lines:
-- none in the last 24 hours
-- Free memory: 5.2 GB
+- lesson-swap-2026-12-22/eyes-to-kenyon-screen.out: arm scaled/real lesson 17 score 0.3500
+- lesson-swap-2026-12-22/fly-screen.out: fly done selfcheck 0.00e+00
+- lesson-swap-2026-12-22/shuffled-wiring.out: replay_max_abs_diff 0.000000 replay_ok True
+- lesson-swap-2026-12-22/shuffled-wiring-scaling.out: shuffled-wiring n_floor 10 floor_share median 0.0009 max_abs_z median 6.269 sat_mean 0.0070
+- lesson-swap-2026-12-22/eyes-to-kenyon-scaling.out: eyes-to-kenyon n_floor 2 floor_share median 0.0000 max_abs_z median 5.097 sat_mean 0.0101
+- lesson-swap-2026-12-22/fly-scaling.out: fly n_floor 2017 floor_share median 0.3443 max_abs_z median 2.991 sat_mean 0.0851
+- Free memory: 4.5 GB
 - Battery: 59%
 
 Recent research commits:
-- b21b42a 2026-12-21 03:50 docs(reasoning): equal-count check fails on fresh games; stop report closed
-- a83041c 2026-12-21 02:34 chore(heartbeat): status 2026-12-21 02:34
-- 70aa4c5 2026-12-21 02:00 chore(status): even-hour status 2026-12-21 02:00
-- abd2457 2026-12-21 01:41 docs(reasoning): stop report names the Kenyon-response fix as tried
-- ef4d5c0 2026-12-21 01:28 docs(reasoning): rules for the equal-count check on fresh development games
-
-## Last heartbeat
-
-2026-12-22 17:03, written by the heartbeat script.
-
-- Experiment processes running: 0
-- No queue manifests changed in the last 48 hours.
-
-Latest output lines:
-- b98-final-stack-ni87-s55.out: seed 55 lesson 8: fast 0.999 after rest 1.000 |w| p50 0.0104 p99 0.0913 max 0.3325
-- b98-final-stack-ni87-s53.out: END seed 53: right after mean 0.993 min 0.967 <0.90: 0; end mean 0.962 min 0.914 <0.90: 0; test2 drop mean +0.029 max +0.066 >0.15: 0; untaught mean 0.508
-- b98-final-stack-ni87-s54.out: END seed 54: right after mean 0.991 min 0.952 <0.90: 0; end mean 0.959 min 0.888 <0.90: 1; test2 drop mean +0.033 max +0.068 >0.15: 0; untaught mean 0.448
-- b98-final-stack-ni81-s54.out: END seed 54: right after mean 0.993 min 0.976 <0.90: 0; end mean 0.966 min 0.925 <0.90: 0; test2 drop mean +0.029 max +0.054 >0.15: 0; untaught mean 0.473
-- b98-final-stack-ni81-s52.out: END seed 52: right after mean 0.993 min 0.969 <0.90: 0; end mean 0.965 min 0.924 <0.90: 0; test2 drop mean +0.031 max +0.061 >0.15: 0; untaught mean 0.517
-- Free memory: 2.6 GB
-- Battery: 59%
-- Last research commit: 5263804 docs(reasoning): lesson swap adds a scaling check, written before its numbers
-
-Verdicts and results: [current status](current-status.md).
+- b0cc0b6 2026-12-22 17:30 docs(reasoning): lesson swap check 5 rules: code, wiring mask and exact reader
+- 7d6b9e2 2026-12-22 17:03 chore(heartbeat): status 2026-12-22 17:03
+- 5263804 2026-12-22 16:57 docs(reasoning): lesson swap adds a scaling check, written before its numbers
+- 1aa36a1 2026-12-22 16:18 docs(reasoning): lesson-swap rules for Phase A step 1; heartbeat reports current runs
+- c636f25 2026-12-22 16:02 chore(status): even-hour status 2026-12-22 16:00
