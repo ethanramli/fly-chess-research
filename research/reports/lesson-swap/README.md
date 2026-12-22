@@ -53,6 +53,16 @@ This tells cause 2 from cause 3. For each lesson, fit a logistic reader on that 
 - Run it on each memory's own events, and on the fly's events read from each wiring's Kenyon cells.
 - Same measure as check 1.
 
+### Check 4: does the scaling blow up some cells?
+
+Added 2026-12-22 16:50, before any check 4 number was seen. The dense memory centres each Kenyon cell on its mean over the tune and delay boards and divides by its spread there, plus 1e-9. The taught boards are not in that fit. A cell that never changes on the fit boards but fires on a taught board is divided by about 1e-9, so its value can be millions of times larger than any other cell's. One such cell then sets the move's whole code, and the memory's update rule, which divides by the code's squared length, barely moves the other cells.
+
+- **Floor cells:** cells whose spread on the fit boards is below 1e-6.
+- **Floor share:** for each taught move, the part of its squared code length that comes from floor cells. Report the median over moves, for each wiring.
+- **Saturation:** at the start of each lesson, the share of output-cell values with absolute value above 0.99 on that lesson's boards.
+
+**Reading:** the fly has a scaling fault if its median floor share is above 0.5 while both controls' are below 0.1. Then step 2 first repairs the scaling (a spread floor taken from the fit boards, or a fit on every board's activity without outcomes) and reruns the fly and both controls. Otherwise check 4 rules this cause out and the checks above decide.
+
 ## Reading the results
 
 | Reading | Check 1 | Check 3 | Then |
