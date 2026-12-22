@@ -81,11 +81,11 @@ def fit_stats(X, boards, fit):
     return mu, np.sqrt(ss / n) + 1e-9
 
 
-def cells(X, mv, mu, sd):
+def cells(X, mv, mu, sd, k=K):
     D = (centred(X, [i for i, _ in mv]) - mu) / sd
     C = np.zeros(D.shape, np.uint8)
-    np.put_along_axis(C, np.argsort(-D, 1)[:, :K], 1, 1)
-    return np.nonzero(C)[1].reshape(len(mv), K)
+    np.put_along_axis(C, np.argsort(-D, 1)[:, :k], 1, 1)
+    return np.nonzero(C)[1].reshape(len(mv), k)
 
 
 def move_scores(W, v, idx):
@@ -102,8 +102,16 @@ def dense_stats(X, boards, fit):
     return mu, np.sqrt(np.maximum(s2 / n - mu * mu, 0)) + 1e-9
 
 
-def dense_scores(W, v, X, mv, mu, sd):
-    Z = ((np.asarray(X[[i for i, _ in mv]], np.float64) - mu) / sd).astype(np.float32)
+def dense_scores(W, v, X, mv, mu, sd, proj=None, tw=None, c01=None, spw=0.0):
+    # proj: PROJ directions removed; tw: whitening matrix; c01: 0/1 sparse code appended as spw * c01 (CODE=both).
+    Z = (np.asarray(X[[i for i, _ in mv]], np.float64) - mu) / sd
+    if proj is not None:
+        Z = Z - (Z @ proj) @ proj.T
+    if tw is not None:
+        Z = Z @ tw
+    if c01 is not None:
+        Z = np.hstack([Z, spw * c01])
+    Z = Z.astype(np.float32)
     return np.tanh(Z @ W) @ v
 
 
@@ -134,14 +142,34 @@ def score(a):
 
     Xt, bt, _ = load(a.train_data)
     fam = families(bt, a.test_n)
-    dense = 'code' in npz.files and str(npz['code']) == 'dense'
+    code = str(npz['code']) if 'code' in npz.files else 'sparse'
+    dense = code in ('dense', 'both')
     flat, mv_board, mv_idx = list(npz['boards']), npz['mv_board'], npz['mv_idx']
     if dense:
         # Code check: the saved scaling must equal the scaling rebuilt from the training boards.
         mu, sd = dense_stats(Xt, bt, [b for b in bt if fam[b] != 'test'])
         same = np.array_equal(mu, npz['mu']) and np.array_equal(sd, npz['sd'])
-        code_check = {'code': 'dense', 'scaling_equal': bool(same), 'pass': bool(same)}
-        scores_of = lambda X, mv: dense_scores(W, v, X, mv, mu, sd)
+        code_check = {'code': code, 'scaling_equal': bool(same), 'pass': bool(same)}
+        # 2026-12-22: transforms saved by stage_b88_fixes.py (absent in older files, which score as before).
+        proj = npz['proj'].astype(np.float64) if 'proj' in npz.files and npz['proj'].size else None
+        tw = npz['whiten'].astype(np.float64) if 'whiten' in npz.files and npz['whiten'].size else None
+        both = code == 'both'
+        spw = float(npz['spw']) if both else 0.0
+        kk = int(npz['K']) if 'K' in npz.files else K
+        steps = ['proj'] if proj is not None else []
+        steps += ['whiten'] if tw is not None else []
+        steps += ['sparse_append'] if both else []
+        code_check['transform'] = '+'.join(steps) or 'none'
+        if both:
+            mu_s, sd_s = fit_stats(Xt, bt, [b for b in bt if fam[b] != 'test'])
+
+            def sparse_01(X, mv):
+                C01 = np.zeros((len(mv), KC_N))
+                np.put_along_axis(C01, cells(X, mv, mu_s, sd_s, kk), 1., 1)
+                return C01
+            scores_of = lambda X, mv: dense_scores(W, v, X, mv, mu, sd, proj, tw, sparse_01(X, mv), spw)
+        else:
+            scores_of = lambda X, mv: dense_scores(W, v, X, mv, mu, sd, proj, tw)
     else:
         mu, sd = fit_stats(Xt, bt, [b for b in bt if fam[b] != 'test'])
         # Code check: rebuild the saved codes of every taught board.
