@@ -1,16 +1,27 @@
 # Why does the fly's dense memory fail to learn its taught boards?
 
-Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4. **Status 2026-12-22 16:10:** rules written before any check ran. Phase A step 1.
+Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4. **Status 2026-12-22 19:50:** all five checks ran. Phase A step 1 is answered; step 2 is running.
 
 ## Result
 
-Not run yet.
+The reading is **Codes**. The fly's memory fails because the fly's Kenyon cells respond almost the same way to every move on a board. Its choices and its update rule are not the cause.
+
+- **Choices are ruled out (check 1).** The fly's memory still learns only 0.38 to 0.40 of its lessons when it is given either control memory's choices, against 0.315 with its own. Both control memories still learn 0.88 to 0.89 with the fly's choices.
+- **A simple reader fails too (check 3).** A reader trained on the fly's Kenyon cells picks the safe move on 0.13 to 0.15 of the lesson boards. The same reader on the control cells gets 0.76 to 0.91, from the same moves and outcomes.
+- **The moves on one board look alike (check 5).** On a fly board, one direction of Kenyon activity holds 0.73 of the differences between moves, and the code has about 1.8 effective directions. On the control wirings one direction holds 0.07 to 0.11, with 32 to 46 effective directions. A reader solved exactly on the fly's cells reaches 0.32, against 0.90 and 0.94 on the controls.
+- **Scaling and the output wiring are ruled out (checks 4 and 5).** Removing the fly's 2,017 near-constant cells moves the replay from 0.245 to 0.258. Letting every Kenyon cell reach every output cell gives 0.215. Neither reaches the 0.70 cutoff.
+- **Check 2's prediction failed.** The fly's moves share less activity across a board (0.024) than the controls' (0.036 and 0.045). Shared activity across all moves is not what blocks learning. The problem is that the differences between moves lie along very few directions.
+
+By the written rules, check 5 reads **Neither**: no arm and no exact reader reaches 0.70. A later probe, not part of the rules, weakened the exact reader's penalty on lessons 1 to 4. With a penalty 1,000 times smaller it picks the safe move on 0.70 to 0.95 of those lessons' boards, and 0.95 to 1.0 when each board's average is removed first. The differences may therefore exist in very weak directions that the memory's update reaches too slowly. That probe kept the near-constant cells, so it may be fitting their rounding noise. It is exploratory, and the [Phase A fixes](../phase-a-fixes/README.md) test it directly: evening out all directions (whitening) and removing the strongest shared directions.
+
+Science Review of this result is below the design review.
 
 ## Versions
 
 | Version | Date | Change |
 | --- | --- | --- |
 | 1 | 2026-12-22 | Rules written before any check ran. |
+| 2 | 2026-12-22 | Checks 4 and 5 added before their runs; result of all five checks and an exploratory reader probe. |
 
 ## Why this check
 
@@ -29,6 +40,8 @@ Three causes could explain this.
 All three checks reuse saved records from the dense-memory run (`runs/dense-memory-2026-12-20`, seed 37, learning rate 0.3, with rest). No new teaching run is needed. Each check replays saved inputs, so it takes minutes.
 
 The three memories are the fly (`arms/tune-eta0.3-single0`), eyes straight to the Kenyon cells (`arms/eyes-to-kenyon`) and the shuffled wiring (`arms/shuffled-wiring`). Each has its saved slow-store weights before every lesson and its teaching events: the board shown and the move chosen, in order.
+
+Code: checks 1 to 3 [`lesson_swap.py`](../../../.codebase/scripts/reasoning/lesson_swap.py), check 4 [`lesson_swap_scaling_check.py`](../../../.codebase/scripts/reasoning/lesson_swap_scaling_check.py) and [`lesson_swap_raw_look.py`](../../../.codebase/scripts/reasoning/lesson_swap_raw_look.py), check 5 [`lesson_swap_code_screen.py`](../../../.codebase/scripts/reasoning/lesson_swap_code_screen.py), and the exploratory probe [`lesson_swap_reader_probe.py`](../../../.codebase/scripts/reasoning/lesson_swap_reader_probe.py). Outputs stay on the laptop in `runs/lesson-swap-2026-12-22`.
 
 ### Check 1: swap the lessons
 
@@ -113,5 +126,17 @@ Focused review of the design (Volume 3, chapter 4; Phase A step 1).
 4. **The memories' saved events may show the boards in different orders.** The swap replays the borrowed events exactly, board and move, so a memory sees the boards in the same order as the memory whose choices it borrows. All three wirings use the same boards and moves; only their Kenyon activity differs.
 
 No objection changes the design. The checks reuse development data already spent, so they inform diagnosis only.
+
+
+## Science Review of the result
+
+Focused review (Volume 3, chapter 4; Phase A step 1). It looked for the strongest reason the Codes reading could be wrong.
+
+1. **Could the fly simply have harder lessons?** No. All three wirings use the same 400 boards, the same moves and the same outcomes. Only the Kenyon activity differs.
+2. **Could the reader just be too weak?** Check 5's exact reader removes the early-stopping worry, and it still gives 0.32. The weak-penalty probe does reach 0.70 or more. With roughly 700 moves and 5,177 cells, a nearly unpenalised reader can fit almost any labels, so a high taught score from it does not show learnable structure. What decides this is whether a fix that uses those weak directions also helps on unseen twins. Step 2 measures that.
+3. **Is the low spread caused by the eyes?** No. The eye stage is identical in all three wirings, so the difference comes from the wiring between the eyes and the Kenyon cells.
+4. **Single seed.** These checks use memory seed 37 only. The reading changes the next step, not a claim, so one seed is enough here. The LIMIT rule needs three seeds before any final verdict.
+
+No objection overturns the Codes reading. Objection 2 limits what the probe shows: it is a lead for step 2, not evidence.
 
 [Phase A stop report](../phase-a-stop/README.md) · [Dense memory](../dense-memory/README.md) · [Reports](../README.md)

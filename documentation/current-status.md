@@ -1,18 +1,16 @@
 # Current status
 
-**2026-12-22 16:15. Volume 3, chapters 4 and 5.** Phase A restarts under the researcher's new goal: find why the fly's dense memory forgets its taught boards. The [lesson swap](../research/reports/lesson-swap/README.md) gives each memory another memory's moves, to tell bad move choices from a bad update rule or Kenyon codes that look too alike. Running now.
+**2026-12-22 19:55. Volume 3, chapters 4 and 5.** The [lesson swap](../research/reports/lesson-swap/README.md) found why the fly's dense memory cannot learn its taught boards. On each board the fly's Kenyon cells answer every move in almost the same way: one direction holds 0.73 of the differences between moves, against 0.07 to 0.11 on control wirings. Its choices, scaling and output wiring are ruled out. The [Phase A fixes](../research/reports/phase-a-fixes/README.md) now test code changes, more or fewer lessons and a disclosed engineered memory on the fly and both controls.
 
 **2026-12-21 03:55. Volume 3, chapters 4 and 5.** Phase A stopped. On Eyes v2, the fly scored 0.513 against 0.574 for the shuffled wiring ([Eyes v2 arms](../research/reports/eyes-v2-arms/README.md)). That leaves no view, memory version, threshold, seed or learner where the fly's wiring beats control wirings ([Phase A stop report](../research/reports/phase-a-stop/README.md)). The locked pairs stay unbuilt. The one open lead, equal-count pairs, was retested on 180 fresh pairs ([equal-count check](../research/reports/equal-count-check/README.md)) and gave **Fails**. The fly beat every control wiring (0.687 against 0.446 to 0.509), but its lead over its own untaught memory has a lower limit of −0.006.
 
-**2026-12-20 15:07. Volume 3, chapters 4 and 5.** The [dense memory](../research/reports/dense-memory/README.md) learned and transferred (0.688 against 0.485 without feedback) but did no better than Phase A's control wirings (0.688 and 0.699).
-
 ## Last result
 
-Phase A stop report: on development pairs from unseen games, nothing tried gave the fly's real wiring an edge over a random wiring of the same size. The memory still learns its taught boards.
+Lesson swap: the fly's codes, not its choices or update rule, stop it learning its taught boards.
 
 ## Next step
 
-Phase A is stopped on this memory family. Any new memory design is a new version and must beat the same control wirings and the no-feedback arm on all pairs. The locked sets stay sealed.
+Finish the Phase A fix screen. A fix that teaches the fly at least 0.70 of its taught boards and leads both controls by 0.05 on twins goes on to three seeds on fresh development pairs. The locked sets stay sealed.
 
 ## Open decisions
 
