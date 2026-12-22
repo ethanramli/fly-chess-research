@@ -56,19 +56,17 @@ Recent research commits:
 
 ## Last heartbeat
 
-2026-12-22 19:04, written by the heartbeat script.
+2026-12-22 21:05, written by the heartbeat script.
 
-- Experiment processes running: 4
+- Experiment processes running: 2
 - run phase-a-fixes-2026-12-22: status running (started 2026-12-22 18:38:23)
-  last output: 2026-12-22 19:03:58 score-eyes-to-kenyon-base start pid 9668
+  last output: seed 37 lesson 4: fast 0.950 after rest 0.950 |w| p50 0.0057 p99 0.0239 max 0.0437
 - run fresh-dev-a-2026-12-22: status running (started 2026-12-22T18:11:06)
   last output: (empty)
 - run lesson-swap-2026-12-22: status done (started 2026-12-22T16:15:11+07:00)
   last output: {"lesson": 3, "centre": true, "rel": 1e-09, "n": 744, "moves": 760, "fit": 1.0, "score": 0.95, "eig_above": 743}
 - run equal-count-check-2026-12-21: status done (started 2026-12-21T01:24:45.227308+07:00)
   last output: 2026-12-21 03:49:46 done: fails
-- run eyes-v2-arms-2026-12-20: status running (started 2026-12-20 15:05:55)
-  last output: 2026-12-21 01:08:11 done: not ahead
 - No queue manifests changed in the last 48 hours.
 
 Latest output lines:
@@ -77,8 +75,8 @@ Latest output lines:
 - b98-final-stack-ni87-s54.out: END seed 54: right after mean 0.991 min 0.952 <0.90: 0; end mean 0.959 min 0.888 <0.90: 1; test2 drop mean +0.033 max +0.068 >0.15: 0; untaught mean 0.448
 - b98-final-stack-ni81-s54.out: END seed 54: right after mean 0.993 min 0.976 <0.90: 0; end mean 0.966 min 0.925 <0.90: 0; test2 drop mean +0.029 max +0.054 >0.15: 0; untaught mean 0.473
 - b98-final-stack-ni81-s52.out: END seed 52: right after mean 0.993 min 0.969 <0.90: 0; end mean 0.965 min 0.924 <0.90: 0; test2 drop mean +0.031 max +0.061 >0.15: 0; untaught mean 0.517
-- Free memory: 2.1 GB
-- Battery: 59%
-- Last research commit: b0cc0b6 docs(reasoning): lesson swap check 5 rules: code, wiring mask and exact reader
+- Free memory: 6.3 GB
+- Battery: 22%
+- Last research commit: f12c043 feat(reasoning): Phase A fix screen code, engineered memory and rules
 
 Verdicts and results: [current status](current-status.md).
