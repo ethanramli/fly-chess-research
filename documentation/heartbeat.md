@@ -55,7 +55,7 @@ Recent research commits:
 
 ## Last heartbeat
 
-2026-12-23 09:15, written by the heartbeat script.
+2026-12-23 11:21, written by the heartbeat script.
 
 - Experiment processes running: 2
 - run phase-a-fixes-2026-12-22: status running (started 2026-12-22 18:38:23)
@@ -72,7 +72,7 @@ Latest output lines:
 - b98-final-stack-ni87-s54.out: END seed 54: right after mean 0.991 min 0.952 <0.90: 0; end mean 0.959 min 0.888 <0.90: 1; test2 drop mean +0.033 max +0.068 >0.15: 0; untaught mean 0.448
 - b98-final-stack-ni81-s54.out: END seed 54: right after mean 0.993 min 0.976 <0.90: 0; end mean 0.966 min 0.925 <0.90: 0; test2 drop mean +0.029 max +0.054 >0.15: 0; untaught mean 0.473
 - b98-final-stack-ni81-s52.out: END seed 52: right after mean 0.993 min 0.969 <0.90: 0; end mean 0.965 min 0.924 <0.90: 0; test2 drop mean +0.031 max +0.061 >0.15: 0; untaught mean 0.517
-- Free memory: 4.0 GB
+- Free memory: 6.1 GB
 - Battery: 59%
 - Last research commit: 315a29c docs(reasoning): lesson swap result: the fly's Kenyon codes block learning
 
