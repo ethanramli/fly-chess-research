@@ -49,6 +49,7 @@ for (const pgn of all) {
     if (!open(kind)) continue;
     kinds[kind] = (kinds[kind] ?? 0) + 1; n += 1; seen.add(fen);
     pair.delta.forEach((d, k) => { tally[k] += d; });
+    console.error(JSON.stringify({ pairs: pairs.length + 1, games, movesTried, kinds, tally: tally.map(x => +x.toFixed(1)), seconds: Math.round((performance.now() - started) / 1000) }));
     pairs.push({ gameId: id, bucket: a.bucket, ply: entries[i].ply, history: entries.slice(0, i).map(e => e.uci), set: a.set, ...pair });
   }
 }

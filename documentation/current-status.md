@@ -1,10 +1,10 @@
 # Current status
 
-**2026-12-24 11:45. Volume 3, chapters 4 and 5.** Phase A has no passing memory yet. None of the 25 memory changes let the fly learn its taught boards ([Phase A fixes](../research/reports/phase-a-fixes/README.md)). The disclosed engineered memory keeps about 0.70 of the fly's lessons, but it is behind both control wirings on new boards. One of its three seeds missed 0.70, so two more seeds are queued. Every memory change ran on the landing view only, so version 3 repeats them all on the Eyes v2 input. Its rules are written and it is queued.
+**2026-12-24 13:08. Volume 3, chapters 4 and 5.** Phase A has no passing memory yet. None of the 25 memory changes let the fly learn its taught boards ([Phase A fixes](../research/reports/phase-a-fixes/README.md)). The disclosed engineered memory keeps about 0.70 of the fly's lessons, but it is behind both control wirings on new boards. One of its three seeds missed 0.70, so two more seeds are queued. Every memory change ran on the landing view only, so version 3 repeats them all on the Eyes v2 input. Its rules are written and it is queued.
 
 The rules for [Phases B, C1 and C2](../research/reports/phases-b-to-c2/README.md) are written. Those phases run on development games only and are exploratory, because Phase A has not passed. Their test pairs are being built now.
 
-**2026-12-22 19:55.** The [lesson swap](../research/reports/lesson-swap/README.md) found why the fly's dense memory cannot learn its taught boards. The fly's Kenyon cells answer every move on a board in almost the same way. Its choices, scaling and output wiring are ruled out.
+**2026-12-22 19:55.** The [lesson swap](../research/reports/lesson-swap/README.md) found why the fly's dense memory cannot learn its taught boards. The fly's Kenyon cells answer every move on a board in almost the same way. Its choices, scaling and output wiring are ruled out. The [code collapse](../research/reports/code-collapse/README.md) check shows why: only 110 of its 8,046 visual projection cells connect to the Kenyon cells.
 
 ## Last result
 

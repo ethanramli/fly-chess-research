@@ -14,6 +14,8 @@ The reading is **Codes**. The fly's memory fails because the fly's Kenyon cells 
 
 By the written rules, check 5 reads **Neither**: no arm and no exact reader reaches 0.70. A later probe, not part of the rules, weakened the exact reader's penalty on lessons 1 to 4. With a penalty 1,000 times smaller it picks the safe move on 0.70 to 0.95 of those lessons' boards, and 0.95 to 1.0 when each board's average is removed first. The differences may therefore exist in very weak directions that the memory's update reaches too slowly. That probe kept the near-constant cells, so it may be fitting their rounding noise. It is exploratory, and the [Phase A fixes](../phase-a-fixes/README.md) test it directly: evening out all directions (whitening) and removing the strongest shared directions.
 
+The [code collapse](../code-collapse/README.md) report finds where on the way from the eye those directions are lost.
+
 Science Review of this result is below the design review.
 
 ## Versions
