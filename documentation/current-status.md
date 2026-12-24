@@ -1,14 +1,10 @@
 # Current status
 
-**2026-12-24 11:30. Volume 3, chapters 4 and 5.** Phase A has no passing memory yet. None of the 25 memory changes let the fly learn its taught boards ([Phase A fixes](../research/reports/phase-a-fixes/README.md)). The disclosed engineered memory keeps about 0.70 of the fly's lessons, but it is behind both control wirings on new boards. One of its three seeds missed 0.70, so two more seeds are queued.
+**2026-12-24 11:45. Volume 3, chapters 4 and 5.** Phase A has no passing memory yet. None of the 25 memory changes let the fly learn its taught boards ([Phase A fixes](../research/reports/phase-a-fixes/README.md)). The disclosed engineered memory keeps about 0.70 of the fly's lessons, but it is behind both control wirings on new boards. One of its three seeds missed 0.70, so two more seeds are queued. Every memory change ran on the landing view only, so version 3 repeats them all on the Eyes v2 input. Its rules are written and it is queued.
 
 The rules for [Phases B, C1 and C2](../research/reports/phases-b-to-c2/README.md) are written. Those phases run on development games only and are exploratory, because Phase A has not passed. Their test pairs are being built now.
 
-**2026-12-24 10:20.** The [checker audit](../research/reports/checker-audit/README.md) passed: the chess teacher made no error on 14,374 moves. It also found 105 of the 428 Phase A screening twins hold a board with more pieces than a game allows, so twin scores now get a recount without them.
-
 **2026-12-22 19:55.** The [lesson swap](../research/reports/lesson-swap/README.md) found why the fly's dense memory cannot learn its taught boards. The fly's Kenyon cells answer every move on a board in almost the same way. Its choices, scaling and output wiring are ruled out.
-
-**2026-12-21 03:55.** Phase A had stopped, because no tried version let the fly's wiring beat the control wirings ([Phase A stop report](../research/reports/phase-a-stop/README.md)). The current goal reopened it.
 
 ## Last result
 

@@ -64,6 +64,7 @@ Version 1 finished 10 runs on seed 37 before it moved to a faster program. Remov
 | --- | --- | --- |
 | 1 | 2026-12-22 | Rules written before any run. |
 | 2 | 2026-12-24 | Rules written after 10 version 1 runs and before any version 2 run. Adds board centring and learning-rate arms, three memory seeds for every arm, and a noise check. Uses the fast engine for every arm. |
+| 3 | 2026-12-24 | Rules written before any version 3 run. Repeats every version 2 fix on the Eyes v2 input, with five memory seeds for every arm. |
 
 ## Why this test
 
@@ -131,6 +132,28 @@ The 0.70 cutoff matches the 44/60 bar Phase A uses for new boards (0.73). The 0.
 **Ties in the engineered memory (added 2026-12-24, after seeing its first score).** When all 5 nearest kept moves share one outcome, both twins score the same and only rounding separates them. On the fly with seed 37 this happened on 293 of 428 pairs. Any pair whose two scores differ by less than 1e-9 therefore counts as a tie, and ties count wrong as before. The same cutoff applies to every wiring.
 
 With 26 fixes, one can pass by luck, and these twins have been used before. A Keep here only earns a test on fresh pairs.
+
+## Version 3 rules
+
+**Why a new version.** Versions 1 and 2 used only the landing view. The [protocol](../../../documentation/design/research-goals/transfer-and-combination-protocol-2026-11-03.md) names Eyes v2 as the input, and the one [open lead](../phase-a-stop/README.md#one-open-lead) in the stop report was on Eyes v2. No memory fix has run on that input, so a failure on the landing view alone could be a failure of the view.
+
+**What runs.** Every version 2 fix, baseline and engineered memory, with the same code, settings and boards. Only the input changes, to the saved Eyes v2 activity of the same three wirings. The shuffled wiring uses graph seed 1, as in version 2. The boards, moves and twin pairs match version 2 row for row. All arms use memory seeds 37 to 41 from the start, so no fix gets extra seeds because of its score.
+
+**Outcomes.** These apply to all five seeds.
+
+| Outcome | Rule | Next step |
+| --- | --- | --- |
+| Keep | Fly taught score at least 0.70 on every seed; twin lead over each control at least 0.05 on average and above 0 on every seed; passes the version 2 noise check. | Test the fix with rest on fresh development pairs, against every Phase A arm. |
+| Learns but no lead | Fly taught score at least 0.70 on every seed, with a smaller lead. | Record it. The input repairs learning but gives the fly's wiring no lead. |
+| Drop | Mean fly taught score below 0.50, or it fails the noise check. | Stop pursuing the fix. |
+| Misses 0.70 | Anything else. | Record it. No more seeds. |
+| Inconclusive | An arm fails to run, or its scorer check fails. | Fix the fault and rerun that arm. |
+
+**What the version decides.** If no fix reaches Keep on either view, the view is ruled out as the reason the memory fixes failed. If one does, the landing view was at fault, and Phase A continues on Eyes v2.
+
+**Also reported, with no effect on the outcome:** twin scores without the impossible boards, and twin scores on pairs whose two boards hold equal numbers of opponent pieces. The second is where the open lead was.
+
+**Known before the run.** On Eyes v2 the unchanged dense memory scored 0.513 on the twins, behind both controls. With 26 fixes on two views, one can pass by luck, so a Keep only earns a test on fresh pairs.
 
 ## Science Review before the run
 
