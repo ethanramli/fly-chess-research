@@ -36,6 +36,19 @@ Test and development pairs come from different games, and one game gives one pai
 
 **Difference from the protocol.** The protocol names Eyes v2 as the input. These phases use the landing view, because every Phase A result with the dense memory used it.
 
+## Phase B pairs: two faults fixed
+
+Both faults were found and fixed on 2026-12-24, before the Phase B pairs were built and before any training.
+
+| Fault | Fix |
+| --- | --- |
+| Some moves were safe only because they gave check: the opponent had to answer the check and could not capture. No practice set teaches that. In a sample from 118 development games, 53 of 111 ordinary pairs were like this. | A safe twin that is attacked and gives check is refused. The practice captures for idea 1 follow the same rule. |
+| King-only pairs could not be built. The finder required the two twins to have different attackers, but a king-only pair changes only whether the moved piece is protected. | The finder also accepts an edit that changes only that protection. |
+
+The five finished C1 and C2 test sets hold no twin whose move gives check, so they stay as built. Four of the 428 Phase A screening twins have the first fault.
+
+**A limit that remains.** The protocol's ordinary pairs have two or more capturers on the unsafe board. One edit adds at most one attacker, so the safe board always keeps one, and it can only be the enemy king, which may not take a protected piece. In practice, every safe quiet move lands on a square nobody attacks. Ordinary pairs therefore also test protection from the king, and so do king-only pairs. The report gives the score of each kind separately. A low ordinary score alone does not show that idea 1 failed to transfer.
+
 ## Verdict rules
 
 | Verdict | Condition |
@@ -70,7 +83,7 @@ For a phase that does not meet its cutoffs, these checks run next. Each separate
 ## Files
 
 - Trainer: [phase_trainer.py](../../../.codebase/scripts/reasoning/phase_trainer.py) and [its tests](../../../.codebase/tests/reasoning/test_phase_trainer.py)
-- Pair finder: [find-phase-pairs.mjs](../../../.codebase/scripts/data/find-phase-pairs.mjs), checked in the [teacher audit](../checker-audit/README.md)
+- Pair finder: [find-phase-pairs.mjs](../../../.codebase/scripts/data/find-phase-pairs.mjs), checked in the [teacher audit](../checker-audit/README.md) before the two fixes above
 - Practice labels: [label-phase-trials.mjs](../../../.codebase/scripts/data/label-phase-trials.mjs)
 - Grader and verdicts: [grade_phases.mjs](../../../.codebase/scripts/reasoning/grade_phases.mjs) and [phase_verdict.py](../../../.codebase/scripts/reasoning/phase_verdict.py)
 - Replay, signal swap and reader: [phase_checks.py](../../../.codebase/scripts/reasoning/phase_checks.py)

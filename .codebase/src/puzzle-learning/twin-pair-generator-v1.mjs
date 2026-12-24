@@ -83,6 +83,9 @@ function singleIdea(kind, a, b) {
   if (kind === 'pin') return same(a.attackers, b.attackers) && !same(a.pinnedAttackers, b.pinnedAttackers);
   if (kind === 'recapture') return !same(a.attackers, b.attackers) && same(a.pinnedAttackers, b.pinnedAttackers)
     && a.moverValue === b.moverValue && a.capturedValue === b.capturedValue;
+  // guard: same attackers, no pin and no check, so only the king's right to take a protected piece can change.
+  if (kind === 'guard') return same(a.attackers, b.attackers) && !a.pinnedAttackers.length && !b.pinnedAttackers.length
+    && !a.inCheckAfter && !b.inCheckAfter && !a.capture && !b.capture;
   if (kind === 'value') return same(a.attackers, b.attackers) && same(a.pinnedAttackers, b.pinnedAttackers)
     && a.capture && b.capture && a.capturedValue !== b.capturedValue;
   return false;

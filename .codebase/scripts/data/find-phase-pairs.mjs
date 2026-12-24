@@ -7,6 +7,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { Chess } from 'chess.js';
+import { QUIET_KINDS } from '../../src/puzzle-learning/quiet-kind-v1.mjs';
 import { SETS, findPair } from '../../src/puzzle-learning/phase-pairs-v1.mjs';
 import { eligibleRestartGame, replayGame, restartSplit } from '../../src/puzzle-learning/twin-pair-generator-v1.mjs';
 
@@ -21,6 +22,8 @@ const used = new Set(a['skip-games'].flatMap(f => readFileSync(f, 'utf8').split(
 const wanted = Number(a.pairs), perGame = Number(a['per-game']);
 const quota = a['per-kind']?.includes(':') ? Object.fromEntries(a['per-kind'].split(',').map(x => x.split(':'))) : null;
 const perKind = kind => (quota ? Number(quota[kind] ?? 0) : Number(a['per-kind'] ?? Infinity));
+const open = kind => (kinds[kind] ?? 0) < perKind(kind);
+const onlyAttacked = () => a.set === 'quiet' && !QUIET_KINDS.some(k => open(k) && !['ordinary', 'king-only'].includes(k));
 const tally = [0, 0, 0, 0], kinds = {}, pairs = [], started = performance.now();
 let games = 0, movesTried = 0;
 const all = a.games.flatMap(f => readFileSync(f, 'utf8').split(/\r?\n\r?\n(?=\[Event )/).filter(t => t.trim()));
@@ -40,10 +43,10 @@ for (const pgn of all) {
     if (n >= perGame || pairs.length >= wanted) break;
     if (seen.has(fen)) continue; // one move per board
     movesTried += 1;
-    const pair = findPair({ fen, move, set: a.set, random, tally });
+    const pair = findPair({ fen, move, set: a.set, random, tally, attacked: onlyAttacked() });
     if (!pair) continue;
     const kind = pair.quietKind ?? a.set;
-    if ((kinds[kind] ?? 0) >= perKind(kind)) continue;
+    if (!open(kind)) continue;
     kinds[kind] = (kinds[kind] ?? 0) + 1; n += 1; seen.add(fen);
     pair.delta.forEach((d, k) => { tally[k] += d; });
     pairs.push({ gameId: id, bucket: a.bucket, ply: entries[i].ply, history: entries.slice(0, i).map(e => e.uci), set: a.set, ...pair });

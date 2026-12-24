@@ -10,12 +10,15 @@ import { applyEdit, makeTwinPair } from './twin-pair-generator-v1.mjs';
 const uciOf = m => m.from + m.to + (m.promotion ?? '');
 const lossy = c => c.capture && c.capturedValue < c.moverValue;
 const noPins = (g, b) => !g.pinnedAttackers.length && !b.pinnedAttackers.length;
+// An attacked piece that is safe only because the move gives check tests answering a check, which no practice set teaches.
+const safeByCheck = g => g.inCheckAfter && g.attackers.length > 0;
 
+// guard also allows edits that only protect the moved piece from the king (the king-only kind).
 // task and edit go to makeTwinPair; natural screens the game board; pair checks both certificates.
 export const SETS = Object.freeze({
-  quiet: { task: 'landing', edit: 'recapture', capture: false, natural: f => !f.pinned.length, pair: noPins },
+  quiet: { task: 'landing', edit: 'recapture', guard: true, capture: false, natural: f => !f.pinned.length, pair: (g, b) => noPins(g, b) && !safeByCheck(g) },
   'idea-1': { task: 'capture', edit: 'recapture', capture: true, natural: (f, m) => !f.pinned.length && m.lossy,
-    pair: (g, b) => noPins(g, b) && lossy(g) && lossy(b) },
+    pair: (g, b) => noPins(g, b) && !safeByCheck(g) && lossy(g) && lossy(b) },
   'idea-2': { task: 'landing', edit: 'pin', capture: false, natural: f => f.attackers.length === 1,
     pair: g => g.attackers.length === 1 },
   'idea-3': { task: 'combined', edit: 'value', capture: true, natural: f => !f.pinned.length && f.capturers.length > 0,
@@ -65,16 +68,18 @@ function* edits(board, move, value) {
 }
 
 // Returns one certified pair for this board and move, or null. random() orders ties; tally holds the running good-minus-bad balance.
-export function findPair({ fen, move, set, random, tally = [0, 0, 0, 0], maxChecks = 40 }) {
+// attacked: skip moves to a square nobody attacks. One edit adds at most one attacker, so those never give an ordinary or king-only pair.
+export function findPair({ fen, move, set, random, tally = [0, 0, 0, 0], maxChecks = 40, attacked = false }) {
   const rule = SETS[set], game = new Chess(fen), played = game.moves({ verbose: true }).find(m => uciOf(m) === move);
   if (!rule || !played || played.piece === 'k' || Boolean(played.captured) !== rule.capture) return null;
   if (!rule.capture && losesEnPassant(fen, move)) return null;
   const facts = { lossy: Boolean(played.captured) && PIECE_VALUES[played.captured] < PIECE_VALUES[played.piece] };
   const before = parseBoard(fen); game.move(played);
   const after = parseBoard(game.fen()), white = game.turn() === 'w', to = played.to, natural = factsOf(after, white)(to);
-  if (!rule.natural(natural, facts)) return null;
+  if (!rule.natural(natural, facts) || (attacked && !natural.attackers.length)) return null;
   const same = (x, y) => x.join() === y.join(), options = [];
   for (const edit of edits(before, move, rule.edit === 'value')) {
+    let kind = rule.edit;
     if (rule.edit !== 'value') {
       const next = new Map(after);
       if (edit.piece) next.set(edit.square, edit.piece.color === 'w' ? edit.piece.type.toUpperCase() : edit.piece.type);
@@ -82,9 +87,10 @@ export function findPair({ fen, move, set, random, tally = [0, 0, 0, 0], maxChec
       const f = factsOf(next, white)(to);
       if (!f.capturers.length === !natural.capturers.length) continue; // the answer must change
       if (rule.edit === 'pin' ? !same(f.attackers, natural.attackers) : !same(f.pinned, natural.pinned)) continue;
+      if (rule.guard && same(f.attackers, natural.attackers)) kind = 'guard';
     }
     let twin; try { twin = applyEdit(fen, edit); } catch { continue; }
-    options.push({ edit, order: random(), twin });
+    options.push({ edit: { kind, ...edit }, order: random(), twin });
   }
   // The first entry decides good or bad, so one certified option fixes the sign for all options of this move.
   const base = balance(fen), goodIsNatural = rule.edit === 'value' ? null : natural.capturers.length === 0;
@@ -96,11 +102,11 @@ export function findPair({ fen, move, set, random, tally = [0, 0, 0, 0], maxChec
   }
   const fitting = options.filter(o => o.fits).sort((x, y) => x.cost - y.cost || x.order - y.order);
   for (const { edit, delta } of fitting.slice(0, maxChecks)) {
-    const result = makeTwinPair({ fen, move, edit: { kind: rule.edit, ...edit }, task: rule.task });
+    const result = makeTwinPair({ fen, move, edit, task: rule.task });
     if (!result.accepted) continue;
     const [good, bad] = ['good', 'bad'].map(side => certifyLandingSquare(new Chess(result[side].fen), move).certificate);
     if (!rule.pair(good, bad)) continue;
-    const pair = { ...result, edit: { kind: rule.edit, ...edit }, delta };
+    const pair = { ...result, edit, delta };
     if (set === 'quiet') {
       if (hasPinnedAttacker(pair) || [good, bad].some(c => losesEnPassant(c.rootFen, move))) continue;
       pair.quietKind = quietKind(pair);

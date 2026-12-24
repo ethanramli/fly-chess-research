@@ -33,3 +33,28 @@ test('a double push that can be taken en passant is refused', () => {
 test('every set names a task that makeTwinPair knows', () => {
   for (const set of Object.values(SETS)) assert.ok(['capture', 'landing', 'combined'].includes(set.task));
 });
+
+test('a king-only pair changes only whether the moved piece is protected', () => {
+  // The rook lands beside the black king and nothing protects it.
+  const pair = findPair({ fen: '8/8/8/1k6/8/8/8/R3K3 w - - 0 1', move: 'a1a4', set: 'quiet', random, attacked: true });
+  const good = facts(pair.good.fen, 'a1a4'), bad = facts(pair.bad.fen, 'a1a4');
+  assert.equal(pair.quietKind, 'king-only');
+  assert.equal(pair.edit.kind, 'guard');
+  assert.deepEqual([good.attackers, bad.attackers], [['b5'], ['b5']]);
+  assert.deepEqual([good.inCheckAfter, bad.inCheckAfter], [false, false]);
+});
+
+test('an attacked piece that is safe only by check is refused', () => {
+  const twin = (attackers, inCheckAfter) => ({ attackers, inCheckAfter, pinnedAttackers: [], capturedValue: 1, moverValue: 5, capture: true });
+  for (const set of ['quiet', 'idea-1']) {
+    assert.equal(SETS[set].pair(twin(['b5'], true), twin(['b5', 'c6'], false)), false);
+    assert.equal(SETS[set].pair(twin([], true), twin(['b5'], false)), true);
+    assert.equal(SETS[set].pair(twin(['b5'], false), twin(['b5', 'c6'], false)), true);
+  }
+});
+
+test('attacked skips a move to a square nobody attacks', () => {
+  const at = { fen: '4k3/8/8/8/8/8/8/R3K3 w - - 0 1', move: 'a1a4', set: 'quiet', random };
+  assert.ok(findPair(at));
+  assert.equal(findPair({ ...at, attacked: true }), null);
+});

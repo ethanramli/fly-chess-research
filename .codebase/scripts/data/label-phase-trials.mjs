@@ -22,7 +22,7 @@ export function trainingSets(c, enPassantLoss = false) {
     return sets;
   }
   if (pinned) return sets;
-  if (c.capturedValue < c.moverValue) sets['idea-1'] = safe;
+  if (c.capturedValue < c.moverValue && !(safe && c.inCheckAfter && c.attackers.length)) sets['idea-1'] = safe;
   if (!safe) sets['idea-3'] = combinedAnswer(c) === 'good';
   return sets;
 }
