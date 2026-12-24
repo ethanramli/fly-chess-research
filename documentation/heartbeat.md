@@ -53,3 +53,23 @@ Recent research commits:
 - f12c043 2026-12-22 19:05 feat(reasoning): Phase A fix screen code, engineered memory and rules
 - 4a3c284 2026-12-22 19:04 chore(heartbeat): status 2026-12-22 19:04
 - fafbcd8 2026-12-22 18:06 chore(status): even-hour status 2026-12-22 18:04
+
+## Last heartbeat
+
+2026-12-24 11:46, written by the heartbeat script.
+
+- Experiment processes running: 8
+- run phase-a-fixes-v3-2026-12-24: status waiting (started 2026-12-24 11:44:17)
+- run phase-checks-2026-12-24: status waiting (started 2026-12-24 11:28:21)
+- run phase-bc-sets-2026-12-24: status running (started 2026-12-24 11:08:03)
+  last output: (empty)
+- run phase-a-fixes-v2-2026-12-24: status done (started 2026-12-24 10:49:45)
+  last output: 2026-12-24 11:22:19 engineered exit 0
+- run phases-b-to-c2-2026-12-24: status waiting (started 2026-12-24 11:13:08)
+- run reader-ceiling-2026-12-24: status running (started 2026-12-24 09:31:25)
+  last output: shard 0: rows 2000 elapsed 227s
+- Free memory: 4.1 GB
+- Battery: 59%
+- Last research commit: 717a540 docs(reasoning): rules for repeating every Phase A memory fix on the Eyes v2 input
+
+Verdicts and results: [current status](current-status.md).
