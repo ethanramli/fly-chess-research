@@ -33,43 +33,23 @@ Note last edited: 2026-12-16 20:10.
 
 ## Automatic status
 
-2026-12-24 14:00, written by the even-hour script.
+2026-12-24 16:00, written by the even-hour script.
 
-- Experiment processes running: 13 (guard.py, fairshare.py, run.py, run.py, run.py, run.py, run.py, run.py, run_engineered_extra.py, guard.py, reader_ceiling.py, c1_score_check.py, scan.py)
+- Experiment processes running: 14 (guard.py, fairshare.py, run.py, run.py, run.py, run.py, run.py, run_engineered_extra.py, guard.py, reader_ceiling.py, stage_b88_batch.py, move.py, pack.py, prof.py)
 
 Latest output lines:
-- c1-score-check-2026-12-24/check.out: 0.1 1-2 {'full': [27.2, 19.6], 'idea1': [15.4, 23.8], 'idea2': [26.1, 18.0], 'fresh': [15.5, 15.6], 'fixed-sum': [22.2, 21.6]}
+- phase-a-fixes-v2-2026-12-24/engineered-extra.out: eyes-centre+base-s41: learn 11.3 score 2.5 CPU seconds
+- c1-score-check-2026-12-24/check.out: can express partly reachable {0.1: 0.5166666666666667, 0.3: 0.1, 1.0: 0.0} {0.1: [-2.0, 0.0, 6.0, 12.0, 14.0], 0.3: [-10.0, -6.05, 1.0, 6.0, 7.0], 1.0: [-7.0, -
+- reader-ceiling-2026-12-24/read-shuffled-3-gaze.out: (empty)
+- reader-ceiling-2026-12-24/read-shuffled-2-gaze.out: {'linear 1/8': 0.844, 'nonlinear 1/8': 0.822, 'linear 1/4': 0.875, 'nonlinear 1/4': 0.867, 'linear 1/2': 0.885, 'nonlinear 1/2': 0.867, 'linear 1': 0.893, 'nonl
 - phase-bc-sets-2026-12-24/trials-train.out: idea-3 good 395, bad 1128, boards 760, boards with both 198
 - phase-bc-sets-2026-12-24/train-idea-2.out: {"set":"idea-2","games":120,"movesTried":9084,"pairs":240,"kinds":{"idea-2":240},"balance":{"ownCount":-1,"opponentCount":-2,"ownMaterial":8.999999999999064,"op
-- phase-bc-sets-2026-12-24/dev-idea-2.out: {"set":"idea-2","games":48,"movesTried":1876,"pairs":48,"kinds":{"idea-2":48},"balance":{"ownCount":1,"opponentCount":-1,"ownMaterial":8.999999999999876,"oppone
-- phase-bc-sets-2026-12-24/dev-idea-1.out: {"set":"idea-1","games":48,"movesTried":140,"pairs":48,"kinds":{"idea-1":48},"balance":{"ownCount":0,"opponentCount":1,"ownMaterial":0,"opponentMaterial":-0.999
-- phase-bc-sets-2026-12-24/dev-idea-3.out: {"set":"idea-3","games":48,"movesTried":72,"pairs":48,"kinds":{"idea-3":48},"balance":{"ownCount":0,"opponentCount":0,"ownMaterial":0,"opponentMaterial":193.999
-- Free memory: 3.2 GB
+- Free memory: 4.7 GB
 - Battery: 59%
 
 Recent research commits:
+- 24a5ae9 2026-12-24 15:09 docs(c1): score check can express both ideas; lead over fixed sum partly reachable
+- db83e61 2026-12-24 14:00 chore(status): even-hour status 2026-12-24 14:00
 - 23e15e8 2026-12-24 13:58 docs(status): Phase B to C2 sets are built, C1 score check running
 - f218512 2026-12-24 13:47 chore(heartbeat): status 2026-12-24 13:47
 - 31e0bfd 2026-12-24 13:38 fix(data): pin practice pairs may move a piece; audit every Phase B to C2 set
-- 69105f2 2026-12-24 13:30 fix(data): ordinary Phase B pairs move one piece, so piece counts cannot give the answer
-- 3d54856 2026-12-24 13:16 docs(reasoning): the fly's code collapses between its visual cells and its Kenyon cells
-
-## Last heartbeat
-
-2026-12-24 15:48, written by the heartbeat script.
-
-- Experiment processes running: 7
-- run c1-score-check-2026-12-24: status done (started 2026-12-24 13:47:26)
-  last output: can express partly reachable {0.1: 0.5166666666666667, 0.3: 0.1, 1.0: 0.0} {0.1: [-2.0, 0.0, 6.0, 12.0, 14.0], 0.3: [-10.0, -6.05, 1.0, 6.0, 7.0], 1.0: [-7.0, -
-- run phase-bc-sets-2026-12-24: status done (started 2026-12-24 13:31:43)
-  last output: idea-3 good 395, bad 1128, boards 760, boards with both 198
-- run phase-a-fixes-v3-2026-12-24: status waiting (started 2026-12-24 11:48:01)
-- run phase-checks-2026-12-24: status waiting (started 2026-12-24 11:28:21)
-- run phase-a-fixes-v2-2026-12-24: status done (started 2026-12-24 10:49:45)
-  last output: fly-centre+base-s41: learn 12.6 score 2.8 CPU seconds
-- run phases-b-to-c2-2026-12-24: status waiting (started 2026-12-24 11:13:08)
-- Free memory: 2.5 GB
-- Battery: 59%
-- Last research commit: 24a5ae9 docs(c1): score check can express both ideas; lead over fixed sum partly reachable
-
-Verdicts and results: [current status](current-status.md).
