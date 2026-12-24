@@ -53,3 +53,26 @@ Recent research commits:
 - 8706d76 2026-12-24 19:51 chore(heartbeat): status 2026-12-24 19:51
 - 99c101e 2026-12-24 19:48 docs(phases): exploratory B, C1, C2 do not meet cutoffs; speed up phase checks
 - 7da7b34 2026-12-24 18:00 chore(status): even-hour status 2026-12-24 18:00
+
+## Last heartbeat
+
+2026-12-24 21:52, written by the heartbeat script.
+
+- Experiment processes running: 5
+- run phase-checks-2026-12-24: status running (started 2026-12-24 19:44:05)
+  last output: 2026-12-24 21:49:16 times10-C2-shuffled-whiten0.01-s37 start
+- run phase-a-fixes-v3-2026-12-24: status running (started 2026-12-24 11:48:01)
+  last output: 2026-12-24 21:51:40 engineered start
+- run reader-ceiling-2026-12-24: status complete (started 2026-12-24 09:31:25)
+  last output: 2026-12-24 19:43:33 verdict: No lead is possible
+- run phases-b-to-c2-2026-12-24: status done (started 2026-12-24 17:40:55)
+  last output: 2026-12-24 18:37:09 gate exit 0
+- run c1-score-check-2026-12-24: status done (started 2026-12-24 13:47:26)
+  last output: can express partly reachable {0.1: 0.5166666666666667, 0.3: 0.1, 1.0: 0.0} {0.1: [-2.0, 0.0, 6.0, 12.0, 14.0], 0.3: [-10.0, -6.05, 1.0, 6.0, 7.0], 1.0: [-7.0, -
+- run phase-bc-sets-2026-12-24: status done (started 2026-12-24 13:31:43)
+  last output: idea-3 good 395, bad 1128, boards 760, boards with both 198
+- Free memory: 7.7 GB
+- Battery: 59%
+- Last research commit: 0d845ab docs(status): phase checks finished, times10 and v3 running
+
+Verdicts and results: [current status](current-status.md).
