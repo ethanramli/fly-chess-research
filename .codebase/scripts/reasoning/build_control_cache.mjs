@@ -17,7 +17,7 @@ import { eyesToKenyon, shuffleWiring } from '../../src/runtime/graph-controls.mj
 
 const COLUMNS = 5177, FULL = '.cache/full.npz';
 const { values: a } = parseArgs({ options: { from: { type: 'string' }, out: { type: 'string' }, control: { type: 'string' },
-  shard: { type: 'string', default: '0/1' }, merge: { type: 'string' }, 'graph-seed': { type: 'string', default: '1' }, view: { type: 'string', default: 'gaze' } } });
+  shard: { type: 'string', default: '0/1' }, merge: { type: 'string' }, 'graph-seed': { type: 'string', default: '1' }, view: { type: 'string', default: 'gaze' }, routes: { type: 'boolean', default: false } } });
 const graphSeed = Number(a['graph-seed']);
 if (!Number.isSafeInteger(graphSeed) || graphSeed < 1) throw Error('Invalid --graph-seed');
 if (!a.from || !a.out) throw Error('Required: --from BOARDS_DIR --out DIR');
@@ -50,12 +50,16 @@ else for (const b of lines('boards.jsonl')) fenOf.set(b.id, b.fen);
 const real = loadGraph(FULL);
 const index = new Map(Array.from(readNpz(FULL, ['root_ids']).root_ids, (root, i) => [root.toString(), i]));
 const kcSet = new Set();
+const routes = []; // --routes: central complex, TuBu and visual projection cells, saved beside the Kenyon cells from the same pass
 let header;
 for await (const line of createInterface({ input: createReadStream('.cache/flywire-annotations-v2.1.0.tsv'), crlfDelay: Infinity })) {
   const f = line.split('\t');
   if (!header) { header = f; continue; }
   const i = index.get(f[header.indexOf('root_id')]);
-  if (i !== undefined && f[header.indexOf('cell_class')] === 'Kenyon_Cell') kcSet.add(i);
+  if (i === undefined) continue;
+  const [superClass, cellClass, type] = ['super_class', 'cell_class', 'cell_type'].map(k => f[header.indexOf(k)]);
+  if (cellClass === 'Kenyon_Cell') kcSet.add(i);
+  if (['CX', 'TuBu'].includes(cellClass) || superClass === 'visual_projection') routes.push({ index: i, superClass, cellClass, type, hemibrain: f[header.indexOf('hemibrain_type')] });
 }
 const kc = [...kcSet].sort((x, y) => x - y);
 if (kc.length !== COLUMNS) throw Error(`Expected ${COLUMNS} Kenyon cells`);
@@ -69,6 +73,9 @@ const graph = a.control === 'eyes-to-kenyon' ? eyesToKenyon(real, kc, eyeCells, 
 const model = new SparseTrainer(graph, { steps: 8, inputDim: 1, outputs: 1, seed: 47 });
 const pass = stim => { model.forward([0], stim); return Float32Array.from(kc, i => model.h[model.steps][i]); };
 
+if (a.routes && shardN !== 1) throw Error('--routes needs --shard 0/1');
+const routesFd = a.routes ? openSync(`${a.out}/routes.f32`, 'w') : null;
+if (a.routes) writeFileSync(`${a.out}/routes-index.json`, JSON.stringify(routes) + '\n');
 const fd = openSync(shardFile(shardI), 'w');
 const t0 = Date.now();
 let done = 0;
@@ -77,7 +84,9 @@ for (let r = shardI; r < keys.length; r += shardN) {
   const [id, uci] = keys[r].split('|');
   const row = keys[r] === 'blank' ? pass([]) : pass(eyes.encode(fenOf.get(id), uci).stimulation);
   writeSync(fd, Buffer.from(row.buffer));
+  if (a.routes) writeSync(routesFd, Buffer.from(Float32Array.from(routes, c => model.h[model.steps][c.index]).buffer));
   if (++done % 1000 === 0) console.log(`shard ${shardI}: rows ${done} elapsed ${((Date.now() - t0) / 1000).toFixed(0)}s`);
 }
 closeSync(fd);
+if (a.routes) closeSync(routesFd);
 console.log(`shard ${shardI} done: ${done} rows`);

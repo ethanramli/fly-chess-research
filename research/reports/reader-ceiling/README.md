@@ -40,4 +40,4 @@ How well can any simple reader tell a safe capture from its unsafe twin, using o
 
 ## How to run it
 
-The reader is [`reader_ceiling.py`](../../../.codebase/scripts/reasoning/reader_ceiling.py). The caches come from [`build_control_cache.mjs`](../../../.codebase/scripts/reasoning/build_control_cache.mjs), where `--control none` keeps the fly's own wiring. Outputs are saved in `runs/reader-ceiling-2026-12-24` on the laptop.
+The reader is [`reader_ceiling.py`](../../../.codebase/scripts/reasoning/reader_ceiling.py). The caches come from [`build_control_cache.mjs`](../../../.codebase/scripts/reasoning/build_control_cache.mjs), where `--control none` keeps the fly's own wiring. `--routes` also saves the cells that [step 4](../visual-routes/README.md) reads, without changing the Kenyon cells. Outputs are saved in `runs/reader-ceiling-2026-12-24` on the laptop.

@@ -26,9 +26,9 @@ CHUNK = 2000
 NOTE = 'disclosed engineered memory (protocol rule 3); not biological'
 
 
-def zscore_rows(X, rows, mu, sd):
+def zscore_rows(X, rows, mu, sd, dtype=np.float32):
     rows = np.asarray(rows, np.int64)
-    out = np.empty((len(rows), mu.shape[0]), np.float32)
+    out = np.empty((len(rows), mu.shape[0]), dtype)
     for s in range(0, len(rows), CHUNK):
         out[s:s + CHUNK] = (np.asarray(X[rows[s:s + CHUNK]], np.float64) - mu) / sd
     return out
@@ -49,7 +49,7 @@ def unit(Z):
 
 
 def run(a):
-    ev = np.load(a.events)
+    ev = dict(np.load(a.events))  # an open npz file decompresses the array again on every ev[...]
     board_ids = [str(b) for b in ev['board_ids']]
     Xt, bt, cert_t = load(a.train_data)
     fam = families(bt, a.test_n)
@@ -64,10 +64,10 @@ def run(a):
     Xw, bw, cert_w = load(a.twins)
     pairs = json.loads((Path(a.twins) / 'pairs-index.json').read_text(encoding='utf8'))
     if a.view == 'kc':
-        Ztw = lambda rows: zscore_rows(Xw, rows, mu, sd)
+        Ztw = lambda rows: zscore_rows(Xw, rows, mu, sd, np.float64)
     else:
         Etw = eyes(a.twin_eyes)
-        Ztw = lambda rows: zscore_rows(Etw, rows, mu, sd)
+        Ztw = lambda rows: zscore_rows(Etw, rows, mu, sd, np.float64)
 
     lessons = sorted(set(ev['lesson'].tolist()))
     if a.smoke:
@@ -102,7 +102,10 @@ def run(a):
         if n == 0:
             return np.zeros(len(mv))
         Q = unit(src([r for r, _ in mv]))
-        S = M[:n] @ Q.T
+        if Q.dtype == np.float64:  # twin boards: single precision rounds away the difference between twins
+            S = np.vstack([M[c:min(c + CHUNK, n)].astype(np.float64) @ Q.T for c in range(0, n, CHUNK)])
+        else:
+            S = M[:n] @ Q.T
         k = min(a.k, n)
         idx = np.argpartition(-S, k - 1, axis=0)[:k]
         sims = np.take_along_axis(S, idx, 0)
@@ -129,8 +132,17 @@ def run(a):
         if sh is not None:
             ret.append(sh)
 
-    need = OrderedDict.fromkeys(b for p in pairs for b in (p['good'], p['bad']))
-    s = {b: dict(zip([u for _, u in bw[b]], score(b, bw[b], Ztw))) for b in need}
+    need = OrderedDict()  # only the twin moves are compared, so only they are scored
+    for p in pairs:
+        for b in (p['good'], p['bad']): need.setdefault(b, set()).add(p['move'])
+    s = {}
+    if a.mode == 'knn' and n:
+        flat = [(b, i, u) for b, wanted in need.items() for i, u in bw[b] if u in wanted]
+        for (b, _, u), x in zip(flat, score(None, [(i, u) for _, i, u in flat], Ztw)): s.setdefault(b, {})[u] = x
+    else:
+        for b, wanted in need.items():
+            mv = [(i, u) for i, u in bw[b] if u in wanted]
+            s[b] = dict(zip([u for _, u in mv], score(b, mv, Ztw)))
     rows, pair_vals, ties = [], [], 0
     for p in pairs:
         sg, sb = s[p['good']][p['move']], s[p['bad']][p['move']]
