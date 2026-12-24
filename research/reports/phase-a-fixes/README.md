@@ -1,10 +1,10 @@
 # Can a change to the code or the memory let the fly learn its taught boards?
 
-Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4. **Status 2026-12-24:** all 25 memory fixes of version 2 are scored and none passed. The disclosed engineered memories are scored on all five seeds; neither reaches 0.70 on every seed. Phase A step 2.
+Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4. **Status 2026-12-24:** all 25 memory fixes of versions 2 and 3 are scored and none passed. The disclosed engineered memories are scored on all five seeds; neither reaches 0.70 on every seed on the landing view. On Eyes v2 they reach 0.70 but give no lead. Phase A step 2 is complete; [step 3](../reader-ceiling/README.md) found no lead from the Kenyon cells, and [step 4](../visual-routes/README.md) is running.
 
 ## Result
 
-**No tested change to the memory lets the fly learn its taught boards.** The rule asked for a taught score of 0.70 on every seed. The best fix averaged 0.65 on the fly, and the same fix averaged 0.96 on both control wirings. The 25 settings covered shared activity, evening out, sparse and dense stores together, lesson size and learning rate. The engineered memories reach about 0.70 on average but miss 0.70 on at least one seed, and trail both control wirings on new boards.
+**No tested change to the memory lets the fly learn its taught boards.** The rule asked for a taught score of 0.70 on every seed. The best fix averaged 0.65 on the fly, and the same fix averaged 0.96 on both control wirings. The 25 settings covered shared activity, evening out, sparse and dense stores together, lesson size and learning rate. The engineered memories reach about 0.70 on average but miss 0.70 on at least one seed, and trail both control wirings on new boards. On the Eyes v2 input the biological fixes also stay below 0.70; the view is ruled out as the reason they failed.
 
 These are the five fixes with the highest taught score on the fly, over memory seeds 37 to 41, with the baseline for comparison (seeds 37 to 39). A lead is the fly's twin score minus the control's.
 
@@ -51,9 +51,23 @@ The earlier three-seed table (seeds 37, 38 and 39, 1,284 answers for each row) w
 - **Exact lookup** scored 0.96 on the fly's taught boards and tied on every twin. Storing the lessons is possible. Using them on a new board is what fails.
 - **Score files.** `pair_accuracy` inside the raw score files counts only exact ties, so it reads higher (0.34 on the fly). This table uses the written tie rule.
 
+### Version 3: Eyes v2
+
+**The view does not repair the biological fixes.** All 25 biological settings and the engineered memories were scored on seeds 37 to 41 with the Eyes v2 input. No biological fix reached Keep or Learns but no lead. The best biological fix, centring each board with evening out at 0.01, averaged 0.673 on the fly's taught boards (lowest seed 0.628); the same fix reached 0.901 on eyes-straight and 0.9205 on shuffled, and the fly's twin score trailed both. Every other biological fix averaged below 0.65.
+
+| Fix | Fly taught (lowest) | Eyes-straight taught | Shuffled taught | Fly twin | Lead over eyes-straight | Lead over shuffled |
+| --- | --- | --- | --- | --- | --- | --- |
+| Centre, even out at 0.01 | 0.673 (0.628) | 0.901 | 0.921 | 0.487 | -0.105 | -0.146 |
+| Centre, even out at 0.1 | 0.643 (0.555) | 0.926 | 0.932 | 0.462 | -0.126 | -0.163 |
+| Centre, even out at 1 | 0.570 (0.482) | 0.926 | 0.932 | 0.507 | -0.065 | -0.079 |
+| Even out at 0.01 | 0.542 (0.533) | 0.609 | 0.761 | 0.474 | -0.001 | -0.106 |
+| Centre, sparse and dense | 0.492 (0.460) | 0.705 | 0.700 | 0.497 | +0.013 | -0.035 |
+
+The disclosed engineered memories are labelled, not biological. The nearest-match memory reached 0.8085 on the fly's taught boards (lowest 0.788), eyes-straight 0.844 and shuffled 0.813; its twin score was 0.349 against 0.511 and 0.502, so it learns but has no lead. Exact lookup reached 0.966 but tied every twin. The raw-eye version reached 0.8185 on the fly and 0.482 on twins. The run summary calls settings between 0.50 and 0.70 "inconclusive"; under the written version 3 rules they are Misses 0.70, because every arm ran and passed its scorer check. [Every setting](version-3-scores.csv).
+
 ### Science Review of the result
 
-- **Supported sentence.** On these 400 taught boards, 25 changes to the code and the store did not bring the fly's dense memory to 0.70, and each change left the control wirings at 0.80 or above.
+- **Supported sentence.** On these 400 taught boards, 25 changes to the code and the store did not bring the fly's dense memory to 0.70, and each change left the control wirings at 0.80 or above. The same holds on the Eyes v2 input, where the best biological fix averages 0.673.
 - **Strongest rival.** The settings might be too coarse, and a finer one could cross 0.70. Evening out was tried at three strengths and gave 0.60 to 0.65, so a small change in strength is unlikely to add the missing 0.05 on every seed. Even if it did, no setting here comes near the 0.10 lead Phase A needs.
 - **What this does not show.** It does not show that the fly's Kenyon cells lack the answer. The [reader ceiling](../reader-ceiling/README.md) tests that.
 

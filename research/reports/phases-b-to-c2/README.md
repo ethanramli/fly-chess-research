@@ -26,7 +26,8 @@ Main fly runs, memory "Even out" at 0.01. Groups are correct pairs; each B group
 - **Replay agrees in all 27 checks.** No wrong feedback, no changed answers and no test row in practice. The largest weight gap is 1e-6, and changing cells off the wiring changes nothing.
 - **Signal swap.** Swapping all Kenyon cells reversed every live answer in all 27 checks (55 to 57 live pairs each). Main fly: on B seed 37, C1 seeds 37 and 38 no cell type passed the driver rule; B seed 38 had KCg-d (61% of answers reversed, random maximum 47%); B seed 39 had KCapbp-ap2 (54%, 47%) and KCapbp-m (51%, 49%); C1 seed 39 had KCg-d (62%, 44%); C2 had KCab-p in all three seeds (54%, 51% and 56%, random maxima 37%, 44% and 33%).
 - **Reader on the same practice moves.** In B the fly Kenyon reader solves 50, 50 and 51 of 60 test pairs where the memory solved 30, 33 and 34; raw eyes solve 48, 49 and 49. In C1 the fly Kenyon reader solves 30 of 60 (raw eyes 41), and in C2 24 (raw eyes 32); none reaches 44.
-- **Ten times the practice** is still running for the last six arms.
+- **Ten times the practice did not close the gap.** All 27 ten-times runs finished. The main fly scored 37, 34 and 36 of 60 in B, 33, 27 and 29 in C1, and 31, 34 and 25 in C2, still below 44 in every run. Its taught development score stayed between 0.53 and 0.69 in every phase and seed. Practice length is not the limit.
+- **Verdict: Does not meet them in B, C1 and C2.** The replay audit agrees, so each phase fails at least one pass score in all three runs. The [other visual routes](../visual-routes/README.md) job now runs.
 - [All 54 runs and every lead with its 95% range](leads.csv).
 
 ## What this run can and cannot show
