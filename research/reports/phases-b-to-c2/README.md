@@ -1,6 +1,6 @@
 # Transfer and combination on development games
 
-Volume 3, chapters 4 and 5. Phases B, C1 and C2. Status 2026-12-24: rules written, test sets being built, no fly trained yet.
+Volume 3, chapters 4 and 5. Phases B, C1 and C2. Status 2026-12-24: rules written, all test sets built, no fly trained yet.
 
 ## Result
 
@@ -36,20 +36,23 @@ Test and development pairs come from different games, and one game gives one pai
 
 **Difference from the protocol.** The protocol names Eyes v2 as the input. These phases use the landing view, because every Phase A result with the dense memory used it.
 
-## Phase B pairs: two faults fixed
+## Phase B pairs: three faults fixed
 
-Both faults were found and fixed on 2026-12-24, before the Phase B pairs were built and before any training.
+All three faults were found and fixed on 2026-12-24, before any Phase B pair was saved and before any training.
 
 | Fault | Fix |
 | --- | --- |
 | Some moves were safe only because they gave check: the opponent had to answer the check and could not capture. No practice set teaches that. In a sample from 118 development games, 53 of 111 ordinary pairs were like this. | A safe twin that is attacked and gives check is refused. The practice captures for idea 1 follow the same rule. |
 | King-only pairs could not be built. The finder required the two twins to have different attackers, but a king-only pair changes only whether the moved piece is protected. | The finder also accepts an edit that changes only that protection. |
+| The search for ordinary pairs could not finish. An ordinary pair has two or more capturers on the unsafe board and none on the safe one. Changing a single square did that only by giving the safe board more of the mover's pieces or fewer of the opponent's. After one such pair the piece-count limit refused every other. | Ordinary pairs now move one piece to another square. Both boards hold exactly the same pieces. |
 
-The five finished C1 and C2 test sets hold no twin whose move gives check, so they stay as built. Four of the 428 Phase A screening twins have the first fault.
+The third fix also removed a mix-up. Before it, an ordinary pair always had the enemy king next to the moved piece, so it tested protection from the king as well. Now all 30 ordinary test pairs have no attacker on the safe board and two on the unsafe board. Only the king-only pairs test protection.
 
-**A faster search.** On 2026-12-24 at 12:43 the search for the Phase B pairs was stopped after 40 minutes, before it had written any pair. It had been certifying pairs of kinds that were already full and then dropping them. The new version works out the kind from the board first and skips the full kinds. In a timing check on development games, its early label matched the certified kind for all 41 pairs. The rules for a valid pair did not change.
+**Audit.** Stockfish and separate geometry code checked every board of the 60 test pairs and 48 development pairs: 216 moves, no mismatch and no wrong label. Over the 60 test pairs, the safe boards hold 2 fewer opponent pieces in total and the same number of the mover's pieces.
 
-**A limit that remains.** The protocol's ordinary pairs have two or more capturers on the unsafe board. One edit adds at most one attacker, so the safe board always keeps one, and it can only be the enemy king, which may not take a protected piece. In practice, every safe quiet move lands on a square nobody attacks. Ordinary pairs therefore also test protection from the king, and so do king-only pairs. The report gives the score of each kind separately. A low ordinary score alone does not show that idea 1 failed to transfer.
+The five finished C1 and C2 test sets hold no twin whose move gives check and use no ordinary quiet pairs, so they stay as built. Four of the 428 Phase A screening twins have the first fault.
+
+**Search time.** The search was stopped twice, at 12:43 and 13:24, with no pair saved. The first restart made it skip kinds that were already full. In a timing check on development games, its early label matched the certified kind for all 41 pairs. The second restart brought the third fix, and the 60 test pairs then took 104 seconds.
 
 ## Verdict rules
 
@@ -85,7 +88,7 @@ For a phase that does not meet its cutoffs, these checks run next. Each separate
 ## Files
 
 - Trainer: [phase_trainer.py](../../../.codebase/scripts/reasoning/phase_trainer.py) and [its tests](../../../.codebase/tests/reasoning/test_phase_trainer.py)
-- Pair finder: [find-phase-pairs.mjs](../../../.codebase/scripts/data/find-phase-pairs.mjs), checked in the [teacher audit](../checker-audit/README.md) before the two fixes above
+- Pair finder: [find-phase-pairs.mjs](../../../.codebase/scripts/data/find-phase-pairs.mjs), checked in the [teacher audit](../checker-audit/README.md) before the three fixes above, and again on the Phase B pairs after them
 - Practice labels: [label-phase-trials.mjs](../../../.codebase/scripts/data/label-phase-trials.mjs)
 - Grader and verdicts: [grade_phases.mjs](../../../.codebase/scripts/reasoning/grade_phases.mjs) and [phase_verdict.py](../../../.codebase/scripts/reasoning/phase_verdict.py)
 - Replay, signal swap and reader: [phase_checks.py](../../../.codebase/scripts/reasoning/phase_checks.py)

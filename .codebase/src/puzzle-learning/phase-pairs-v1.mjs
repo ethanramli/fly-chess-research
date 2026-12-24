@@ -1,5 +1,5 @@
 // Twin pairs for Phases B, C1 and C2, defined by documentation/design/research-goals/transfer-and-combination-protocol-2026-11-03.md.
-// Each pair is one game board plus one single-square edit. makeTwinPair and the teacher's checker certify every pair.
+// Each pair is one game board plus one edit: a piece added, removed or replaced on one square, or for ordinary quiet pairs one piece moved. makeTwinPair and the teacher's checker certify every pair.
 // Among valid edits it takes the one that keeps piece counts and material balanced between good and bad boards, so counting is no shortcut.
 import { Chess } from 'chess.js';
 import { factsOf, parseBoard } from '../search-and-feedback/board-geometry.mjs';
@@ -43,6 +43,18 @@ export function losesEnPassant(fen, move) {
   return board.moves({ verbose: true }).some(m => m.isEnPassant());
 }
 
+// Every way to move one piece, except the kings and the moving piece, to an empty square.
+function* relocations(board, move) {
+  for (const [from, symbol] of board) {
+    if (from === move.slice(0, 2) || symbol.toLowerCase() === 'k') continue;
+    const type = symbol.toLowerCase(), piece = { type, color: symbol === type ? 'b' : 'w' };
+    for (const file of 'abcdefgh') for (const rank of '12345678') {
+      const square = file + rank;
+      if (!board.has(square) && square !== move.slice(2, 4) && !(type === 'p' && (rank === '1' || rank === '8'))) yield { square, piece, from };
+    }
+  }
+}
+
 const balance = fen => {
   const white = fen.split(' ')[1] === 'w', sums = [0, 0, 0, 0];
   for (const piece of parseBoard(fen).values()) {
@@ -68,7 +80,7 @@ function* edits(board, move, value) {
 }
 
 // Returns one certified pair for this board and move, or null. random() orders ties; tally holds the running good-minus-bad balance.
-// attacked: skip moves to a square nobody attacks. One edit adds at most one attacker, so those never give an ordinary or king-only pair.
+// attacked: skip moves to a square nobody attacks. Those never give a king-only pair.
 // wants: quiet set only, says which kinds are still needed, so no time goes into certifying a pair of a kind that is already full.
 export function findPair({ fen, move, set, random, tally = [0, 0, 0, 0], maxChecks = 40, attacked = false, wants = null }) {
   const rule = SETS[set], game = new Chess(fen), played = game.moves({ verbose: true }).find(m => uciOf(m) === move);
@@ -81,16 +93,23 @@ export function findPair({ fen, move, set, random, tally = [0, 0, 0, 0], maxChec
   if (wants && natural.capturers.length && !wants(kindOf(natural, after))) return null; // the game board is the bad one, so it fixes the kind
   if (!rule.capture && losesEnPassant(fen, move)) return null;
   const same = (x, y) => x.join() === y.join(), options = [];
-  for (const edit of edits(before, move, rule.edit === 'value')) {
+  // An ordinary pair needs two capturers on the bad board and none on the good one. A single-square edit does that only by taking a piece
+  // from the mover or giving one to the opponent, so piece counts would give the answer. Moving a piece keeps the counts equal.
+  const ordinary = set === 'quiet' && (!wants || wants('ordinary')) ? relocations(before, move) : [];
+  for (const edit of [...edits(before, move, rule.edit === 'value'), ...ordinary]) {
     let kind = rule.edit;
     if (rule.edit !== 'value') {
       const next = new Map(after);
+      if (edit.from) next.delete(edit.from);
       if (edit.piece) next.set(edit.square, edit.piece.color === 'w' ? edit.piece.type.toUpperCase() : edit.piece.type);
       else next.delete(edit.square);
       const f = factsOf(next, white)(to);
       if (!f.capturers.length === !natural.capturers.length) continue; // the answer must change
       if (rule.edit === 'pin' ? !same(f.attackers, natural.attackers) : !same(f.pinned, natural.pinned)) continue;
-      if (wants && f.capturers.length && !wants(kindOf(f, next))) continue;
+      if (set === 'quiet') {
+        const quiet = f.capturers.length ? kindOf(f, next) : kindOf(natural, after);
+        if ((quiet === 'ordinary') !== Boolean(edit.from) || (wants && !wants(quiet))) continue;
+      }
       if (rule.guard && same(f.attackers, natural.attackers)) kind = 'guard';
     }
     let twin; try { twin = applyEdit(fen, edit); } catch { continue; }

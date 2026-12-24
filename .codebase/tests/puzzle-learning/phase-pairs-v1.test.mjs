@@ -65,6 +65,18 @@ test('wants gives only the kinds that are still needed, and the kind found by ge
   assert.equal(findPair({ ...king, wants: k => k !== 'king-only' }), null);
 });
 
+test('an ordinary pair moves one piece, so both boards hold the same pieces', () => {
+  // The bishop on d5 blocks the rook's line to d4. Moving it to a square that also hits d4 gives two capturers.
+  const pair = findPair({ fen: '3rk3/8/8/3b4/8/5N2/8/4K3 w - - 0 1', move: 'f3d4', set: 'quiet', random, wants: k => k === 'ordinary' });
+  const pieces = fen => [...fen.split(' ')[0].replace(/[\d/]/g, '')].sort().join('');
+  assert.equal(pair.quietKind, 'ordinary');
+  assert.ok(pair.edit.from);
+  assert.equal(pieces(pair.good.fen), pieces(pair.bad.fen));
+  assert.deepEqual(pair.delta, [0, 0, 0, 0]);
+  assert.equal(facts(pair.good.fen, 'f3d4').attackers.length, 0);
+  assert.ok(facts(pair.bad.fen, 'f3d4').attackers.length >= 2);
+});
+
 test('attacked skips a move to a square nobody attacks', () => {
   const at = { fen: '4k3/8/8/8/8/8/8/R3K3 w - - 0 1', move: 'a1a4', set: 'quiet', random };
   assert.ok(findPair(at));

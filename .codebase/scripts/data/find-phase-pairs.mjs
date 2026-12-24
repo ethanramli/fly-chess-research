@@ -23,7 +23,7 @@ const wanted = Number(a.pairs), perGame = Number(a['per-game']);
 const quota = a['per-kind']?.includes(':') ? Object.fromEntries(a['per-kind'].split(',').map(x => x.split(':'))) : null;
 const perKind = kind => (quota ? Number(quota[kind] ?? 0) : Number(a['per-kind'] ?? Infinity));
 const open = kind => (kinds[kind] ?? 0) < perKind(kind);
-const onlyAttacked = () => a.set === 'quiet' && !QUIET_KINDS.some(k => open(k) && !['ordinary', 'king-only'].includes(k));
+const onlyAttacked = () => a.set === 'quiet' && !QUIET_KINDS.some(k => open(k) && k !== 'king-only');
 const tally = [0, 0, 0, 0], kinds = {}, pairs = [], started = performance.now();
 let games = 0, movesTried = 0;
 const all = a.games.flatMap(f => readFileSync(f, 'utf8').split(/\r?\n\r?\n(?=\[Event )/).filter(t => t.trim()));

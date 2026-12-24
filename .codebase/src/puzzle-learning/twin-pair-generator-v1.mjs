@@ -41,9 +41,11 @@ export function replayGame(pgn) {
   });
 }
 
+// edit: { square, piece } puts a piece on a square, or clears it when piece is null. With from, the piece moves there from another square.
 export function applyEdit(fen, edit) {
   try {
     const board = new Chess(fen);
+    if (edit.from && !board.remove(edit.from)) throw Error('nothing to move');
     if (edit.piece === null) board.remove(edit.square);
     else if (!board.put(edit.piece, edit.square)) throw Error('put failed');
     const next = board.fen();
