@@ -37,7 +37,7 @@ These sources were read as abstracts and search excerpts, not as full papers.
 
 **When it counts.** This decides Phase A only if the reader ceiling says no lead is possible at the Kenyon cells, or if no memory change passes. It runs either way, because its data come free with the ceiling.
 
-**What this cannot show.** A reader that finds the answer is not a fly that learned it. A candidate still needs a memory rule at that site, trained on verified outcomes alone.
+**What this cannot show.** A reader that finds the answer is not a fly that learned it. A candidate still needs a memory rule at that site, trained on verified outcomes alone. The known rule for ring neurons links a visual cue to a heading, and [dopamine released during turns](https://www.nature.com/articles/s41586-022-05485-4) speeds it up. That is not learning from a good or bad outcome, so an outcome rule there would be an assumption of the model.
 
 ## How to run it
 
