@@ -53,3 +53,23 @@ Recent research commits:
 - 31e0bfd 2026-12-24 13:38 fix(data): pin practice pairs may move a piece; audit every Phase B to C2 set
 - 69105f2 2026-12-24 13:30 fix(data): ordinary Phase B pairs move one piece, so piece counts cannot give the answer
 - 3d54856 2026-12-24 13:16 docs(reasoning): the fly's code collapses between its visual cells and its Kenyon cells
+
+## Last heartbeat
+
+2026-12-24 15:48, written by the heartbeat script.
+
+- Experiment processes running: 7
+- run c1-score-check-2026-12-24: status done (started 2026-12-24 13:47:26)
+  last output: can express partly reachable {0.1: 0.5166666666666667, 0.3: 0.1, 1.0: 0.0} {0.1: [-2.0, 0.0, 6.0, 12.0, 14.0], 0.3: [-10.0, -6.05, 1.0, 6.0, 7.0], 1.0: [-7.0, -
+- run phase-bc-sets-2026-12-24: status done (started 2026-12-24 13:31:43)
+  last output: idea-3 good 395, bad 1128, boards 760, boards with both 198
+- run phase-a-fixes-v3-2026-12-24: status waiting (started 2026-12-24 11:48:01)
+- run phase-checks-2026-12-24: status waiting (started 2026-12-24 11:28:21)
+- run phase-a-fixes-v2-2026-12-24: status done (started 2026-12-24 10:49:45)
+  last output: fly-centre+base-s41: learn 12.6 score 2.8 CPU seconds
+- run phases-b-to-c2-2026-12-24: status waiting (started 2026-12-24 11:13:08)
+- Free memory: 2.5 GB
+- Battery: 59%
+- Last research commit: 24a5ae9 docs(c1): score check can express both ideas; lead over fixed sum partly reachable
+
+Verdicts and results: [current status](current-status.md).
