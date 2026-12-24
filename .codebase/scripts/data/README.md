@@ -13,6 +13,7 @@ These scripts prepare and audit bounded Lichess puzzle data. They write candidat
 - [Seal locked pairs](seal-locked-pairs.mjs): build one locked set (30 familiar and 6 of each new kind, one pair per game) and print only counts and a SHA256 code. Its wrapper [seal_locked_set.py](../../../python%20actions/chess-data/seal_locked_set.py) selects and fetches the locked games first. Run once per locked set, after the experiment is fixed.
 - [Find new-kind pairs](find-new-kind-pairs.mjs): build train or development twin pairs of the five new Phase A kinds (revealed, blocked, en passant, king-only and promotion-only recapture) with targeted edits. It refuses locked buckets.
 - [Find phase pairs](find-phase-pairs.mjs): build train or development pairs for one Phase B, C1 or C2 set. It refuses locked buckets.
+- [Label phase trials](label-phase-trials.mjs): mark which moves on the taught boards can teach each Phase B, C1 or C2 idea.
 - [Audit the landing checker](audit-landing-checker.mjs): compare the chess teacher with Stockfish and separate board geometry on game moves and pair files. Results: [checker audit](../../../research/reports/checker-audit/README.md).
 - [Verify old-game exclusion](verify-old-game-exclusion.mjs): check that restart game inputs exclude the old source set.
 

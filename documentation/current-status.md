@@ -1,6 +1,8 @@
 # Current status
 
-**2026-12-24 10:20. Volume 3, chapters 4 and 5.** The [checker audit](../research/reports/checker-audit/README.md) passed: the chess teacher made no error on 14,374 moves. It also found that 105 of the 428 Phase A screening twins hold a board with more pieces than a game allows. The generator is fixed, and twin scores now get a recount without those pairs. The [Phase A fixes](../research/reports/phase-a-fixes/README.md) are running on three seeds, and the [reader ceiling](../research/reports/reader-ceiling/README.md) starts after them.
+**2026-12-24 11:05. Volume 3, chapters 4 and 5.** None of the 25 memory changes let the fly learn its taught boards ([Phase A fixes](../research/reports/phase-a-fixes/README.md)). The best averaged 0.65 on the fly against 0.96 on both control wirings, and the rule asked for 0.70 on every seed. The disclosed engineered memory is still being scored. The [reader ceiling](../research/reports/reader-ceiling/README.md) is building its brain activity, and [other visual routes](../research/reports/visual-routes/README.md) are queued after it.
+
+**2026-12-24 10:20.** The [checker audit](../research/reports/checker-audit/README.md) passed: the chess teacher made no error on 14,374 moves. It also found 105 of the 428 Phase A screening twins hold a board with more pieces than a game allows, so twin scores now get a recount without them.
 
 **2026-12-22 19:55.** The [lesson swap](../research/reports/lesson-swap/README.md) found why the fly's dense memory cannot learn its taught boards. The fly's Kenyon cells answer every move on a board in almost the same way. Its choices, scaling and output wiring are ruled out.
 
@@ -8,11 +10,16 @@
 
 ## Last result
 
-The teacher is right on every tested move. The pair generator made some impossible boards and is fixed.
+Changing the memory does not repair learning on the fly's wiring. The same changes leave both control wirings learning well.
 
 ## Next step
 
-Finish the fix screen, then measure the reader ceiling. A fix that teaches the fly at least 0.70 of its taught boards on every seed, and leads both controls by 0.05 on twins, goes on to fresh development pairs. The locked sets stay unbuilt.
+1. Finish the engineered memory scores.
+2. Read the reader ceiling: can any reader on the fly's Kenyon cells beat every control by 0.10?
+3. Read the other visual routes, which use the same saved activity.
+4. Run the made-up-data check of the [C1 move score](../research/reports/c1-score-check/README.md).
+
+The locked sets stay unbuilt.
 
 ## Open decisions
 

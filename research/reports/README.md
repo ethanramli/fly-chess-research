@@ -20,7 +20,7 @@ Start with [Fly Connections Memory](fly-connections-memory-v1-2026-11-07/README.
 - [Phase A stop report](phase-a-stop/README.md) records that no tried fix gives the fly's wiring a Phase A lead over control wirings.
 - [Equal-count check](equal-count-check/README.md) asks whether the fly keeps its equal-count lead on fresh development games.
 - [Lesson swap](lesson-swap/README.md) asks why the fly's dense memory fails to learn its taught boards when control wirings learn them.
-- [Phase A fixes](phase-a-fixes/README.md) tests changes to the code and the memory that might let the fly learn its taught boards.
+- [Phase A fixes](phase-a-fixes/README.md) tested 25 changes to the code and the memory. None let the fly learn its taught boards.
 - [Reader ceiling](reader-ceiling/README.md) asks how much any reader can get from the fly's Kenyon cells, compared with control wirings.
 - [Other visual routes](visual-routes/README.md) asks whether a learning site outside the mushroom body gives the fly a lead over shuffled wiring.
 - [Score check for combining two ideas](c1-score-check/README.md) asks whether the move score can express a recapture and a pin together, and whether it can beat a fixed sum.

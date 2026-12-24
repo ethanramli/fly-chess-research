@@ -1,10 +1,37 @@
 # Can a change to the code or the memory let the fly learn its taught boards?
 
-Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4. **Status 2026-12-24:** version 1 stopped after 10 of 36 runs; version 2 rules written, runs next. Phase A step 2.
+Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4. **Status 2026-12-24:** all 25 memory fixes of version 2 are scored and none passed. The disclosed engineered memory is still being scored. Phase A step 2.
 
 ## Result
 
-Version 2 has not run yet. Version 1 finished 10 runs on seed 37 before it moved to a faster program. Removing the top 1, 2 or 8 shared directions did not repair learning on the fly.
+**No tested change to the memory lets the fly learn its taught boards.** The rule asked for a taught score of 0.70 on every seed. The best fix averaged 0.65 on the fly, and the same fix averaged 0.96 on both control wirings. The 25 settings covered shared activity, evening out, sparse and dense stores together, lesson size and learning rate.
+
+These are the five fixes with the highest taught score on the fly, over memory seeds 37 to 41, with the baseline for comparison (seeds 37 to 39). A lead is the fly's twin score minus the control's.
+
+| Fix | Fly taught score (lowest seed) | Eyes-straight taught score | Shuffled taught score | Fly twin score | Lead over eyes-straight | Lead over shuffled |
+| --- | --- | --- | --- | --- | --- | --- |
+| Even out at 0.01 | 0.65 (0.58) | 0.96 | 0.96 | 0.544 | +0.049 | +0.013 |
+| Centre each board, even out at 0.01 | 0.64 (0.63) | 0.97 | 0.98 | 0.567 | -0.056 | -0.085 |
+| Centre each board, even out at 0.1 | 0.62 (0.56) | 0.97 | 0.98 | 0.600 | -0.020 | -0.083 |
+| Even out at 1 | 0.61 (0.60) | 0.97 | 0.96 | 0.518 | +0.009 | -0.094 |
+| Even out at 0.1 | 0.60 (0.57) | 0.96 | 0.96 | 0.540 | +0.054 | -0.043 |
+| None | 0.24 (0.22) | 0.88 | 0.90 | 0.510 | +0.006 | -0.022 |
+
+- **Drop:** 18 of the 25 settings averaged below 0.50 on the fly. The nearest was sparse and dense together, at 0.498.
+- **Never reached 0.70:** seven settings fell between 0.50 and 0.70. Seeds 40 and 41 were added as the rules require, and none reached 0.70 on any seed.
+- **Impossible boards:** 105 of the 428 twin pairs hold more pieces than a real game allows ([checker audit](../checker-audit/README.md)). Without them, only evening out at 0.01 leads both controls on average, by 0.066 over eyes-straight and 0.035 over shuffled. The verdicts do not change, because they rest on the taught score.
+
+The [score table](version-2-scores.csv) lists every setting on every wiring.
+
+### Science Review of the result
+
+- **Supported sentence.** On these 400 taught boards, 25 changes to the code and the store did not bring the fly's dense memory to 0.70, and each change left the control wirings at 0.80 or above.
+- **Strongest rival.** The settings might be too coarse, and a finer one could cross 0.70. Evening out was tried at three strengths and gave 0.60 to 0.65, so a small change in strength is unlikely to add the missing 0.05 on every seed. Even if it did, no setting here comes near the 0.10 lead Phase A needs.
+- **What this does not show.** It does not show that the fly's Kenyon cells lack the answer. The [reader ceiling](../reader-ceiling/README.md) tests that.
+
+### Version 1
+
+Version 1 finished 10 runs on seed 37 before it moved to a faster program. Removing the top 1, 2 or 8 shared directions did not repair learning on the fly.
 
 | Fix | Fly taught score | Eyes-straight taught score | Shuffled taught score | Fly twin score | Eyes-straight twin score | Shuffled twin score |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -82,6 +109,8 @@ The 0.70 cutoff matches the 44/60 bar Phase A uses for new boards (0.73). The 0.
 | Learns but no lead | Fly taught score at least 0.70 on every seed, with a smaller lead. | Record it and go to step 3. |
 | Drop | Mean fly taught score below 0.50, or it fails the noise check. | Stop pursuing the fix. |
 | Inconclusive | Anything else. | Add seeds 40 and 41, then apply the same rules to all five seeds. |
+
+**Ties in the engineered memory (added 2026-12-24, after seeing its first score).** When all 5 nearest kept moves share one outcome, both twins score the same and only rounding separates them. On the fly with seed 37 this happened on 293 of 428 pairs. Any pair whose two scores differ by less than 1e-9 therefore counts as a tie, and ties count wrong as before. The same cutoff applies to every wiring.
 
 With 26 fixes, one can pass by luck, and these twins have been used before. A Keep here only earns a test on fresh pairs.
 

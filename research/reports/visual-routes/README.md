@@ -1,6 +1,6 @@
 # Other visual routes
 
-Volume 3, chapters 4 and 5. Phase A, step 4. Status 2026-12-24: rules written, cell activity queued.
+Volume 3, chapters 4 and 5. Phase A, step 4. Status 2026-12-24: rules written, run queued.
 
 ## Result
 
@@ -15,7 +15,7 @@ The mushroom body is not the only place where a fly learns about what it sees. D
 | Cells | Count | Evidence that flies learn there |
 | --- | --- | --- |
 | Ring neurons of the ellipsoid body | 278 | Restoring one learning enzyme in some ring neurons brings back [visual pattern memory](https://learnmem.cshlp.org/content/16/5/289). Their links to compass cells are [reported to change with experience](https://elifesciences.org/articles/66039). |
-| Large-field cells of the fan-shaped body | Counted at run time by type name | Restoring the same enzyme there also brings back [pattern memory](https://learnmem.cshlp.org/content/16/5/289). |
+| Large-field cells of the fan-shaped body | 421 | Restoring the same enzyme there also brings back [pattern memory](https://learnmem.cshlp.org/content/16/5/289). |
 | Whole central complex | About 2,840 | Holds both groups above. |
 | Visual projection cells | About 8,050 | None used here. They carry the eye's output to the central brain, so they show what is lost on the way. They cannot win. |
 
@@ -41,4 +41,4 @@ These sources were read as abstracts and search excerpts, not as full papers.
 
 ## How to run it
 
-[`build_control_cache.mjs`](../../../.codebase/scripts/reasoning/build_control_cache.mjs) with `--routes` saves the cells. The reader is [`reader_ceiling.py`](../../../.codebase/scripts/reasoning/reader_ceiling.py). Activity is saved in `runs/reader-ceiling-2026-12-24/caches` on the laptop.
+[`build_control_cache.mjs`](../../../.codebase/scripts/reasoning/build_control_cache.mjs) with `--routes` saves the cells. [`read_visual_routes.py`](../../../.codebase/scripts/reasoning/read_visual_routes.py) picks the cells, reads them and applies the verdict rule. Activity is saved in `runs/reader-ceiling-2026-12-24/caches` on the laptop.

@@ -18,7 +18,7 @@ The [twin-pair scorer tests](test_score_twin_pairs.py) build tiny training and t
 
 The [fast engine tests](test_stage_b88_fast.py) check the Rust loops against the plain loops of `stage_b88_fixes.py` on small made-up problems, and the fast scorer against the original scorer on cells that hardly vary. They skip themselves when Rust is missing.
 
-The [centre boards tests](test_centre_boards.py), [reader ceiling tests](test_reader_ceiling.py) and [recount tests](test_recount_possible_twins.py) run on small made-up folders. The [C1 score check tests](test_c1_score_check.py) cover its training orders, its update and its verdicts.
+The [centre boards tests](test_centre_boards.py), [reader ceiling tests](test_reader_ceiling.py) and [recount tests](test_recount_possible_twins.py) run on small made-up folders. The [C1 score check tests](test_c1_score_check.py) cover its training orders, its update and its verdicts. The [visual route tests](test_read_visual_routes.py) cover the cell groups and each verdict.
 
 The [raw-input learner test](test_raw_learner.py) teaches a synthetic feature through recorded events and checks that both twin pairs are then scored correctly, that board centring subtracts each board's own mean, and that `--columns` reads only the listed features.
 
