@@ -53,6 +53,18 @@ test('an attacked piece that is safe only by check is refused', () => {
   }
 });
 
+test('wants gives only the kinds that are still needed, and the kind found by geometry matches the certified one', () => {
+  // The knight's move to d4 is safe here. Many different edits make it unsafe, one for each kind of attacker.
+  const at = { fen: '4k3/8/8/8/8/5N2/8/4K3 w - - 0 1', move: 'f3d4', set: 'quiet', random };
+  for (const kind of ['pawn-only', 'knight-only', 'open-line', 'unblocked'])
+    assert.equal(findPair({ ...at, wants: k => k === kind })?.quietKind, kind === 'unblocked' ? undefined : kind);
+  assert.equal(findPair({ ...at, wants: () => false }), null);
+  // The game board is the bad one here: only the king can take.
+  const king = { fen: '8/8/8/1k6/8/8/8/R3K3 w - - 0 1', move: 'a1a4', set: 'quiet', random };
+  assert.equal(findPair({ ...king, wants: k => k === 'king-only' }).quietKind, 'king-only');
+  assert.equal(findPair({ ...king, wants: k => k !== 'king-only' }), null);
+});
+
 test('attacked skips a move to a square nobody attacks', () => {
   const at = { fen: '4k3/8/8/8/8/8/8/R3K3 w - - 0 1', move: 'a1a4', set: 'quiet', random };
   assert.ok(findPair(at));

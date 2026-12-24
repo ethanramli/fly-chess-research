@@ -43,7 +43,7 @@ for (const pgn of all) {
     if (n >= perGame || pairs.length >= wanted) break;
     if (seen.has(fen)) continue; // one move per board
     movesTried += 1;
-    const pair = findPair({ fen, move, set: a.set, random, tally, attacked: onlyAttacked() });
+    const pair = findPair({ fen, move, set: a.set, random, tally, attacked: onlyAttacked(), wants: a.set === 'quiet' ? open : null });
     if (!pair) continue;
     const kind = pair.quietKind ?? a.set;
     if (!open(kind)) continue;

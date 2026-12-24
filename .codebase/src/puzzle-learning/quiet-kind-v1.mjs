@@ -22,6 +22,11 @@ export function quietKind(pair) {
   after.move({ from, to, promotion: played.promotion });
   const captures = after.moves({ verbose: true }).filter(m => m.to === to && m.captured);
   if (!captures.length) throw Error('bad board has no capture of the moved piece');
+  return kindOfCapturers(captures, from, to);
+}
+
+// captures: every piece that may take the moved piece on the bad board, as { piece, from }. A move object works too.
+export function kindOfCapturers(captures, from, to) {
   const attackers = [...new Set(captures.map(m => m.from))];
   if (captures.some(m => SLIDERS.includes(m.piece) && between(m.piece, m.from, to)?.includes(from))) return 'unblocked';
   if (captures.every(m => m.piece === 'k')) return 'king-only';

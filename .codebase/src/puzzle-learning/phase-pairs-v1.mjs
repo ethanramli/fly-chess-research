@@ -4,7 +4,7 @@
 import { Chess } from 'chess.js';
 import { factsOf, parseBoard } from '../search-and-feedback/board-geometry.mjs';
 import { certifyLandingSquare, PIECE_VALUES } from '../search-and-feedback/landing-square-certificate.mjs';
-import { hasPinnedAttacker, quietKind } from './quiet-kind-v1.mjs';
+import { hasPinnedAttacker, kindOfCapturers, quietKind } from './quiet-kind-v1.mjs';
 import { applyEdit, makeTwinPair } from './twin-pair-generator-v1.mjs';
 
 const uciOf = m => m.from + m.to + (m.promotion ?? '');
@@ -69,14 +69,17 @@ function* edits(board, move, value) {
 
 // Returns one certified pair for this board and move, or null. random() orders ties; tally holds the running good-minus-bad balance.
 // attacked: skip moves to a square nobody attacks. One edit adds at most one attacker, so those never give an ordinary or king-only pair.
-export function findPair({ fen, move, set, random, tally = [0, 0, 0, 0], maxChecks = 40, attacked = false }) {
+// wants: quiet set only, says which kinds are still needed, so no time goes into certifying a pair of a kind that is already full.
+export function findPair({ fen, move, set, random, tally = [0, 0, 0, 0], maxChecks = 40, attacked = false, wants = null }) {
   const rule = SETS[set], game = new Chess(fen), played = game.moves({ verbose: true }).find(m => uciOf(m) === move);
   if (!rule || !played || played.piece === 'k' || Boolean(played.captured) !== rule.capture) return null;
-  if (!rule.capture && losesEnPassant(fen, move)) return null;
   const facts = { lossy: Boolean(played.captured) && PIECE_VALUES[played.captured] < PIECE_VALUES[played.piece] };
   const before = parseBoard(fen); game.move(played);
   const after = parseBoard(game.fen()), white = game.turn() === 'w', to = played.to, natural = factsOf(after, white)(to);
   if (!rule.natural(natural, facts) || (attacked && !natural.attackers.length)) return null;
+  const kindOf = (f, board) => kindOfCapturers(f.capturers.map(s => ({ piece: board.get(s).toLowerCase(), from: s })), move.slice(0, 2), to);
+  if (wants && natural.capturers.length && !wants(kindOf(natural, after))) return null; // the game board is the bad one, so it fixes the kind
+  if (!rule.capture && losesEnPassant(fen, move)) return null;
   const same = (x, y) => x.join() === y.join(), options = [];
   for (const edit of edits(before, move, rule.edit === 'value')) {
     let kind = rule.edit;
@@ -87,6 +90,7 @@ export function findPair({ fen, move, set, random, tally = [0, 0, 0, 0], maxChec
       const f = factsOf(next, white)(to);
       if (!f.capturers.length === !natural.capturers.length) continue; // the answer must change
       if (rule.edit === 'pin' ? !same(f.attackers, natural.attackers) : !same(f.pinned, natural.pinned)) continue;
+      if (wants && f.capturers.length && !wants(kindOf(f, next))) continue;
       if (rule.guard && same(f.attackers, natural.attackers)) kind = 'guard';
     }
     let twin; try { twin = applyEdit(fen, edit); } catch { continue; }

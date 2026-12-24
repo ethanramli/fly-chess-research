@@ -47,6 +47,8 @@ Both faults were found and fixed on 2026-12-24, before the Phase B pairs were bu
 
 The five finished C1 and C2 test sets hold no twin whose move gives check, so they stay as built. Four of the 428 Phase A screening twins have the first fault.
 
+**A faster search.** On 2026-12-24 at 12:43 the search for the Phase B pairs was stopped after 40 minutes, before it had written any pair. It had been certifying pairs of kinds that were already full and then dropping them. The new version works out the kind from the board first and skips the full kinds. In a timing check on development games, its early label matched the certified kind for all 41 pairs. The rules for a valid pair did not change.
+
 **A limit that remains.** The protocol's ordinary pairs have two or more capturers on the unsafe board. One edit adds at most one attacker, so the safe board always keeps one, and it can only be the enemy king, which may not take a protected piece. In practice, every safe quiet move lands on a square nobody attacks. Ordinary pairs therefore also test protection from the king, and so do king-only pairs. The report gives the score of each kind separately. A low ordinary score alone does not show that idea 1 failed to transfer.
 
 ## Verdict rules
