@@ -5,6 +5,7 @@ usage: phase_verdict.py --gate gate.json --scores SCORES_DIR [--checks CHECKS_DI
 """
 import argparse, json
 from pathlib import Path
+import numpy as np
 
 MAIN = 'whiten0.01'
 DEV = {'dev-b': 'quiet', 'dev-idea-1': 'idea-1', 'dev-idea-2': 'idea-2', 'dev-idea-3': 'idea-3'}
@@ -30,6 +31,13 @@ def learned(score):
     full = score['arms']['full']; return {DEV[k]: n / 48 for k, n in full['dev'][full['checkpoint'] // 96 - 1].items()}
 
 
+def lead(full, arm, games, draws=10000):
+    """Pairs the fly is ahead of one arm, with a 95% bootstrap range by game. Reported only; the grader's own lower limit decides."""
+    _, g = np.unique(games, return_inverse=True); d = np.bincount(g, np.array(full, float) - np.array(arm, float))
+    s = d[np.random.default_rng(20261103).integers(len(d), size=(draws, len(d)))].sum(1)
+    return [int(d.sum()), *np.percentile(s, [2.5, 97.5]).round(1).tolist()]
+
+
 def main():
     ap = argparse.ArgumentParser(); [ap.add_argument(k, required=k in ('--gate', '--scores', '--out')) for k in ('--gate', '--scores', '--checks', '--more', '--out')]; a = ap.parse_args()
     load = lambda d, n: json.loads(p.read_text()) if d and (p := Path(d, n)).exists() else None
@@ -39,7 +47,8 @@ def main():
         for r in R:
             n = f"{ph}-{w}-{m}-s{r['seed']}.json"; s, c, t = load(a.scores, n), load(a.checks, n), load(a.more, n)
             row = dict(seed=r['seed'], correct=r['correct'], groups=r['groups'], failed=[k for k, v in r['rules'].items() if not v], best_arm=min(r['comparators'].items(), key=lambda x: x[1]['margin'])[0],
-                       arms={k: sum(x['right']) for k, x in s['arms'].items()}, learned=learned(s))
+                       arms={k: sum(x['right']) for k, x in s['arms'].items()}, learned=learned(s),
+                       leads={k: lead(s['arms']['full']['right'], x['right'], s['games']) for k, x in s['arms'].items() if k != 'full'})
             if c:
                 ok &= c['replay']['wrong_feedback'] == c['replay']['answers_changed'] == c['replay']['test_rows_in_practice'] == 0
                 row |= dict(reader={k: c['reader'][k]['right'] for k in ('kenyon', 'eyes')}, swap_all=c['swap']['all cells'], drivers={k: v['reversed'] for k, v in c['swap']['groups'].items() if drives(v)})

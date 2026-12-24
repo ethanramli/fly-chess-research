@@ -54,6 +54,8 @@ The grader checks five pass scores in each run:
 
 The margins score can fail against a different arm in each run and still count as the same failed score. The report names the closest arm in every run.
 
+For every arm, the report also gives the fly's lead and its 95% range. The [power calculation](../pass-score-power/README.md) shows why: a true lead of 10 points nearly always fails a 60-pair test, so a failed phase is not proof of no effect. This reporting rule was added before any phase score existed, and it changes no verdict.
+
 For a phase that does not meet its cutoffs, these checks run next. Each separates one cause from the others.
 
 | Check | If it holds | If it does not |

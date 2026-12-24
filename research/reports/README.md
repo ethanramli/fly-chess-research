@@ -25,6 +25,7 @@ Start with [Fly Connections Memory](fly-connections-memory-v1-2026-11-07/README.
 - [Other visual routes](visual-routes/README.md) asks whether a learning site outside the mushroom body gives the fly a lead over shuffled wiring.
 - [Score check for combining two ideas](c1-score-check/README.md) asks whether the move score can express a recapture and a pin together, and whether it can beat a fixed sum.
 - [Transfer and combination on development games](phases-b-to-c2/README.md) asks whether a taught memory solves new quiet-move, pin, recapture and trade boards. It is exploratory only.
+- [How good must the fly be to pass?](pass-score-power/README.md) simulates the pass scores. It shows how large a lead a 60-pair test can detect.
 - [Checker audit](checker-audit/README.md) tests whether the chess teacher and the board generators give correct answers and possible boards.
 - [Recapture cell swap](recapture-cell-swap/README.md) asks whether the trained memory uses the Kenyon cells that tell safe and unsafe twins apart.
 - [Unseen board reading](unseen-board-reading/README.md) tests whether a reader picks safe captures on boards from new games, and how the view of the board changes that.
