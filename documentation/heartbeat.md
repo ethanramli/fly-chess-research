@@ -53,3 +53,26 @@ Recent research commits:
 - 361c1ce 2026-12-24 20:00 chore(status): even-hour status 2026-12-24 20:00
 - 905a446 2026-12-24 19:53 docs: correct status timestamps
 - 4e28022 2026-12-24 19:52 docs(phase-a): reader ceiling finds no lead is possible
+
+## Last heartbeat
+
+2026-12-24 23:53, written by the heartbeat script.
+
+- Experiment processes running: 2
+- run phase-a-fixes-v3-2026-12-24: status done (started 2026-12-24 11:48:01)
+  last output: 2026-12-24 22:01:00 engineered exit 0
+- run visual-routes-2026-12-24: status running (started 2026-12-24 22:00:05)
+  last output: 2026-12-24 23:52:08 shuffled-1-v2-central-complex
+- run phase-checks-2026-12-24: status done (started 2026-12-24 19:44:05)
+  last output: 2026-12-24 21:59:53 times10-C2-shuffled-whiten0.01-s39 exit 0
+- run reader-ceiling-2026-12-24: status complete (started 2026-12-24 09:31:25)
+  last output: 2026-12-24 19:43:33 verdict: No lead is possible
+- run phases-b-to-c2-2026-12-24: status done (started 2026-12-24 17:40:55)
+  last output: 2026-12-24 18:37:09 gate exit 0
+- run c1-score-check-2026-12-24: status done (started 2026-12-24 13:47:26)
+  last output: can express partly reachable {0.1: 0.5166666666666667, 0.3: 0.1, 1.0: 0.0} {0.1: [-2.0, 0.0, 6.0, 12.0, 14.0], 0.3: [-10.0, -6.05, 1.0, 6.0, 7.0], 1.0: [-7.0, -
+- Free memory: 8.6 GB
+- Battery: 59%
+- Last research commit: 700d8e4 docs(phase-a): Eyes v2 version 3 misses 0.70; phases ten-times practice done
+
+Verdicts and results: [current status](current-status.md).
