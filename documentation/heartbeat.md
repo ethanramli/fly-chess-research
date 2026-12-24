@@ -53,3 +53,23 @@ Recent research commits:
 - 398f37d 2026-12-24 11:48 fix(reasoning): batch arms wait for free RAM, so parallel runs keep 3 GB spare
 - 8894da9 2026-12-24 11:46 chore(heartbeat): status 2026-12-24 11:46
 - 717a540 2026-12-24 11:45 docs(reasoning): rules for repeating every Phase A memory fix on the Eyes v2 input
+
+## Last heartbeat
+
+2026-12-24 13:47, written by the heartbeat script.
+
+- Experiment processes running: 7
+- run phase-bc-sets-2026-12-24: status done (started 2026-12-24 13:31:43)
+  last output: idea-3 good 395, bad 1128, boards 760, boards with both 198
+- run phase-a-fixes-v3-2026-12-24: status waiting (started 2026-12-24 11:48:01)
+- run phase-checks-2026-12-24: status waiting (started 2026-12-24 11:28:21)
+- run phase-a-fixes-v2-2026-12-24: status done (started 2026-12-24 10:49:45)
+  last output: 2026-12-24 11:22:19 engineered exit 0
+- run phases-b-to-c2-2026-12-24: status waiting (started 2026-12-24 11:13:08)
+- run reader-ceiling-2026-12-24: status running (started 2026-12-24 09:31:25)
+  last output: (empty)
+- Free memory: 1.3 GB
+- Battery: 59%
+- Last research commit: 31e0bfd fix(data): pin practice pairs may move a piece; audit every Phase B to C2 set
+
+Verdicts and results: [current status](current-status.md).
