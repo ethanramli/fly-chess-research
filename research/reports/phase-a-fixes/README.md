@@ -1,16 +1,24 @@
 # Can a change to the code or the memory let the fly learn its taught boards?
 
-Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4. **Status 2026-12-22 18:40:** rules written before any run. Phase A step 2.
+Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4. **Status 2026-12-24:** version 1 stopped after 10 of 36 runs; version 2 rules written, runs next. Phase A step 2.
 
 ## Result
 
-Not run yet.
+Version 2 has not run yet. Version 1 finished 10 runs on seed 37 before it moved to a faster program. Removing the top 1, 2 or 8 shared directions did not repair learning on the fly.
+
+| Fix | Fly taught score | Eyes-straight taught score | Shuffled taught score | Fly twin score | Eyes-straight twin score | Shuffled twin score |
+| --- | --- | --- | --- | --- | --- | --- |
+| None | 0.270 | 0.870 | 0.890 | 0.556 | 0.506 | 0.521 |
+| Remove 1 direction | 0.210 | 0.868 | 0.880 | 0.401 | 0.434 | 0.530 |
+| Remove 2 directions | 0.300 | 0.882 | 0.893 | 0.347 | 0.418 | 0.532 |
+| Remove 8 directions | 0.360 | not run | not run | 0.416 | not run | not run |
 
 ## Versions
 
 | Version | Date | Change |
 | --- | --- | --- |
 | 1 | 2026-12-22 | Rules written before any run. |
+| 2 | 2026-12-24 | Rules written after 10 version 1 runs and before any version 2 run. Adds board centring and learning-rate arms, three memory seeds for every arm, and a noise check. Uses the fast engine for every arm. |
 
 ## Why this test
 
@@ -49,6 +57,33 @@ The fly needs a fix that lets it keep its lessons and also beat both controls on
 The 0.70 cutoff matches the 44/60 bar Phase A uses for new boards (0.73). The 0.50 cutoff is the halfway point between the fly's 0.31 and the controls' 0.96. The 0.05 screen lead is half the final 0.10, so a promising fix is not dropped on one seed's noise. These screen cutoffs were chosen for this practical decision; the protocol does not set them.
 
 **What would change the plan.** If no fix reaches the fly's taught score of 0.70, the problem lies in the code the fly's wiring gives, not in the memory. Step 3 then measures the ceiling with linear and nonlinear readers, and step 4 tries another visual route or readout. If the engineered memory reaches 0.70 on the fly but no biological fix does, the information exists and the biological store cannot use it.
+
+## Version 2 rules
+
+**Why a new version.** Version 1 had no arm that removes each board's own average from the dense code. The lesson swap's probe learned 0.95 to 1.0 of four lessons that way, so it is the strongest untested fix. The [fast engine](../../../.codebase/scripts/reasoning/stage_b88_fast.py) also cuts one run from about 10 minutes to 8 seconds, so every arm can run on three seeds.
+
+**Engine check.** On the fly baseline with seed 37, the fast engine gave a twin score of 0.559 against the original's 0.556. The first 10 lesson scores were identical. Rounding then changed some later choices, so all version 2 arms, baselines included, run on the fast engine.
+
+**What runs.** Memory seeds 37, 38 and 39 on the fly, eyes-straight and shuffled wirings, with these fixes:
+
+1. Every version 1 fix again: none; remove 1, 2, 8 or 32 directions; even out at 0.01, 0.1 or 1; sparse and dense together; lessons of 5, 10 or 40 boards.
+2. **Centre each board.** Subtract the average Kenyon activity of a board's legal moves from each of its moves. The memory sees all legal moves when it chooses, so this uses no answers. The sparse code already does it.
+3. Centring combined with each of: evening out at 0.01, 0.1 or 1; removing 2 or 8 directions; sparse and dense together; lessons of 5 or 10 boards.
+4. Learning rates 0.1 and 1.0, with and without centring. The baseline rate is 0.3.
+5. The disclosed engineered memory from version 1, with and without centring.
+
+**Noise check.** Centring and evening out enlarge tiny differences, which could be rounding error. Any fix that reaches Keep or Learns runs again with random noise added to every Kenyon cell before centring. The noise spread is 1% of that cell's spread over all moves. A fix that falls below a taught score of 0.70 with this noise depends on differences no real neuron could hold, so it is dropped. The 1% level is a practical choice, well below the variability of real neurons.
+
+**Outcomes.** Scores are averaged over the three seeds.
+
+| Outcome | Rule | Next step |
+| --- | --- | --- |
+| Keep | Fly taught score at least 0.70 on every seed; twin lead over each control at least 0.05 on average and above 0 on every seed; passes the noise check. | Three seeds with rest on fresh development pairs. |
+| Learns but no lead | Fly taught score at least 0.70 on every seed, with a smaller lead. | Record it and go to step 3. |
+| Drop | Mean fly taught score below 0.50, or it fails the noise check. | Stop pursuing the fix. |
+| Inconclusive | Anything else. | Add seeds 40 and 41, then apply the same rules to all five seeds. |
+
+With 26 fixes, one can pass by luck, and these twins have been used before. A Keep here only earns a test on fresh pairs.
 
 ## Science Review before the run
 

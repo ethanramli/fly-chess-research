@@ -1,7 +1,7 @@
 // Kenyon-cell cache of a board folder under a Phase A control wiring (rules: research/reports/control-wiring-transfer/README.md).
 // Rows follow the folder's keys.json; the pinned simulation (steps 8, seed 47) is unchanged. The view is gaze unless --view v2.
 // Usage (repo root):
-//   node .codebase/scripts/reasoning/build_control_cache.mjs --from BOARDS_DIR --out DIR --control eyes-to-kenyon|shuffled --shard i/n [--graph-seed 1] [--view gaze|v2]
+//   node .codebase/scripts/reasoning/build_control_cache.mjs --from BOARDS_DIR --out DIR --control eyes-to-kenyon|shuffled|none --shard i/n [--graph-seed 1] [--view gaze|v2]
 //   node .codebase/scripts/reasoning/build_control_cache.mjs --from BOARDS_DIR --out DIR --merge n
 // BOARDS_DIR holds keys.json plus positions.jsonl (training boards) or boards.jsonl (twin boards).
 import { createHash } from 'node:crypto';
@@ -64,6 +64,7 @@ const eyes = a.view === 'gaze' ? createEyesGaze(retina) : a.view === 'v2' ? crea
 const eyeCells = [...new Set(retina.retina_idx)].sort((x, y) => x - y);
 const graph = a.control === 'eyes-to-kenyon' ? eyesToKenyon(real, kc, eyeCells, graphSeed).graph
   : a.control === 'shuffled' ? shuffleWiring(real, graphSeed).graph
+  : a.control === 'none' ? real
   : (() => { throw Error(`Unknown control ${a.control}`); })();
 const model = new SparseTrainer(graph, { steps: 8, inputDim: 1, outputs: 1, seed: 47 });
 const pass = stim => { model.forward([0], stim); return Float32Array.from(kc, i => model.h[model.steps][i]); };

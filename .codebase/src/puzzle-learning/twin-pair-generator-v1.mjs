@@ -2,6 +2,7 @@
 // Every pair is certified by the teacher's checkers and must give different eye input.
 // It reads no data by itself and never touches sealed sets.
 import { createHash } from 'node:crypto';
+import { possibleMaterial } from '../search-and-feedback/board-geometry.mjs';
 import { Chess, validateFen } from 'chess.js';
 import { certifyLandingSquare, combinedAnswer } from '../search-and-feedback/landing-square-certificate.mjs';
 import { certifyCaptureRetention } from '../search-and-feedback/capture-retention-certificate.mjs';
@@ -46,7 +47,7 @@ export function applyEdit(fen, edit) {
     if (edit.piece === null) board.remove(edit.square);
     else if (!board.put(edit.piece, edit.square)) throw Error('put failed');
     const next = board.fen();
-    if (!validateFen(next).ok) throw Error('invalid');
+    if (!validateFen(next).ok || !possibleMaterial(next)) throw Error('invalid');
     // validateFen allows the side not to move to stand in check; such a board cannot occur in a game.
     const [placement, turn] = next.split(' ');
     if (new Chess(`${placement} ${turn === 'w' ? 'b' : 'w'} - - 0 1`).inCheck()) throw Error('opponent in check');

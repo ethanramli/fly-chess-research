@@ -110,3 +110,9 @@ test('applyEdit rejects a board that leaves the side not to move in check', () =
   assert.throws(() => applyEdit(fen, { kind: 'recapture', square: 'd1', piece: { type: 'r', color: 'b' } }));
   assert.ok(applyEdit(fen, { kind: 'recapture', square: 'd1', piece: null }));
 });
+
+test('applyEdit rejects a third rook while all eight pawns stand', () => {
+  const fen = 'rnbqkbnr/pp2pppp/2p5/8/4p3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 0 4';
+  assert.throws(() => applyEdit(fen, { kind: 'recapture', square: 'a4', piece: { type: 'r', color: 'b' } }));
+  assert.ok(applyEdit(fen, { kind: 'recapture', square: 'e4', piece: null }));
+});

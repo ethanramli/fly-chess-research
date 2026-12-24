@@ -21,6 +21,8 @@ Start with [Fly Connections Memory](fly-connections-memory-v1-2026-11-07/README.
 - [Equal-count check](equal-count-check/README.md) asks whether the fly keeps its equal-count lead on fresh development games.
 - [Lesson swap](lesson-swap/README.md) asks why the fly's dense memory fails to learn its taught boards when control wirings learn them.
 - [Phase A fixes](phase-a-fixes/README.md) tests changes to the code and the memory that might let the fly learn its taught boards.
+- [Reader ceiling](reader-ceiling/README.md) asks how much any reader can get from the fly's Kenyon cells, compared with control wirings.
+- [Checker audit](checker-audit/README.md) tests whether the chess teacher and the board generators give correct answers and possible boards.
 - [Recapture cell swap](recapture-cell-swap/README.md) asks whether the trained memory uses the Kenyon cells that tell safe and unsafe twins apart.
 - [Unseen board reading](unseen-board-reading/README.md) tests whether a reader picks safe captures on boards from new games, and how the view of the board changes that.
 - [Sparse consolidating memory](sparse-consolidating-memory/README.md) tests a memory in the fly's own connections that keeps old lessons while it learns new ones.

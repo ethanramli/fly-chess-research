@@ -16,6 +16,10 @@ The [split judge tests](test_judge_split.py) check the Go and Not-ahead branches
 
 The [twin-pair scorer tests](test_score_twin_pairs.py) build tiny training and twin folders and check pair scoring by game, the count reader, the first and last stores, a code check that catches one changed cell, and the bootstrap lead.
 
+The [fast engine tests](test_stage_b88_fast.py) check the Rust loops against the plain loops of `stage_b88_fixes.py` on small made-up problems, and the fast scorer against the original scorer on cells that hardly vary. They skip themselves when Rust is missing.
+
+The [centre boards tests](test_centre_boards.py), [reader ceiling tests](test_reader_ceiling.py) and [recount tests](test_recount_possible_twins.py) run on small made-up folders.
+
 The [raw-input learner test](test_raw_learner.py) teaches a synthetic feature through recorded events and checks that both twin pairs are then scored correctly, that board centring subtracts each board's own mean, and that `--columns` reads only the listed features.
 
 The [ridge cross-check tests](test_ridge_check.py) check that events pool per taught move, that the fit finds the signal feature, and that reading in chunks does not change the fit.

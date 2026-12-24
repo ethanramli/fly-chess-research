@@ -1,4 +1,4 @@
-"""Heartbeat for the fly-chess memory runs.
+"""Heartbeat for the fly-chess research runs.
 
 Works in a separate sparse clone (C:\\Users\\ethan\\fly-chess-heartbeat) so the main
 working tree is never touched. Pushes a short status page to
@@ -28,7 +28,6 @@ import traceback
 CLONE = r"C:\Users\ethan\fly-chess-heartbeat"
 BACKUPS = r"C:\Users\ethan\fly-chess-backups"
 RESEARCH = r"C:\Users\ethan\Documents\fly-chess-research"
-RUN = os.path.join(RESEARCH, "runs", "sparse-consolidating-memory-2026-11-28", "reviews", "problem-solving-v18")
 REPO_URL = "https://github.com/ethanramli/fly-chess-research.git"
 STATE_PATH = os.path.join(BACKUPS, "heartbeat-state.json")
 LOG_PATH = os.path.join(BACKUPS, "heartbeat.log")
@@ -38,7 +37,7 @@ PAGE_PATH = os.path.join(CLONE, PAGE)
 HEYCLAUDE_PATH = os.path.join(CLONE, "heyclaude.md")
 ACK_HEADING = "## Researcher instructions seen"
 LAST_HEADING = "## Last heartbeat"
-PROC_RE = re.compile(r"bound\d+\.py|stage[AB]\d+\.py|stage_b87_dense\.py|lesson_swap\.py|score_twin_pairs\.py|raw_learner\.py|runs[\\/][^\\/]+[\\/]run\.py")
+PROC_RE = re.compile(r"bound\d+\.py|stage[AB]\d+\.py|stage_b87_dense\.py|lesson_swap\.py|score_twin_pairs\.py|raw_learner\.py|scripts[\\/]reasoning[\\/]\w+\.py|scripts[\\/]data[\\/][\w-]+\.mjs|runs[\\/][^\\/]+[\\/]run\.py")
 ES_CONTINUOUS = 0x80000000
 ES_SYSTEM_REQUIRED = 0x00000001  # no ES_DISPLAY_REQUIRED: the screen may turn off
 
@@ -144,41 +143,6 @@ def insert_ack(text, bullet):
     return "\n".join(out + rest)
 
 
-def has_end_line(path):
-    with open(path, encoding="utf-8", errors="replace") as f:
-        return any(line.startswith("END") for line in f)
-
-
-def manifest_lines(cutoff):
-    lines = []
-    for path in sorted(glob.glob(os.path.join(RUN, "*-manifest.json"))):
-        if os.path.getmtime(path) < cutoff:
-            continue
-        name = os.path.basename(path)[:-len("-manifest.json")]
-        try:
-            with open(path, encoding="utf-8-sig") as f:
-                manifest = json.load(f)
-        except Exception as exc:
-            lines.append(f"- queue {name}: manifest unreadable ({type(exc).__name__})")
-            continue
-        runs = manifest.get("runs") or []
-        finished = errors = 0
-        for entry in runs:
-            out = entry.get("out") if isinstance(entry, dict) else str(entry)
-            if not out:
-                continue
-            out_path = os.path.join(RUN, out)
-            if os.path.exists(out_path) and has_end_line(out_path):
-                finished += 1
-            err_path = os.path.splitext(out_path)[0] + ".err"
-            if os.path.exists(err_path) and os.path.getsize(err_path) > 0:
-                errors += 1
-        status = manifest.get("status", "unknown")
-        lines.append(f"- queue {name}: status {status}, {len(runs)} runs launched, "
-                     f"{finished} finished (END line), {errors} with error output")
-    return lines
-
-
 def run_lines(cutoff):
     paths = [p for p in glob.glob(os.path.join(RESEARCH, "runs", "*", "manifest.json"))
              if os.path.getmtime(p) >= cutoff]
@@ -217,7 +181,7 @@ def last_line(path):
 
 
 def count_processes():
-    out = ps("Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | ForEach-Object { $_.CommandLine }")
+    out = ps("Get-CimInstance Win32_Process -Filter \"Name='python.exe' or Name='node.exe'\" | ForEach-Object { $_.CommandLine }")
     if out is None:
         return "unknown"
     return str(sum(1 for line in out.splitlines() if PROC_RE.search(line)))
@@ -229,14 +193,6 @@ def build_block():
     lines.append(f"- Experiment processes running: {count_processes()}")
     runs = run_lines(time.time() - 48 * 3600)
     lines += runs or ["- No run manifests changed in the last 48 hours."]
-    manifests = manifest_lines(time.time() - 48 * 3600)
-    lines += manifests or ["- No queue manifests changed in the last 48 hours."]
-    lines += ["", "Latest output lines:"]
-    outs = sorted(glob.glob(os.path.join(RUN, "*.out")), key=os.path.getmtime, reverse=True)[:5]
-    for path in outs:
-        lines.append(f"- {os.path.basename(path)}: {last_line(path)}")
-    if not outs:
-        lines.append("- none")
     free = ps("(Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory")
     try:
         lines.append(f"- Free memory: {int(free) / 1024 / 1024:.1f} GB")
