@@ -33,13 +33,18 @@ Note last edited: 2026-12-16 20:10.
 
 ## Automatic status
 
-2026-12-24 08:00, written by the even-hour script.
+2026-12-24 10:00, written by the even-hour script.
 
-- Experiment processes running: 6 (run.py, run.py, guard.py, stage_b88_fixes.py, stage_b88_fixes.py, fairshare.py)
+- Experiment processes running: 5 (guard.py, fairshare.py, run.py, stage_b88_batch.py, run.py)
 
 Latest output lines:
-- none in the last 24 hours
-- Free memory: 5.5 GB
+- phase-a-fixes-v2-2026-12-24/batch.out: fly-centre+both-s38: learn 16.7 score 9.6 CPU seconds
+- fresh-dev-a-2026-12-22/step1.out: done games 300 pairs 558 {"enpassant":0,"promotion-only":26,"king-only":1,"revealed":248,"blocked":283}
+- phase-a-fixes-v2-2026-12-24/data.out: centre-shuffled-twins: 856 boards, 29098 rows
+- phase-a-fixes-2026-12-22/eyes-to-kenyon-proj8.out: LOST1 ['mpb6xwXp:16', 'mpb6xwXp:28', 'sLCN4ZSe:14', 'sLCN4ZSe:24', 'xttM4oSy:11', 'xttM4oSy:30', 'C9CHfXGI:30', 'CIvbkgZP:38', 'qo8syJ8i:12', 'qo8syJ8i:22', '5M
+- phase-a-fixes-2026-12-22/score-fly-proj8.out: }
+- phase-a-fixes-2026-12-22/fly-proj8.out: SAVEW C:\Users\ethan\Documents\fly-chess-research\runs\phase-a-fixes-2026-12-22\arms\fly-proj8\savew-s37.npz
+- Free memory: 4.1 GB
 - Battery: 59%
 
 Recent research commits:
@@ -48,32 +53,3 @@ Recent research commits:
 - f12c043 2026-12-22 19:05 feat(reasoning): Phase A fix screen code, engineered memory and rules
 - 4a3c284 2026-12-22 19:04 chore(heartbeat): status 2026-12-22 19:04
 - fafbcd8 2026-12-22 18:06 chore(status): even-hour status 2026-12-22 18:04
-
-## Last heartbeat
-
-2026-12-24 09:43, written by the heartbeat script.
-
-- Experiment processes running: 2
-- run reader-ceiling-2026-12-24: status running (started 2026-12-24 09:31:25)
-  last output: 2026-12-24 09:31:25 1801 pairs, 341 games, 304 equal-count, 88 repeats dropped
-- run phase-a-fixes-v2-2026-12-24: status running (started 2026-12-24 09:22:31)
-  last output: shuffled-proj2-s39: learn 6.2 score 1.4 CPU seconds
-- run phase-a-fixes-2026-12-22: status running (started 2026-12-22 18:38:23)
-  last output: 2026-12-24 09:20:47 stopped on purpose; the screen moves to the fast engine in runs/phase-a-fixes-v2-2026-12-24
-- run fresh-dev-a-2026-12-22: status running (started 2026-12-22T18:11:06)
-  last output: done games 300 pairs 558 {"enpassant":0,"promotion-only":26,"king-only":1,"revealed":248,"blocked":283}
-- run lesson-swap-2026-12-22: status done (started 2026-12-22T16:15:11+07:00)
-  last output: {"lesson": 3, "centre": true, "rel": 1e-09, "n": 744, "moves": 760, "fit": 1.0, "score": 0.95, "eig_above": 743}
-- No queue manifests changed in the last 48 hours.
-
-Latest output lines:
-- b98-final-stack-ni87-s55.out: seed 55 lesson 8: fast 0.999 after rest 1.000 |w| p50 0.0104 p99 0.0913 max 0.3325
-- b98-final-stack-ni87-s53.out: END seed 53: right after mean 0.993 min 0.967 <0.90: 0; end mean 0.962 min 0.914 <0.90: 0; test2 drop mean +0.029 max +0.066 >0.15: 0; untaught mean 0.508
-- b98-final-stack-ni87-s54.out: END seed 54: right after mean 0.991 min 0.952 <0.90: 0; end mean 0.959 min 0.888 <0.90: 1; test2 drop mean +0.033 max +0.068 >0.15: 0; untaught mean 0.448
-- b98-final-stack-ni81-s54.out: END seed 54: right after mean 0.993 min 0.976 <0.90: 0; end mean 0.966 min 0.925 <0.90: 0; test2 drop mean +0.029 max +0.054 >0.15: 0; untaught mean 0.473
-- b98-final-stack-ni81-s52.out: END seed 52: right after mean 0.993 min 0.969 <0.90: 0; end mean 0.965 min 0.924 <0.90: 0; test2 drop mean +0.031 max +0.061 >0.15: 0; untaught mean 0.517
-- Free memory: 4.0 GB
-- Battery: 59%
-- Last research commit: 315a29c docs(reasoning): lesson swap result: the fly's Kenyon codes block learning
-
-Verdicts and results: [current status](current-status.md).
