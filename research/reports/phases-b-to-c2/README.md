@@ -44,15 +44,15 @@ All three faults were found and fixed on 2026-12-24, before any Phase B pair was
 | --- | --- |
 | Some moves were safe only because they gave check: the opponent had to answer the check and could not capture. No practice set teaches that. In a sample from 118 development games, 53 of 111 ordinary pairs were like this. | A safe twin that is attacked and gives check is refused. The practice captures for idea 1 follow the same rule. |
 | King-only pairs could not be built. The finder required the two twins to have different attackers, but a king-only pair changes only whether the moved piece is protected. | The finder also accepts an edit that changes only that protection. |
-| The search for ordinary pairs could not finish. An ordinary pair has two or more capturers on the unsafe board and none on the safe one. Changing a single square did that only by giving the safe board more of the mover's pieces or fewer of the opponent's. After one such pair the piece-count limit refused every other. | Ordinary pairs now move one piece to another square. Both boards hold exactly the same pieces. |
+| The search for ordinary pairs could not finish. An ordinary pair has two or more capturers on the unsafe board and none on the safe one. Changing a single square did that only by giving the safe board more of the mover's pieces or fewer of the opponent's. After one such pair the piece-count limit refused every other. | Ordinary pairs now move one piece to another square. Both boards hold exactly the same pieces. The pin practice pairs may move a piece too, because the same limit slowed their search to about one pair every 80 seconds. |
 
 The third fix also removed a mix-up. Before it, an ordinary pair always had the enemy king next to the moved piece, so it tested protection from the king as well. Now all 30 ordinary test pairs have no attacker on the safe board and two on the unsafe board. Only the king-only pairs test protection.
 
-**Audit.** Stockfish and separate geometry code checked every board of the 60 test pairs and 48 development pairs: 216 moves, no mismatch and no wrong label. Over the 60 test pairs, the safe boards hold 2 fewer opponent pieces in total and the same number of the mover's pieces.
+**Audit.** Stockfish and separate geometry code checked every board of the 60 test pairs and 48 development pairs: 216 moves, no mismatch and no wrong label. Over the 60 test pairs, the safe boards hold 2 fewer opponent pieces in total and the same number of the mover's pieces. A second audit covered the 240 pin practice pairs and the development pairs for ideas 1, 2 and 3: 768 moves, no mismatch and no wrong label. No game serves two sets.
 
 The five finished C1 and C2 test sets hold no twin whose move gives check and use no ordinary quiet pairs, so they stay as built. Four of the 428 Phase A screening twins have the first fault.
 
-**Search time.** The search was stopped twice, at 12:43 and 13:24, with no pair saved. The first restart made it skip kinds that were already full. In a timing check on development games, its early label matched the certified kind for all 41 pairs. The second restart brought the third fix, and the 60 test pairs then took 104 seconds.
+**Search time.** The Phase B search was stopped twice, at 12:43 and 13:24, with no pair saved. The first restart made it skip kinds that were already full. In a timing check on development games, its early label matched the certified kind for all 41 pairs. The second restart brought the third fix, and the 60 test pairs then took 104 seconds. A third stop, at 13:32, let the pin practice pairs move a piece.
 
 ## Verdict rules
 

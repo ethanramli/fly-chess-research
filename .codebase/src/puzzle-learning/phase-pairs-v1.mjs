@@ -1,5 +1,5 @@
 // Twin pairs for Phases B, C1 and C2, defined by documentation/design/research-goals/transfer-and-combination-protocol-2026-11-03.md.
-// Each pair is one game board plus one edit: a piece added, removed or replaced on one square, or for ordinary quiet pairs one piece moved. makeTwinPair and the teacher's checker certify every pair.
+// Each pair is one game board plus one edit: a piece added, removed or replaced on one square, or one piece moved (ordinary quiet pairs and pin practice). makeTwinPair and the teacher's checker certify every pair.
 // Among valid edits it takes the one that keeps piece counts and material balanced between good and bad boards, so counting is no shortcut.
 import { Chess } from 'chess.js';
 import { factsOf, parseBoard } from '../search-and-feedback/board-geometry.mjs';
@@ -14,12 +14,13 @@ const noPins = (g, b) => !g.pinnedAttackers.length && !b.pinnedAttackers.length;
 const safeByCheck = g => g.inCheckAfter && g.attackers.length > 0;
 
 // guard also allows edits that only protect the moved piece from the king (the king-only kind).
+// relocate also allows moving one piece, which keeps the piece counts equal.
 // task and edit go to makeTwinPair; natural screens the game board; pair checks both certificates.
 export const SETS = Object.freeze({
   quiet: { task: 'landing', edit: 'recapture', guard: true, capture: false, natural: f => !f.pinned.length, pair: (g, b) => noPins(g, b) && !safeByCheck(g) },
   'idea-1': { task: 'capture', edit: 'recapture', capture: true, natural: (f, m) => !f.pinned.length && m.lossy,
     pair: (g, b) => noPins(g, b) && !safeByCheck(g) && lossy(g) && lossy(b) },
-  'idea-2': { task: 'landing', edit: 'pin', capture: false, natural: f => f.attackers.length === 1,
+  'idea-2': { task: 'landing', edit: 'pin', relocate: true, capture: false, natural: f => f.attackers.length === 1,
     pair: g => g.attackers.length === 1 },
   'idea-3': { task: 'combined', edit: 'value', capture: true, natural: f => !f.pinned.length && f.capturers.length > 0,
     pair: (g, b) => noPins(g, b) && g.recaptures.length > 0 && b.recaptures.length > 0 },
@@ -95,8 +96,8 @@ export function findPair({ fen, move, set, random, tally = [0, 0, 0, 0], maxChec
   const same = (x, y) => x.join() === y.join(), options = [];
   // An ordinary pair needs two capturers on the bad board and none on the good one. A single-square edit does that only by taking a piece
   // from the mover or giving one to the opponent, so piece counts would give the answer. Moving a piece keeps the counts equal.
-  const ordinary = set === 'quiet' && (!wants || wants('ordinary')) ? relocations(before, move) : [];
-  for (const edit of [...edits(before, move, rule.edit === 'value'), ...ordinary]) {
+  const moved = rule.relocate || (set === 'quiet' && (!wants || wants('ordinary'))) ? relocations(before, move) : [];
+  for (const edit of [...edits(before, move, rule.edit === 'value'), ...moved]) {
     let kind = rule.edit;
     if (rule.edit !== 'value') {
       const next = new Map(after);

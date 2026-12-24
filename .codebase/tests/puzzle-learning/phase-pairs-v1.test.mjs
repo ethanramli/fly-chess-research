@@ -23,6 +23,15 @@ test('a pair that would widen a full piece-count gap is skipped', () => {
   assert.equal(findPair({ fen: LOSSY, move: 'd1d5', set: 'c-pin', random, tally: [2, 0, 0, 0] }), null);
 });
 
+test('pin practice can move a piece, so a full piece-count gap still leaves a pair', () => {
+  // The rook on d5 is hit by the knight on f6. White's bishop can move onto the line to the king on h8 and pin that knight.
+  const pair = findPair({ fen: '7k/8/5n2/8/8/8/3R3B/4K3 w - - 0 1', move: 'd2d5', set: 'idea-2', random, tally: [2, -2, 0, 0] });
+  assert.ok(pair.edit.from);
+  assert.ok(pair.delta.every(d => d === 0));
+  assert.deepEqual(facts(pair.good.fen, 'd2d5').pinnedAttackers, ['f6']);
+  assert.deepEqual(facts(pair.bad.fen, 'd2d5').pinnedAttackers, []);
+});
+
 test('a double push that can be taken en passant is refused', () => {
   const fen = '4k3/8/8/8/3p4/8/4P3/4K3 w - - 0 1';
   assert.equal(losesEnPassant(fen, 'e2e4'), true);
@@ -72,7 +81,7 @@ test('an ordinary pair moves one piece, so both boards hold the same pieces', ()
   assert.equal(pair.quietKind, 'ordinary');
   assert.ok(pair.edit.from);
   assert.equal(pieces(pair.good.fen), pieces(pair.bad.fen));
-  assert.deepEqual(pair.delta, [0, 0, 0, 0]);
+  assert.ok(pair.delta.every(d => d === 0));
   assert.equal(facts(pair.good.fen, 'f3d4').attackers.length, 0);
   assert.ok(facts(pair.bad.fen, 'f3d4').attackers.length >= 2);
 });
