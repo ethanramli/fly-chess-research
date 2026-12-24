@@ -1,10 +1,10 @@
 # Can a change to the code or the memory let the fly learn its taught boards?
 
-Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4. **Status 2026-12-24:** all 25 memory fixes of version 2 are scored and none passed. The disclosed engineered memory is scored on three seeds and is inconclusive, so seeds 40 and 41 are queued. Phase A step 2.
+Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4. **Status 2026-12-24:** all 25 memory fixes of version 2 are scored and none passed. The disclosed engineered memories are scored on all five seeds; neither reaches 0.70 on every seed. Phase A step 2.
 
 ## Result
 
-**No tested change to the memory lets the fly learn its taught boards.** The rule asked for a taught score of 0.70 on every seed. The best fix averaged 0.65 on the fly, and the same fix averaged 0.96 on both control wirings. The 25 settings covered shared activity, evening out, sparse and dense stores together, lesson size and learning rate.
+**No tested change to the memory lets the fly learn its taught boards.** The rule asked for a taught score of 0.70 on every seed. The best fix averaged 0.65 on the fly, and the same fix averaged 0.96 on both control wirings. The 25 settings covered shared activity, evening out, sparse and dense stores together, lesson size and learning rate. The engineered memories reach about 0.70 on average but miss 0.70 on at least one seed, and trail both control wirings on new boards.
 
 These are the five fixes with the highest taught score on the fly, over memory seeds 37 to 41, with the baseline for comparison (seeds 37 to 39). A lead is the fly's twin score minus the control's.
 
@@ -23,11 +23,21 @@ These are the five fixes with the highest taught score on the fly, over memory s
 
 The [score table](version-2-scores.csv) lists every setting on every wiring.
 
-### The engineered memory, three seeds so far
+### The engineered memory, five seeds
 
-**It keeps more lessons on the fly than any memory fix, but it does not carry them to new boards.** It averaged 0.70 on the fly's taught boards. One seed scored 0.69, so the rules call it inconclusive until seeds 40 and 41 are in. This memory is engineered, not biological.
+**It keeps more lessons on the fly than any memory fix, but it never reaches 0.70 on every seed and does not carry them to new boards.** Over seeds 37 to 41, the fly's taught score averaged 0.70 for the nearest-match memory (lowest seed 0.67) and 0.71 when each board was centred (lowest seed 0.68). One seed scored 0.69, so the rules first called it inconclusive and added seeds 40 and 41; the five-seed verdict is "Never reaches 0.70" for both memories. This memory is engineered, not biological.
 
-The twin columns pool seeds 37, 38 and 39 (1,284 answers for each row). A tie means the memory gives both twins the same score, and ties count wrong.
+The twin columns pool all five seeds (2,140 answers for each row). A tie means the memory gives both twins the same score, and ties count wrong.
+
+| Memory input | Taught score | Twins right | Twins wrong | Twins tied | Right among untied |
+| --- | --- | --- | --- | --- | --- |
+| Fly Kenyon cells | 0.70 | 328 | 376 | 1,436 | 0.47 |
+| Fly Kenyon cells, each board centred | 0.71 | 323 | 429 | 1,388 | 0.43 |
+| Eyes-straight Kenyon cells | 0.76 | 625 | 487 | 1,028 | 0.56 |
+| Shuffled Kenyon cells | 0.78 | 616 | 526 | 998 | 0.54 |
+| Raw eye input (three seeds) | 0.81 | 354 | 315 | 615 | 0.53 |
+
+The earlier three-seed table (seeds 37, 38 and 39, 1,284 answers for each row) was the same picture.
 
 | Memory input | Taught score | Twins right | Twins wrong | Twins tied | Right among untied |
 | --- | --- | --- | --- | --- | --- |
@@ -37,7 +47,7 @@ The twin columns pool seeds 37, 38 and 39 (1,284 answers for each row). A tie me
 | Shuffled Kenyon cells | 0.78 | 373 | 312 | 599 | 0.54 |
 | Raw eye input | 0.81 | 354 | 315 | 615 | 0.53 |
 
-- **The fly is behind both controls** by 0.14 to 0.17 on the twin score, and also when tied pairs are left out.
+- **The fly is behind both controls** by 0.14 to 0.17 on the three-seed twin score, and by 0.13 to 0.17 over five seeds, and also when tied pairs are left out.
 - **Exact lookup** scored 0.96 on the fly's taught boards and tied on every twin. Storing the lessons is possible. Using them on a new board is what fails.
 - **Score files.** `pair_accuracy` inside the raw score files counts only exact ties, so it reads higher (0.34 on the fly). This table uses the written tie rule.
 

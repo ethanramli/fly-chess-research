@@ -1,22 +1,21 @@
 # Current status
 
-**2026-12-24 15:00. Volume 3, chapters 4 and 5.** Phase A has no passing memory yet. None of the 25 memory changes let the fly learn its taught boards ([Phase A fixes](../research/reports/phase-a-fixes/README.md)). The disclosed engineered memory keeps about 0.70 of the fly's lessons but trails both control wirings on new boards. One of its three seeds missed 0.70, so two more seeds are queued. Version 3 repeats every memory change on the Eyes v2 input and waits for a free CPU.
+**2026-12-24 17:00. Volume 3, chapters 4 and 5.** Phase A has no passing memory yet. None of the 25 memory changes let the fly learn its taught boards ([Phase A fixes](../research/reports/phase-a-fixes/README.md)). On all five seeds the disclosed engineered memories average about 0.70 on the fly's taught boards but miss 0.70 on at least one seed (lowest 0.67 and 0.68), and trail both control wirings on new boards.
 
-The [C1 score check](../research/reports/c1-score-check/README.md) finished: the move score can express a recapture and a pin together, and its lead over the fixed sum is partly reachable (0.517 of experiments at fact strength 0.1, 0.10 at 0.3, 0.0 at 1.0). No cutoff changed. The rules for [Phases B, C1 and C2](../research/reports/phases-b-to-c2/README.md) and their audited sets are ready; those phases are exploratory because Phase A has not passed.
+The [C1 score check](../research/reports/c1-score-check/README.md) found the move score can express a recapture and a pin together, and its lead over the fixed sum is partly reachable (0.517 of experiments at strength 0.1, 0.10 at 0.3, 0.0 at 1.0). No cutoff changed. The [reader ceiling](../research/reports/reader-ceiling/README.md) is running the gaze noise checks. Phases B, C1 and C2 have their audited sets and started on development games; they are exploratory because Phase A has not passed. Version 3 of the Phase A screen on Eyes v2 waits for the reader ceiling.
 
-**2026-12-22 19:55.** The [lesson swap](../research/reports/lesson-swap/README.md) found why the dense memory cannot learn its taught boards: the fly's Kenyon cells answer every move on a board in almost the same way. Its choices, scaling and output wiring are ruled out. The [code collapse](../research/reports/code-collapse/README.md) check shows why: only 110 of its 8,046 visual projection cells connect to the Kenyon cells.
+**2026-12-22 19:55.** The [lesson swap](../research/reports/lesson-swap/README.md) found the fly's Kenyon cells answer every move on a board in almost the same way. Its choices, scaling and output wiring are ruled out. The [code collapse](../research/reports/code-collapse/README.md) check shows why: only 110 of its 8,046 visual projection cells connect to the Kenyon cells.
 
 ## Last result
 
-The C1 made-up-data check returned Can express and Partly reachable. The reader ceiling is reading the third shuffled wiring on the landing view.
+The five-seed engineered-memory scores and the C1 score check are complete; both fail to supply a Phase A or C1 lead.
 
 ## Next step
 
-1. Read the [reader ceiling](../research/reports/reader-ceiling/README.md) when the third shuffled wiring finishes.
-2. Score the engineered memory on seeds 40 and 41.
-3. Read the [Phase A version 3](../research/reports/phase-a-fixes/README.md) screen on Eyes v2.
-4. Train and grade Phases B, C1 and C2, then replay them and swap their signals.
-5. Read the [other visual routes](../research/reports/visual-routes/README.md).
+1. Finish the [reader ceiling](../research/reports/reader-ceiling/README.md) noise checks and return its verdict.
+2. Read the Phase A version 3 screen on Eyes v2 once the reader ceiling frees a CPU.
+3. Train and grade Phases B, C1 and C2, then replay them and swap their signals.
+4. Read the [other visual routes](../research/reports/visual-routes/README.md).
 
 The locked sets stay closed until three seeds pass on fresh development games.
 
