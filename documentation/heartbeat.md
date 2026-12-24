@@ -33,46 +33,23 @@ Note last edited: 2026-12-16 20:10.
 
 ## Automatic status
 
-2026-12-24 18:00, written by the even-hour script.
+2026-12-24 20:00, written by the even-hour script.
 
-- Experiment processes running: 13 (guard.py, fairshare.py, run.py, run.py, run.py, run.py, guard.py, join27.py, reader_ceiling.py, run.py, phase_trainer.py, layer_front.py, layer_front.py)
+- Experiment processes running: 9 (guard.py, fairshare.py, run.py, run.py, guard.py, run.py, stage_b88_batch.py, phase_checks.py, join27.py)
 
 Latest output lines:
-- phases-b-to-c2-2026-12-24/train.out: B eyes whiten0.01 38 {'full': 41, 'fresh': 45, 'shuffled': 37, 'plasticity-off': 38, 'simple-learner': 42, 'similar-board': 0, 'exact-recall': 0}
-- phases-b-to-c2-2026-12-24/arms-shuffled.out: 0 arms in 1 s
-- reader-ceiling-2026-12-24/read-shuffled-2-v2.out: (empty)
-- reader-ceiling-2026-12-24/read-shuffled-1-v2.out: {'linear 1/8': 0.831, 'nonlinear 1/8': 0.804, 'linear 1/4': 0.916, 'nonlinear 1/4': 0.901, 'linear 1/2': 0.948, 'nonlinear 1/2': 0.946, 'linear 1': 0.956, 'nonl
-- reader-ceiling-2026-12-24/read-eyes-straight-v2.out: {'linear 1/8': 0.801, 'nonlinear 1/8': 0.812, 'linear 1/4': 0.871, 'nonlinear 1/4': 0.891, 'linear 1/2': 0.945, 'nonlinear 1/2': 0.924, 'linear 1': 0.961, 'nonl
-- reader-ceiling-2026-12-24/read-fly-v2.out: {'linear 1/8': 0.743, 'nonlinear 1/8': 0.7, 'linear 1/4': 0.802, 'nonlinear 1/4': 0.765, 'linear 1/2': 0.816, 'nonlinear 1/2': 0.805, 'linear 1': 0.849, 'nonlin
-- Free memory: 3.8 GB
+- phase-a-fixes-v3-2026-12-24/batch.out: fly-whiten1-s41: learn 19.5 score 4.8 CPU seconds
+- phase-checks-2026-12-24/checks.out: B fly whiten0.01 37 {'wrong_feedback': 0, 'answers_changed': 0, 'largest_weight_gap': 1.0080999621742137e-06, 'off_wiring_change': 0.0, 'test_rows_in_practice':
+- phase-a-fixes-v3-2026-12-24/data.out: centre-shuffled-twins: 856 boards, 29098 rows
+- reader-ceiling-2026-12-24/read-shuffled-3-v2.out: {'linear 1': 0.941, 'nonlinear 1': 0.96}
+- reader-ceiling-2026-12-24/read-shuffled-2-v2.out: {'linear 1': 0.946, 'nonlinear 1': 0.92}
+- reader-ceiling-2026-12-24/read-shuffled-1-v2.out: {'linear 1': 0.94, 'nonlinear 1': 0.956}
+- Free memory: 7.1 GB
 - Battery: 59%
 
 Recent research commits:
-- a3f55a3 2026-12-24 16:51 docs(phase-a): five-seed engineered memory misses 0.70 on every-seed rule
-- b0ca833 2026-12-24 16:02 chore(status): even-hour status 2026-12-24 16:00
-- 2e0d632 2026-12-24 15:49 chore(heartbeat): status 2026-12-24 15:48
-- 24a5ae9 2026-12-24 15:09 docs(c1): score check can express both ideas; lead over fixed sum partly reachable
-- db83e61 2026-12-24 14:00 chore(status): even-hour status 2026-12-24 14:00
-
-## Last heartbeat
-
-2026-12-24 19:51, written by the heartbeat script.
-
-- Experiment processes running: 5
-- run phase-checks-2026-12-24: status running (started 2026-12-24 19:44:05)
-  last output: 2026-12-24 19:44:05 check-B-fly-whiten0.01-s37 start
-- run phase-a-fixes-v3-2026-12-24: status running (started 2026-12-24 11:48:01)
-  last output: fly-proj32-s37: learn 16.6 score 1.9 CPU seconds
-- run reader-ceiling-2026-12-24: status complete (started 2026-12-24 09:31:25)
-  last output: 2026-12-24 19:43:33 verdict: No lead is possible
-- run phases-b-to-c2-2026-12-24: status done (started 2026-12-24 17:40:55)
-  last output: 2026-12-24 18:37:09 gate exit 0
-- run c1-score-check-2026-12-24: status done (started 2026-12-24 13:47:26)
-  last output: can express partly reachable {0.1: 0.5166666666666667, 0.3: 0.1, 1.0: 0.0} {0.1: [-2.0, 0.0, 6.0, 12.0, 14.0], 0.3: [-10.0, -6.05, 1.0, 6.0, 7.0], 1.0: [-7.0, -
-- run phase-bc-sets-2026-12-24: status done (started 2026-12-24 13:31:43)
-  last output: idea-3 good 395, bad 1128, boards 760, boards with both 198
-- Free memory: 7.1 GB
-- Battery: 59%
-- Last research commit: 99c101e docs(phases): exploratory B, C1, C2 do not meet cutoffs; speed up phase checks
-
-Verdicts and results: [current status](current-status.md).
+- 905a446 2026-12-24 19:53 docs: correct status timestamps
+- 4e28022 2026-12-24 19:52 docs(phase-a): reader ceiling finds no lead is possible
+- 8706d76 2026-12-24 19:51 chore(heartbeat): status 2026-12-24 19:51
+- 99c101e 2026-12-24 19:48 docs(phases): exploratory B, C1, C2 do not meet cutoffs; speed up phase checks
+- 7da7b34 2026-12-24 18:00 chore(status): even-hour status 2026-12-24 18:00
