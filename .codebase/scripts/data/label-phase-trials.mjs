@@ -8,13 +8,15 @@ import { fileURLToPath } from 'node:url';
 import { Chess } from 'chess.js';
 import { certifyLandingSquare, combinedAnswer } from '../../src/search-and-feedback/landing-square-certificate.mjs';
 import { losesEnPassant } from '../../src/puzzle-learning/phase-pairs-v1.mjs';
+import { quietKind } from '../../src/puzzle-learning/quiet-kind-v1.mjs';
 
 // The training sets a certified move belongs to. A move that mixes two ideas belongs to none of them.
 export function trainingSets(c, enPassantLoss = false) {
   const sets = {}, safe = c.recaptures.length === 0, pinned = c.pinnedAttackers.length > 0;
   if (!c.capture) {
     if (enPassantLoss) return sets;
-    if (!pinned) sets.quiet = safe;
+    // The five new kinds of the Phase B test stay untaught: only safe moves nobody attacks and unsafe moves of the ordinary kind.
+    if (safe ? c.attackers.length === 0 : !pinned && quietKind({ move: c.move, bad: { fen: c.rootFen } }) === 'ordinary') sets.quiet = safe;
     // In check, an attacker can be unable to capture without being pinned, so those boards teach something else.
     if (c.attackers.length === 1 && !c.inCheckAfter && safe === pinned) sets['idea-2'] = safe;
     return sets;

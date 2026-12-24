@@ -1,7 +1,7 @@
 // Builds train or development twin pairs for Phases B, C1 and C2 from a PGN file. Refuses locked buckets and an existing output folder.
 // Usage: node find-phase-pairs.mjs --games PGN --set quiet|idea-1|idea-2|idea-3|c-pin|c-recapture|c-value --bucket train|development
-//   --out DIR [--pairs 60] [--per-game 1] [--per-kind N] [--skip-games FILE.jsonl]... [--seed 20261224]
-// --per-kind caps each quiet kind. --skip-games leaves out games already used in another pairs file.
+//   --out DIR [--pairs 60] [--per-game 1] [--per-kind N|kind:N,kind:N] [--skip-games FILE.jsonl]... [--seed 20261224]
+// --per-kind caps each quiet kind, all alike or kind by kind (a kind left out gets none). --skip-games leaves out games already used in another pairs file.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -18,7 +18,9 @@ if (!['train', 'development'].includes(a.bucket)) throw Error('Locked sets need 
 if (existsSync(a.out)) throw Error(`Refusing: ${a.out} exists`);
 const hash = text => createHash('sha256').update(`${a.seed}:${text}`).digest();
 const used = new Set(a['skip-games'].flatMap(f => readFileSync(f, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l).gameId)));
-const wanted = Number(a.pairs), perGame = Number(a['per-game']), perKind = a['per-kind'] ? Number(a['per-kind']) : Infinity;
+const wanted = Number(a.pairs), perGame = Number(a['per-game']);
+const quota = a['per-kind']?.includes(':') ? Object.fromEntries(a['per-kind'].split(',').map(x => x.split(':'))) : null;
+const perKind = kind => (quota ? Number(quota[kind] ?? 0) : Number(a['per-kind'] ?? Infinity));
 const tally = [0, 0, 0, 0], kinds = {}, pairs = [], started = performance.now();
 let games = 0, movesTried = 0;
 const all = a.games.flatMap(f => readFileSync(f, 'utf8').split(/\r?\n\r?\n(?=\[Event )/).filter(t => t.trim()));
@@ -41,7 +43,7 @@ for (const pgn of all) {
     const pair = findPair({ fen, move, set: a.set, random, tally });
     if (!pair) continue;
     const kind = pair.quietKind ?? a.set;
-    if ((kinds[kind] ?? 0) >= perKind) continue;
+    if ((kinds[kind] ?? 0) >= perKind(kind)) continue;
     kinds[kind] = (kinds[kind] ?? 0) + 1; n += 1; seen.add(fen);
     pair.delta.forEach((d, k) => { tally[k] += d; });
     pairs.push({ gameId: id, bucket: a.bucket, ply: entries[i].ply, history: entries.slice(0, i).map(e => e.uci), set: a.set, ...pair });

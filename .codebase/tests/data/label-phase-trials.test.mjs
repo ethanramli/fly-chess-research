@@ -6,9 +6,15 @@ import { trainingSets } from '../../scripts/data/label-phase-trials.mjs';
 
 const sets = (fen, move) => trainingSets(certifyLandingSquare(new Chess(fen), move).certificate);
 
-test('quiet moves teach quiet safety, and one attacker also teaches the pin idea', () => {
+test('quiet moves teach safety only when nobody or at least two pieces attack; one attacker teaches the pin idea', () => {
   assert.deepEqual(sets('4k3/8/8/8/8/8/8/R3K3 w - - 0 1', 'a1a4'), { quiet: true });
-  assert.deepEqual(sets('4k3/8/8/1p6/8/8/8/R3K3 w - - 0 1', 'a1a4'), { quiet: false, 'idea-2': false });
+  assert.deepEqual(sets('4k3/8/8/1p6/8/8/8/R3K3 w - - 0 1', 'a1a4'), { 'idea-2': false });
+  assert.deepEqual(sets('4k3/8/8/1pn5/8/8/8/R3K3 w - - 0 1', 'a1a4'), { quiet: false });
+});
+
+test('the king-only kind of the Phase B test is never taught, safe or unsafe', () => {
+  assert.deepEqual(sets('8/8/8/1k6/8/8/8/R3K3 w - - 0 1', 'a1a4').quiet, undefined);
+  assert.deepEqual(sets('8/8/8/1k6/8/1P6/8/R3K3 w - - 0 1', 'a1a4').quiet, undefined);
 });
 
 test('a pinned only attacker teaches idea 2 and nothing else', () => {
