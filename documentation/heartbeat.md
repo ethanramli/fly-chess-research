@@ -33,46 +33,23 @@ Note last edited: 2026-12-16 20:10.
 
 ## Automatic status
 
-2026-12-25 00:00, written by the even-hour script.
+2026-12-25 02:00, written by the even-hour script.
 
-- Experiment processes running: 5 (guard.py, fairshare.py, run.py, guard.py, read_visual_routes.py)
+- Experiment processes running: 3 (guard.py, fairshare.py, guard.py)
 
 Latest output lines:
-- visual-routes-2026-12-24/read.out: 2026-12-24 23:58:54 shuffled-1-v2-visual-projection
+- visual-routes-2026-12-24/read.out: 2026-12-25 00:43:52 shuffled-3-v2-visual-projection-noise
 - phase-a-fixes-v3-2026-12-24/engineered.out: }
 - phase-checks-2026-12-24/checks.out: C2 shuffled whiten0.01 39 {'full': 31, 'fresh': 35, 'shuffled': 38, 'plasticity-off': 21, 'only-idea-1': 37, 'only-idea-2': 23, 'only-idea-3': 25, 'without-idea
 - phase-a-fixes-v3-2026-12-24/batch.out: 375 arms in 5321 s
 - phase-a-fixes-v3-2026-12-24/data.out: centre-shuffled-twins: 856 boards, 29098 rows
 - reader-ceiling-2026-12-24/read-shuffled-3-v2.out: {'linear 1': 0.941, 'nonlinear 1': 0.96}
-- Free memory: 8.3 GB
+- Free memory: 9.0 GB
 - Battery: 59%
 
 Recent research commits:
+- 831c185 2026-12-25 01:40 docs(volume-3): final verdict report; visual routes closed
+- 08fc62f 2026-12-25 00:00 chore(status): even-hour status 2026-12-25 00:00
+- 1ab1374 2026-12-24 23:53 chore(heartbeat): status 2026-12-24 23:53
 - 700d8e4 2026-12-24 23:41 docs(phase-a): Eyes v2 version 3 misses 0.70; phases ten-times practice done
 - 78eb52a 2026-12-24 22:00 chore(status): even-hour status 2026-12-24 22:00
-- 029dd7b 2026-12-24 21:52 chore(heartbeat): status 2026-12-24 21:52
-- 0d845ab 2026-12-24 21:42 docs(status): phase checks finished, times10 and v3 running
-- 9433770 2026-12-24 21:40 docs(phases): replay, signal-swap and reader diagnostics
-
-## Last heartbeat
-
-2026-12-25 01:53, written by the heartbeat script.
-
-- Experiment processes running: 0
-- run visual-routes-2026-12-24: status complete (started 2026-12-24 22:00:05)
-  last output: 2026-12-25 00:43:52 shuffled-3-v2-visual-projection-noise
-- run phase-a-fixes-v3-2026-12-24: status done (started 2026-12-24 11:48:01)
-  last output: 2026-12-24 22:01:00 engineered exit 0
-- run phase-checks-2026-12-24: status done (started 2026-12-24 19:44:05)
-  last output: 2026-12-24 21:59:53 times10-C2-shuffled-whiten0.01-s39 exit 0
-- run reader-ceiling-2026-12-24: status complete (started 2026-12-24 09:31:25)
-  last output: 2026-12-24 19:43:33 verdict: No lead is possible
-- run phases-b-to-c2-2026-12-24: status done (started 2026-12-24 17:40:55)
-  last output: 2026-12-24 18:37:09 gate exit 0
-- run c1-score-check-2026-12-24: status done (started 2026-12-24 13:47:26)
-  last output: can express partly reachable {0.1: 0.5166666666666667, 0.3: 0.1, 1.0: 0.0} {0.1: [-2.0, 0.0, 6.0, 12.0, 14.0], 0.3: [-10.0, -6.05, 1.0, 6.0, 7.0], 1.0: [-7.0, -
-- Free memory: 9.0 GB
-- Battery: 59%
-- Last research commit: 831c185 docs(volume-3): final verdict report; visual routes closed
-
-Verdicts and results: [current status](current-status.md).
