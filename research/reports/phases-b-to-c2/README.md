@@ -23,7 +23,10 @@ Main fly runs, memory "Even out" at 0.01. Groups are correct pairs; each B group
 - **Pass scores:** the overall cutoff failed in every run. The group cutoffs failed in every run (22 new kinds in B; 22 per idea group in C1; 15 per group in C2). The margin cutoff failed in every run, and the fly's lead over the fixed sum was 7, -2 and 3 in C1 and 8, 5 and 1 in C2. Retention failed once in C1 (0.84) and once in C2 (0.69).
 - **The practised task itself failed.** On development pairs the main fly reached only 0.54, 0.46 and 0.58 in B, 0.67, 0.60 and 0.59 in C1, and 0.50, 0.50 and 0.45 in C2. No run reached 0.70 overall. This points to learning, not only transfer.
 - **Inputs failed for a test-set fault.** Every run's inputs score fails because the test sets hold pairs whose raw eye inputs are identical: 3 pairs in B, 5 in C1 and 3 in C2. Those pairs cannot be answered by any arm. Counting all of them as correct would still leave the main fly at most at 39 of 60, so no verdict changes. The pair generator needs an equal-input check before a locked set is built.
-- **Replay, signal swap, reader and ten-times-practice checks** are still running; their results will be added here.
+- **Replay agrees in all 27 checks.** No wrong feedback, no changed answers and no test row in practice. The largest weight gap is 1e-6, and changing cells off the wiring changes nothing.
+- **Signal swap.** Swapping all Kenyon cells reversed every live answer in all 27 checks (55 to 57 live pairs each). Main fly: on B seed 37, C1 seeds 37 and 38 no cell type passed the driver rule; B seed 38 had KCg-d (61% of answers reversed, random maximum 47%); B seed 39 had KCapbp-ap2 (54%, 47%) and KCapbp-m (51%, 49%); C1 seed 39 had KCg-d (62%, 44%); C2 had KCab-p in all three seeds (54%, 51% and 56%, random maxima 37%, 44% and 33%).
+- **Reader on the same practice moves.** In B the fly Kenyon reader solves 50, 50 and 51 of 60 test pairs where the memory solved 30, 33 and 34; raw eyes solve 48, 49 and 49. In C1 the fly Kenyon reader solves 30 of 60 (raw eyes 41), and in C2 24 (raw eyes 32); none reaches 44.
+- **Ten times the practice** is still running for the last six arms.
 - [All 54 runs and every lead with its 95% range](leads.csv).
 
 ## What this run can and cannot show
