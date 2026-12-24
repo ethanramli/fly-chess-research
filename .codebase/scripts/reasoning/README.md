@@ -34,6 +34,7 @@ Use these to record one run's chess choices and rebuild them with separate code.
 | [Phase trainer](phase_trainer.py) | Teach every arm of Phase B, C1 or C2 on development games and score the test pairs. Serves [transfer and combination](../../../research/reports/phases-b-to-c2/README.md). |
 | [Phase checks](phase_checks.py) | Rebuild a taught memory from its saved practice, swap signals between twins, and fit a reader that sees every practice answer. |
 | [Phase grader](grade_phases.mjs) | Apply the protocol's pass scores to the trainer's output. |
+| [Phase verdicts](phase_verdict.py) | Turn the grades and checks of all runs into one verdict per phase, wiring and memory. |
 | [Visual route reader](read_visual_routes.py) | Read twin pairs from ring neurons, fan-shaped body cells and the whole central complex, on the fly and three shuffled wirings. Serves [other visual routes](../../../research/reports/visual-routes/README.md). |
 | [Recount possible twins](recount_possible_twins.py) | Recompute saved twin scores without the pairs whose boards have more pieces than a game allows. |
 | [Lesson swap](lesson_swap.py) | Relearn each lesson of a saved dense memory from its own slow store using another memory's recorded moves, measure how alike a board's moves look in Kenyon cells, and fit a simple reader on each lesson's tried moves. Serves the [lesson swap](../../../research/reports/lesson-swap/README.md). |

@@ -44,6 +44,16 @@ Test and development pairs come from different games, and one game gives one pai
 | Does not meet them | At least one pass score fails in all three runs. |
 | Inconclusive | Anything else. Add seeds 40 and 41 with practice orders 1 and 2, then judge all five runs by the majority. |
 
+The grader checks five pass scores in each run:
+
+1. **Overall:** at least 44 of 60 pairs.
+2. **Groups:** the protocol's minimum for each group of pairs.
+3. **Margins:** at least 6 pairs over every other arm, with a lower limit above 0.
+4. **Retention:** at least 90% kept.
+5. **Inputs:** no test input repeats a practice input, and no pair has two equal inputs.
+
+The margins score can fail against a different arm in each run and still count as the same failed score. The report names the closest arm in every run.
+
 For a phase that does not meet its cutoffs, these checks run next. Each separates one cause from the others.
 
 | Check | If it holds | If it does not |
@@ -53,12 +63,14 @@ For a phase that does not meet its cutoffs, these checks run next. Each separate
 | Ten times the practice closes the gap | Too little practice | Practice is not the limit |
 | A control wiring meets the cutoffs where the fly does not | The fly's own wiring is the limit | The task or the memory is the limit for every wiring |
 
-**Which signals drove the choices.** For each test pair, the activity of one group of Kenyon cells is swapped between the two twins and the pair is scored again. A group drives the choice when swapping it alone reverses most answers. A swap of all cells must reverse every answer that is not a tie.
+**Which signals drove the choices.** For each test pair, the activity of one group of Kenyon cells is swapped between the two twins and the pair is scored again. A group drives the choice when swapping it alone reverses more than half of the answers, and more than any of 20 random groups of the same size does. A swap of all cells must reverse every answer that is not a tie.
 
 ## Files
 
 - Trainer: [phase_trainer.py](../../../.codebase/scripts/reasoning/phase_trainer.py) and [its tests](../../../.codebase/tests/reasoning/test_phase_trainer.py)
 - Pair finder: [find-phase-pairs.mjs](../../../.codebase/scripts/data/find-phase-pairs.mjs), checked in the [teacher audit](../checker-audit/README.md)
 - Practice labels: [label-phase-trials.mjs](../../../.codebase/scripts/data/label-phase-trials.mjs)
+- Grader and verdicts: [grade_phases.mjs](../../../.codebase/scripts/reasoning/grade_phases.mjs) and [phase_verdict.py](../../../.codebase/scripts/reasoning/phase_verdict.py)
+- Replay, signal swap and reader: [phase_checks.py](../../../.codebase/scripts/reasoning/phase_checks.py)
 - Score check before C1: [Score check for combining two ideas](../c1-score-check/README.md)
 - Outputs on this laptop only: `runs/phase-bc-sets-2026-12-24` and `runs/phases-b-to-c2-2026-12-24`
