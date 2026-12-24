@@ -53,3 +53,24 @@ Recent research commits:
 - 23e15e8 2026-12-24 13:58 docs(status): Phase B to C2 sets are built, C1 score check running
 - f218512 2026-12-24 13:47 chore(heartbeat): status 2026-12-24 13:47
 - 31e0bfd 2026-12-24 13:38 fix(data): pin practice pairs may move a piece; audit every Phase B to C2 set
+
+## Last heartbeat
+
+2026-12-24 17:50, written by the heartbeat script.
+
+- Experiment processes running: 7
+- run phases-b-to-c2-2026-12-24: status running (started 2026-12-24 17:40:55)
+  last output: 2026-12-24 17:47:38 train start
+- run c1-score-check-2026-12-24: status done (started 2026-12-24 13:47:26)
+  last output: can express partly reachable {0.1: 0.5166666666666667, 0.3: 0.1, 1.0: 0.0} {0.1: [-2.0, 0.0, 6.0, 12.0, 14.0], 0.3: [-10.0, -6.05, 1.0, 6.0, 7.0], 1.0: [-7.0, -
+- run phase-bc-sets-2026-12-24: status done (started 2026-12-24 13:31:43)
+  last output: idea-3 good 395, bad 1128, boards 760, boards with both 198
+- run phase-a-fixes-v3-2026-12-24: status waiting (started 2026-12-24 11:48:01)
+- run phase-checks-2026-12-24: status waiting (started 2026-12-24 11:28:21)
+- run phase-a-fixes-v2-2026-12-24: status done (started 2026-12-24 10:49:45)
+  last output: }
+- Free memory: 2.5 GB
+- Battery: 59%
+- Last research commit: a3f55a3 docs(phase-a): five-seed engineered memory misses 0.70 on every-seed rule
+
+Verdicts and results: [current status](current-status.md).
