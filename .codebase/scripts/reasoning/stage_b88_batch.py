@@ -1,12 +1,28 @@
 """Run and score many arms of stage_b88_fixes.py. Arms on the same data share one process, so boards, scaling and eigenvectors load once.
   python stage_b88_batch.py jobs.json [how many wirings at once, default 1: each needs a free core and about 1 GB]
 jobs.json: [{"dir": output folder, "seed": 37, "env": {settings}, "twins": twin folder, "score": output file}, ...]
-Relative paths count from the repo. Restart-safe: an arm whose score file exists is skipped."""
+Relative paths count from the repo. Restart-safe: an arm whose score file exists is skipped.
+Each arm waits until enough RAM is free to leave 3 GB for the rest of the laptop."""
 import argparse, contextlib, gc, json, os, sys, time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 ONE = dict(OMP_NUM_THREADS='1', MKL_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1')
+
+
+def free_gb():
+    """RAM that is free now, in GB (Windows)."""
+    import ctypes
+    b = (ctypes.c_ulonglong * 8)(); b[0] = 64  # MEMORYSTATUSEX: size and load share the first 8 bytes, available RAM is the third value
+    assert ctypes.windll.kernel32.GlobalMemoryStatusEx(b); return b[2] / 2**30
+
+
+def wait_for_ram(need, free=free_gb, sleep=time.sleep):
+    """Blocks until `need` GB are free. Says so once, so a stalled batch explains itself in its log."""
+    if free() >= need: return
+    print(f'waiting for {need} GB of free RAM, {free():.1f} GB now', flush=True)
+    while free() < need: sleep(30)
+    print('enough RAM, going on', flush=True)
 
 
 def group(jobs):
@@ -21,6 +37,7 @@ def group(jobs):
     for j in jobs:
         d, out = Path(j['dir']).resolve(), Path(j['score']).resolve()
         if out.exists(): continue
+        wait_for_ram(3.7 if rows else 4)  # the first arm adds about 1 GB, a later one about 0.7 GB
         d.mkdir(parents=True, exist_ok=True); w = d / f"savew-s{j['seed']}.npz"
         os.environ.clear(); os.environ.update({**start, **j['env'], 'SAVEW': str(w), 'ARM_DIR': str(d)})
         c0 = time.process_time()
