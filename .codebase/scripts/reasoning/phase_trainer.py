@@ -186,6 +186,7 @@ def main():
 
     # raw-eye arms replay the full fly's picks and feedback
     rows = np.array([t[1][j] for t, j in zip(trials, full[2])]); o = np.array([t[2][j] for t, j in zip(trials, full[2])]); prior = (np.zeros(0, int), np.zeros(0, int))
+    saved |= {'practice|rows': np.concatenate([t[1] for t in trials]), 'practice|outcomes': np.concatenate([t[2] for t in trials])}  # every candidate move, for the reader check
     saved |= {'full|rows': rows, 'full|outcomes': o, 'full|ideas': np.array([t[0] for t in trials])}
     if a.phase == 'B':
         ev = np.load(one((arm, '/*.events.npz'))); m = ev['skipped'] == 0; prior = (ev['row'][m].astype(int), ev['o_used'][m].astype(int))

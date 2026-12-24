@@ -32,6 +32,7 @@ Use these to record one run's chess choices and rebuild them with separate code.
 | [Reader ceiling](reader_ceiling.py) | Train linear and nonlinear readers on Kenyon-cell activity at several training sizes and score them on twin pairs from held-out games. Serves the [reader ceiling](../../../research/reports/reader-ceiling/README.md). |
 | [C1 score check](c1_score_check.py) | Teach the dense memory's move score two ideas on made-up boards and compare it with a fixed sum. Serves the [score check](../../../research/reports/c1-score-check/README.md). |
 | [Phase trainer](phase_trainer.py) | Teach every arm of Phase B, C1 or C2 on development games and score the test pairs. Serves [transfer and combination](../../../research/reports/phases-b-to-c2/README.md). |
+| [Phase checks](phase_checks.py) | Rebuild a taught memory from its saved practice, swap signals between twins, and fit a reader that sees every practice answer. |
 | [Phase grader](grade_phases.mjs) | Apply the protocol's pass scores to the trainer's output. |
 | [Visual route reader](read_visual_routes.py) | Read twin pairs from ring neurons, fan-shaped body cells and the whole central complex, on the fly and three shuffled wirings. Serves [other visual routes](../../../research/reports/visual-routes/README.md). |
 | [Recount possible twins](recount_possible_twins.py) | Recompute saved twin scores without the pairs whose boards have more pieces than a game allows. |

@@ -1,6 +1,6 @@
 # Can a change to the code or the memory let the fly learn its taught boards?
 
-Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4. **Status 2026-12-24:** all 25 memory fixes of version 2 are scored and none passed. The disclosed engineered memory is still being scored. Phase A step 2.
+Volume 3 (*Can a Fly Play Chess?*, reasoning), chapter 4. **Status 2026-12-24:** all 25 memory fixes of version 2 are scored and none passed. The disclosed engineered memory is scored on three seeds and is inconclusive, so seeds 40 and 41 are queued. Phase A step 2.
 
 ## Result
 
@@ -22,6 +22,24 @@ These are the five fixes with the highest taught score on the fly, over memory s
 - **Impossible boards:** 105 of the 428 twin pairs hold more pieces than a real game allows ([checker audit](../checker-audit/README.md)). Without them, only evening out at 0.01 leads both controls on average, by 0.066 over eyes-straight and 0.035 over shuffled. The verdicts do not change, because they rest on the taught score.
 
 The [score table](version-2-scores.csv) lists every setting on every wiring.
+
+### The engineered memory, three seeds so far
+
+**It keeps more lessons on the fly than any memory fix, but it does not carry them to new boards.** It averaged 0.70 on the fly's taught boards. One seed scored 0.69, so the rules call it inconclusive until seeds 40 and 41 are in. This memory is engineered, not biological.
+
+The twin columns pool seeds 37, 38 and 39 (1,284 answers for each row). A tie means the memory gives both twins the same score, and ties count wrong.
+
+| Memory input | Taught score | Twins right | Twins wrong | Twins tied | Right among untied |
+| --- | --- | --- | --- | --- | --- |
+| Fly Kenyon cells | 0.70 | 191 | 223 | 870 | 0.46 |
+| Fly Kenyon cells, each board centred | 0.71 | 197 | 254 | 833 | 0.44 |
+| Eyes-straight Kenyon cells | 0.75 | 380 | 287 | 617 | 0.57 |
+| Shuffled Kenyon cells | 0.78 | 373 | 312 | 599 | 0.54 |
+| Raw eye input | 0.81 | 354 | 315 | 615 | 0.53 |
+
+- **The fly is behind both controls** by 0.14 to 0.17 on the twin score, and also when tied pairs are left out.
+- **Exact lookup** scored 0.96 on the fly's taught boards and tied on every twin. Storing the lessons is possible. Using them on a new board is what fails.
+- **Score files.** `pair_accuracy` inside the raw score files counts only exact ties, so it reads higher (0.34 on the fly). This table uses the written tie rule.
 
 ### Science Review of the result
 
