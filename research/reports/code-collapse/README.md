@@ -43,6 +43,8 @@ Two predictions, written on 2026-12-24 at 13:08, before either result existed:
 
 If either fails, effective directions are a poor guide to what a reader can use, and this page's meaning for Phase A must be withdrawn.
 
+Both predictions held. The [reader ceiling](../reader-ceiling/README.md) found No lead is possible, with the fly behind every control in all 16 settings, and [other visual routes](../visual-routes/README.md) returned Closed, with the highest 95% upper limit of the fly's lead at 0.024.
+
 ## Method
 
 The boards are the 1,583 twin pairs of the reader ceiling, with the activity saved there. For each cell group, the script subtracts the unsafe board from the safe one and divides each cell by its spread over all boards, as the memory and the readers do. Effective directions are the squared sum of the eigenvalues divided by the sum of their squares. No answer is fitted, and no verdict uses this.

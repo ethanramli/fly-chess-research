@@ -1,10 +1,33 @@
 # Other visual routes
 
-Volume 3, chapters 4 and 5. Phase A, step 4. Status 2026-12-24: rules written, run queued.
+Volume 3, chapters 4 and 5. Phase A, step 4. Status 2026-12-25: done. Verdict: Closed.
 
 ## Result
 
-Not run yet.
+**Closed. No tested learning site outside the mushroom body gives the fly a lead over shuffled wiring.** In all 12 settings (ring neurons, fan-shaped body and whole central complex, two views, two readers) the fly did not lead all three shuffled wirings by 0.10. Its highest 95% upper limit over any shuffled wiring was 0.024, and over most of the settings the fly was behind. The noise check kept the same result.
+
+| Cells | View | Reader | Fly accuracy | Shuffled accuracy range | Highest 95% upper limit of fly lead |
+| --- | --- | --- | --- | --- | --- |
+| Ring | Landing | Linear | 0.827 | 0.829 to 0.842 | 0.018 |
+| Ring | Landing | Nonlinear | 0.828 | 0.867 to 0.869 | -0.022 |
+| Ring | Eyes v2 | Linear | 0.846 | 0.853 to 0.877 | 0.024 |
+| Ring | Eyes v2 | Nonlinear | 0.855 | 0.924 to 0.930 | -0.043 |
+| Fan-shaped | Landing | Linear | 0.764 | 0.848 to 0.867 | -0.062 |
+| Fan-shaped | Landing | Nonlinear | 0.819 | 0.878 to 0.885 | -0.040 |
+| Fan-shaped | Eyes v2 | Linear | 0.779 | 0.877 to 0.899 | -0.066 |
+| Fan-shaped | Eyes v2 | Nonlinear | 0.829 | 0.929 to 0.946 | -0.075 |
+| Central complex | Landing | Linear | 0.828 | 0.893 to 0.894 | -0.049 |
+| Central complex | Landing | Nonlinear | 0.843 | 0.888 to 0.890 | -0.030 |
+| Central complex | Eyes v2 | Linear | 0.810 | 0.956 to 0.963 | -0.117 |
+| Central complex | Eyes v2 | Nonlinear | 0.905 | 0.941 to 0.966 | -0.016 |
+
+The visual projection cells were read for reference only and cannot win. They scored 0.894 to 0.969 and stayed level with the shuffled wirings (lead -0.004 to +0.025), so the difference is already lost between the eye and these cells. This confirms the second prediction in the [code collapse](../code-collapse/README.md) report.
+
+## Science Review
+
+- **Supported sentence.** On the 1,583 spent twin pairs, no linear or Gaussian-kernel reader on ring neurons, the fan-shaped body or the whole central complex gives the fly's wiring a 0.10 lead over shuffled wiring in either view, with or without 1% noise.
+- **Strongest rival.** Only two kinds of reader were tested. A different readout could do better, though the pattern matches the visual projection cells and the central complex losing the difference.
+- **What this cannot show.** A reader that finds the answer would still not be a fly that learned it. No memory rule was trained at these sites; this check only measures whether the activity holds the answer. No locked pair was used.
 
 ## Question
 
@@ -42,3 +65,9 @@ These sources were read as abstracts and search excerpts, not as full papers.
 ## How to run it
 
 [`build_control_cache.mjs`](../../../.codebase/scripts/reasoning/build_control_cache.mjs) with `--routes` saves the cells. [`read_visual_routes.py`](../../../.codebase/scripts/reasoning/read_visual_routes.py) picks the cells, reads them and applies the verdict rule. Activity is saved in `runs/reader-ceiling-2026-12-24/caches` on the laptop.
+
+## Versions
+
+| Version | Date | Change |
+| --- | --- | --- |
+| 1 | 2026-12-25 | First and only run. |
