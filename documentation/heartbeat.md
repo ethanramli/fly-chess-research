@@ -33,43 +33,23 @@ Note last edited: 2026-12-16 20:10.
 
 ## Automatic status
 
-2026-12-24 12:00, written by the even-hour script.
+2026-12-24 14:00, written by the even-hour script.
 
-- Experiment processes running: 10 (guard.py, fairshare.py, run.py, run_engineered_extra.py, run.py, run.py, run.py, run.py, run.py, run.py)
+- Experiment processes running: 13 (guard.py, fairshare.py, run.py, run.py, run.py, run.py, run.py, run.py, run_engineered_extra.py, guard.py, reader_ceiling.py, c1_score_check.py, scan.py)
 
 Latest output lines:
-- reader-ceiling-2026-12-24/cache-shuffled-3-v2.out: shard 0: rows 3000 elapsed 345s
-- phase-bc-sets-2026-12-24/test-b.out: (empty)
-- reader-ceiling-2026-12-24/cache-shuffled-2-v2.out: merged 3167 rows
-- reader-ceiling-2026-12-24/cache-shuffled-1-v2.out: merged 3167 rows
-- phase-bc-sets-2026-12-24/test-c2-pin.out: {"set":"c-pin","games":342,"movesTried":43461,"pairs":20,"kinds":{"c-pin":20},"balance":{"ownCount":-2,"opponentCount":-2,"ownMaterial":7.999999999999993,"oppon
-- reader-ceiling-2026-12-24/cache-eyes-straight-v2.out: merged 3167 rows
-- Free memory: 4.0 GB
+- c1-score-check-2026-12-24/check.out: 0.1 1-2 {'full': [27.2, 19.6], 'idea1': [15.4, 23.8], 'idea2': [26.1, 18.0], 'fresh': [15.5, 15.6], 'fixed-sum': [22.2, 21.6]}
+- phase-bc-sets-2026-12-24/trials-train.out: idea-3 good 395, bad 1128, boards 760, boards with both 198
+- phase-bc-sets-2026-12-24/train-idea-2.out: {"set":"idea-2","games":120,"movesTried":9084,"pairs":240,"kinds":{"idea-2":240},"balance":{"ownCount":-1,"opponentCount":-2,"ownMaterial":8.999999999999064,"op
+- phase-bc-sets-2026-12-24/dev-idea-2.out: {"set":"idea-2","games":48,"movesTried":1876,"pairs":48,"kinds":{"idea-2":48},"balance":{"ownCount":1,"opponentCount":-1,"ownMaterial":8.999999999999876,"oppone
+- phase-bc-sets-2026-12-24/dev-idea-1.out: {"set":"idea-1","games":48,"movesTried":140,"pairs":48,"kinds":{"idea-1":48},"balance":{"ownCount":0,"opponentCount":1,"ownMaterial":0,"opponentMaterial":-0.999
+- phase-bc-sets-2026-12-24/dev-idea-3.out: {"set":"idea-3","games":48,"movesTried":72,"pairs":48,"kinds":{"idea-3":48},"balance":{"ownCount":0,"opponentCount":0,"ownMaterial":0,"opponentMaterial":193.999
+- Free memory: 3.2 GB
 - Battery: 59%
 
 Recent research commits:
-- 164c350 2026-12-24 12:00 fix(data): Phase B pairs no longer count check as safety, and king-only pairs can be built
-- 8f0a2af 2026-12-24 11:49 chore: merge heartbeat status
-- 398f37d 2026-12-24 11:48 fix(reasoning): batch arms wait for free RAM, so parallel runs keep 3 GB spare
-- 8894da9 2026-12-24 11:46 chore(heartbeat): status 2026-12-24 11:46
-- 717a540 2026-12-24 11:45 docs(reasoning): rules for repeating every Phase A memory fix on the Eyes v2 input
-
-## Last heartbeat
-
-2026-12-24 13:47, written by the heartbeat script.
-
-- Experiment processes running: 7
-- run phase-bc-sets-2026-12-24: status done (started 2026-12-24 13:31:43)
-  last output: idea-3 good 395, bad 1128, boards 760, boards with both 198
-- run phase-a-fixes-v3-2026-12-24: status waiting (started 2026-12-24 11:48:01)
-- run phase-checks-2026-12-24: status waiting (started 2026-12-24 11:28:21)
-- run phase-a-fixes-v2-2026-12-24: status done (started 2026-12-24 10:49:45)
-  last output: 2026-12-24 11:22:19 engineered exit 0
-- run phases-b-to-c2-2026-12-24: status waiting (started 2026-12-24 11:13:08)
-- run reader-ceiling-2026-12-24: status running (started 2026-12-24 09:31:25)
-  last output: (empty)
-- Free memory: 1.3 GB
-- Battery: 59%
-- Last research commit: 31e0bfd fix(data): pin practice pairs may move a piece; audit every Phase B to C2 set
-
-Verdicts and results: [current status](current-status.md).
+- 23e15e8 2026-12-24 13:58 docs(status): Phase B to C2 sets are built, C1 score check running
+- f218512 2026-12-24 13:47 chore(heartbeat): status 2026-12-24 13:47
+- 31e0bfd 2026-12-24 13:38 fix(data): pin practice pairs may move a piece; audit every Phase B to C2 set
+- 69105f2 2026-12-24 13:30 fix(data): ordinary Phase B pairs move one piece, so piece counts cannot give the answer
+- 3d54856 2026-12-24 13:16 docs(reasoning): the fly's code collapses between its visual cells and its Kenyon cells
