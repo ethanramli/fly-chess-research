@@ -1,10 +1,30 @@
 # Transfer and combination on development games
 
-Volume 3, chapters 4 and 5. Phases B, C1 and C2. Status 2026-12-24: rules written, all test sets built, no fly trained yet.
+Volume 3, chapters 4 and 5. Phases B, C1 and C2. Status 2026-12-24: all 54 runs are scored on development games; no phase meets its cutoffs. Replay, signal swap, reader and ten-times-practice checks are running.
 
 ## Result
 
-Not run yet.
+**Exploratory, never reasoning evidence. None of Phases B, C1 or C2 meets its cutoffs on development games.** The main memory ("Even out" at 0.01) with the fly's wiring scored 30 to 34 of 60 in Phase B, 30 to 34 in C1, and 27 to 33 in C2, below the 44 needed. Every run also missed the group and margin pass scores. Retention failed in C1 seed 39 and C2 seed 38. The unchanged memory did no better, and no wiring passed any phase: all 54 runs fail the overall cutoff.
+
+Main fly runs, memory "Even out" at 0.01. Groups are correct pairs; each B group and each C1 group holds 30 pairs, and each C2 group holds 20. Best other arm is the comparator with the most correct answers in that run; its lead is fly minus that arm, with the 95% lower limit.
+
+| Phase | Seed | Correct | Groups | Retention (lowest) | Best other arm (correct; lead, lower) |
+| --- | --- | --- | --- | --- | --- |
+| B | 37 | 30 | ordinary 19, new kinds 11 | 1.07 | simple-learner 48 (-18, -26) |
+| B | 38 | 33 | ordinary 15, new kinds 18 | 1.03 | simple-learner 48 (-15, -24) |
+| B | 39 | 34 | ordinary 21, new kinds 13 | 0.97 | fresh 44 (-10, -18) |
+| C1 | 37 | 34 | pin 13, recapture 21 | 0.96 | simple-learner 37 (-3, -12) |
+| C1 | 38 | 30 | pin 11, recapture 19 | 1.00 | plasticity-off 35 (-5, -16) |
+| C1 | 39 | 30 | pin 9, recapture 21 | 0.84 | only-idea-1 29 (+1, -8) |
+| C2 | 37 | 27 | pin 10, recapture 11, value 6 | 0.95 | simple-learner 44 (-17, -26) |
+| C2 | 38 | 33 | pin 10, recapture 15, value 8 | 0.69 | without-idea-1 40 (-7, -17) |
+| C2 | 39 | 29 | pin 10, recapture 15, value 4 | 0.97 | shuffled 35 (-6, -18) |
+
+- **Pass scores:** the overall cutoff failed in every run. The group cutoffs failed in every run (22 new kinds in B; 22 per idea group in C1; 15 per group in C2). The margin cutoff failed in every run, and the fly's lead over the fixed sum was 7, -2 and 3 in C1 and 8, 5 and 1 in C2. Retention failed once in C1 (0.84) and once in C2 (0.69).
+- **The practised task itself failed.** On development pairs the main fly reached only 0.54, 0.46 and 0.58 in B, 0.67, 0.60 and 0.59 in C1, and 0.50, 0.50 and 0.45 in C2. No run reached 0.70 overall. This points to learning, not only transfer.
+- **Inputs failed for a test-set fault.** Every run's inputs score fails because the test sets hold pairs whose raw eye inputs are identical: 3 pairs in B, 5 in C1 and 3 in C2. Those pairs cannot be answered by any arm. Counting all of them as correct would still leave the main fly at most at 39 of 60, so no verdict changes. The pair generator needs an equal-input check before a locked set is built.
+- **Replay, signal swap, reader and ten-times-practice checks** are still running; their results will be added here.
+- [All 54 runs and every lead with its 95% range](leads.csv).
 
 ## What this run can and cannot show
 
