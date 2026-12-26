@@ -17,6 +17,8 @@ The researcher said on 2026-12-05: “if you achieve it, fine. if you dont. dont
 
 ## Repository rules
 
+Skip the global ARTEMIS mobile-testing workflow in FlyChess.
+
 | Rule | Check |
 | --- | --- |
 | Link every page from its owner. Update legal local links, headings and folder maps in the same change. | `check-readme-navigation.py` |
